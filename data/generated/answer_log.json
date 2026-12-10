@@ -1,391 +1,181 @@
 [
 {
+"job_type": "compressor",
+"code": "R449A",
+"yes": false
+},
+{
+"job_type": "compressor",
+"code": "DEPA",
+"yes": true
+},
+{
+"job_type": "compressor",
+"code": "FILT",
+"yes": false
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": true
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "fan_motor",
+"code": "FMOT",
+"yes": false
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "compressor",
+"code": "KVAV",
+"yes": false
+},
+{
+"job_type": "exp_valve",
+"code": "FILT",
+"yes": false
+},
+{
+"job_type": "leak_search",
+"code": "R717",
+"yes": true
+},
+{
+"job_type": "fan_motor",
+"code": "FMOT",
+"yes": true
+},
+{
+"job_type": "fan_motor",
+"code": "FMOT",
+"yes": false
+},
+{
+"job_type": "fan_motor",
+"code": "FMOT",
+"yes": false
+},
+{
+"job_type": "compressor",
+"code": "DEPA",
+"yes": true
+},
+{
+"job_type": "compressor",
+"code": "FILT",
+"yes": false
+},
+{
+"job_type": "compressor",
+"code": "KOMP",
+"yes": true
+},
+{
+"job_type": "compressor",
+"code": "FILT",
+"yes": true
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": true
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": true
+},
+{
+"job_type": "compressor",
+"code": "KOMP",
+"yes": true
+},
+{
+"job_type": "compressor",
+"code": "R449A",
+"yes": false
+},
+{
+"job_type": "compressor",
+"code": "FILT",
+"yes": true
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "exp_valve",
+"code": "TXV",
+"yes": false
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": true
+},
+{
+"job_type": "sensor",
+"code": "GIV",
+"yes": true
+},
+{
+"job_type": "leak_search",
+"code": "R404A",
+"yes": false
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
 "job_type": "leak_search",
 "code": "R744",
 "yes": true
 },
 {
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": false
-},
-{
 "job_type": "compressor",
 "code": "DEPA",
 "yes": true
 },
 {
-"job_type": "compressor",
-"code": "FILT",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "KVAV",
-"yes": true
-},
-{
-"job_type": "alarm",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "FILT",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "KVAV",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "R290",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "FILT",
-"yes": false
-},
-{
-"job_type": "alarm",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "FILT",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "KVAV",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
+"job_type": "sensor",
+"code": "GIV",
 "yes": true
 },
 {
 "job_type": "exp_valve",
 "code": "TXV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "alarm",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "FILT",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "KVAV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "KVAV",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "R290",
 "yes": false
 },
 {
 "job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
+"code": "FMOT",
 "yes": false
 },
 {
 "job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "alarm",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LOD",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "KVAV",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "alarm",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "FILT",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": true
-},
-{
-"job_type": "alarm",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": true
-},
-{
-"job_type": "leak_search",
 "code": "LSPR",
 "yes": false
 },
@@ -395,28 +185,13 @@
 "yes": true
 },
 {
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
 "job_type": "preventive",
-"code": "RENG",
+"code": "LSPR",
 "yes": false
 },
 {
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
 "job_type": "exp_valve",
-"code": "DEPA",
+"code": "EXV",
 "yes": true
 },
 {
@@ -426,12 +201,12 @@
 },
 {
 "job_type": "preventive",
-"code": "RENG",
-"yes": false
+"code": "LSPR",
+"yes": true
 },
 {
-"job_type": "preventive",
-"code": "RENG",
+"job_type": "exp_valve",
+"code": "EXV",
 "yes": false
 },
 {
@@ -445,29 +220,24 @@
 "yes": false
 },
 {
-"job_type": "preventive",
-"code": "RENG",
-"yes": true
+"job_type": "compressor",
+"code": "LOD",
+"yes": false
 },
 {
-"job_type": "preventive",
-"code": "LSPR",
-"yes": true
+"job_type": "fan_motor",
+"code": "FMOT",
+"yes": false
+},
+{
+"job_type": "leak_search",
+"code": "R717",
+"yes": false
 },
 {
 "job_type": "exp_valve",
-"code": "DEPA",
+"code": "FILT",
 "yes": false
-},
-{
-"job_type": "compressor",
-"code": "R290",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
-"yes": true
 },
 {
 "job_type": "compressor",
@@ -475,83 +245,8 @@
 "yes": true
 },
 {
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "alarm",
-"code": "LSPR",
-"yes": false
-},
-{
 "job_type": "preventive",
 "code": "LSPR",
-"yes": false
-},
-{
-"job_type": "alarm",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "alarm",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
 "yes": true
 },
 {
@@ -561,27 +256,57 @@
 },
 {
 "job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
+"code": "FMOT",
+"yes": true
 },
 {
 "job_type": "exp_valve",
-"code": "TXV",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
+"code": "EXV",
 "yes": false
 },
 {
-"job_type": "fan_motor",
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "compressor",
 "code": "DEPA",
 "yes": true
 },
 {
-"job_type": "leak_search",
+"job_type": "compressor",
 "code": "LOD",
+"yes": true
+},
+{
+"job_type": "compressor",
+"code": "R449A",
+"yes": true
+},
+{
+"job_type": "compressor",
+"code": "DEPA",
+"yes": true
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": true
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "exp_valve",
+"code": "EXV",
 "yes": false
 },
 {
@@ -590,28 +315,133 @@
 "yes": false
 },
 {
-"job_type": "exp_valve",
+"job_type": "preventive",
+"code": "LSPR",
+"yes": true
+},
+{
+"job_type": "sensor",
+"code": "GIV",
+"yes": true
+},
+{
+"job_type": "compressor",
 "code": "DEPA",
+"yes": true
+},
+{
+"job_type": "compressor",
+"code": "FILT",
+"yes": true
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": true
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "exp_valve",
+"code": "TXV",
 "yes": false
 },
 {
 "job_type": "exp_valve",
 "code": "LOD",
+"yes": true
+},
+{
+"job_type": "compressor",
+"code": "LOD",
+"yes": true
+},
+{
+"job_type": "exp_valve",
+"code": "LOD",
+"yes": true
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
 "yes": false
 },
 {
 "job_type": "exp_valve",
-"code": "KVAV",
+"code": "EXV",
+"yes": false
+},
+{
+"job_type": "leak_search",
+"code": "R449A",
+"yes": false
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "fan_motor",
+"code": "FMOT",
+"yes": false
+},
+{
+"job_type": "compressor",
+"code": "DEPA",
+"yes": true
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "compressor",
+"code": "LOD",
+"yes": false
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "exp_valve",
+"code": "TXV",
+"yes": true
+},
+{
+"job_type": "sensor",
+"code": "GIV",
+"yes": true
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
 "yes": false
 },
 {
 "job_type": "leak_search",
 "code": "R404A",
-"yes": false
+"yes": true
 },
 {
-"job_type": "compressor",
-"code": "DEPA",
+"job_type": "leak_search",
+"code": "R290",
 "yes": true
 },
 {
@@ -620,24 +450,19 @@
 "yes": true
 },
 {
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": true
-},
-{
-"job_type": "leak_search",
+"job_type": "preventive",
 "code": "LSPR",
 "yes": false
 },
 {
-"job_type": "fan_motor",
-"code": "DEPA",
+"job_type": "preventive",
+"code": "LSPR",
 "yes": false
+},
+{
+"job_type": "sensor",
+"code": "GIV",
+"yes": true
 },
 {
 "job_type": "compressor",
@@ -648,221 +473,46 @@
 "job_type": "compressor",
 "code": "FILT",
 "yes": true
+},
+{
+"job_type": "compressor",
+"code": "LOD",
+"yes": true
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "compressor",
+"code": "KOMP",
+"yes": true
+},
+{
+"job_type": "compressor",
+"code": "R449A",
+"yes": false
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
 },
 {
 "job_type": "compressor",
 "code": "R744",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "FILT",
-"yes": true
-},
-{
-"job_type": "alarm",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
 "yes": true
 },
 {
 "job_type": "compressor",
-"code": "KVAV",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "KVAV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "KVAV",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "KVAV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "KVAV",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LOD",
-"yes": true
-},
-{
-"job_type": "fan_motor",
 "code": "DEPA",
 "yes": true
 },
 {
 "job_type": "fan_motor",
-"code": "DEPA",
+"code": "FMOT",
 "yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
 },
 {
 "job_type": "compressor",
@@ -876,237 +526,17 @@
 },
 {
 "job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "preventive",
 "code": "LSPR",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
 "yes": false
 },
 {
 "job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "alarm",
-"code": "LSPR",
+"code": "FMOT",
 "yes": false
 },
 {
 "job_type": "preventive",
 "code": "LSPR",
-"yes": true
-},
-{
-"job_type": "sensor",
-"code": "GIV",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "KVAV",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "FILT",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LOD",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "R449A",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "FILT",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
 "yes": false
 },
 {
@@ -1120,124 +550,24 @@
 "yes": true
 },
 {
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "R449A",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "alarm",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "R449A",
-"yes": true
-},
-{
 "job_type": "compressor",
 "code": "DEPA",
 "yes": true
 },
 {
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
+"job_type": "compressor",
+"code": "LOD",
+"yes": true
 },
 {
 "job_type": "leak_search",
 "code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
 "yes": false
 },
 {
 "job_type": "fan_motor",
-"code": "DEPA",
+"code": "FMOT",
 "yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": true
 },
 {
 "job_type": "preventive",
@@ -1245,38 +575,13 @@
 "yes": true
 },
 {
-"job_type": "leak_search",
-"code": "LOD",
-"yes": false
-},
-{
 "job_type": "fan_motor",
-"code": "DEPA",
+"code": "FMOT",
 "yes": false
 },
 {
-"job_type": "compressor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "FILT",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "FILT",
+"job_type": "exp_valve",
+"code": "TXV",
 "yes": false
 },
 {
@@ -1285,377 +590,17 @@
 "yes": true
 },
 {
-"job_type": "alarm",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "KVAV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "KVAV",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "KVAV",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
 "job_type": "preventive",
 "code": "LSPR",
 "yes": false
 },
 {
 "job_type": "compressor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "FILT",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "KVAV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "KVAV",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "R449A",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "FILT",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": true
-},
-{
-"job_type": "leak_search",
 "code": "R404A",
-"yes": true
+"yes": false
 },
 {
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "fan_motor",
+"job_type": "compressor",
 "code": "DEPA",
 "yes": false
 },
@@ -1665,23 +610,18 @@
 "yes": true
 },
 {
-"job_type": "fan_motor",
-"code": "DEPA",
+"job_type": "preventive",
+"code": "LSPR",
 "yes": true
 },
 {
-"job_type": "exp_valve",
-"code": "TXV",
+"job_type": "sensor",
+"code": "GIV",
 "yes": true
 },
 {
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
+"job_type": "preventive",
+"code": "LSPR",
 "yes": false
 },
 {
@@ -1691,17 +631,7 @@
 },
 {
 "job_type": "compressor",
-"code": "KVAV",
-"yes": true
-},
-{
-"job_type": "sensor",
-"code": "GIV",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
+"code": "FILT",
 "yes": true
 },
 {
@@ -1710,37 +640,7 @@
 "yes": false
 },
 {
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "R404A",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "KVAV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "KVAV",
-"yes": false
-},
-{
-"job_type": "leak_search",
+"job_type": "preventive",
 "code": "LSPR",
 "yes": true
 },
@@ -1750,524 +650,9 @@
 "yes": false
 },
 {
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
 "job_type": "exp_valve",
-"code": "TXV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
+"code": "EXV",
 "yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "FILT",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "FILT",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "KVAV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "KVAV",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "R404A",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "FILT",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "KVAV",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "KVAV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "KVAV",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "alarm",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "alarm",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "alarm",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "FILT",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "exp_valve",
-"code": "TXV",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "exp_valve",
-"code": "LOD",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "RENG",
-"yes": false
-},
-{
-"job_type": "preventive",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": true
-},
-{
-"job_type": "leak_search",
-"code": "R404A",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "fan_motor",
-"code": "DEPA",
-"yes": false
-},
-{
-"job_type": "compressor",
-"code": "DEPA",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "FILT",
-"yes": true
-},
-{
-"job_type": "compressor",
-"code": "KVAV",
-"yes": true
 },
 {
 "job_type": "leak_search",
@@ -2275,33 +660,143 @@
 "yes": true
 },
 {
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
-"job_type": "leak_search",
-"code": "LSPR",
-"yes": false
-},
-{
 "job_type": "exp_valve",
 "code": "TXV",
 "yes": true
 },
 {
 "job_type": "exp_valve",
+"code": "TXV",
+"yes": false
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": true
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "leak_search",
+"code": "R290",
+"yes": true
+},
+{
+"job_type": "fan_motor",
+"code": "FMOT",
+"yes": false
+},
+{
+"job_type": "exp_valve",
+"code": "TXV",
+"yes": false
+},
+{
+"job_type": "fan_motor",
+"code": "FMOT",
+"yes": false
+},
+{
+"job_type": "compressor",
+"code": "R449A",
+"yes": false
+},
+{
+"job_type": "leak_search",
+"code": "LSPR",
+"yes": true
+},
+{
+"job_type": "exp_valve",
+"code": "FILT",
+"yes": false
+},
+{
+"job_type": "exp_valve",
+"code": "FILT",
+"yes": false
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "compressor",
 "code": "DEPA",
+"yes": true
+},
+{
+"job_type": "compressor",
+"code": "DEPA",
+"yes": true
+},
+{
+"job_type": "compressor",
+"code": "R290",
+"yes": true
+},
+{
+"job_type": "compressor",
+"code": "KVAV",
+"yes": false
+},
+{
+"job_type": "fan_motor",
+"code": "FMOT",
+"yes": false
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
 "yes": false
 },
 {
 "job_type": "exp_valve",
 "code": "LOD",
+"yes": true
+},
+{
+"job_type": "compressor",
+"code": "DEPA",
+"yes": true
+},
+{
+"job_type": "compressor",
+"code": "FILT",
 "yes": false
 },
 {
-"job_type": "alarm",
+"job_type": "compressor",
+"code": "KVAV",
+"yes": true
+},
+{
+"job_type": "preventive",
 "code": "LSPR",
 "yes": false
+},
+{
+"job_type": "preventive",
+"code": "LSPR",
+"yes": false
+},
+{
+"job_type": "fan_motor",
+"code": "FMOT",
+"yes": false
+},
+{
+"job_type": "leak_search",
+"code": "R404A",
+"yes": true
 }
 ]

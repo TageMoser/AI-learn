@@ -781,7 +781,9 @@ REAL_HABITS: dict[str, Habits] = {}
 TIDY = Habits("tidy", 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.0, 0.0, 1.0)
 
 
-def main() -> None:
+def setup():
+    """The company: sites, technicians and each site's regular technician. Also used by
+    scripts/simulate_answers.py to draw more jobs from the same company."""
     rng = random.Random(SEED)
     sites = build_sites(rng)
     techs = []
@@ -791,6 +793,11 @@ def main() -> None:
         HABITS[t.technician_id] = TIDY if "speech" in OFF else hb
         REAL_HABITS[t.technician_id] = hb
     regular = {s.site_id: rng.choice(techs).technician_id for s in sites}   # each customer has a regular technician
+    return sites, techs, regular
+
+
+def main() -> None:
+    sites, techs, regular = setup()
 
     history: list[PastJob] = []
     for i in range(1, N_HISTORY + 1):

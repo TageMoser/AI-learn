@@ -19,21 +19,19 @@ from app import config, pipeline
 from app.matching import _group
 from app.store import GEN, PLANTS
 from data import generate as G
-from app.models import Technician
 
 SEED = 4242            # not the generator's, not eval_audit's 777
 
 
 def main(n: int = 600) -> list[dict]:
-    sites = G.build_sites(random.Random(G.SEED))
+    sites, techs, regular = G.setup()
     assert [p.plant_id for s in sites for p in s.plants] == list(PLANTS), "regenerate the data first"
-    techs = [Technician(technician_id=f"T-{i:02d}", name=x) for i, x in enumerate(G.TECH_NAMES, 1)]
-    rng, log = random.Random(SEED), []
+    log = []
     config.LEARN_FROM_ANSWERS = False
     for i in range(n):
-        j = G.one_job(rng, sites, techs)
+        j = G.one_job(f"sim{SEED}-{i}", sites, techs, regular)
         truth = {_group(l.code) for l in j["true_lines"]}
-        job = pipeline.create_job(technician_id=j["tech"].technician_id, site_id=j["site"].site_id,
+        job = pipeline.create_job(technician_id=j["tech"], site_id=j["site"].site_id,
                                   plant_id=j["plant"].plant_id, transcript=j["note"], audio_seconds=90,
                                   use_llm=False, job_id=f"W-{i:04d}")
         while job.status == "questions":

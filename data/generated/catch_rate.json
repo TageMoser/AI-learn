@@ -5,26 +5,26 @@
   "stt_model": "whisper-large-v3",
   "llm_model": "qwen3.6-35b-a3b",
   "planted_misses": 65,
-  "caught": 14,
-  "catch_rate": 0.215,
+  "caught": 18,
+  "catch_rate": 0.277,
   "planted_sek": 56666,
-  "caught_sek": 9639,
-  "sek_rate": 0.17,
-  "questions": 52,
-  "questions_per_job": 0.35,
-  "false_questions": 16,
-  "false_rate": 0.308,
+  "caught_sek": 18593,
+  "sek_rate": 0.328,
+  "questions": 59,
+  "questions_per_job": 0.39,
+  "false_questions": 35,
+  "false_rate": 0.593,
   "cost_per_job_sek": 0.054,
-  "recovered_per_job_sek": 64.3,
+  "recovered_per_job_sek": 124.0,
   "jobs_per_engineer_month": 60,
-  "recovered_per_engineer_month_sek": 3856,
+  "recovered_per_engineer_month_sek": 7437,
   "cost_per_engineer_month_sek": 3.27,
   "catch_rate_ci95": [
-   0.098,
-   0.333
+   0.148,
+   0.392
   ],
   "manager_catch_today": 0.7,
-  "new_money_per_engineer_month_sek": 1157,
+  "new_money_per_engineer_month_sek": 2231,
   "note_seconds": 90,
   "threshold": 0.25,
   "k": 25
@@ -43,10 +43,10 @@
    "code": "LSPR",
    "name": "Leak-detection spray",
    "planted": 12,
-   "caught": 1,
-   "asked": 9,
-   "false": 5,
-   "sek": 189
+   "caught": 2,
+   "asked": 14,
+   "false": 10,
+   "sek": 378
   },
   {
    "code": "KVAV",
@@ -70,10 +70,10 @@
    "code": "LOD",
    "name": "Brazing material, silver solder",
    "planted": 6,
-   "caught": 3,
-   "asked": 7,
-   "false": 4,
-   "sek": 630
+   "caught": 4,
+   "asked": 17,
+   "false": 13,
+   "sek": 840
   },
   {
    "code": "RENG",
@@ -88,19 +88,28 @@
    "code": "REF",
    "name": "Refrigerant",
    "planted": 3,
-   "caught": 2,
-   "asked": 14,
-   "false": 2,
-   "sek": 1260
+   "caught": 3,
+   "asked": 6,
+   "false": 3,
+   "sek": 7365
   },
   {
    "code": "FILT",
    "name": "Filter drier",
    "planted": 3,
    "caught": 1,
-   "asked": 5,
+   "asked": 3,
    "false": 2,
    "sek": 640
+  },
+  {
+   "code": "VALVE",
+   "name": "Expansion valve",
+   "planted": 2,
+   "caught": 2,
+   "asked": 9,
+   "false": 5,
+   "sek": 4900
   },
   {
    "code": "POE",
@@ -110,15 +119,6 @@
    "asked": 0,
    "false": 0,
    "sek": 0
-  },
-  {
-   "code": "VALVE",
-   "name": "Expansion valve",
-   "planted": 2,
-   "caught": 1,
-   "asked": 2,
-   "false": 1,
-   "sek": 2450
   },
   {
    "code": "KONT",
@@ -148,20 +148,11 @@
    "sek": 0
   },
   {
-   "code": "FMOT",
-   "name": "Evaporator fan motor",
-   "planted": 0,
-   "caught": 0,
-   "asked": 4,
-   "false": 0,
-   "sek": 0
-  },
-  {
    "code": "GIV",
    "name": "Temperature sensor",
    "planted": 0,
    "caught": 0,
-   "asked": 2,
+   "asked": 1,
    "false": 0,
    "sek": 0
   },
@@ -183,14 +174,16 @@
    "omitted": [
     "DEPA"
    ],
-   "asked": [],
+   "asked": [
+    "VALVE"
+   ],
    "caught": [],
    "false": [],
    "planted_sek": 692,
    "caught_sek": 0,
-   "draft_total": 5320,
+   "draft_total": 7980,
    "true_total": 10628,
-   "cost_sek": 0.0542,
+   "cost_sek": 0.0545,
    "structured_by": "rules"
   },
   {
@@ -200,14 +193,16 @@
    "omitted": [
     "RENG"
    ],
-   "asked": [],
+   "asked": [
+    "LSPR"
+   ],
    "caught": [],
    "false": [],
    "planted_sek": 290,
    "caught_sek": 0,
-   "draft_total": 4524,
+   "draft_total": 684,
    "true_total": 5642,
-   "cost_sek": 0.0561,
+   "cost_sek": 0.0542,
    "structured_by": "rules"
   },
   {
@@ -218,12 +213,16 @@
     "LOD",
     "REF"
    ],
-   "asked": [],
-   "caught": [],
+   "asked": [
+    "REF"
+   ],
+   "caught": [
+    "REF"
+   ],
    "false": [],
    "planted_sek": 6010,
-   "caught_sek": 0,
-   "draft_total": 4166,
+   "caught_sek": 6525,
+   "draft_total": 10692,
    "true_total": 10176,
    "cost_sek": 0.0545,
    "structured_by": "rules"
@@ -238,9 +237,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 3750,
+   "draft_total": 5400,
    "true_total": 4905,
-   "cost_sek": 0.0543,
+   "cost_sek": 0.0546,
    "structured_by": "rules"
   },
   {
@@ -263,16 +262,14 @@
    "job_type": "fan_motor",
    "note": "Närlivs Enköping, cold room, fruit and veg. The evaporator fan was not running, the bearing had seized. New EC motor on the fan. Around 1.5 hours, give or take. The other fan motor also sounds bad and should be replaced soon.",
    "omitted": [],
-   "asked": [
-    "FMOT"
-   ],
+   "asked": [],
    "caught": [],
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 5038,
    "true_total": 5038,
-   "cost_sek": 0.0537,
+   "cost_sek": 0.0538,
    "structured_by": "rules"
   },
   {
@@ -285,9 +282,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 2080,
+   "draft_total": 1185,
    "true_total": 2080,
-   "cost_sek": 0.0545,
+   "cost_sek": 0.0541,
    "structured_by": "rules"
   },
   {
@@ -295,9 +292,13 @@
    "job_type": "leak_search",
    "note": "The air-to-water heat pump at Datahall Borlänge Syd kept tripping on low pressure, did a leak search. Went over the fittings with leak spray. On site for two and a half hours. If it leaks again the whole pipe run needs replacing.",
    "omitted": [],
-   "asked": [],
+   "asked": [
+    "REF"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "REF"
+   ],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 2922,
@@ -310,16 +311,14 @@
    "job_type": "sensor",
    "note": "Defrost fault on the process cooling line 1 at Plastindustrin Fagersta. Swapped both probes. 2.5 hours of work in total. If the icing comes back we'll check the defrost heater.",
    "omitted": [],
-   "asked": [
-    "GIV"
-   ],
+   "asked": [],
    "caught": [],
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 3422,
    "true_total": 4112,
-   "cost_sek": 0.0532,
+   "cost_sek": 0.0535,
    "structured_by": "rules"
   },
   {
@@ -334,7 +333,7 @@
    "caught_sek": 0,
    "draft_total": 2770,
    "true_total": 2770,
-   "cost_sek": 0.0538,
+   "cost_sek": 0.0536,
    "structured_by": "rules"
   },
   {
@@ -393,9 +392,13 @@
    "omitted": [
     "JOUR"
    ],
-   "asked": [],
+   "asked": [
+    "LOD"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "LOD"
+   ],
    "planted_sek": 1650,
    "caught_sek": 0,
    "draft_total": 7515,
@@ -413,9 +416,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 1374,
+   "draft_total": 3422,
    "true_total": 3422,
-   "cost_sek": 0.0545,
+   "cost_sek": 0.054,
    "structured_by": "rules"
   },
   {
@@ -425,12 +428,16 @@
    "omitted": [
     "LSPR"
    ],
-   "asked": [],
-   "caught": [],
+   "asked": [
+    "LSPR"
+   ],
+   "caught": [
+    "LSPR"
+   ],
    "false": [],
    "planted_sek": 189,
-   "caught_sek": 0,
-   "draft_total": 4110,
+   "caught_sek": 189,
+   "draft_total": 4299,
    "true_total": 4299,
    "cost_sek": 0.0551,
    "structured_by": "rules"
@@ -442,9 +449,13 @@
    "omitted": [
     "DEPA"
    ],
-   "asked": [],
+   "asked": [
+    "LOD"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "LOD"
+   ],
    "planted_sek": 692,
    "caught_sek": 0,
    "draft_total": 10930,
@@ -462,7 +473,7 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 1185,
+   "draft_total": 2528,
    "true_total": 2528,
    "cost_sek": 0.0538,
    "structured_by": "rules"
@@ -550,7 +561,7 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 4712,
+   "draft_total": 5002,
    "true_total": 5002,
    "cost_sek": 0.0546,
    "structured_by": "rules"
@@ -565,9 +576,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 4075,
+   "draft_total": 4264,
    "true_total": 1790,
-   "cost_sek": 0.0542,
+   "cost_sek": 0.0544,
    "structured_by": "rules"
   },
   {
@@ -587,9 +598,9 @@
    "false": [],
    "planted_sek": 3142,
    "caught_sek": 2450,
-   "draft_total": 7182,
+   "draft_total": 8038,
    "true_total": 8730,
-   "cost_sek": 0.0544,
+   "cost_sek": 0.0547,
    "structured_by": "rules"
   },
   {
@@ -638,7 +649,7 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 1614,
+   "draft_total": 4746,
    "true_total": 4299,
    "cost_sek": 0.0552,
    "structured_by": "rules"
@@ -697,16 +708,14 @@
    "job_type": "preventive",
    "note": "Preventive maintenance on the cold room, fruit and veg at Grossistlagret Årsta. Went through the unit and checked pressures and temperatures. Cleaned the condenser with cleaning agent. Went over it with the soap spray. Took 3 hours.",
    "omitted": [],
-   "asked": [
-    "LSPR"
-   ],
+   "asked": [],
    "caught": [],
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 3659,
    "true_total": 3659,
-   "cost_sek": 0.0542,
+   "cost_sek": 0.0544,
    "structured_by": "rules"
   },
   {
@@ -723,7 +732,7 @@
    "caught_sek": 0,
    "draft_total": 3795,
    "true_total": 6382,
-   "cost_sek": 0.0551,
+   "cost_sek": 0.0548,
    "structured_by": "rules"
   },
   {
@@ -731,9 +740,13 @@
    "job_type": "exp_valve",
    "note": "Poor cooling on the cold room, fruit and veg at Stormarknad Barkarby, superheat was far too high. Adjusted the superheat on the valve and cleaned the strainer, then it ran fine. Took 3 hours. If it doesn't hold temperature we'll look at the evaporator.",
    "omitted": [],
-   "asked": [],
+   "asked": [
+    "LOD"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "LOD"
+   ],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 3180,
@@ -753,9 +766,9 @@
    "false": [],
    "planted_sek": 189,
    "caught_sek": 0,
-   "draft_total": 4285,
+   "draft_total": 4855,
    "true_total": 5044,
-   "cost_sek": 0.0544,
+   "cost_sek": 0.0546,
    "structured_by": "rules"
   },
   {
@@ -765,9 +778,15 @@
    "omitted": [
     "JOUR"
    ],
-   "asked": [],
+   "asked": [
+    "VALVE",
+    "LOD"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "VALVE",
+    "LOD"
+   ],
    "planted_sek": 1650,
    "caught_sek": 0,
    "draft_total": 7822,
@@ -782,12 +801,16 @@
    "omitted": [
     "RENG"
    ],
-   "asked": [],
+   "asked": [
+    "LSPR"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "LSPR"
+   ],
    "planted_sek": 290,
    "caught_sek": 0,
-   "draft_total": 1135,
+   "draft_total": 5162,
    "true_total": 5452,
    "cost_sek": 0.0541,
    "structured_by": "rules"
@@ -797,16 +820,14 @@
    "job_type": "fan_motor",
    "note": "The evaporator fan on the cold room, fruit and veg at Matbutiken Västerås City had stopped. New EC motor on the fan. Got there 8:00, left around 10:45. Dropped the waste oil and scrap at the depot afterwards, that took half an hour.",
    "omitted": [],
-   "asked": [
-    "FMOT"
-   ],
+   "asked": [],
    "caught": [],
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 4388,
+   "draft_total": 6178,
    "true_total": 6578,
-   "cost_sek": 0.0539,
+   "cost_sek": 0.0542,
    "structured_by": "rules"
   },
   {
@@ -816,19 +837,14 @@
    "omitted": [
     "LSPR"
    ],
-   "asked": [
-    "REF",
-    "LSPR"
-   ],
-   "caught": [
-    "LSPR"
-   ],
+   "asked": [],
+   "caught": [],
    "false": [],
    "planted_sek": 189,
-   "caught_sek": 189,
-   "draft_total": 10619,
+   "caught_sek": 0,
+   "draft_total": 12230,
    "true_total": 12419,
-   "cost_sek": 0.0539,
+   "cost_sek": 0.0541,
    "structured_by": "rules"
   },
   {
@@ -841,9 +857,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 1838,
+   "draft_total": 3488,
    "true_total": 3488,
-   "cost_sek": 0.0538,
+   "cost_sek": 0.0541,
    "structured_by": "rules"
   },
   {
@@ -853,16 +869,14 @@
    "omitted": [
     "LSPR"
    ],
-   "asked": [
-    "REF"
-   ],
+   "asked": [],
    "caught": [],
    "false": [],
    "planted_sek": 189,
    "caught_sek": 0,
-   "draft_total": 3782,
+   "draft_total": 3362,
    "true_total": 3552,
-   "cost_sek": 0.0539,
+   "cost_sek": 0.0542,
    "structured_by": "rules"
   },
   {
@@ -877,9 +891,9 @@
    "false": [],
    "planted_sek": 189,
    "caught_sek": 0,
-   "draft_total": 5875,
+   "draft_total": 7218,
    "true_total": 7406,
-   "cost_sek": 0.0551,
+   "cost_sek": 0.0549,
    "structured_by": "rules"
   },
   {
@@ -907,9 +921,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 14074,
+   "draft_total": 15724,
    "true_total": 15724,
-   "cost_sek": 0.0549,
+   "cost_sek": 0.0552,
    "structured_by": "rules"
   },
   {
@@ -926,7 +940,7 @@
    "caught_sek": 0,
    "draft_total": 5932,
    "true_total": 6130,
-   "cost_sek": 0.0538,
+   "cost_sek": 0.0536,
    "structured_by": "rules"
   },
   {
@@ -935,7 +949,6 @@
    "note": "Vårdcentralen Tunaberg, cold room, restaurant kitchen. The compressor had seized. Replaced the compressor. Topped up three litres of new POE oil. New dryer in. Pressure-tested with nitrogen. Topped up six kilos of 449. It was an out-of-hours call-out. No brazing needed, it was a flare fitting. Around ten and a half hours, give or take. Left the old parts and the waste oil at the depo, one hour. Oil sample should be taken in three months.",
    "omitted": [],
    "asked": [
-    "FILT",
     "LOD"
    ],
    "caught": [],
@@ -944,9 +957,9 @@
    ],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 60662,
+   "draft_total": 62312,
    "true_total": 62312,
-   "cost_sek": 0.0561,
+   "cost_sek": 0.0566,
    "structured_by": "rules"
   },
   {
@@ -982,9 +995,9 @@
    "false": [],
    "planted_sek": 350,
    "caught_sek": 0,
-   "draft_total": 10270,
+   "draft_total": 9578,
    "true_total": 9928,
-   "cost_sek": 0.0553,
+   "cost_sek": 0.0552,
    "structured_by": "rules"
   },
   {
@@ -997,9 +1010,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 2888,
+   "draft_total": 4538,
    "true_total": 4042,
-   "cost_sek": 0.0552,
+   "cost_sek": 0.0554,
    "structured_by": "rules"
   },
   {
@@ -1014,7 +1027,7 @@
    "false": [],
    "planted_sek": 350,
    "caught_sek": 0,
-   "draft_total": 6295,
+   "draft_total": 6484,
    "true_total": 10414,
    "cost_sek": 0.0542,
    "structured_by": "rules"
@@ -1024,14 +1037,18 @@
    "job_type": "exp_valve",
    "note": "Poor cooling on the comfort cooling chiller at Bostadsrättsföreningen Ekbacken, superheat was far too high. Adjusted the superheat on the valve and cleaned the strainer, then it ran fine. Fitted a new filter drier. Topped up 1 kilo of R290. Sorted it, pulls down fine now. Leak spray can is almost empty, need to order more. It came to four hours on site. Yeah so if it doesn't hold temperature we'll look at the evaporator.",
    "omitted": [],
-   "asked": [],
+   "asked": [
+    "LOD"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "LOD"
+   ],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 5324,
+   "draft_total": 5135,
    "true_total": 5135,
-   "cost_sek": 0.0559,
+   "cost_sek": 0.0554,
    "structured_by": "rules"
   },
   {
@@ -1046,7 +1063,7 @@
    "false": [],
    "planted_sek": 189,
    "caught_sek": 0,
-   "draft_total": 7955,
+   "draft_total": 10640,
    "true_total": 10829,
    "cost_sek": 0.0545,
    "structured_by": "rules"
@@ -1065,7 +1082,7 @@
    "caught_sek": 0,
    "draft_total": 9405,
    "true_total": 13174,
-   "cost_sek": 0.0549,
+   "cost_sek": 0.0546,
    "structured_by": "rules"
   },
   {
@@ -1080,9 +1097,9 @@
    "false": [],
    "planted_sek": 350,
    "caught_sek": 0,
-   "draft_total": 11476,
+   "draft_total": 15315,
    "true_total": 15665,
-   "cost_sek": 0.0566,
+   "cost_sek": 0.056,
    "structured_by": "rules"
   },
   {
@@ -1110,9 +1127,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 7745,
+   "draft_total": 9724,
    "true_total": 9488,
-   "cost_sek": 0.0539,
+   "cost_sek": 0.0542,
    "structured_by": "rules"
   },
   {
@@ -1120,14 +1137,18 @@
    "job_type": "preventive",
    "note": "Annual service on the cold room, restaurant kitchen at Datahall Borlänge Syd. Checked operating pressures, temperatures and electrical connections. The fan motor on the other unit sounds rough, worth a look. 2.5 hours of work in total. No remarks, next service in a year.",
    "omitted": [],
-   "asked": [],
+   "asked": [
+    "LSPR"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "LSPR"
+   ],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 2732,
    "true_total": 2732,
-   "cost_sek": 0.054,
+   "cost_sek": 0.0536,
    "structured_by": "rules"
   },
   {
@@ -1140,7 +1161,7 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 3695,
+   "draft_total": 5932,
    "true_total": 5932,
    "cost_sek": 0.0536,
    "structured_by": "rules"
@@ -1155,7 +1176,7 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 495,
+   "draft_total": 3180,
    "true_total": 3180,
    "cost_sek": 0.0536,
    "structured_by": "rules"
@@ -1167,12 +1188,16 @@
    "omitted": [
     "LSPR"
    ],
-   "asked": [],
-   "caught": [],
+   "asked": [
+    "LSPR"
+   ],
+   "caught": [
+    "LSPR"
+   ],
    "false": [],
    "planted_sek": 189,
-   "caught_sek": 0,
-   "draft_total": 495,
+   "caught_sek": 189,
+   "draft_total": 4264,
    "true_total": 4264,
    "cost_sek": 0.054,
    "structured_by": "rules"
@@ -1189,9 +1214,9 @@
    "false": [],
    "planted_sek": 1588,
    "caught_sek": 0,
-   "draft_total": 6264,
+   "draft_total": 18315,
    "true_total": 61488,
-   "cost_sek": 0.0579,
+   "cost_sek": 0.0578,
    "structured_by": "rules"
   },
   {
@@ -1234,7 +1259,7 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 1875,
+   "draft_total": 3665,
    "true_total": 3170,
    "cost_sek": 0.0536,
    "structured_by": "rules"
@@ -1244,9 +1269,13 @@
    "job_type": "preventive",
    "note": "Um, preventive maintenance on the ground-source heat pump at Hotell Strandvik. Went through the unit and checked pressures and temperatures. Fitted a new filter drier, and then drove an hour each way. Right, condenser was clean so no cleaning agent, and then um, on site for three hours. The unit had been off for about two hours before I got there, and then no remarks, next service in a year.",
    "omitted": [],
-   "asked": [],
+   "asked": [
+    "LSPR"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "LSPR"
+   ],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 3820,
@@ -1264,9 +1293,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 1390,
+   "draft_total": 3040,
    "true_total": 2545,
-   "cost_sek": 0.0535,
+   "cost_sek": 0.0538,
    "structured_by": "rules"
   },
   {
@@ -1296,7 +1325,7 @@
    "false": [],
    "planted_sek": 1650,
    "caught_sek": 0,
-   "draft_total": 2109,
+   "draft_total": 5689,
    "true_total": 7339,
    "cost_sek": 0.0547,
    "structured_by": "rules"
@@ -1326,7 +1355,7 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 1125,
+   "draft_total": 2020,
    "true_total": 1972,
    "cost_sek": 0.0545,
    "structured_by": "rules"
@@ -1343,7 +1372,7 @@
    "caught_sek": 0,
    "draft_total": 12726,
    "true_total": 12726,
-   "cost_sek": 0.0553,
+   "cost_sek": 0.0549,
    "structured_by": "rules"
   },
   {
@@ -1356,9 +1385,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 8755,
+   "draft_total": 14215,
    "true_total": 14215,
-   "cost_sek": 0.0549,
+   "cost_sek": 0.0556,
    "structured_by": "rules"
   },
   {
@@ -1368,16 +1397,14 @@
    "omitted": [
     "DEPA"
    ],
-   "asked": [
-    "FMOT"
-   ],
+   "asked": [],
    "caught": [],
    "false": [],
    "planted_sek": 692,
    "caught_sek": 0,
    "draft_total": 5038,
    "true_total": 5235,
-   "cost_sek": 0.0533,
+   "cost_sek": 0.0535,
    "structured_by": "rules"
   },
   {
@@ -1392,7 +1419,7 @@
    "caught_sek": 0,
    "draft_total": 5485,
    "true_total": 5485,
-   "cost_sek": 0.0539,
+   "cost_sek": 0.0536,
    "structured_by": "rules"
   },
   {
@@ -1420,9 +1447,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 3495,
+   "draft_total": 7382,
    "true_total": 7382,
-   "cost_sek": 0.0549,
+   "cost_sek": 0.0552,
    "structured_by": "rules"
   },
   {
@@ -1479,16 +1506,14 @@
    "job_type": "preventive",
    "note": "Annual service on the plug-in display cases at Stormarknad Barkarby. Checked operating pressures, temperatures and electrical connections. Washed the condenser with cleaning agent. Bubble-tested the fittings. Was there from one to five.",
    "omitted": [],
-   "asked": [
-    "LSPR"
-   ],
+   "asked": [],
    "caught": [],
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 974,
+   "draft_total": 4554,
    "true_total": 4554,
-   "cost_sek": 0.0542,
+   "cost_sek": 0.0544,
    "structured_by": "rules"
   },
   {
@@ -1503,9 +1528,9 @@
    "false": [],
    "planted_sek": 692,
    "caught_sek": 0,
-   "draft_total": 9632,
+   "draft_total": 9982,
    "true_total": 10675,
-   "cost_sek": 0.0549,
+   "cost_sek": 0.0552,
    "structured_by": "rules"
   },
   {
@@ -1515,16 +1540,14 @@
    "omitted": [
     "LSPR"
    ],
-   "asked": [
-    "REF"
-   ],
+   "asked": [],
    "caught": [],
    "false": [],
    "planted_sek": 189,
    "caught_sek": 0,
-   "draft_total": 3362,
+   "draft_total": 3572,
    "true_total": 3762,
-   "cost_sek": 0.0537,
+   "cost_sek": 0.054,
    "structured_by": "rules"
   },
   {
@@ -1537,7 +1560,7 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 1875,
+   "draft_total": 4112,
    "true_total": 4112,
    "cost_sek": 0.0535,
    "structured_by": "rules"
@@ -1569,9 +1592,9 @@
    "false": [],
    "planted_sek": 350,
    "caught_sek": 0,
-   "draft_total": 2285,
+   "draft_total": 8484,
    "true_total": 8834,
-   "cost_sek": 0.0539,
+   "cost_sek": 0.0547,
    "structured_by": "rules"
   },
   {
@@ -1580,6 +1603,7 @@
    "note": "Poor cooling on the process cooling line 2 at Charkfabriken Köping, superheat was far too high. Replaced the thermostatic expansions valve. Pressure-tested the system with nitrogen. Topped up 2 kilos of 449. Right, sorted it, pulls down fine now. On site for 3 hours.",
    "omitted": [],
    "asked": [
+    "VALVE",
     "LOD"
    ],
    "caught": [],
@@ -1588,7 +1612,7 @@
    ],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 6430,
+   "draft_total": 8880,
    "true_total": 8880,
    "cost_sek": 0.0546,
    "structured_by": "rules"
@@ -1598,14 +1622,18 @@
    "job_type": "exp_valve",
    "note": "Poor cooling on the dairy cooler unit at Stormarknad Erikslund, super heat was far too high. Swapped the CCMT. Re-brazed the joint with silver solder. Pressure-tested with night rogen. Fitted a new filter drier. No depot run today. It came to 2.5 hours on site. If it doesn't hold temperature we'll look at the evaporator.",
    "omitted": [],
-   "asked": [],
+   "asked": [
+    "VALVE"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "VALVE"
+   ],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 4625,
+   "draft_total": 13732,
    "true_total": 13732,
-   "cost_sek": 0.0549,
+   "cost_sek": 0.055,
    "structured_by": "rules"
   },
   {
@@ -1631,7 +1659,6 @@
     "POE"
    ],
    "asked": [
-    "REF",
     "DEPA",
     "LOD"
    ],
@@ -1642,9 +1669,9 @@
    ],
    "planted_sek": 2400,
    "caught_sek": 0,
-   "draft_total": 59645,
+   "draft_total": 60045,
    "true_total": 63200,
-   "cost_sek": 0.0553,
+   "cost_sek": 0.0555,
    "structured_by": "rules"
   },
   {
@@ -1693,21 +1720,21 @@
     "REF"
    ],
    "asked": [
-    "REF",
     "KVAV",
+    "REF",
     "LOD"
    ],
    "caught": [
-    "REF",
     "KVAV",
+    "REF",
     "LOD"
    ],
    "false": [],
    "planted_sek": 1400,
    "caught_sek": 980,
-   "draft_total": 48468,
+   "draft_total": 48948,
    "true_total": 50808,
-   "cost_sek": 0.0545,
+   "cost_sek": 0.0547,
    "structured_by": "rules"
   },
   {
@@ -1752,7 +1779,7 @@
    "caught_sek": 0,
    "draft_total": 3470,
    "true_total": 3470,
-   "cost_sek": 0.0551,
+   "cost_sek": 0.0548,
    "structured_by": "rules"
   },
   {
@@ -1782,9 +1809,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 3816,
+   "draft_total": 4956,
    "true_total": 4956,
-   "cost_sek": 0.0539,
+   "cost_sek": 0.0541,
    "structured_by": "rules"
   },
   {
@@ -1816,7 +1843,7 @@
    "caught_sek": 0,
    "draft_total": 6380,
    "true_total": 7072,
-   "cost_sek": 0.0539,
+   "cost_sek": 0.0537,
    "structured_by": "rules"
   },
   {
@@ -1826,9 +1853,13 @@
    "omitted": [
     "RENG"
    ],
-   "asked": [],
+   "asked": [
+    "LSPR"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "LSPR"
+   ],
    "planted_sek": 290,
    "caught_sek": 0,
    "draft_total": 4075,
@@ -1856,14 +1887,18 @@
    "job_type": "preventive",
    "note": "Annual service on the server room cooling unit at Förskolan Solrosen. Checked operating pressures, temperatures and electrical connections, and then eh, cleaned the condenser with cleaning agent. Leak spray can is almost empty, need to order more. Took four hours, and then store manager wants a call about the price, and then and eh the expansions valve is getting tired, we should replace it next visit.",
    "omitted": [],
-   "asked": [],
+   "asked": [
+    "LSPR"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "LSPR"
+   ],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 4554,
+   "draft_total": 4365,
    "true_total": 4365,
-   "cost_sek": 0.0554,
+   "cost_sek": 0.0548,
    "structured_by": "rules"
   },
   {
@@ -1907,16 +1942,14 @@
    "job_type": "leak_search",
    "note": "Närlivs Sundbyberg, dairy cooler unit. Low pressure in the system, did a leak search. It was leaking at a fitting on the liquid line. Around 2.5 hours, give or take. Bubble-tested the fittings. Re-brazed the joint with silver solder. Charged 6 kilos. And eh replaced the filter drier. And eh if it leaks again the whole pipe run needs replacing.",
    "omitted": [],
-   "asked": [
-    "REF"
-   ],
+   "asked": [],
    "caught": [],
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 5008,
+   "draft_total": 4342,
    "true_total": 4342,
-   "cost_sek": 0.0551,
+   "cost_sek": 0.0556,
    "structured_by": "rules"
   },
   {
@@ -1944,7 +1977,7 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 974,
+   "draft_total": 4554,
    "true_total": 4554,
    "cost_sek": 0.055,
    "structured_by": "rules"
@@ -1961,9 +1994,9 @@
    "false": [],
    "planted_sek": 640,
    "caught_sek": 0,
-   "draft_total": 4970,
+   "draft_total": 5449,
    "true_total": 6089,
-   "cost_sek": 0.0539,
+   "cost_sek": 0.0544,
    "structured_by": "rules"
   },
   {
@@ -1978,7 +2011,7 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 1185,
+   "draft_total": 2975,
    "true_total": 3665,
    "cost_sek": 0.0533,
    "structured_by": "rules"
@@ -2059,9 +2092,9 @@
    "false": [],
    "planted_sek": 980,
    "caught_sek": 0,
-   "draft_total": 1838,
+   "draft_total": 7888,
    "true_total": 8868,
-   "cost_sek": 0.0539,
+   "cost_sek": 0.0544,
    "structured_by": "rules"
   },
   {
@@ -2070,7 +2103,6 @@
    "note": "Förskolan Solrosen, ground-source heat pump. The compressor had seized. Replaced the compressor. Right, topped up 5 litres of new POE oil. Fitted a new filter drier. Pressure-tested the system with nitrogen. Brazed it in with silver solder. Charged twelve kilos. Took 8 hours. Return visit in a week to check the oil level.",
    "omitted": [],
    "asked": [
-    "REF",
     "DEPA"
    ],
    "caught": [],
@@ -2079,9 +2111,9 @@
    ],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 62255,
+   "draft_total": 64755,
    "true_total": 64755,
-   "cost_sek": 0.0555,
+   "cost_sek": 0.0557,
    "structured_by": "rules"
   },
   {
@@ -2095,7 +2127,6 @@
    ],
    "asked": [
     "DEPA",
-    "REF",
     "LOD"
    ],
    "caught": [
@@ -2105,9 +2136,9 @@
    "false": [],
    "planted_sek": 2552,
    "caught_sek": 1350,
-   "draft_total": 49362,
+   "draft_total": 51282,
    "true_total": 51990,
-   "cost_sek": 0.0545,
+   "cost_sek": 0.055,
    "structured_by": "rules"
   },
   {
@@ -2147,18 +2178,19 @@
    "omitted": [],
    "asked": [
     "KOMP",
-    "REF",
-    "FILT"
+    "FILT",
+    "LOD"
    ],
    "caught": [],
    "false": [
-    "FILT"
+    "FILT",
+    "LOD"
    ],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 53880,
    "true_total": 53385,
-   "cost_sek": 0.0551,
+   "cost_sek": 0.0553,
    "structured_by": "rules"
   },
   {
@@ -2173,9 +2205,9 @@
    "false": [],
    "planted_sek": 210,
    "caught_sek": 0,
-   "draft_total": 2946,
+   "draft_total": 4596,
    "true_total": 4806,
-   "cost_sek": 0.0553,
+   "cost_sek": 0.0556,
    "structured_by": "rules"
   },
   {
@@ -2188,9 +2220,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 3265,
+   "draft_total": 4915,
    "true_total": 4915,
-   "cost_sek": 0.0543,
+   "cost_sek": 0.0545,
    "structured_by": "rules"
   },
   {
@@ -2207,7 +2239,7 @@
    "caught_sek": 0,
    "draft_total": 5932,
    "true_total": 6625,
-   "cost_sek": 0.0539,
+   "cost_sek": 0.0537,
    "structured_by": "rules"
   },
   {
@@ -2235,9 +2267,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 1324,
+   "draft_total": 4066,
    "true_total": 4066,
-   "cost_sek": 0.0551,
+   "cost_sek": 0.0558,
    "structured_by": "rules"
   },
   {
@@ -2250,9 +2282,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 1390,
+   "draft_total": 7620,
    "true_total": 7620,
-   "cost_sek": 0.054,
+   "cost_sek": 0.0548,
    "structured_by": "rules"
   },
   {
@@ -2260,16 +2292,14 @@
    "job_type": "fan_motor",
    "note": "Närlivs Enköping, cold room, fruit and veg. The evaporator fan was not running, the bearing had seized, new EC motor on the fan, on site for 1.5 hours, left the old parts and the waste oil at the depo, 0.5 hours.",
    "omitted": [],
-   "asked": [
-    "FMOT"
-   ],
+   "asked": [],
    "caught": [],
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 5730,
    "true_total": 5730,
-   "cost_sek": 0.0538,
+   "cost_sek": 0.054,
    "structured_by": "rules"
   },
   {
@@ -2279,12 +2309,19 @@
    "omitted": [
     "VALVE"
    ],
-   "asked": [],
-   "caught": [],
-   "false": [],
+   "asked": [
+    "VALVE",
+    "LOD"
+   ],
+   "caught": [
+    "VALVE"
+   ],
+   "false": [
+    "LOD"
+   ],
    "planted_sek": 2450,
-   "caught_sek": 0,
-   "draft_total": 2248,
+   "caught_sek": 2450,
+   "draft_total": 9172,
    "true_total": 9172,
    "cost_sek": 0.0547,
    "structured_by": "rules"
@@ -2299,9 +2336,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 2474,
+   "draft_total": 9974,
    "true_total": 9974,
-   "cost_sek": 0.0539,
+   "cost_sek": 0.0542,
    "structured_by": "rules"
   },
   {
@@ -2309,9 +2346,15 @@
    "job_type": "exp_valve",
    "note": "The cold room, restaurant kitchen at Bostadsrättsföreningen Ekbacken was not holding temperature, high superheat on the evaporator. Adjusted the superheat on the valve and cleaned the strainer, then it ran fine. Topped up three kilos of R404A. Sorted it, pulls down fine now. Took five hours. Okay so if it doesn't hold temperature we'll look at the evaporator.",
    "omitted": [],
-   "asked": [],
+   "asked": [
+    "VALVE",
+    "LOD"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "VALVE",
+    "LOD"
+   ],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 9920,
@@ -2335,7 +2378,7 @@
    "caught_sek": 0,
    "draft_total": 7190,
    "true_total": 9535,
-   "cost_sek": 0.0551,
+   "cost_sek": 0.0547,
    "structured_by": "rules"
   },
   {
@@ -2363,7 +2406,7 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 3695,
+   "draft_total": 5485,
    "true_total": 5485,
    "cost_sek": 0.0538,
    "structured_by": "rules"
@@ -2373,9 +2416,15 @@
    "job_type": "exp_valve",
    "note": "The plug-in display cases at Närlivs Enköping was not holding temperature, high superheat on the evaporator. Adjusted the superheat on the valve and cleaned the strainer, then it ran fine. Topped up 1 kilo of R290. After the fix the superheat is back to normal. 2.5 hours of work in total.",
    "omitted": [],
-   "asked": [],
+   "asked": [
+    "VALVE",
+    "LOD"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "VALVE",
+    "LOD"
+   ],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 3152,
@@ -2390,16 +2439,14 @@
    "omitted": [
     "LSPR"
    ],
-   "asked": [
-    "REF"
-   ],
+   "asked": [],
    "caught": [],
    "false": [],
    "planted_sek": 189,
    "caught_sek": 0,
-   "draft_total": 8980,
+   "draft_total": 6080,
    "true_total": 6269,
-   "cost_sek": 0.0537,
+   "cost_sek": 0.0539,
    "structured_by": "rules"
   },
   {
@@ -2417,10 +2464,10 @@
    ],
    "false": [],
    "planted_sek": 420,
-   "caught_sek": 840,
-   "draft_total": 5765,
+   "caught_sek": 420,
+   "draft_total": 5884,
    "true_total": 5884,
-   "cost_sek": 0.0546,
+   "cost_sek": 0.0551,
    "structured_by": "rules"
   },
   {
@@ -2509,18 +2556,14 @@
    "job_type": "exp_valve",
    "note": "Poor cooling on the dairy cooler unit at Grossistlagret Årsta, superheat was far too high. New HP valve in. Re-brazed the joint with silver soldier. Charged six kilos. 3 hours of work in total. Check the superheat again at the next service.",
    "omitted": [],
-   "asked": [
-    "VALVE"
-   ],
+   "asked": [],
    "caught": [],
-   "false": [
-    "VALVE"
-   ],
+   "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 3390,
+   "draft_total": 13760,
    "true_total": 13760,
-   "cost_sek": 0.054,
+   "cost_sek": 0.0544,
    "structured_by": "rules"
   },
   {
@@ -2531,7 +2574,6 @@
     "DEPA"
    ],
    "asked": [
-    "REF",
     "DEPA"
    ],
    "caught": [
@@ -2540,9 +2582,9 @@
    "false": [],
    "planted_sek": 1140,
    "caught_sek": 1140,
-   "draft_total": 51468,
+   "draft_total": 51378,
    "true_total": 52338,
-   "cost_sek": 0.0553,
+   "cost_sek": 0.0558,
    "structured_by": "rules"
   },
   {
@@ -2555,9 +2597,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 495,
+   "draft_total": 4738,
    "true_total": 4242,
-   "cost_sek": 0.0539,
+   "cost_sek": 0.0541,
    "structured_by": "rules"
   },
   {
@@ -2578,7 +2620,7 @@
    "caught_sek": 0,
    "draft_total": 65142,
    "true_total": 65142,
-   "cost_sek": 0.0558,
+   "cost_sek": 0.0555,
    "structured_by": "rules"
   },
   {
@@ -2589,14 +2631,21 @@
     "DEPA",
     "LOD"
    ],
-   "asked": [],
-   "caught": [],
-   "false": [],
+   "asked": [
+    "VALVE",
+    "LOD"
+   ],
+   "caught": [
+    "LOD"
+   ],
+   "false": [
+    "VALVE"
+   ],
    "planted_sek": 902,
-   "caught_sek": 0,
-   "draft_total": 14510,
+   "caught_sek": 210,
+   "draft_total": 14720,
    "true_total": 15412,
-   "cost_sek": 0.0554,
+   "cost_sek": 0.0551,
    "structured_by": "rules"
   },
   {
@@ -2612,9 +2661,9 @@
    "false": [],
    "planted_sek": 4580,
    "caught_sek": 0,
-   "draft_total": 7132,
+   "draft_total": 8782,
    "true_total": 13362,
-   "cost_sek": 0.0549,
+   "cost_sek": 0.0551,
    "structured_by": "rules"
   },
   {
@@ -2674,7 +2723,6 @@
    ],
    "asked": [
     "DEPA",
-    "FILT",
     "KVAV"
    ],
    "caught": [
@@ -2684,9 +2732,9 @@
    "false": [],
    "planted_sek": 1490,
    "caught_sek": 1490,
-   "draft_total": 49345,
+   "draft_total": 50995,
    "true_total": 50995,
-   "cost_sek": 0.0544,
+   "cost_sek": 0.0551,
    "structured_by": "rules"
   }
  ]
