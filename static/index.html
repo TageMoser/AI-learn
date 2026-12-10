@@ -99,14 +99,13 @@ async function answer(q, yes, chips, viaVoice) {
   me(yes ? "Yes" : "No");
   try {
     if (!viaVoice) JOB = await api(`/api/jobs/${JOB.job_id}/questions/${q.question_id}/answer`, { method: "POST", json: { yes } });
-    const added = JOB.lines.filter(l => l.question_id === q.question_id).reduce((s, l) => s + l.amount_sek, 0);
-    if (yes && added) bot(`Added, +${kr(added)}.`);
+    if (yes) bot("Added.");
     busy = false; next();
   } catch (e) { busy = false; bot(e.message); }
 }
 
 function done() {
-  bot(`Sent to your manager. Total ${kr(JOB.total_sek)}` + (JOB.added_sek > 0 ? `, with ${kr(JOB.added_sek)} that would have been missed.` : "."));
+  bot(`Sent to your manager. Total ${kr(JOB.total_sek)}.`);     // never tell the engineer what they "missed"
   cap(`AI cost for this job: ${cost(JOB.cost.total_sek)}`);
   add(`<button class="chip fill">New job</button>`, "chips").firstChild.onclick = start;
 }
