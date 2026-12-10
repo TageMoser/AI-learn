@@ -111,7 +111,8 @@ def candidate_questions(job: DraftWorkOrder, history: list[PastJob] | None = Non
                       example_job_ids=[h[0].job_id for h in hits[:5]],
                       example_text=f"{ex.job_id}, {SITES[ex.site_id].name}, {ex.date}",
                       typical_qty=qty, typical_amount_sek=amount)
-        text = QUESTION[g if g == "REF" else code]
+        # Every priced item needs a question; a missing one used to crash the request.
+        text = QUESTION.get(g if g == "REF" else code) or f"Did you use: {PRICE[code].name.lower()}?"
         out.append((p_yes * amount, CheckQuestion(question_id="", code=code, text=text, evidence=ev)))
     out.sort(key=lambda t: t[0], reverse=True)
     return [q for _, q in out]

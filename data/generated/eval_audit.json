@@ -1,0 +1,168 @@
+{
+ "baseline": {
+  "jobs": 100,
+  "planted": 46,
+  "caught": 34,
+  "catch_rate": 0.739,
+  "planted_sek": 29229,
+  "credited_sek": 24064,
+  "billed_for_caught": 23616,
+  "phantom_sek": 0,
+  "questions_per_job": 0.76,
+  "false_rate": 0.553,
+  "parse_missed_items": 0,
+  "parse_invented_items": 0,
+  "labour_wrong_jobs": 0,
+  "abs_invoice_error_sek": 6508
+ },
+ "catch_rate_95ci": [
+  0.61,
+  0.857
+ ],
+ "counterfactual": {
+  "assumption": "manager already catches 70% of misses today (generator setting)",
+  "billed_for_caught": 23616,
+  "new_money_sek": 7085,
+  "new_money_per_engineer_month": 4251,
+  "claimed_per_engineer_month": 14438
+ },
+ "sv": {
+  "jobs": 100,
+  "planted": 46,
+  "caught": 34,
+  "catch_rate": 0.739,
+  "planted_sek": 29229,
+  "credited_sek": 24064,
+  "billed_for_caught": 23616,
+  "phantom_sek": 0,
+  "questions_per_job": 0.76,
+  "false_rate": 0.553,
+  "parse_missed_items": 0,
+  "parse_invented_items": 0,
+  "labour_wrong_jobs": 0,
+  "abs_invoice_error_sek": 6955
+ },
+ "en_nopunct": {
+  "jobs": 100,
+  "planted": 46,
+  "caught": 34,
+  "catch_rate": 0.739,
+  "planted_sek": 29229,
+  "credited_sek": 24064,
+  "billed_for_caught": 23616,
+  "phantom_sek": 0,
+  "questions_per_job": 0.76,
+  "false_rate": 0.553,
+  "parse_missed_items": 0,
+  "parse_invented_items": 0,
+  "labour_wrong_jobs": 0,
+  "abs_invoice_error_sek": 6508
+ },
+ "sv_nopunct": {
+  "jobs": 100,
+  "planted": 46,
+  "caught": 34,
+  "catch_rate": 0.739,
+  "planted_sek": 29229,
+  "credited_sek": 24064,
+  "billed_for_caught": 23616,
+  "phantom_sek": 0,
+  "questions_per_job": 0.76,
+  "false_rate": 0.553,
+  "parse_missed_items": 0,
+  "parse_invented_items": 0,
+  "labour_wrong_jobs": 0,
+  "abs_invoice_error_sek": 6955
+ },
+ "yes_to_all": {
+  "jobs": 100,
+  "planted": 46,
+  "caught": 34,
+  "catch_rate": 0.739,
+  "planted_sek": 29229,
+  "credited_sek": 24064,
+  "billed_for_caught": 23616,
+  "phantom_sek": 29742,
+  "questions_per_job": 0.77,
+  "false_rate": 0.558,
+  "parse_missed_items": 0,
+  "parse_invented_items": 0,
+  "labour_wrong_jobs": 0,
+  "abs_invoice_error_sek": 33898
+ },
+ "threshold_sweep": {
+  "0.15": {
+   "catch_rate": 0.891,
+   "credited_sek": 27179,
+   "questions_per_job": 1.17,
+   "false_rate": 0.65
+  },
+  "0.2": {
+   "catch_rate": 0.87,
+   "credited_sek": 25359,
+   "questions_per_job": 0.96,
+   "false_rate": 0.583
+  },
+  "0.25": {
+   "catch_rate": 0.739,
+   "credited_sek": 24064,
+   "questions_per_job": 0.76,
+   "false_rate": 0.553
+  },
+  "0.3": {
+   "catch_rate": 0.63,
+   "credited_sek": 21951,
+   "questions_per_job": 0.47,
+   "false_rate": 0.383
+  },
+  "0.35": {
+   "catch_rate": 0.478,
+   "credited_sek": 18996,
+   "questions_per_job": 0.36,
+   "false_rate": 0.389
+  },
+  "0.45": {
+   "catch_rate": 0.261,
+   "credited_sek": 12697,
+   "questions_per_job": 0.15,
+   "false_rate": 0.2
+  }
+ },
+ "threshold_tuned_on_history": {
+  "scores": {
+   "0.15": {
+    "caught_sek": 12940,
+    "no_answers": 46,
+    "score": 10640
+   },
+   "0.2": {
+    "caught_sek": 11072,
+    "no_answers": 33,
+    "score": 9422
+   },
+   "0.25": {
+    "caught_sek": 10111,
+    "no_answers": 31,
+    "score": 8561
+   },
+   "0.3": {
+    "caught_sek": 8838,
+    "no_answers": 23,
+    "score": 7688
+   },
+   "0.35": {
+    "caught_sek": 8146,
+    "no_answers": 17,
+    "score": 7296
+   },
+   "0.45": {
+    "caught_sek": 2828,
+    "no_answers": 3,
+    "score": 2678
+   }
+  },
+  "best": 0.15,
+  "in_use": 0.25
+ },
+ "parse_errors_by_item": {}
+}

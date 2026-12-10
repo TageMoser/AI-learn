@@ -14,6 +14,7 @@ Run:  python -m scripts.catch_rate          rules for structuring (free)
 from __future__ import annotations
 
 import json
+import random
 import sys
 from collections import defaultdict
 
@@ -23,6 +24,10 @@ from app.matching import _group
 from app.store import GEN, HOLDOUT
 
 JOBS_PER_ENGINEER_MONTH = 60     # assumption for the monthly figure, shown on screen
+NOTE_SECONDS = 90                # the brief says 1-2 minute notes; the synthetic notes are shorter when read out
+# The generator assumes the service manager already patches about 70% of misses
+# today (data/generate.py). Only the rest is money that would otherwise be lost.
+MANAGER_CATCH_TODAY = 0.70
 
 
 def run(use_llm: bool = False) -> dict:
@@ -30,9 +35,8 @@ def run(use_llm: bool = False) -> dict:
     for h in HOLDOUT:
         truth = {_group(l.code): l for l in h.true_lines}
         omitted = {_group(c) for c in h.omitted_codes}
-        words = len(h.note.split())
         job = pipeline.create_job(technician_id=h.technician_id, site_id=h.site_id, plant_id=h.plant_id,
-                                  transcript=h.note, audio_seconds=round(words / 2.3 + 2, 1),
+                                  transcript=h.note, audio_seconds=NOTE_SECONDS,
                                   use_llm=use_llm, job_id=h.job_id)
         guard = 0
         while job.status == "questions" and guard < 10:
@@ -47,7 +51,9 @@ def run(use_llm: bool = False) -> dict:
             by_code[g]["asked"] += 1
             if q.answer and g in omitted:
                 caught.append(g)
-                caught_sek += truth[g].amount_sek + (PRICE["MILJ"].unit_price_sek if g == "DEPA" else 0)
+                # Count what the invoice really gets (the typical quantity from
+                # similar jobs), not the true amount, which the system never sees.
+                caught_sek += sum(l.amount_sek for l in job.lines if l.question_id == q.question_id)
             elif not q.answer:
                 false.append(g)
                 by_code[g]["false"] += 1
@@ -55,7 +61,8 @@ def run(use_llm: bool = False) -> dict:
             by_code[g]["planted"] += 1
             if g in caught:
                 by_code[g]["caught"] += 1
-                by_code[g]["sek"] += truth[g].amount_sek
+                q = next(q for q in job.questions if _group(q.code) == g)
+                by_code[g]["sek"] += sum(l.amount_sek for l in job.lines if l.question_id == q.question_id)
         true_total = sum(l.amount_sek for l in h.true_lines)
         rows.append(dict(job_id=h.job_id, job_type=h.job_type, note=h.note, omitted=sorted(omitted),
                          asked=[_group(q.code) for q in job.questions], caught=caught, false=false,
@@ -71,6 +78,14 @@ def run(use_llm: bool = False) -> dict:
     planted_sek = sum(r["planted_sek"] for r in rows)
     caught_sek = sum(r["caught_sek"] for r in rows)
     cost = sum(r["cost_sek"] for r in rows)
+    # 95% bootstrap interval on the catch rate: 100 jobs and ~46 misses is a small sample.
+    rng, rates = random.Random(1), []
+    for _ in range(2000):
+        sample = [rng.choice(rows) for _ in rows]
+        p = sum(len(r["omitted"]) for r in sample)
+        rates.append(sum(len(r["caught"]) for r in sample) / p if p else 0)
+    rates.sort()
+    new_money = caught_sek * (1 - MANAGER_CATCH_TODAY)
     summary = dict(
         jobs=n, structured_by="llm" if use_llm else "rules", stt_model=config.STT_MODEL, llm_model=config.LLM_MODEL,
         planted_misses=planted, caught=caught, catch_rate=round(caught / planted, 3) if planted else 0,
@@ -81,6 +96,10 @@ def run(use_llm: bool = False) -> dict:
         jobs_per_engineer_month=JOBS_PER_ENGINEER_MONTH,
         recovered_per_engineer_month_sek=round(caught_sek / n * JOBS_PER_ENGINEER_MONTH),
         cost_per_engineer_month_sek=round(cost / n * JOBS_PER_ENGINEER_MONTH, 2),
+        catch_rate_ci95=[round(rates[50], 3), round(rates[1949], 3)],
+        manager_catch_today=MANAGER_CATCH_TODAY,
+        new_money_per_engineer_month_sek=round(new_money / n * JOBS_PER_ENGINEER_MONTH),
+        note_seconds=NOTE_SECONDS,
         threshold=config.ASK_THRESHOLD, k=config.SIMILAR_K)
     codes = [dict(code=g, name=("Expansion valve" if g == "VALVE" else "Refrigerant" if g == "REF" else PRICE[g].name),
                   **{k: (round(v) if k == "sek" else v) for k, v in d.items()})
