@@ -42,3 +42,17 @@ PARSE_ASIDES = _flag("PARSE_ASIDES")      # "the fan on the other unit sounds ro
 MATCH_BASE_RATE = _flag("MATCH_BASE_RATE")  # how often similar jobs bill it x how often people forget it
 MATCH_TOGETHER = _flag("MATCH_TOGETHER")    # items that go together across all past invoices
 MATCH_DEPOT = _flag("MATCH_DEPOT")          # a part swapped or oil changed: ask about the depot
+# Learning from past yes/no answers (app/matching.py). PRIOR is how many
+# answers the similar-jobs estimate is worth.
+LEARN_FROM_ANSWERS = os.getenv("LEARN_FROM_ANSWERS", "1") == "1"
+ANSWER_PRIOR = float(os.getenv("ANSWER_PRIOR", "10"))
+
+# Protection for a public link (see app/main.py, guard()).
+# DEMO_KEY: when set, every change (new job, answer, edit, approve, reset) needs
+# the key. Open the link once as https://<host>/?key=<DEMO_KEY> on each device;
+# a cookie remembers it, so the screens need no change. Viewing stays open.
+DEMO_KEY = os.getenv("DEMO_KEY", "")
+# Hard ceiling on paid AI calls per instance per day, in SEK at the prices
+# above. When it is used up, notes are structured by the free rules and voice
+# is refused with a request to type. 20 SEK is several hundred demo jobs.
+AI_BUDGET_SEK_PER_DAY = float(os.getenv("AI_BUDGET_SEK_PER_DAY", "20"))

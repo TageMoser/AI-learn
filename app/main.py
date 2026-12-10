@@ -11,6 +11,8 @@ from contextlib import asynccontextmanager
 from typing import Optional
 
 from fastapi import FastAPI, File, Form, Request, UploadFile
+import hmac
+
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -25,6 +27,24 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="Röstarbetsorder MVP", lifespan=lifespan)
 STATIC = store.ROOT / "static"
+
+
+@app.middleware("http")
+async def guard(request: Request, call_next):
+    """With DEMO_KEY set, only devices that know the key can change anything,
+    so a link shared in an email can't wipe the demo or spend AI money."""
+    key = config.DEMO_KEY
+    given = request.query_params.get("key")
+    if key and request.url.path.startswith("/api/") and request.method != "GET":
+        sent = request.cookies.get("demo_key") or request.headers.get("x-demo-key") or given or ""
+        if not hmac.compare_digest(sent.encode(), key.encode()):
+            return JSONResponse({"detail": "This demo is read-only on this device. Open the link with its key."},
+                                status_code=403)
+    response = await call_next(request)
+    if key and given and hmac.compare_digest(given.encode(), key.encode()):
+        response.set_cookie("demo_key", key, max_age=30 * 86400, httponly=True, samesite="lax",
+                            secure=request.url.scheme == "https")
+    return response
 
 
 @app.exception_handler(service.ServiceError)
@@ -115,7 +135,9 @@ def demo_reset() -> dict:
 
 @app.get("/healthz")
 def healthz() -> dict:
-    return {"ok": True, "mock": config.MOCK}
+    return {"ok": True, "mock": config.MOCK, "storage": store.storage(), "demo_key": bool(config.DEMO_KEY),
+            "ai_spent_today_sek": round(service.spent_today(), 3), "ai_budget_sek": config.AI_BUDGET_SEK_PER_DAY,
+            "warnings": service.deploy_warnings()}
 
 
 @app.get("/")

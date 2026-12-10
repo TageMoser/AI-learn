@@ -1,13 +1,24 @@
 """Loads the synthetic data and keeps new jobs.
 
-Jobs live in memory and are mirrored to one JSON file. That is enough for a
-demo with a handful of users; a pilot would swap this file for Postgres.
+Two ways to keep jobs:
+
+- Local file (default): jobs live in memory and are mirrored to one JSON file.
+  Right for a laptop or for Render, where one process serves everybody.
+- Shared Redis over HTTPS (Upstash, also sold as Vercel KV): used when
+  KV_REST_API_URL/KV_REST_API_TOKEN or UPSTASH_REDIS_REST_URL/TOKEN are set.
+  Needed on Vercel, where each request can land on a different instance with
+  its own memory: without it, a job recorded on the phone can be missing on
+  the manager's laptop. Free tier is plenty for a demo. No extra package: the
+  REST API is plain HTTPS.
+
+A pilot would swap both for Postgres.
 """
 from __future__ import annotations
 
 import json
 import os
 import threading
+import urllib.request
 from pathlib import Path
 
 from .models import DraftWorkOrder, HoldoutJob, PastJob, Plant, Site, Technician
@@ -34,9 +45,55 @@ _lock = threading.Lock()
 JOBS: dict[str, DraftWorkOrder] = {}
 _file = RUNTIME / "jobs.json"
 
+_KV_URL = (os.getenv("KV_REST_API_URL") or os.getenv("UPSTASH_REDIS_REST_URL") or "").rstrip("/")
+_KV_TOKEN = os.getenv("KV_REST_API_TOKEN") or os.getenv("UPSTASH_REDIS_REST_TOKEN") or ""
+SHARED = bool(_KV_URL and _KV_TOKEN)
+_HASH = os.getenv("KV_JOBS_KEY", "wo-demo:jobs")
+ON_VERCEL = bool(os.getenv("VERCEL"))
+
+
+def _kv(*cmd):
+    """One Redis command over Upstash's REST API."""
+    req = urllib.request.Request(_KV_URL, data=json.dumps([str(c) for c in cmd]).encode(), method="POST",
+                                 headers={"Authorization": f"Bearer {_KV_TOKEN}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=5) as r:
+        out = json.loads(r.read())
+    if "error" in out:
+        raise RuntimeError(out["error"])
+    return out.get("result")
+
+
+def storage() -> str:
+    return "shared" if SHARED else ("memory-per-instance" if ON_VERCEL else "file")
+
+
+def refresh() -> None:
+    """Pull every job from shared storage, so this instance sees what others saved.
+    A no-op for the local file, where this process is the only writer."""
+    if not SHARED:
+        return
+    flat = _kv("HGETALL", _HASH) or []
+    fresh = {flat[i]: DraftWorkOrder(**json.loads(flat[i + 1])) for i in range(0, len(flat), 2)}
+    with _lock:
+        JOBS.clear()
+        JOBS.update(fresh)
+
+
+def get(job_id: str) -> DraftWorkOrder | None:
+    """The latest copy of one job (another instance may have changed it)."""
+    if SHARED:
+        raw = _kv("HGET", _HASH, job_id)
+        if raw is None:
+            return None
+        with _lock:
+            JOBS[job_id] = DraftWorkOrder(**json.loads(raw))
+    return JOBS.get(job_id)
+
 
 def load_jobs() -> None:
-    if _file.exists():
+    if SHARED:
+        refresh()
+    elif _file.exists():
         for j in json.loads(_file.read_text(encoding="utf-8")):
             JOBS[j["job_id"]] = DraftWorkOrder(**j)
 
@@ -44,6 +101,9 @@ def load_jobs() -> None:
 def save(job: DraftWorkOrder) -> DraftWorkOrder:
     with _lock:
         JOBS[job.job_id] = job
+        if SHARED:
+            _kv("HSET", _HASH, job.job_id, json.dumps(job.model_dump(), ensure_ascii=False))
+            return job
         try:
             RUNTIME.mkdir(parents=True, exist_ok=True)
             _file.write_text(json.dumps([j.model_dump() for j in JOBS.values()], ensure_ascii=False), encoding="utf-8")
@@ -55,11 +115,15 @@ def save(job: DraftWorkOrder) -> DraftWorkOrder:
 def reset() -> None:
     with _lock:
         JOBS.clear()
-        if _file.exists():
+        if SHARED:
+            _kv("DEL", _HASH)
+        elif _file.exists():
             _file.unlink()
 
 
 def next_job_id() -> str:
+    if SHARED:                                    # two instances must never hand out the same number
+        return f"N-{2000 + int(_kv('INCR', _HASH + ':seq'))}"
     with _lock:
         n = 1 + max([int(k.split("-")[1]) for k in JOBS] or [1000])
     return f"N-{n}"

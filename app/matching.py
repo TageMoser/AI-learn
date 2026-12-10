@@ -26,6 +26,46 @@ VALVES = {"TXV", "EXV"}
 # Does the history tell us which lines the service manager added afterwards?
 HAS_CORRECTIONS = any(l.source == "manager" for j in HISTORY for l in j.lines)
 
+# ---------------------------------------------------------------- learning from answers
+# Every yes/no an engineer gives is the cleanest label there is: "was this item
+# used, given that the note left it out?". We keep a running count per job type
+# and item, (asked, yes), and blend it with the estimate from similar jobs:
+#
+#     p = (yes + PRIOR * p_similar) / (asked + PRIOR)
+#
+# With no answers yet, p = p_similar (nothing changes). After a few dozen,
+# the answers dominate: a question that keeps getting "no" stops being asked,
+# and one that is under-estimated gets asked more.
+#
+# Seeded from data/generated/answer_log.json (scripts/simulate_answers.py, a
+# simulated first months of use) and updated live when a manager approves a job.
+ANSWERS: dict[tuple[str, str], list[int]] = {}
+
+
+def record_answer(job_type: str, code: str, yes: bool) -> None:
+    s = ANSWERS.setdefault((job_type, _group(code)), [0, 0])
+    s[0] += 1
+    s[1] += int(bool(yes))
+
+
+def load_answer_log() -> int:
+    import json
+    from .store import GEN
+    f = GEN / "answer_log.json"
+    ANSWERS.clear()
+    if f.exists():
+        for a in json.loads(f.read_text(encoding="utf-8")):
+            record_answer(a["job_type"], a["code"], a["yes"])
+    return sum(v[0] for v in ANSWERS.values())
+
+
+def learned(job_type: str, group: str, p_similar: float) -> float:
+    if not config.LEARN_FROM_ANSWERS:
+        return p_similar
+    asked, yes = ANSWERS.get((job_type, group), (0, 0))
+    k = config.ANSWER_PRIOR
+    return (yes + k * p_similar) / (asked + k)
+
 
 def _group(code: str) -> str:
     """Codes that are 'the same thing' for the purpose of asking."""
@@ -93,6 +133,7 @@ def candidate_questions(job: DraftWorkOrder, history: list[PastJob] | None = Non
             p_yes = (n_mgr + 1) / (not_mentioned + 3)
         else:
             p_yes = n_with / len(similar)       # no correction data: fall back to plain frequency
+        p_yes = learned(job.job_type, g, p_yes)
         if p_yes < config.ASK_THRESHOLD:
             continue
         if g == "REF":
@@ -116,3 +157,6 @@ def candidate_questions(job: DraftWorkOrder, history: list[PastJob] | None = Non
         out.append((p_yes * amount, CheckQuestion(question_id="", code=code, text=text, evidence=ev)))
     out.sort(key=lambda t: t[0], reverse=True)
     return [q for _, q in out]
+
+
+load_answer_log()

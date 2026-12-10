@@ -83,10 +83,22 @@ python -m scripts.catch_rate --llm     # catch rate with the real model
 
 - **Vercel:** import the repo and deploy with the default settings. Vercel finds
   the FastAPI app through `main.py`. Add `AI_API_KEY` under Environment
-  Variables to leave demo mode. Jobs are kept in memory and `/tmp`, so they can
-  disappear when Vercel restarts or scales the function. Fine for a demo; a
-  pilot needs a database.
+  Variables to leave demo mode. **For a demo on two devices** (phone and
+  laptop), connect shared storage: in the Vercel project, Storage, add
+  Upstash Redis (free tier). That sets `KV_REST_API_URL` and
+  `KV_REST_API_TOKEN`, and jobs are then shared by every instance. Without it,
+  each Vercel instance has its own memory, so a job made on the phone can be
+  missing on the laptop. `/healthz` shows `"storage": "shared"` when it works.
 - **Render:** New, Blueprint, pick the repo (`render.yaml`).
+
+### Before you share the link
+
+- Set `DEMO_KEY`. Then nothing can be changed (new jobs, answers, approvals,
+  reset) without the key. Open `https://<host>/?key=<DEMO_KEY>` once on each
+  of your own devices; a cookie remembers it. Anyone else can look but not change.
+- `AI_BUDGET_SEK_PER_DAY` (default 20 SEK) caps paid speech and language-model
+  calls per server instance. After that, typed notes still work on the free rules.
+- `/healthz` lists anything still unsafe under `warnings`.
 
 ### Static click-through demo (no server)
 
@@ -170,6 +182,8 @@ All in `app/models.py`: `PriceItem`, `Site`, `Plant`, `Technician`, `PastJob`,
 ## Not done yet
 
 - Real speech has only been wired, not tested: it needs an API key.
-- No login. Anyone with the link can open every screen. Fine for a demo on
-  synthetic data, not for a pilot.
-- Jobs are kept in a JSON file, which a free host wipes on restart.
+- No login, only the shared `DEMO_KEY`. Fine for a demo on synthetic data,
+  not for a pilot.
+- Jobs are kept in a JSON file or Upstash Redis. A pilot needs a database.
+- See `REDTEAM.md` for the review findings and `python -m scripts.eval_audit`
+  for the stress tests.

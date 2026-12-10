@@ -18,9 +18,77 @@ writes `data/generated/eval_audit.json`. Synthetic data only.
 | 8 | **"Not sure" counted as "no",** and "ja, det gjorde jag inte" counted as yes. Both silently change the invoice. | Engineer | Fixed: unsure or mixed answers now ask for a tap. |
 | 9 | **The threshold is a knife edge** (0.25 gives 74% caught, 0.30 gives 63%). It was not cherry-picked on the held-back jobs: tuning on the last 60 past jobs prefers an even lower threshold. It is a trade-off between SEK and engineer patience, so it should be a visible setting, not a constant. | Senior engineer | Tuning-on-history added to the audit. |
 | 10 | **AI cost per job was understated 3x in the eval** (it assumed ~30 s notes; the brief says 1-2 minutes). Now 90 s: about 0.05 SEK per job. Still negligible, which is the real point for Mikael: model cost is not the blocker at this design. The cost to show him is hosting, integration and support per engineer. | Buyer | Fixed in the eval. |
-| 11 | **Vercel keeps jobs in memory per instance.** A job created on the phone can be missing on the manager's laptop if the request hits another instance or a cold start. This can break the live two-device demo. | Live demo | Open. Use Render (one process) for Monday, or one device. |
-| 12 | **No login, and a public reset endpoint.** With an API key set, anyone with the link can upload audio and spend money, or wipe the demo. | Security | Open. Fine on synthetic data without a key; add a shared demo token before a key goes on a public link. |
+| 11 | **Vercel keeps jobs in memory per instance.** A job created on the phone can be missing on the manager's laptop if the request hits another instance or a cold start. This can break the live two-device demo. | Live demo | Fixed in code: shared storage over Upstash Redis's REST API (no new package). **Needs Verdan:** add Upstash Redis to the Vercel project (Storage, free tier). Until then `/healthz` warns, and Render or one device is the safe choice. |
+| 12 | **No login, and a public reset endpoint.** With an API key set, anyone with the link can upload audio and spend money, or wipe the demo. | Security | Fixed: `DEMO_KEY` makes every change need the key (a cookie set by opening `/?key=...`, so the screens need no change), and `AI_BUDGET_SEK_PER_DAY` caps paid calls. Audio length for the budget comes from the file size, not the phone's claim. |
 | 13 | The static build's `/more` route had a broken pattern (`[\\w-]`) and never matched. | Bug | Fixed. |
+
+## Round 2: can we cut the false questions?
+
+About half of all questions get a "no". I tried three changes and measured
+each on 1,500 fresh synthetic jobs (the 100 held-back jobs are too few: a
+change that "won" 4 points there was noise):
+
+| Change | Caught | SEK per job | "No" answers |
+|---|---|---|---|
+| As is (threshold 0.25, three questions up front) | 72.6% | 263 | 50.5% |
+| One question at a time, and leave out past jobs with what the engineer just said "no" to | 70.7% | 260 | 50.9% |
+| Skip questions worth less than 40-120 SEK in expectation | 35-71% | 218-260 | 47.5-50.9% |
+| Threshold 0.30 instead of 0.25 | 49.7% | 202 | 46.4% |
+
+None of them is worth it, so none is merged. The "no" rate has a floor of
+about 46%: in this data, an item the engineer didn't mention was really used
+about half the time, and nothing in the note tells the two apart. Cutting it
+needs a new signal, not a better formula. The best candidate is the answers
+themselves: log every yes and no, and stop asking a question that mostly gets
+"no" for that job type. On the fresh jobs, "leak spray on an alarm call-out"
+is yes only 7% of the time and "brazing on a leak search" 16%, while "depot
+time on a compressor job" is yes 89% of the time. Per-engineer patterns would
+also help, but that is monitoring, which the pitch rules out.
+
+A "no" costs the engineer about three seconds. That's 0.75 SEK at 895 SEK/h,
+against about 260 SEK recovered per job. So false questions cost patience and
+trust, not money. Show it to Mikael that way.
+
+Also from the 1,500 jobs: a "yes" adds the typical quantity, which bills about
+10% less than the truth (395,000 vs 436,000 SEK). It's safe, since it under-
+rather than over-bills, but it is money left on the table on refrigerant and
+depot hours. Asking for the quantity on those two would close it.
+
+## Round 3: learning from past answers
+
+Built: every yes/no is counted per job type and item, and blended with the
+similar-jobs estimate, `p = (yes + 10 * p_similar) / (asked + 10)`. It is
+seeded from 600 simulated first-months jobs (`scripts/simulate_answers.py`,
+its own seed) and updated whenever a manager approves a job.
+
+Measured on the 1,500 fresh jobs:
+
+| | Caught | SEK caught | Questions per job | "No" answers |
+|---|---|---|---|---|
+| Without learning, threshold 0.25 | 72.6% | 395,000 | 0.75 | 50.5% |
+| With learning, threshold 0.25 (default now) | 70.7% | 374,000 | 0.71 | 48.5% |
+| Without learning, threshold 0.30 | 51.5% | 302,000 | 0.48 | 45.1% |
+| With learning, threshold 0.35 | 62.3% | 316,000 | 0.59 | 45.4% |
+
+The honest verdict: **a small gain, not a fix.** At the same threshold it
+trades 5% of the SEK for 2 points fewer "no"s. What it does buy is a better
+dial: to get "no"s down to about 45%, it keeps 62% of misses instead of 52%.
+The threshold (0.25) was picked on a separate validation split of the
+warm-up jobs, not on the 1,500.
+
+Red-teaming the learning itself:
+
+- **Lazy "no"s switch questions off.** If engineers lazily answer "no" to 40%
+  of real yeses, learning from taps cuts the catch rate from 73% to 56%.
+  Fixed: on approval the system learns from the final invoice, so a "no" the
+  manager overrides counts as a "yes". That only helps as far as the manager
+  catches it.
+- **Once a question is switched off, it never gets a new answer**, so it can't
+  come back if habits change. A pilot should still ask a small random share
+  of switched-off questions.
+- Live learning is kept in memory per server instance and the seed log is
+  rebuilt from the generator, so it resets on restart. A pilot needs it in the
+  database.
 
 ## What still makes the numbers optimistic
 
@@ -36,5 +104,5 @@ writes `data/generated/eval_audit.json`. Synthetic data only.
 
 ```bash
 python -m scripts.eval_audit            # the report above, as JSON
-python -m pytest tests                  # regression tests for the fixes
+python -m pytest tests                  # regression tests, two-device storage, demo key, AI budget
 ```
