@@ -38,7 +38,7 @@
 // The whole screen is one conversation: your note, a short draft, a few
 // yes/no questions, done. Everything else lives on the manager screen.
 // Replies you can tap sit in a dock at the bottom, where the thumb is.
-let META, JOB, MODE = "note", recorder, chunks = [], startedAt = 0, busy = false, GEN = 0;
+let META, JOB, MODE = "note", ASK = null, recorder, chunks = [], startedAt = 0, busy = false, GEN = 0;
 const thread = $("#thread"), quickEl = $("#quick");
 const svg = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICON = {
@@ -94,8 +94,14 @@ function strip(on) {
   if (on) { $("#jb-t").textContent = JOB.job_type_label; $("#jb-s").textContent = `${JOB.site_name} · ${JOB.plant_name}`; total(true); }
 }
 
+// What the text box is for right now: a new note, an answer, an addition, or (when done) the next job.
+function mode(m) {
+  MODE = m; if (!META) return;
+  $("#text").placeholder = m === "q" ? "Or type yes or no" : m === "more" ? "Type anything else you did"
+    : m === "done" ? "Next job: say or type what you did" : META.mock ? "Type what you did" : "Say or type what you did";
+}
 function start() {
-  GEN++; thread.innerHTML = ""; JOB = null; CARD = null; MODE = "note"; busy = false; strip(false);
+  GEN++; thread.innerHTML = ""; JOB = null; CARD = null; ASK = null; mode("note"); busy = false; strip(false);
   const first = $("#tech").selectedOptions[0].textContent.split(" ")[0];
   add(`<div class="k">Hi ${esc(first)}</div><div class="t">What did you do on the job?</div>
     <div class="s">${META.static ? "Pick a sample job below to try it." : "Tell it like you would tell a colleague. I write the work order."}</div>
@@ -127,7 +133,6 @@ async function init() {
   $("#plant").innerHTML = META.sites.map(s => s.plants.map(p => `<option value="${esc(p.plant_id)}">${esc(s.name)} · ${esc(p.name)}</option>`).join("")).join("");
   try { if (localStorage.tech) $("#tech").value = localStorage.tech; } catch (e) { }
   $("#mic").classList.toggle("hide", META.mock);        // no microphone without an AI key
-  if (META.mock) $("#text").placeholder = "Type what you did";
   swap();
   start();
 }
@@ -181,7 +186,7 @@ async function next() {
   const g = ++GEN, q = JOB.questions.find(q => q.answer === null);
   if (!q) return anythingElse(g);
   await say(q.text); if (g !== GEN) return;
-  cap(why(q));
+  cap(why(q)); ASK = q; mode("q");
   const chips = quick(`<button class="chip big" data-a="0">No</button><button class="chip big fill" data-a="1">Yes</button>` +
     (JOB.mock ? "" : `<button class="chip big voice" data-a="v" aria-label="Answer by voice">${ICON.mic}</button>`), "yn");
   chips.querySelectorAll(".chip").forEach(b => b.onclick = () => b.dataset.a === "v" ? voice(q) : answer(q, b.dataset.a === "1", false, b));
@@ -206,7 +211,7 @@ async function answer(q, yes, viaVoice, from) {
           JOB = await api(`/api/jobs/${JOB.job_id}/questions/${q.question_id}/answer`, { method: "POST", json: { yes: false } });
           total();
           while (ok.nextSibling) ok.nextSibling.remove();
-          quick(""); MODE = "note";
+          quick("");
           ok.textContent = "Okay, I took it off."; ok.classList.remove("got"); mine.textContent = "No";
           busy = false; next();
         } catch (e) { busy = false; bot(e.message); }
@@ -220,8 +225,8 @@ async function answer(q, yes, viaVoice, from) {
 async function anythingElse(g) {
   g = g || ++GEN;
   await say("Anything else I might have missed?"); if (g !== GEN) return;
-  MODE = "more";
-  if (!META.static) cap("Type or say it, or tap below");
+  mode("more"); ASK = null;
+  if (!META.static) cap(META.mock ? "Type it, or tap below" : "Type or say it, or tap below");
   quick(`<button class="chip big fill">No, that's all</button>`, "one").firstChild.onclick = async e => { if (busy) return; await morph(e.currentTarget, () => { quick(""); tidy(".cap, .undo"); return me("No, that's all"); }); done(); };
 }
 
@@ -243,12 +248,31 @@ async function more(text, blob, secs, ext) {
 
 async function done() {
   if (busy) return; busy = true;
-  MODE = "done"; GEN++;
+  mode("done"); ASK = null; GEN++;
   quick(""); tidy(".cap, .undo");
   const b = await say(`Sent to your manager. Total ${kr(JOB.total_sek)}.`);       // never tell the engineer what they "missed"
   b.classList.add("sent"); b.insertAdjacentHTML("afterbegin", `<i class="ok">${ICON.check}</i>`);
   busy = false;
   quick(`<button class="chip fill">New job</button>`, "one").firstChild.onclick = () => morph(null, start);
+}
+
+// A typed reply to a check question, read by the same rules as a spoken one
+// (app/pipeline.py, yes_no): unsure or mixed answers ask for a tap, because a
+// guess would bill or drop a line on a coin toss.
+const W = w => new RegExp(`(?<![\\p{L}'])(${w})(?![\\p{L}])`, "iu");
+const UNSURE = W("not sure|don'?t know|do not know|maybe|can'?t remember|don'?t remember|vet inte|kanske|osäker|minns inte|kommer inte ihåg");
+const NO = W("no|nope|not|never|didn't|nej|nä|nää|nix|inte|aldrig");
+const YES = W("yes|yeah|yep|yup|sure|correct|i did|ja|jo|japp|absolut|precis|stämmer");
+function yesNo(t) {
+  if (UNSURE.test(t)) return null;
+  const no = NO.test(t), yes = YES.test(t);
+  return no === yes ? null : yes;
+}
+function typed(t) {
+  const yes = yesNo(t), q = ASK;
+  if (!q) return;
+  if (yes !== null) return answer(q, yes);
+  me(t); cap("Tap Yes or No so I get it right.");
 }
 
 // ---- voice: MediaRecorder gives webm/opus on Android and Chrome, mp4/aac on iPhone
@@ -293,6 +317,7 @@ function recUI(on, stream) {
 $("#cancel").onclick = () => { dropped = true; recorder && recorder.state === "recording" && recorder.stop(); };
 $("#mic").onclick = async () => {
   if (recorder && recorder.state === "recording") return recorder.stop();
+  if (MODE === "q" && ASK) return voice(ASK);           // during a question the mic answers it
   try {
     dropped = false;
     const stream = await record(150, (blob, secs, ext) => {
@@ -320,7 +345,9 @@ async function voice(q) {
 
 $("#send").onclick = () => {
   const t = $("#text").value.trim(); if (!t) return;
+  if (MODE === "q" && busy) return;
   $("#text").value = ""; $("#text").style.height = "38px"; swap();
+  if (MODE === "q") return typed(t);
   if (MODE === "more") return more(t);
   if (JOB) start();
   send(t);

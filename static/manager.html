@@ -32,16 +32,25 @@
 let META, JOBS = [], CUR = null, EDIT = null;   // EDIT = working copy of the lines while the manager edits
 let OPEN = false, SEEN = null, SIG = "", HIST = null;   // Details open, job ids already shown, last data, unit history shown
 
-// The list refreshes by itself so a job sent from the phone shows up here.
+// The list refreshes by itself so a job sent from a phone shows up here.
 // A refresh never redraws the job the manager is working on while they edit
 // it or type in it, and nothing is redrawn when nothing changed.
-async function load(keep) {
+// back = the manager just came back to this screen: then the newest job that
+// arrived while they were away opens by itself. While they watch, a new job
+// is only highlighted, so the invoice they are reading never switches.
+let LOADING = null;
+function load(keep, back) {
+  if (keep && LOADING) return LOADING;            // a refresh never overlaps another load
+  return LOADING = fetchJobs(keep, back).finally(() => { LOADING = null; });
+}
+async function fetchJobs(keep, back) {
   const jobs = await api("/api/manager/jobs"), sig = JSON.stringify(jobs);
   const fresh = SEEN ? jobs.filter(j => !SEEN.has(j.job_id)).map(j => j.job_id) : [];
   SEEN = new Set(jobs.map(j => j.job_id));
   if (keep && sig === SIG) return;
   const before = JOBS.find(j => j.job_id === CUR);
   JOBS = jobs; SIG = sig;
+  if (back && fresh.length && !busy()) { CUR = fresh[0]; EDIT = null; OPEN = false; HIST = null; }
   if (!keep || !JOBS.find(j => j.job_id === CUR)) { CUR = (JOBS.find(j => j.status === "review") || JOBS[0] || {}).job_id; EDIT = null; OPEN = false; HIST = null; }
   drawList(fresh);
   const now = JOBS.find(j => j.job_id === CUR);
@@ -57,6 +66,12 @@ function drawList(fresh = []) {
       <div class="t"><span>${esc(j.job_type_label)}</span><span class="amt">${kr(j.total_sek)}</span></div>
       <div class="m"><span>${esc(j.site_name)} · ${esc(j.technician_name.split(" ")[0])}</span>${j.status !== "review" ? `<span class="st">${STATUS[j.status]}</span>` : j.added_sek > 0 ? `<span class="plus">+${kr(j.added_sek)}</span>` : ""}</div>
     </button>`).join("") || '<div class="item empty">No jobs yet. Send one from the Engineer screen.</div>';
+  // on a phone the list is a strip of cards: keep the open one in view, sideways only
+  const list = $("#list"), on = $("#list .item.on");
+  if (on && list.scrollWidth > list.clientWidth) {
+    const a = on.getBoundingClientRect(), b = list.getBoundingClientRect();
+    list.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2);      // centred, as the strip snaps
+  }
   $("#list").querySelectorAll(".item[data-id]").forEach(el => el.onclick = () => {
     if (CUR === el.dataset.id) return;
     if (EDIT && !confirm("Discard your changes to this invoice?")) return;
@@ -73,7 +88,7 @@ function drawDetail() {
   const added = lines.filter(l => l.source === "check_question").reduce((s, l) => s + l.unit_price_sek * l.qty, 0);
   const rows = lines.map((l, i) => `<div class="ln ${done ? "ro " : ""}${l.source === "check_question" ? "added" : l.source === "manager" ? "mgr" : ""}">
       <div class="d">${l.source === "check_question" ? '<span class="dot" title="Added by a check question"></span>' : l.source === "manager" ? '<span class="dot m" title="Changed by you"></span>' : ""}${esc(l.description)}</div>
-      <div class="qy">${done ? num(l.qty) : `<input type="number" inputmode="decimal" min="0.5" step="0.5" value="${l.qty}" data-i="${i}" aria-label="Quantity, ${esc(l.description)}">`} ${esc(l.unit)}</div>
+      <div class="qy">${done ? num(l.qty) : `<input type="number" inputmode="decimal" min="0.5" step="0.5" value="${l.qty}" data-i="${i}" aria-label="Quantity, ${esc(l.description)}">`}<span class="u">${esc(l.unit)}</span></div>
       <div class="am">${kr(l.unit_price_sek * l.qty)}</div>
       ${done ? "" : `<button class="x" data-del="${i}" aria-label="Remove ${esc(l.description)}">✕</button>`}</div>`).join("");
   const qs = j.questions.map(q => `<tr><td>${esc(q.text)}<div class="muted">${esc(why(q))}</div></td><td class="n"><b>${q.answer === null ? "–" : q.answer ? "Yes" : "No"}</b></td></tr>`).join("");
@@ -83,6 +98,7 @@ function drawDetail() {
       <div class="head"><div><div class="ttl">${esc(j.job_type_label)}</div>
         <div class="meta">${esc(j.site_name)} · ${esc(j.plant_name)} · ${esc(j.technician_name)}</div></div>
         <span class="tag st-${j.status}">${STATUS[j.status]}</span></div>
+      ${j.status === "questions" ? `<p class="hint">${esc(j.technician_name.split(" ")[0])} is still answering check questions. If you approve now, open questions count as no.</p>` : ""}
       <div class="lns">${rows}</div>
       <div class="stick"><div class="foot"><div><div class="lab">Total excl. VAT</div>
         ${added > 0 ? `<div class="plus"><span class="dot"></span>${kr(added)} from check questions</div>` : ""}</div>
@@ -122,7 +138,7 @@ function drawDetail() {
   const save = async () => { if (EDIT) await api(`/api/jobs/${j.job_id}/lines`, { method: "PUT", json: { lines: EDIT.map(l => ({ code: l.code, qty: l.qty })) } }); };
   const guard = (btn, fn) => async () => {
     const b = $(btn); b.disabled = true;
-    try { await fn(); EDIT = null; await load(true); drawDetail(); }
+    try { await fn(); EDIT = null; if (LOADING) await LOADING.catch(() => { }); await load(true); drawDetail(); }
     catch (e) { b.disabled = false; const el = $("#err"); el.textContent = e.message; el.classList.remove("hide"); }
   };
   if ($("#save")) $("#save").onclick = guard("#save", save);
@@ -162,11 +178,12 @@ wireReset();
   META = await api("/api/meta"); $("#mode").textContent = META.static ? "" : META.mock ? "Demo" : "Live";
   await load();
 })().catch(e => { $("#detail").innerHTML = `<div class="err">${esc(e.message)}</div>`; });
-// Check often while the screen is in view, and at once when it comes back into view.
-const poll = () => { if (document.visibilityState === "visible") load(true).catch(() => { }); };
-setInterval(poll, 3000);
-document.addEventListener("visibilitychange", poll);
-window.addEventListener("focus", poll);
+// Check every 3 s while this screen is in view, and at once when the manager comes back to it.
+const shown = () => document.visibilityState === "visible" && $("#detail").offsetParent !== null;
+setInterval(() => { if (shown()) load(true).catch(() => { }); }, 3000);
+const back = () => { if (shown()) load(true, true).catch(() => { }); };
+document.addEventListener("visibilitychange", back);
+window.addEventListener("focus", back);
 </script>
 </body>
 </html>

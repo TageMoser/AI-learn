@@ -65,7 +65,7 @@ def main(out=OUT) -> None:
     for sid, page, _ in screens:
         wide = " chat" if sid == "tech" else " wide"
         sections.append(f'<main class="screen{wide} hide" id="screen-{sid}"><span id="mode" class="hide"></span>{part(page, "main")}</main>')
-        extra = 'ROOT.addEventListener("show", () => load(true));' if sid == "manager" else ""
+        extra = 'ROOT.addEventListener("show", back);' if sid == "manager" else ""
         # each screen's script runs with $ scoped to its own section, so ids may repeat
         scripts.append(f'(function(ROOT){{ const $ = (s, el = ROOT) => el.querySelector(s);\n{part(page, "script")}\n{extra} }})(document.getElementById("screen-{sid}"));')
     nav = "".join(f'<a href="#{sid}" data-s="{sid}">{label}</a>' for sid, _, label in screens)
