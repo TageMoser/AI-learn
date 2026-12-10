@@ -101,6 +101,53 @@ def similar_jobs(job: DraftWorkOrder, history: list[PastJob] | None = None, k: i
     return [p for _, _, p in scored[: k or config.SIMILAR_K]]
 
 
+# ---------------------------------------------------------------- signals beyond the manager's edits
+# Learning only from what the manager added inherits the manager's blind spots
+# (small items, the summer rush, systems that do not keep the work order). Two
+# more signals use the whole invoice history, and one rule comes from the buyer.
+#
+#   forget rate  f(g): of the times item g was billed at a site whose history
+#                shows manager edits at all, how often had the manager added it.
+#   base rate    P(g billed | similar jobs) x f(g), as a probability it was used
+#                but not said:  p = P*f / (P*f + 1 - P).
+#   together     the same, with P = P(g | an item the draft does have), across
+#                all past invoices of any job type ("a new valve usually comes
+#                with brazing and nitrogen").
+#   depot rule   a part swapped or oil changed leaves scrap or waste oil, so ask
+#                about depot time (from the interview with the buyer).
+def _history_stats(history: list[PastJob]):
+    diff_sites = {j.site_id for j in history for l in j.lines if l.source == "manager"}
+    billed: dict[str, int] = {}
+    added: dict[str, int] = {}
+    jobs_with: dict[str, set[str]] = {}
+    qtys: dict[str, list[float]] = {}
+    for j in history:
+        gs = set()
+        for l in j.lines:
+            if l.code in SKIP:
+                continue
+            g = _group(l.code)
+            gs.add(g)
+            qtys.setdefault(l.code, []).append(l.qty)
+            if j.site_id in diff_sites:
+                billed[g] = billed.get(g, 0) + 1
+                added[g] = added.get(g, 0) + (l.source == "manager")
+        for g in gs:
+            jobs_with.setdefault(g, set()).add(j.job_id)
+    forget = {g: (added.get(g, 0) + 1) / (billed[g] + 4) for g in billed}
+    return forget, jobs_with, qtys
+
+
+FORGET, JOBS_WITH, QTYS = _history_stats(HISTORY)
+PART_SWAPS = {"KOMP", "VALVE", "HPV", "FMOT", "VXV", "CIRK", "POE"}
+DEPOT_RULE_P = 0.5
+
+
+def _as_unsaid(p_billed: float, f: float) -> float:
+    """P(used and not said | not said), from how often it is billed and how often it is forgotten."""
+    return p_billed * f / (p_billed * f + (1 - p_billed)) if p_billed < 1 else 1.0
+
+
 def candidate_questions(job: DraftWorkOrder, history: list[PastJob] | None = None) -> list[CheckQuestion]:
     """All questions worth asking right now, best first. The caller caps the count."""
     similar = similar_jobs(job, history)
@@ -120,12 +167,32 @@ def candidate_questions(job: DraftWorkOrder, history: list[PastJob] | None = Non
             seen.add(g)
             stats.setdefault(g, []).append((past, l.code, l.qty, l.source == "manager"))
 
+    extra: dict[str, float] = {}                 # other signals, by group
+    if config.MATCH_BASE_RATE:
+        for g, hits in stats.items():
+            extra[g] = max(extra.get(g, 0), _as_unsaid(len(hits) / len(similar), FORGET.get(g, 0.1)))
+    if config.MATCH_TOGETHER:
+        for x in have:
+            jx = JOBS_WITH.get(x, set())
+            if len(jx) < 8:
+                continue
+            for g, jg in JOBS_WITH.items():
+                if g in have or g == x:
+                    continue
+                extra[g] = max(extra.get(g, 0), _as_unsaid(len(jx & jg) / len(jx), FORGET.get(g, 0.1)))
+    if config.MATCH_DEPOT and have & PART_SWAPS:
+        extra["DEPA"] = max(extra.get("DEPA", 0), DEPOT_RULE_P)
+    for g in extra:
+        stats.setdefault(g, [])
+
     out = []
     for g, hits in stats.items():
         if g in have or g in asked:
             continue
         n_with, n_mgr = len(hits), sum(h[3] for h in hits)
-        if HAS_CORRECTIONS:
+        if not hits:
+            p_yes = 0.0                             # not billed on any similar job: only the other signals
+        elif HAS_CORRECTIONS:
             # The draft does not mention the item. Of similar past jobs whose
             # engineer did not mention it either, how often had it in fact
             # been used (the manager added it)? +1/+3 keeps tiny samples calm.
@@ -133,24 +200,28 @@ def candidate_questions(job: DraftWorkOrder, history: list[PastJob] | None = Non
             p_yes = (n_mgr + 1) / (not_mentioned + 3)
         else:
             p_yes = n_with / len(similar)       # no correction data: fall back to plain frequency
+        p_yes = max(p_yes, extra.get(g, 0.0))
         p_yes = learned(job.job_type, g, p_yes)
         if p_yes < config.ASK_THRESHOLD:
             continue
         if g == "REF":
             code = plant.refrigerant
-            qtys = [h[2] for h in hits if h[1] == code] or [h[2] for h in hits]
+            qtys = [h[2] for h in hits if h[1] == code] or [h[2] for h in hits] or QTYS.get(code) or [1.0]
         elif g == "VALVE":
             code = max(sorted(VALVES), key=lambda v: sum(h[1] == v for h in hits))
             qtys = [1.0]
         else:
-            code, qtys = g, [h[2] for h in hits]
+            code, qtys = g, [h[2] for h in hits] or QTYS.get(g) or [1.0]
+        if code not in PRICE:
+            continue
         qty = float(median(qtys))
         amount = line_amount(code, qty) + (PRICE["MILJ"].unit_price_sek if code == "DEPA" else 0)
         # prefer an example from the same site, otherwise the most recent
-        ex = sorted(hits, key=lambda h: (h[0].site_id == job.site_id, h[0].date), reverse=True)[0][0]
+        ex = sorted(hits, key=lambda h: (h[0].site_id == job.site_id, h[0].date), reverse=True)[0][0] if hits else None
         ev = Evidence(similar_count=len(similar), with_item_count=n_with, manager_added_count=n_mgr,
                       example_job_ids=[h[0].job_id for h in hits[:5]],
-                      example_text=f"{ex.job_id}, {SITES[ex.site_id].name}, {ex.date}",
+                      example_text=f"{ex.job_id}, {SITES[ex.site_id].name}, {ex.date}" if ex else
+                      ("A part swap or oil change usually means a depot run" if g == "DEPA" else "Usually billed together with an item on this job"),
                       typical_qty=qty, typical_amount_sek=amount)
         # Every priced item needs a question; a missing one used to crash the request.
         text = QUESTION.get(g if g == "REF" else code) or f"Did you use: {PRICE[code].name.lower()}?"
