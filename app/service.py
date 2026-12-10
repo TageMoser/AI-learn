@@ -7,9 +7,10 @@ demo can be hosted as a static site with no server at all.
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime
 
-from . import config, matching, pipeline, providers, store
+from . import config, matching, pipeline, providers, rules, store
 from .catalog import PRICE, PRICE_ITEMS
 from .matching import _group
 from .models import JOB_TYPE_LABEL, DraftWorkOrder, PlantRecordEntry
@@ -77,13 +78,15 @@ def seed_demo_jobs() -> None:
     store.refresh()
     if store.JOBS:
         return
-    truth = {h.job_id: h for h in store.HOLDOUT}
+    # Three different job types, each with a planted miss, and none of them a
+    # sample the phone offers: otherwise the first sample tapped in a demo shows
+    # up twice in the manager's list.
+    samples = {n["job_id"] for n in store.DEMO_NOTES}
     picks, types = [], set()
-    for n in store.DEMO_NOTES:                       # three different job types, each with a planted miss
-        if truth[n["job_id"]].omitted_codes and n["job_type"] not in types and len(picks) < 3:
-            picks.append(n); types.add(n["job_type"])
-    for i, n in enumerate(picks):
-        h = truth[n["job_id"]]
+    for h in store.HOLDOUT:
+        if h.job_id not in samples and h.omitted_codes and h.job_type not in types and len(picks) < 3:
+            picks.append(h); types.add(h.job_type)
+    for i, h in enumerate(picks):
         job = pipeline.create_job(technician_id=h.technician_id, site_id=h.site_id, plant_id=h.plant_id,
                                   transcript=h.note, audio_seconds=round(len(h.note.split()) / 2.3 + 2, 1),
                                   use_llm=False, job_id=f"N-{1001 + i}")
@@ -144,10 +147,25 @@ def create_job(technician_id: str, site_id: str, plant_id: str, text: str = "", 
         raise ServiceError(400, "No note yet: record, pick a sample or type")
     if not seconds:
         seconds = round(len(transcript.split()) / 2.3 + 2, 1)        # typed text: estimate speaking time
+    _check_is_a_note(transcript)
     job = pipeline.create_job(technician_id=technician_id, site_id=site_id, plant_id=plant_id,
                               transcript=transcript, audio_seconds=seconds, use_llm=_ai_ok())
     _charge(paid + (job.cost.llm_sek if job.structured_by == "llm" else 0))
     return _view(store.save(job))
+
+
+def _check_is_a_note(text: str) -> None:
+    """A note with no time, no materials and no known job words is not a work
+    order ("hello", a pocket recording, Whisper's "Tack för att du tittade").
+    Sending a 0-hour draft to the manager looks broken in a demo and wastes the
+    manager's time in real use, so ask again instead."""
+    fields = rules.extract(text)
+    if fields.labour_hours or fields.depot_hours or fields.materials:
+        return
+    words = re.findall(r"[a-zåäö]+", text.lower())
+    if len(words) >= 8:                     # a real description with no numbers: let the manager fill in hours
+        return
+    raise ServiceError(400, "I didn't catch the job. Say what you did, what you used and how long it took.")
 
 
 def get_job(job_id: str) -> dict:

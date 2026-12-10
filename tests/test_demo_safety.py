@@ -92,3 +92,24 @@ def test_ai_budget_stops_paid_calls(monkeypatch):
 
 def test_audio_length_is_not_taken_from_the_client():
     assert service._audio_seconds(1, b"x" * 400_000) >= 100
+
+
+def test_nonsense_note_is_refused_not_sent_to_the_manager():
+    n = store.DEMO_NOTES[0]
+    for text in ("hello", "Tack för att du tittade!", "test test"):
+        with pytest.raises(service.ServiceError) as e:
+            service.create_job(n["technician_id"], n["site_id"], n["plant_id"], text)
+        assert e.value.status == 400
+    # short but real notes still go through
+    for text in ("Swapped the TX valve", "Bytte givare, 1 timme"):
+        service.create_job(n["technician_id"], n["site_id"], n["plant_id"], text)
+
+
+def test_seeded_manager_jobs_are_not_phone_samples(monkeypatch):
+    monkeypatch.setattr(store, "SHARED", False)
+    store.JOBS.clear()
+    monkeypatch.setattr(store, "save", lambda j: store.JOBS.__setitem__(j.job_id, j) or j)
+    service.seed_demo_jobs()
+    samples = {n["note"] for n in store.DEMO_NOTES}
+    assert len(store.JOBS) == 3 and not any(j.transcript in samples for j in store.JOBS.values())
+    store.JOBS.clear()
