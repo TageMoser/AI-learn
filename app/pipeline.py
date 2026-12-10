@@ -17,7 +17,7 @@ from .models import (CheckQuestion, CostBreakdown, DraftWorkOrder, InvoiceLine, 
 
 def mk_line(code: str, qty: float, source: str, question_id: str | None = None) -> InvoiceLine:
     it = PRICE[code]
-    return InvoiceLine(code=code, description=it.name_sv, qty=qty, unit=it.unit, unit_price_sek=it.unit_price_sek,
+    return InvoiceLine(code=code, description=it.name, qty=qty, unit=it.unit, unit_price_sek=it.unit_price_sek,
                        amount_sek=line_amount(code, qty), source=source, question_id=question_id)
 
 
@@ -66,12 +66,12 @@ def create_job(*, technician_id: str, site_id: str, plant_id: str, transcript: s
         fields = rules.extract(transcript)
         # Mock mode still shows a realistic price: estimate the tokens the LLM would have used.
         cost.llm_input_tokens = len(providers.SYSTEM) // 3 + len(transcript) // 3
-        cost.llm_output_tokens = 60 + len(fields.work_done_sv) // 3 + 15 * len(fields.materials)
+        cost.llm_output_tokens = 60 + len(fields.work_done) // 3 + 15 * len(fields.materials)
     job = DraftWorkOrder(
         job_id=job_id or store.next_job_id(), created_at=datetime.now().isoformat(timespec="seconds"),
         status="questions", technician_id=technician_id, site_id=site_id, plant_id=plant_id,
-        transcript_sv=transcript, job_type=fields.job_type, work_done_sv=fields.work_done_sv or transcript,
-        next_step_sv=fields.next_step_sv, lines=lines_from(fields), questions=[], cost=cost, structured_by=by)
+        transcript=transcript, job_type=fields.job_type, work_done=fields.work_done or transcript,
+        next_step=fields.next_step, lines=lines_from(fields), questions=[], cost=cost, structured_by=by)
     add_questions(job, history)
     if not job.questions:
         job.status = "review"
@@ -93,8 +93,8 @@ def answer(job: DraftWorkOrder, question_id: str, yes: bool, via: str, history: 
     return recalc(job)
 
 
-_YES = re.compile(r"\b(ja|jo|japp|jajamän|absolut|precis|stämmer|det gjorde jag|yes)\b")
-_NO = re.compile(r"\b(nej|nä|nää|nix|inte|aldrig|no)\b")
+_YES = re.compile(r"\b(yes|yeah|yep|yup|sure|correct|i did|ja|jo|japp|absolut|precis|stämmer)\b")
+_NO = re.compile(r"\b(no|nope|not|never|didn't|nej|nä|nää|nix|inte|aldrig)\b")
 
 
 def yes_no(text: str) -> bool | None:

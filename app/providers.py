@@ -10,8 +10,8 @@ import io
 import json
 
 from . import config
-from .catalog import PRICE_ITEMS, STT_VOCAB_SV
-from .models import JOB_TYPE_SV, WorkOrderExtraction
+from .catalog import PRICE_ITEMS, STT_VOCAB
+from .models import JOB_TYPE_LABEL, WorkOrderExtraction
 
 _clients: dict = {}
 
@@ -24,35 +24,36 @@ def _client(base_url: str, key: str):
 
 
 def transcribe(audio: bytes, filename: str) -> str:
-    """Swedish speech to text. `prompt` biases Whisper towards our vocabulary."""
+    """Speech to text. `prompt` biases Whisper towards our vocabulary."""
     f = io.BytesIO(audio)
     f.name = filename
     r = _client(config.STT_BASE_URL, config.STT_API_KEY).audio.transcriptions.create(
-        model=config.STT_MODEL, file=f, language="sv", prompt=STT_VOCAB_SV, temperature=0)
+        model=config.STT_MODEL, file=f, prompt=STT_VOCAB, temperature=0,
+        **({"language": config.STT_LANGUAGE} if config.STT_LANGUAGE else {}))
     return r.text.strip()
 
 
-_CODES = "\n".join(f"- {p.code}: {p.name_sv} ({p.unit})" for p in PRICE_ITEMS
+_CODES = "\n".join(f"- {p.code}: {p.name} ({p.unit})" for p in PRICE_ITEMS
                    if p.category in ("material", "refrigerant", "part"))
-_TYPES = "\n".join(f"- {k}: {v}" for k, v in JOB_TYPE_SV.items())
+_TYPES = "\n".join(f"- {k}: {v}" for k, v in JOB_TYPE_LABEL.items())
 
-SYSTEM = f"""Du strukturerar en kylteknikers inpratade anteckning efter ett servicejobb till en arbetsorder.
-Svara ENDAST med ett JSON-objekt med exakt dessa fält:
-{{"job_type": str, "work_done_sv": str, "labour_hours": number, "depot_hours": number,
-  "materials": [{{"code": str, "qty": number}}], "next_step_sv": str}}
+SYSTEM = f"""You turn a refrigeration engineer's spoken note about a finished service job into a work order.
+The note is transcribed speech, in English or Swedish, and may contain mishearings.
+Reply with ONLY a JSON object with exactly these fields:
+{{"job_type": str, "work_done": str, "labour_hours": number, "depot_hours": number,
+  "materials": [{{"code": str, "qty": number}}], "next_step": str}}
 
-Regler:
-- Ta bara med det teknikern faktiskt säger att hen har gjort eller använt. Gissa aldrig material.
-- job_type är en av:
+Rules:
+- Include only what the engineer says they did or used. Never guess materials.
+- job_type is one of:
 {_TYPES}
-- materials.code är en av (hoppa över material som inte finns i listan):
+- materials.code is one of (skip materials that are not in the list):
 {_CODES}
-- labour_hours är arbetstid på plats i timmar. depot_hours är tid på depån för spillolja eller skrot, annars 0.
-- Köldmedium anges i kg, olja i liter, övrigt i antal.
-- work_done_sv: en kort och saklig sammanfattning på svenska av vad som gjordes.
-- next_step_sv: förslag på uppföljning om teknikern nämner något, annars tom sträng.
-- Anteckningen är transkriberat tal och kan innehålla felhörningar. Tolka facktermer välvilligt
-  (t.ex. "läck sprej" = läcksökningsspray, "fyra fyra nio" = R449A)."""
+- labour_hours is time on site in hours. depot_hours is time at the depot handling waste oil or scrap, otherwise 0.
+- Refrigerant is in kg, oil in litres, everything else in pieces.
+- work_done: one or two short, factual sentences in English.
+- next_step: the follow-up the engineer suggests, in English, or an empty string.
+- Read trade terms generously (for example "leak sprej" is leak-detection spray, "four four nine" is R449A)."""
 
 
 def structure(transcript: str) -> tuple[WorkOrderExtraction, int, int]:

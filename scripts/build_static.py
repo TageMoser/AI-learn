@@ -48,7 +48,7 @@ def main() -> None:
     trees = []
     for n in store.DEMO_NOTES:
         job = pipeline.create_job(technician_id=n["technician_id"], site_id=n["site_id"], plant_id=n["plant_id"],
-                                  transcript=n["note_sv"], audio_seconds=round(len(n["note_sv"].split()) / 2.3 + 2, 1),
+                                  transcript=n["note"], audio_seconds=round(len(n["note"].split()) / 2.3 + 2, 1),
                                   use_llm=False, job_id="N-X")
         trees.append(tree(job))
     data = {"meta": meta, "trees": trees, "seed": service.manager_jobs(), "catchrate": service.catchrate(),
@@ -56,27 +56,27 @@ def main() -> None:
 
     common = (STATIC / "common.js").read_text(encoding="utf-8")
     common = re.sub(r"async function api\(.*?\n}\n", "", common, flags=re.S)       # the shim provides api()
-    screens = [("tech", "index.html", "Tekniker"), ("manager", "manager.html", "Arbetsledare"), ("catchrate", "catchrate.html", "Träffsäkerhet")]
+    screens = [("tech", "index.html", "Engineer"), ("manager", "manager.html", "Manager"), ("catchrate", "catchrate.html", "Results")]
     sections, scripts = [], []
     for sid, page, _ in screens:
-        wide = "" if sid == "tech" else " wide"
+        wide = " chat" if sid == "tech" else " wide"
         sections.append(f'<main class="screen{wide} hide" id="screen-{sid}"><span id="mode" class="hide"></span>{part(page, "main")}</main>')
         extra = 'ROOT.addEventListener("show", () => load(true));' if sid == "manager" else ""
         # each screen's script runs with $ scoped to its own section, so ids may repeat
         scripts.append(f'(function(ROOT){{ const $ = (s, el = ROOT) => el.querySelector(s);\n{part(page, "script")}\n{extra} }})(document.getElementById("screen-{sid}"));')
     nav = "".join(f'<a href="#{sid}" data-s="{sid}">{label}</a>' for sid, _, label in screens)
     html = f"""<!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Röstarbetsorder: klickbar demo</title>
-<meta name="claude:search" content="Clickable demo of a voice work-order assistant for refrigeration service engineers, in Swedish, on synthetic data. Pick a demo voice note, answer yes or no check questions, then review and approve the draft invoice as service manager. A third tab shows catch-rate numbers. Three tabs with white cards and tables on a grey page with a green accent.">
+<title>Work orders by voice: click-through demo</title>
+<meta name="claude:search" content="Click-through demo of a voice work-order assistant for refrigeration service engineers, on synthetic data. The engineer screen is a chat: tap a sample job, answer yes or no check questions, and the draft invoice goes to the manager screen to edit and approve. A results tab shows catch-rate numbers. White cards on a grey page with a green accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>{(STATIC / "app.css").read_text(encoding="utf-8")}</style>
 </head>
 <body>
-<header class="top"><h1>Röstarbetsorder</h1><span class="badge">Klickbar demo</span><nav>{nav}</nav></header>
+<header class="top"><h1>Work orders</h1><span class="badge">Demo</span><nav>{nav}</nav></header>
 {chr(10).join(sections)}
 <script>const DATA = {json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")};</script>
 <script>{(STATIC / "static_shim.js").read_text(encoding="utf-8")}</script>

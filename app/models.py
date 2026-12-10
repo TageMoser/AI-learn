@@ -19,14 +19,14 @@ JobType = Literal[
     "alarm",            # Larmutryckning / felsökning
 ]
 
-JOB_TYPE_SV: dict[str, str] = {
-    "leak_search": "Läcksökning och påfyllning",
-    "exp_valve": "Byte av expansionsventil",
-    "compressor": "Kompressorbyte",
-    "fan_motor": "Byte av fläktmotor",
-    "sensor": "Givarbyte / avfrostningsfel",
-    "preventive": "Förebyggande underhåll",
-    "alarm": "Larmutryckning / felsökning",
+JOB_TYPE_LABEL: dict[str, str] = {
+    "leak_search": "Leak search and top-up",
+    "exp_valve": "Poor cooling / expansion valve",
+    "compressor": "Compressor replacement",
+    "fan_motor": "Fan motor replacement",
+    "sensor": "Sensor / defrost fault",
+    "preventive": "Preventive maintenance",
+    "alarm": "Alarm call-out",
 }
 
 LineSource = Literal["note", "auto", "check_question", "manager", "history"]
@@ -34,17 +34,18 @@ LineSource = Literal["note", "auto", "check_question", "manager", "history"]
 
 class PriceItem(BaseModel):
     code: str
-    name_sv: str
-    unit: str                       # tim, st, kg, liter
+    name: str
+    unit: str                       # h, pcs, kg, l
     unit_price_sek: float
     category: Literal["labour", "travel", "depot", "material", "refrigerant", "part", "fee"]
-    spoken_sv: list[str] = []       # how engineers say it; used by rules + STT prompt
+    spoken: list[str] = []          # how engineers say it (English and Swedish)
 
 
 class Plant(BaseModel):
     plant_id: str
     site_id: str
-    name_sv: str                    # "Kylaggregat mejeri"
+    name: str                       # "Dairy cooler unit"
+    name_sv: str = ""
     manufacturer: str
     refrigerant: str                # price code, e.g. R449A
     installed_year: int
@@ -83,7 +84,7 @@ class PastJob(BaseModel):
     site_id: str
     plant_id: str
     job_type: JobType
-    note_sv: str
+    note: str
     lines: list[InvoiceLine]
     total_sek: float
 
@@ -96,10 +97,11 @@ class HoldoutJob(BaseModel):
     site_id: str
     plant_id: str
     job_type: JobType
-    note_sv: str                         # what the engineer says (with gaps)
+    note: str                            # what the engineer says (with gaps), English
+    note_sv: str = ""                    # the same note in Swedish, for speech tests
     true_lines: list[InvoiceLine]        # what should be billed
     omitted_codes: list[str]             # planted misses: done but not said
-    next_step_sv: str = ""
+    next_step: str = ""
 
 
 class Evidence(BaseModel):
@@ -107,7 +109,7 @@ class Evidence(BaseModel):
     with_item_count: int                 # of those, how many billed the item
     manager_added_count: int = 0         # of those, how many the manager had to add
     example_job_ids: list[str]
-    example_text_sv: str                 # "J-0231, Matbutiken Solna, 2026-08-14"
+    example_text: str                 # "J-0231, Matbutiken Solna, 2026-08-14"
     typical_qty: float
     typical_amount_sek: float
 
@@ -115,7 +117,7 @@ class Evidence(BaseModel):
 class CheckQuestion(BaseModel):
     question_id: str
     code: str                            # price item the question is about
-    text_sv: str
+    text: str
     evidence: Evidence
     answer: Optional[bool] = None
     answered_via: Optional[Literal["voice", "tap"]] = None
@@ -135,11 +137,11 @@ class CostBreakdown(BaseModel):
 class WorkOrderExtraction(BaseModel):
     """What the structuring step (LLM or rules) must return."""
     job_type: JobType
-    work_done_sv: str
+    work_done: str
     labour_hours: float = Field(ge=0)
     depot_hours: float = Field(default=0, ge=0)
     materials: list[dict] = []           # [{"code": "LSPR", "qty": 1}]
-    next_step_sv: str = ""
+    next_step: str = ""
 
 
 JobStatus = Literal["questions", "review", "approved"]
@@ -152,10 +154,10 @@ class DraftWorkOrder(BaseModel):
     technician_id: str
     site_id: str
     plant_id: str
-    transcript_sv: str
+    transcript: str
     job_type: JobType
-    work_done_sv: str
-    next_step_sv: str
+    work_done: str
+    next_step: str
     lines: list[InvoiceLine]
     questions: list[CheckQuestion]
     cost: CostBreakdown
@@ -170,6 +172,6 @@ class PlantRecordEntry(BaseModel):
     date: str
     technician_id: str
     job_type: JobType
-    work_done_sv: str
-    next_step_sv: str
+    work_done: str
+    next_step: str
     total_sek: float

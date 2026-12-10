@@ -1,90 +1,88 @@
-"""The price list and the Swedish vocabulary around it.
+"""The price list and the vocabulary around it.
 
 One list feeds four things: the synthetic data generator, the rule-based
 structuring fallback, the prompt for the LLM, and the vocabulary hint we give
 the speech-to-text model so it spells refrigeration terms correctly.
+
+Names are English while we develop. `spoken` holds how engineers say each item
+in English and in Swedish, so notes in either language are understood.
 """
 from __future__ import annotations
 
 from .models import PriceItem
 
+
+def _p(code, name, unit, price, category, spoken=()):
+    return PriceItem(code=code, name=name, unit=unit, unit_price_sek=price, category=category, spoken=list(spoken))
+
+
 PRICE_ITEMS: list[PriceItem] = [
     # labour, travel, depot
-    PriceItem(code="ARB", name_sv="Arbetstid kyltekniker", unit="tim", unit_price_sek=895, category="labour"),
-    PriceItem(code="RESA", name_sv="Framkörning servicebil", unit="st", unit_price_sek=495, category="travel"),
-    PriceItem(code="DEPA", name_sv="Depåtid, hantering av spillolja och skrot", unit="tim", unit_price_sek=895,
-              category="depot", spoken_sv=["depå", "depån", "spillolja", "skrot", "skrotade", "återvinning"]),
-    PriceItem(code="MILJ", name_sv="Miljöavgift avfall", unit="st", unit_price_sek=245, category="fee"),
+    _p("ARB", "Labour, refrigeration engineer", "h", 895, "labour"),
+    _p("RESA", "Call-out, service van", "pcs", 495, "travel"),
+    _p("DEPA", "Depot time, waste oil and scrap", "h", 895, "depot",
+       ["depot", "waste oil", "scrap", "depå", "depån", "spillolja", "skrot"]),
+    _p("MILJ", "Waste disposal fee", "pcs", 245, "fee"),
     # consumables
-    PriceItem(code="LSPR", name_sv="Läcksökningsspray", unit="st", unit_price_sek=189, category="material",
-              spoken_sv=["läckspray", "läcksökningsspray", "läcksökarspray", "läcksprej"]),
-    PriceItem(code="KVAV", name_sv="Kvävgas för tryckprovning", unit="st", unit_price_sek=350, category="material",
-              spoken_sv=["kväve", "kvävgas", "tryckprova"]),
-    PriceItem(code="LOD", name_sv="Lödmaterial silverlod", unit="st", unit_price_sek=210, category="material",
-              spoken_sv=["lödde", "löda", "silverlod", "lödning", "lödmaterial"]),
-    PriceItem(code="RENG", name_sv="Rengöringsmedel kondensor", unit="st", unit_price_sek=290, category="material",
-              spoken_sv=["rengöringsmedel", "tvättade kondensorn", "rengjorde kondensorn"]),
-    PriceItem(code="POE", name_sv="Kompressorolja POE", unit="liter", unit_price_sek=480, category="material",
-              spoken_sv=["poe-olja", "kompressorolja", "ny olja", "liter olja"]),
+    _p("LSPR", "Leak-detection spray", "pcs", 189, "material",
+       ["leak spray", "leak-detection spray", "leak detection spray", "läckspray", "läcksökningsspray", "läcksprej"]),
+    _p("KVAV", "Nitrogen for pressure test", "pcs", 350, "material",
+       ["nitrogen", "pressure test", "pressure-test", "kväve", "kvävgas", "tryckprova"]),
+    _p("LOD", "Brazing material, silver solder", "pcs", 210, "material",
+       ["brazed", "braze", "brazing", "silver solder", "lödde", "löda", "silverlod", "lödning"]),
+    _p("RENG", "Condenser cleaning agent", "pcs", 290, "material",
+       ["cleaning agent", "coil cleaner", "rengöringsmedel"]),
+    _p("POE", "Compressor oil POE", "l", 480, "material",
+       ["poe oil", "compressor oil", "new oil", "poe-olja", "kompressorolja", "ny olja"]),
     # refrigerants
-    PriceItem(code="R449A", name_sv="Köldmedium R449A", unit="kg", unit_price_sek=1450, category="refrigerant",
-              spoken_sv=["r449a", "r449", "449a", "449"]),
-    PriceItem(code="R404A", name_sv="Köldmedium R404A (återvunnet)", unit="kg", unit_price_sek=1650, category="refrigerant",
-              spoken_sv=["r404a", "r404", "404a", "404"]),
-    PriceItem(code="R744", name_sv="Köldmedium R744 (koldioxid)", unit="kg", unit_price_sek=95, category="refrigerant",
-              spoken_sv=["r744", "koldioxid", "co2", "744"]),
-    PriceItem(code="R290", name_sv="Köldmedium R290 (propan)", unit="kg", unit_price_sek=420, category="refrigerant",
-              spoken_sv=["r290", "propan", "290"]),
+    _p("R449A", "Refrigerant R449A", "kg", 1450, "refrigerant", ["r449a", "r449", "449a", "449"]),
+    _p("R404A", "Refrigerant R404A (reclaimed)", "kg", 1650, "refrigerant", ["r404a", "r404", "404a", "404"]),
+    _p("R744", "Refrigerant R744 (CO2)", "kg", 95, "refrigerant", ["r744", "co2", "carbon dioxide", "koldioxid", "744"]),
+    _p("R290", "Refrigerant R290 (propane)", "kg", 420, "refrigerant", ["r290", "propane", "propan", "290"]),
     # parts
-    PriceItem(code="FILT", name_sv="Torkfilter", unit="st", unit_price_sek=640, category="part",
-              spoken_sv=["torkfilter", "torkfiltret"]),
-    PriceItem(code="TXV", name_sv="Termostatisk expansionsventil", unit="st", unit_price_sek=2450, category="part",
-              spoken_sv=["termostatiska expansionsventilen", "termostatisk expansionsventil", "expansionsventilen", "expansionsventil"]),
-    PriceItem(code="EXV", name_sv="Elektronisk expansionsventil", unit="st", unit_price_sek=4900, category="part",
-              spoken_sv=["elektroniska expansionsventilen", "elektronisk expansionsventil"]),
-    PriceItem(code="FMOT", name_sv="Fläktmotor förångare", unit="st", unit_price_sek=3200, category="part",
-              spoken_sv=["fläktmotor", "fläktmotorn"]),
-    PriceItem(code="GIV", name_sv="Temperaturgivare", unit="st", unit_price_sek=690, category="part",
-              spoken_sv=["givare", "givaren", "temperaturgivare", "avfrostningsgivare"]),
-    PriceItem(code="KOMP", name_sv="Kompressor semihermetisk", unit="st", unit_price_sek=38500, category="part",
-              spoken_sv=["bytte kompressorn", "ny kompressor", "kompressorbyte"]),
-    PriceItem(code="KONT", name_sv="Kontaktor", unit="st", unit_price_sek=980, category="part",
-              spoken_sv=["kontaktor", "kontaktorn"]),
-    PriceItem(code="PRESS", name_sv="Pressostat", unit="st", unit_price_sek=1850, category="part",
-              spoken_sv=["pressostat", "pressostaten"]),
-    PriceItem(code="MAGV", name_sv="Spole magnetventil", unit="st", unit_price_sek=1150, category="part",
-              spoken_sv=["magnetventil", "magnetventilen"]),
+    _p("FILT", "Filter drier", "pcs", 640, "part", ["filter drier", "filter dryer", "drier", "torkfilter"]),
+    _p("TXV", "Thermostatic expansion valve", "pcs", 2450, "part",
+       ["thermostatic expansion valve", "expansion valve", "termostatiska expansionsventilen", "expansionsventil"]),
+    _p("EXV", "Electronic expansion valve", "pcs", 4900, "part",
+       ["electronic expansion valve", "elektroniska expansionsventilen", "elektronisk expansionsventil"]),
+    _p("FMOT", "Evaporator fan motor", "pcs", 3200, "part", ["fan motor", "fläktmotor"]),
+    _p("GIV", "Temperature sensor", "pcs", 690, "part", ["sensor", "sensors", "givare", "givaren"]),
+    _p("KOMP", "Compressor, semi-hermetic", "pcs", 38500, "part",
+       ["replaced the compressor", "new compressor", "bytte kompressorn", "ny kompressor"]),
+    _p("KONT", "Contactor", "pcs", 980, "part", ["contactor", "kontaktor"]),
+    _p("PRESS", "Pressure switch", "pcs", 1850, "part", ["pressure switch", "pressostat"]),
+    _p("MAGV", "Solenoid valve coil", "pcs", 1150, "part", ["solenoid", "magnetventil"]),
 ]
 
 PRICE: dict[str, PriceItem] = {p.code: p for p in PRICE_ITEMS}
 REFRIGERANTS = [p.code for p in PRICE_ITEMS if p.category == "refrigerant"]
 
-# Short Swedish names used when a check question is read out.
-QUESTION_SV: dict[str, str] = {
-    "LSPR": "Använde du läcksökningsspray?",
-    "KVAV": "Tryckprovade du med kvävgas?",
-    "LOD": "Lödde du något, så att lödmaterial ska med?",
-    "RENG": "Använde du rengöringsmedel på kondensorn?",
-    "POE": "Fyllde du på ny kompressorolja?",
-    "FILT": "Bytte du torkfilter?",
-    "TXV": "Bytte du expansionsventilen?",
-    "EXV": "Bytte du den elektroniska expansionsventilen?",
-    "FMOT": "Bytte du fläktmotorn?",
-    "GIV": "Bytte du någon givare?",
-    "KONT": "Bytte du kontaktorn?",
-    "PRESS": "Bytte du pressostaten?",
-    "MAGV": "Bytte du spolen på magnetventilen?",
-    "DEPA": "Lade du tid på depån för spillolja eller skrot?",
-    "REF": "Fyllde du på köldmedium?",
+# The check question for each item. Kept short: it is read on a phone.
+QUESTION: dict[str, str] = {
+    "LSPR": "Did you use leak-detection spray?",
+    "KVAV": "Did you pressure-test with nitrogen?",
+    "LOD": "Did you braze anything?",
+    "RENG": "Did you use cleaning agent on the condenser?",
+    "POE": "Did you top up compressor oil?",
+    "FILT": "Did you replace the filter drier?",
+    "TXV": "Did you replace the expansion valve?",
+    "EXV": "Did you replace the electronic expansion valve?",
+    "FMOT": "Did you replace the fan motor?",
+    "GIV": "Did you replace a sensor?",
+    "KONT": "Did you replace the contactor?",
+    "PRESS": "Did you replace the pressure switch?",
+    "MAGV": "Did you replace the solenoid coil?",
+    "DEPA": "Any depot time for waste oil or scrap?",
+    "REF": "Did you top up refrigerant?",
 }
 
-# Words the speech-to-text model should know how to spell.
-STT_VOCAB_SV = (
-    "Kyltekniker, arbetsorder. Läcksökning, läcksökningsspray, läckspray, kvävgas, tryckprovning, "
-    "silverlod, köldmedium, R449A, R404A, R744, koldioxid, R290, propan, torkfilter, expansionsventil, "
-    "termostatisk, elektronisk, överhettning, förångare, kondensor, kompressor, POE-olja, spillolja, "
-    "depån, skrot, fläktmotor, temperaturgivare, avfrostning, kontaktor, pressostat, magnetventil, "
-    "högtryckslarm, lågtryckslarm, sugledning, vätskeledning, kylmöbel, frysrum, kylrum."
+# Words the speech-to-text model should know how to spell (both languages).
+STT_VOCAB = (
+    "Refrigeration service work order. Leak search, leak-detection spray, nitrogen pressure test, silver solder, "
+    "refrigerant, R449A, R404A, R744, CO2, R290, propane, filter drier, expansion valve, superheat, evaporator, "
+    "condenser, compressor, POE oil, waste oil, depot, fan motor, defrost sensor, contactor, pressure switch, solenoid. "
+    "Läcksökning, läckspray, kvävgas, silverlod, köldmedium, torkfilter, expansionsventil, överhettning, förångare, "
+    "kondensor, kompressor, spillolja, depån, fläktmotor, givare, kontaktor, pressostat, magnetventil."
 )
 
 

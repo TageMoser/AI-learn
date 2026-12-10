@@ -30,9 +30,9 @@ def run(use_llm: bool = False) -> dict:
     for h in HOLDOUT:
         truth = {_group(l.code): l for l in h.true_lines}
         omitted = {_group(c) for c in h.omitted_codes}
-        words = len(h.note_sv.split())
+        words = len(h.note.split())
         job = pipeline.create_job(technician_id=h.technician_id, site_id=h.site_id, plant_id=h.plant_id,
-                                  transcript=h.note_sv, audio_seconds=round(words / 2.3 + 2, 1),
+                                  transcript=h.note, audio_seconds=round(words / 2.3 + 2, 1),
                                   use_llm=use_llm, job_id=h.job_id)
         guard = 0
         while job.status == "questions" and guard < 10:
@@ -57,7 +57,7 @@ def run(use_llm: bool = False) -> dict:
                 by_code[g]["caught"] += 1
                 by_code[g]["sek"] += truth[g].amount_sek
         true_total = sum(l.amount_sek for l in h.true_lines)
-        rows.append(dict(job_id=h.job_id, job_type=h.job_type, note_sv=h.note_sv, omitted=sorted(omitted),
+        rows.append(dict(job_id=h.job_id, job_type=h.job_type, note=h.note, omitted=sorted(omitted),
                          asked=[_group(q.code) for q in job.questions], caught=caught, false=false,
                          planted_sek=round(planted_sek), caught_sek=round(caught_sek),
                          draft_total=round(job.total_sek), true_total=round(true_total),
@@ -82,7 +82,7 @@ def run(use_llm: bool = False) -> dict:
         recovered_per_engineer_month_sek=round(caught_sek / n * JOBS_PER_ENGINEER_MONTH),
         cost_per_engineer_month_sek=round(cost / n * JOBS_PER_ENGINEER_MONTH, 2),
         threshold=config.ASK_THRESHOLD, k=config.SIMILAR_K)
-    codes = [dict(code=g, name_sv=("Expansionsventil" if g == "VALVE" else "Köldmedium" if g == "REF" else PRICE[g].name_sv),
+    codes = [dict(code=g, name=("Expansion valve" if g == "VALVE" else "Refrigerant" if g == "REF" else PRICE[g].name),
                   **{k: (round(v) if k == "sek" else v) for k, v in d.items()})
              for g, d in sorted(by_code.items(), key=lambda t: -t[1]["planted"])]
     return dict(summary=summary, by_code=codes, jobs=rows)

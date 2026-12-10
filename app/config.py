@@ -13,6 +13,8 @@ AI_BASE_URL = os.getenv("AI_BASE_URL", "https://api.scaleway.ai/v1")
 STT_BASE_URL = os.getenv("STT_BASE_URL", AI_BASE_URL)
 STT_API_KEY = os.getenv("STT_API_KEY", AI_API_KEY)
 STT_MODEL = os.getenv("STT_MODEL", "whisper-large-v3")
+# Empty = let Whisper detect the language. Set to "sv" for the Swedish pilot.
+STT_LANGUAGE = os.getenv("STT_LANGUAGE", "")
 LLM_MODEL = os.getenv("LLM_MODEL", "qwen3.6-35b-a3b")
 
 # Prices used by the cost meter (EUR, Scaleway list prices, Dec 2026).

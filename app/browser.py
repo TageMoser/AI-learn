@@ -37,5 +37,5 @@ def handle(method: str, path: str, body_json: str = "") -> str:
             except service.ServiceError as e:
                 return json.dumps({"status": e.status, "data": {"detail": e.message}}, ensure_ascii=False)
             except (KeyError, ValueError, TypeError) as e:
-                return json.dumps({"status": 400, "data": {"detail": f"Ogiltig begäran: {e}"}}, ensure_ascii=False)
-    return json.dumps({"status": 404, "data": {"detail": "Finns inte"}})
+                return json.dumps({"status": 400, "data": {"detail": f"Bad request: {e}"}}, ensure_ascii=False)
+    return json.dumps({"status": 404, "data": {"detail": "Not found"}})

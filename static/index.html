@@ -1,111 +1,117 @@
 <!doctype html>
-<html lang="sv">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Arbetsorder med rösten</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work order by voice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
 <header class="top">
-  <h1>Röstarbetsorder</h1>
+  <h1>Work orders</h1>
   <span class="badge" id="mode"></span>
-  <nav><a class="on" href="/">Tekniker</a><a href="/manager">Arbetsledare</a><a href="/catchrate">Träffsäkerhet</a></nav>
+  <nav><a class="on" href="/">Engineer</a><a href="/manager">Manager</a><a href="/catchrate">Results</a></nav>
 </header>
-<main>
-  <!-- Step 1: who, where, and the voice note -->
-  <section id="step-record">
-    <div class="card">
-      <h2>1. Jobbet</h2>
-      <label for="tech">Tekniker</label><select id="tech"></select>
-      <label for="site">Kund och plats</label><select id="site"></select>
-      <label for="plant">Anläggning</label><select id="plant"></select>
-    </div>
-    <div class="card">
-      <h2>2. Berätta vad du gjorde</h2>
-      <p class="muted">Säg vad du gjorde, vilket material du använde, hur lång tid det tog och om något behöver följas upp. En till två minuter räcker.</p>
-      <div id="demo-box">
-        <label for="demo">Demoanteckning att läsa upp (valfritt)</label>
-        <select id="demo"><option value="">Ingen, jag pratar fritt</option></select>
-        <div class="quote hide" id="demo-text"></div>
-      </div>
-      <button id="send-demo" class="hide" style="width:100%;margin-top:12px">Skapa arbetsorder från demoanteckningen</button>
-      <button class="rec" id="rec">Spela in</button>
-      <div class="timer" id="timer">0:00</div>
-      <p class="center muted" id="rec-hint"></p>
-      <div id="err" class="err hide"></div>
-      <details id="write">
-        <summary class="muted">Skriv i stället</summary>
-        <textarea id="text" placeholder="Läcksökning på kylaggregatet. Hittade läckage vid en lödskarv..."></textarea>
-        <button id="send-text" style="width:100%;margin-top:8px">Skapa arbetsorder</button>
-      </details>
-    </div>
-  </section>
-
-  <section id="step-wait" class="card center hide"><h2>Skapar arbetsorder…</h2><p class="muted">Transkriberar och jämför med tidigare jobb.</p></section>
-
-  <!-- Step 2: check questions, then the draft -->
-  <section id="step-draft" class="hide">
-    <div id="questions"></div>
-    <div class="card" id="done" hidden>
-      <h2>Klart. Skickat till arbetsledaren.</h2>
-      <p class="muted" id="done-text"></p>
-      <button id="new" style="width:100%">Nytt jobb</button>
-    </div>
-    <div class="card">
-      <h2 id="d-title"></h2>
-      <p class="muted" id="d-where"></p>
-      <label>Utfört arbete</label><div id="d-work"></div>
-      <div id="d-next-wrap"><label>Nästa steg</label><div id="d-next"></div></div>
-      <label>Utkast till faktura</label><div id="d-lines"></div>
-      <p class="muted" id="d-cost"></p>
-      <details><summary class="muted">Vad jag hörde</summary><div class="quote" id="d-transcript"></div></details>
-    </div>
-  </section>
+<main class="chat">
+  <div class="ctx"><select id="tech" aria-label="Engineer"></select><select id="plant" aria-label="Site and unit"></select></div>
+  <div class="thread" id="thread"></div>
+  <div class="composer" id="composer">
+    <textarea id="text" rows="1" placeholder="Say or type what you did"></textarea>
+    <button class="round hide" id="mic" aria-label="Record a voice note">●</button>
+    <button class="round" id="send" aria-label="Send">↑</button>
+  </div>
 </main>
 <script src="/static/common.js"></script>
 <script>
-let META, JOB, recorder, chunks = [], startedAt = 0, tick, speak = true;
+// The whole screen is one conversation: your note, a short draft, a few
+// yes/no questions, done. Everything else lives on the manager screen.
+let META, JOB, recorder, chunks = [], startedAt = 0, busy = false;
+const thread = $("#thread");
 
-const show = id => ["step-record", "step-wait", "step-draft"].forEach(s => $("#" + s).classList.toggle("hide", s !== id));
-const fail = msg => { const e = $("#err"); e.textContent = msg; e.classList.remove("hide"); show("step-record"); };
+function add(html, cls) {
+  const d = document.createElement("div"); d.className = cls; d.innerHTML = html; thread.appendChild(d);
+  d.scrollIntoView({ block: "end" }); window.scrollTo(0, document.body.scrollHeight); return d;
+}
+const bot = t => add(esc(t), "b a"), me = t => add(esc(t), "b u"), cap = (t, r) => add(esc(t), "cap" + (r ? " r" : ""));
+const plantOf = id => { for (const s of META.sites) for (const p of s.plants) if (p.plant_id === id) return { s, p }; };
 
-function fillPlants() {
-  const site = META.sites.find(s => s.site_id === $("#site").value);
-  $("#plant").innerHTML = site.plants.map(p => `<option value="${esc(p.plant_id)}">${esc(p.name_sv)} (${esc(p.manufacturer)}, ${esc(p.refrigerant)})</option>`).join("");
+function start() {
+  thread.innerHTML = ""; JOB = null;
+  const first = $("#tech").selectedOptions[0].textContent.split(" ")[0];
+  bot(`Hi ${first}. What did you do on the job?`);
+  // four short samples, one per kind of job, so there is something to tap
+  const seen = new Set(), picks = META.demo_notes.map((n, i) => ({ n, i })).filter(({ n }) => !seen.has(n.job_type) && seen.add(n.job_type)).slice(0, 4);
+  const chips = add(picks.map(({ n, i }) => `<button class="chip" data-i="${i}">${esc(n.job_type_label.split(/ and | \/ /)[0])}</button>`).join(""), "chips");
+  cap(META.static ? "Tap a sample job" : "Tap a sample, or use the box below");
+  chips.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    const n = META.demo_notes[b.dataset.i]; $("#plant").value = n.plant_id; send(n.note);
+  });
+  $("#composer").classList.toggle("hide", !!META.static);
 }
 
 async function init() {
   META = await api("/api/meta");
-  $("#mode").textContent = META.mock ? "Demoläge" : "Live";
+  $("#mode").textContent = META.static ? "" : META.mock ? "Demo" : "Live";
   $("#tech").innerHTML = META.technicians.map(t => `<option value="${esc(t.technician_id)}">${esc(t.name)}</option>`).join("");
-  $("#site").innerHTML = META.sites.map(s => `<option value="${esc(s.site_id)}">${esc(s.name)}</option>`).join("");
-  $("#demo").innerHTML += META.demo_notes.map((n, i) => `<option value="${i}">${esc(n.job_type_sv)}: ${esc(n.site_name)}</option>`).join("");
-  $("#tech").value = localStorage.tech || META.technicians[0].technician_id;
-  fillPlants();
-  if (META.static) {          // click-through build with no server: demo notes only, no microphone
-    ["#rec", "#timer", "#write"].forEach(x => $(x).classList.add("hide"));
-    $("#send-demo").classList.remove("hide");
-    $("#demo").value = "0"; $("#demo").onchange();
-    $("#rec-hint").textContent = "Klickbar demo utan server: välj en demoanteckning. Inspelning och fri text kräver den riktiga appen.";
-    return;
-  }
-  $("#rec-hint").textContent = META.mock
-    ? "Demoläge: inspelningen transkriberas inte. Välj en demoanteckning ovan eller skriv text."
-    : "Tryck för att starta, tryck igen när du är klar.";
+  $("#plant").innerHTML = META.sites.map(s => s.plants.map(p => `<option value="${esc(p.plant_id)}">${esc(s.name)} · ${esc(p.name)}</option>`).join("")).join("");
+  try { if (localStorage.tech) $("#tech").value = localStorage.tech; } catch (e) { }
+  $("#mic").classList.toggle("hide", META.mock);        // no microphone without an AI key
+  start();
 }
-$("#site").onchange = fillPlants;
-$("#tech").onchange = () => localStorage.tech = $("#tech").value;
-$("#demo").onchange = () => {
-  const n = META.demo_notes[$("#demo").value], box = $("#demo-text");
-  box.classList.toggle("hide", !n);
-  if (!n) return;
-  $("#site").value = n.site_id; fillPlants(); $("#plant").value = n.plant_id;
-  box.textContent = n.note_sv;
-};
+$("#tech").onchange = () => { try { localStorage.tech = $("#tech").value; } catch (e) { } start(); };
 
-// ---- recording: MediaRecorder gives webm/opus on Android and Chrome, mp4/aac on iPhone
+async function send(text, blob, secs, ext) {
+  if (busy) return; busy = true;
+  thread.querySelectorAll(".chips, .cap").forEach(el => el.remove());
+  const mine = blob ? me(`Voice note ${Math.floor(secs / 60)}:${String(Math.round(secs) % 60).padStart(2, "0")}`) : me(text);
+  const wait = add('<span class="dots"><i></i><i></i><i></i></span>', "b a");
+  const fd = new FormData();
+  fd.append("technician_id", $("#tech").value); fd.append("plant_id", $("#plant").value);
+  fd.append("site_id", plantOf($("#plant").value).s.site_id); fd.append("duration_seconds", (secs || 0).toFixed(1));
+  if (blob) fd.append("audio", blob, "note." + ext); else fd.append("text", text);
+  try {
+    JOB = await api("/api/jobs", { method: "POST", body: fd });
+    wait.remove();
+    if (blob) mine.textContent = JOB.transcript;
+    draft(); next();
+  } catch (e) { wait.remove(); bot(e.message); }
+  busy = false;
+}
+
+function draft() {
+  const rows = JOB.lines.map(l => `<div class="li"><span>${num(l.qty)} ${esc(l.unit)} · ${esc(l.description)}</span><span>${kr(l.amount_sek)}</span></div>`).join("");
+  add(`<div class="h"><span>${esc(JOB.job_type_label)}</span><span>${kr(JOB.total_sek)}</span></div>${rows}`, "b a card");
+}
+
+function next() {
+  const q = JOB.questions.find(q => q.answer === null);
+  if (!q) return done();
+  bot(q.text); cap(why(q));
+  const chips = add(`<button class="chip big fill" data-a="1">Yes</button><button class="chip big" data-a="0">No</button>` +
+    (JOB.mock ? "" : `<button class="chip big" data-a="v" aria-label="Answer by voice">●</button>`), "chips r");
+  chips.querySelectorAll(".chip").forEach(b => b.onclick = () => b.dataset.a === "v" ? voice(q, chips) : answer(q, b.dataset.a === "1", chips));
+}
+
+async function answer(q, yes, chips, viaVoice) {
+  if (busy) return; busy = true;
+  chips.remove(); thread.querySelectorAll(".cap").forEach(el => el.remove());
+  me(yes ? "Yes" : "No");
+  try {
+    if (!viaVoice) JOB = await api(`/api/jobs/${JOB.job_id}/questions/${q.question_id}/answer`, { method: "POST", json: { yes } });
+    const added = JOB.lines.filter(l => l.question_id === q.question_id).reduce((s, l) => s + l.amount_sek, 0);
+    if (yes && added) bot(`Added, +${kr(added)}.`);
+    busy = false; next();
+  } catch (e) { busy = false; bot(e.message); }
+}
+
+function done() {
+  bot(`Sent to your manager. Total ${kr(JOB.total_sek)}` + (JOB.added_sek > 0 ? `, with ${kr(JOB.added_sek)} that would have been missed.` : "."));
+  cap(`AI cost for this job: ${cost(JOB.cost.total_sek)}`);
+  add(`<button class="chip fill">New job</button>`, "chips").firstChild.onclick = start;
+}
+
+// ---- voice: MediaRecorder gives webm/opus on Android and Chrome, mp4/aac on iPhone
 function mime() { return ["audio/webm;codecs=opus", "audio/mp4", "audio/webm"].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || ""; }
 async function record(maxSeconds, onDone) {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
@@ -115,106 +121,36 @@ async function record(maxSeconds, onDone) {
   recorder.ondataavailable = e => e.data.size && chunks.push(e.data);
   recorder.onstop = () => {
     stream.getTracks().forEach(t => t.stop());
-    const blob = new Blob(chunks, { type: recorder.mimeType });
-    onDone(blob, (Date.now() - startedAt) / 1000, recorder.mimeType.includes("mp4") ? "m4a" : "webm");
+    onDone(new Blob(chunks, { type: recorder.mimeType }), (Date.now() - startedAt) / 1000, recorder.mimeType.includes("mp4") ? "m4a" : "webm");
   };
   recorder.start();
   setTimeout(() => recorder && recorder.state === "recording" && recorder.stop(), maxSeconds * 1000);
 }
-
-$("#rec").onclick = async () => {
-  $("#err").classList.add("hide");
-  if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+$("#mic").onclick = async () => {
+  if (recorder && recorder.state === "recording") return recorder.stop();
   try {
-    await record(150, (blob, secs, ext) => {
-      clearInterval(tick); $("#rec").classList.remove("live"); $("#rec").textContent = "Spela in";
-      submit(blob, secs, ext);
-    });
-  } catch (e) { return fail("Kunde inte använda mikrofonen. Tillåt mikrofon i webbläsaren eller skriv i stället."); }
-  $("#rec").classList.add("live"); $("#rec").textContent = "Stopp";
-  tick = setInterval(() => { const s = Math.floor((Date.now() - startedAt) / 1000); $("#timer").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }, 250);
+    await record(150, (blob, secs, ext) => { $("#mic").classList.remove("live"); $("#mic").textContent = "●"; send("", blob, secs, ext); });
+    $("#mic").classList.add("live"); $("#mic").textContent = "■";
+  } catch (e) { bot("I can't use the microphone. Allow it in the browser, or type instead."); }
 };
-$("#send-text").onclick = () => submit(null, 0, "");
-$("#send-demo").onclick = () => submit(null, 0, "");
-
-async function submit(blob, secs, ext) {
-  const demo = META.demo_notes[$("#demo").value];
-  const text = $("#text").value.trim() || (META.mock && demo ? demo.note_sv : "");
-  if (!blob && !text) return fail("Skriv en anteckning först.");
-  if (blob && META.mock && !text) return fail("Demoläge: välj en demoanteckning eller skriv text, inspelningen kan inte transkriberas utan AI-nyckel.");
-  const fd = new FormData();
-  fd.append("technician_id", $("#tech").value); fd.append("site_id", $("#site").value); fd.append("plant_id", $("#plant").value);
-  fd.append("duration_seconds", secs.toFixed(1));
-  if (blob && !META.mock) fd.append("audio", blob, "note." + ext); else fd.append("text", text);
-  show("step-wait");
-  try { JOB = await api("/api/jobs", { method: "POST", body: fd }); render(true); }
-  catch (e) { fail(e.message); }
-}
-
-// ---- draft and questions
-function say(text) {
-  if (!speak || !window.speechSynthesis) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text); u.lang = "sv-SE"; u.rate = 1.02;
-  speechSynthesis.speak(u);
-}
-
-function render(fresh) {
-  show("step-draft");
-  $("#d-title").textContent = JOB.job_type_sv;
-  $("#d-where").textContent = `${JOB.site_name}, ${JOB.plant_name}. ${JOB.technician_name}.`;
-  $("#d-work").textContent = JOB.work_done_sv;
-  $("#d-next").textContent = JOB.next_step_sv; $("#d-next-wrap").classList.toggle("hide", !JOB.next_step_sv);
-  $("#d-lines").innerHTML = linesTable(JOB);
-  $("#d-cost").innerHTML = costLine(JOB);
-  $("#d-transcript").textContent = JOB.transcript_sv;
-
-  const open = JOB.questions.find(q => q.answer === null), i = JOB.questions.indexOf(open) + 1;
-  const box = $("#questions");
-  if (open) {
-    box.innerHTML = `<div class="q"><div class="muted">Kontrollfråga ${i}</div>
-      <div class="text">${esc(open.text_sv)}</div><div class="why">${esc(whyText(open))}</div>
-      <div class="row"><button class="yes" data-a="1">Ja</button><button class="no" data-a="0">Nej</button></div>
-      ${JOB.mock ? "" : '<button class="ghost" id="voice" style="width:100%;margin-top:10px">Svara med rösten</button>'}
-      <div class="muted" id="heard" style="margin-top:8px"></div>
-      <label style="margin-top:10px"><input type="checkbox" id="tts" ${speak ? "checked" : ""}> Läs upp frågorna</label></div>`;
-    box.querySelectorAll("[data-a]").forEach(b => b.onclick = () => answer(open, b.dataset.a === "1"));
-    $("#tts").onchange = e => speak = e.target.checked;
-    if ($("#voice")) $("#voice").onclick = () => voiceAnswer(open);
-    say(open.text_sv);
-  } else box.innerHTML = "";
-  $("#done").hidden = !!open;
-  if (!open) {
-    const asked = JOB.questions.length;
-    $("#done-text").textContent = (asked ? `${asked} kontrollfråg${asked === 1 ? "a" : "or"} besvarade. ` : "Inga kontrollfrågor behövdes. ") +
-      (JOB.added_sek > 0 ? `${kr(JOB.added_sek)} lades till som annars hade missats.` : "");
-  }
-}
-
-async function answer(q, yes) {
-  try { JOB = await api(`/api/jobs/${JOB.job_id}/questions/${q.question_id}/answer`, { method: "POST", json: { yes } }); render(); }
-  catch (e) { $("#heard").textContent = e.message; }
-}
-
-async function voiceAnswer(q) {
-  const btn = $("#voice");
-  if (window.speechSynthesis) speechSynthesis.cancel();
-  btn.disabled = true; btn.textContent = "Lyssnar… säg ja eller nej";
+async function voice(q, chips) {
   try {
+    cap("Listening, say yes or no", true);
     await record(3, async (blob, secs, ext) => {
       const fd = new FormData(); fd.append("audio", blob, "answer." + ext); fd.append("duration_seconds", secs.toFixed(1));
       try {
         const r = await api(`/api/jobs/${JOB.job_id}/questions/${q.question_id}/voice`, { method: "POST", body: fd });
         JOB = r;
-        if (r.understood) render();
-        else { $("#heard").textContent = `Jag hörde "${r.heard}". Tryck Ja eller Nej.`; btn.disabled = false; btn.textContent = "Svara med rösten"; }
-      } catch (e) { $("#heard").textContent = e.message; btn.disabled = false; btn.textContent = "Svara med rösten"; }
+        if (r.understood) answer(q, JOB.questions.find(x => x.question_id === q.question_id).answer, chips, true);
+        else cap(`I heard "${r.heard}". Tap Yes or No.`, true);
+      } catch (e) { cap(e.message, true); }
     });
-  } catch (e) { $("#heard").textContent = "Kunde inte använda mikrofonen. Tryck Ja eller Nej."; btn.disabled = false; btn.textContent = "Svara med rösten"; }
+  } catch (e) { cap("I can't use the microphone. Tap Yes or No.", true); }
 }
 
-$("#new").onclick = () => { JOB = null; $("#text").value = ""; $("#timer").textContent = "0:00"; $("#demo").value = ""; $("#demo-text").classList.add("hide"); show("step-record"); };
-init().catch(e => fail(e.message));
+$("#send").onclick = () => { const t = $("#text").value.trim(); if (t) { $("#text").value = ""; if (JOB) start(); send(t); } };
+$("#text").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#send").onclick(); } };
+init().catch(e => bot(e.message));
 </script>
 </body>
 </html>

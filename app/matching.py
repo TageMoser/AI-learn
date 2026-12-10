@@ -17,8 +17,8 @@ from __future__ import annotations
 from statistics import median
 
 from . import config
-from .catalog import PRICE, QUESTION_SV, REFRIGERANTS, line_amount
-from .models import JOB_TYPE_SV, CheckQuestion, DraftWorkOrder, Evidence, PastJob
+from .catalog import PRICE, QUESTION, REFRIGERANTS, line_amount
+from .models import CheckQuestion, DraftWorkOrder, Evidence, PastJob
 from .store import HISTORY, PLANTS, SITES
 
 SKIP = {"ARB", "RESA", "MILJ"}          # always present, or follows another line
@@ -109,9 +109,9 @@ def candidate_questions(job: DraftWorkOrder, history: list[PastJob] | None = Non
         ex = sorted(hits, key=lambda h: (h[0].site_id == job.site_id, h[0].date), reverse=True)[0][0]
         ev = Evidence(similar_count=len(similar), with_item_count=n_with, manager_added_count=n_mgr,
                       example_job_ids=[h[0].job_id for h in hits[:5]],
-                      example_text_sv=f"{ex.job_id}, {SITES[ex.site_id].name}, {ex.date}",
+                      example_text=f"{ex.job_id}, {SITES[ex.site_id].name}, {ex.date}",
                       typical_qty=qty, typical_amount_sek=amount)
-        text = f"{JOB_TYPE_SV[job.job_type]}: {QUESTION_SV[g if g == 'REF' else code]}"
-        out.append((p_yes * amount, CheckQuestion(question_id="", code=code, text_sv=text, evidence=ev)))
+        text = QUESTION[g if g == "REF" else code]
+        out.append((p_yes * amount, CheckQuestion(question_id="", code=code, text=text, evidence=ev)))
     out.sort(key=lambda t: t[0], reverse=True)
     return [q for _, q in out]

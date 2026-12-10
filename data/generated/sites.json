@@ -9,6 +9,7 @@
    {
     "plant_id": "S-001-P1",
     "site_id": "S-001",
+    "name": "Cold room, fruit and veg",
     "name_sv": "Kylrum frukt och grönt",
     "manufacturer": "Bitzer",
     "refrigerant": "R449A",
@@ -17,6 +18,7 @@
    {
     "plant_id": "S-001-P2",
     "site_id": "S-001",
+    "name": "Freezer unit, frozen aisles",
     "name_sv": "Frysaggregat frysgondoler",
     "manufacturer": "Danfoss",
     "refrigerant": "R744",
@@ -34,6 +36,7 @@
    {
     "plant_id": "S-002-P1",
     "site_id": "S-002",
+    "name": "Freezer unit, frozen aisles",
     "name_sv": "Frysaggregat frysgondoler",
     "manufacturer": "Bitzer",
     "refrigerant": "R744",
@@ -42,6 +45,7 @@
    {
     "plant_id": "S-002-P2",
     "site_id": "S-002",
+    "name": "Deli display case",
     "name_sv": "Kylmöbel chark",
     "manufacturer": "Copeland",
     "refrigerant": "R290",
@@ -59,6 +63,7 @@
    {
     "plant_id": "S-003-P1",
     "site_id": "S-003",
+    "name": "Dairy cooler unit",
     "name_sv": "Kylaggregat mejerikyl",
     "manufacturer": "Advansor",
     "refrigerant": "R449A",
@@ -67,6 +72,7 @@
    {
     "plant_id": "S-003-P2",
     "site_id": "S-003",
+    "name": "Freezer unit, frozen aisles",
     "name_sv": "Frysaggregat frysgondoler",
     "manufacturer": "Copeland",
     "refrigerant": "R744",
@@ -75,6 +81,7 @@
    {
     "plant_id": "S-003-P3",
     "site_id": "S-003",
+    "name": "Deli display case",
     "name_sv": "Kylmöbel chark",
     "manufacturer": "Advansor",
     "refrigerant": "R449A",
@@ -92,6 +99,7 @@
    {
     "plant_id": "S-004-P1",
     "site_id": "S-004",
+    "name": "Cold room, fruit and veg",
     "name_sv": "Kylrum frukt och grönt",
     "manufacturer": "Danfoss",
     "refrigerant": "R744",
@@ -100,6 +108,7 @@
    {
     "plant_id": "S-004-P2",
     "site_id": "S-004",
+    "name": "Dairy cooler unit",
     "name_sv": "Kylaggregat mejerikyl",
     "manufacturer": "Bitzer",
     "refrigerant": "R449A",
@@ -117,6 +126,7 @@
    {
     "plant_id": "S-005-P1",
     "site_id": "S-005",
+    "name": "Deli display case",
     "name_sv": "Kylmöbel chark",
     "manufacturer": "Danfoss",
     "refrigerant": "R290",
@@ -125,6 +135,7 @@
    {
     "plant_id": "S-005-P2",
     "site_id": "S-005",
+    "name": "Dairy cooler unit",
     "name_sv": "Kylaggregat mejerikyl",
     "manufacturer": "Carrier",
     "refrigerant": "R744",
@@ -142,6 +153,7 @@
    {
     "plant_id": "S-006-P1",
     "site_id": "S-006",
+    "name": "Cold room, fruit and veg",
     "name_sv": "Kylrum frukt och grönt",
     "manufacturer": "Bitzer",
     "refrigerant": "R449A",
@@ -150,6 +162,7 @@
    {
     "plant_id": "S-006-P2",
     "site_id": "S-006",
+    "name": "Freezer unit, frozen aisles",
     "name_sv": "Frysaggregat frysgondoler",
     "manufacturer": "Bitzer",
     "refrigerant": "R744",
@@ -158,6 +171,7 @@
    {
     "plant_id": "S-006-P3",
     "site_id": "S-006",
+    "name": "Dairy cooler unit",
     "name_sv": "Kylaggregat mejerikyl",
     "manufacturer": "Carrier",
     "refrigerant": "R744",
@@ -175,6 +189,7 @@
    {
     "plant_id": "S-007-P1",
     "site_id": "S-007",
+    "name": "Dairy cooler unit",
     "name_sv": "Kylaggregat mejerikyl",
     "manufacturer": "Carrier",
     "refrigerant": "R744",
@@ -183,6 +198,7 @@
    {
     "plant_id": "S-007-P2",
     "site_id": "S-007",
+    "name": "Freezer unit, frozen aisles",
     "name_sv": "Frysaggregat frysgondoler",
     "manufacturer": "Bitzer",
     "refrigerant": "R744",
@@ -200,6 +216,7 @@
    {
     "plant_id": "S-008-P1",
     "site_id": "S-008",
+    "name": "Dairy cooler unit",
     "name_sv": "Kylaggregat mejerikyl",
     "manufacturer": "Bitzer",
     "refrigerant": "R744",
@@ -208,6 +225,7 @@
    {
     "plant_id": "S-008-P2",
     "site_id": "S-008",
+    "name": "Cold room, fruit and veg",
     "name_sv": "Kylrum frukt och grönt",
     "manufacturer": "Advansor",
     "refrigerant": "R449A",
@@ -216,6 +234,7 @@
    {
     "plant_id": "S-008-P3",
     "site_id": "S-008",
+    "name": "Deli display case",
     "name_sv": "Kylmöbel chark",
     "manufacturer": "Copeland",
     "refrigerant": "R449A",
@@ -233,6 +252,7 @@
    {
     "plant_id": "S-009-P1",
     "site_id": "S-009",
+    "name": "Freezer unit, frozen aisles",
     "name_sv": "Frysaggregat frysgondoler",
     "manufacturer": "Danfoss",
     "refrigerant": "R744",
@@ -250,6 +270,7 @@
    {
     "plant_id": "S-010-P1",
     "site_id": "S-010",
+    "name": "Dairy cooler unit",
     "name_sv": "Kylaggregat mejerikyl",
     "manufacturer": "Danfoss",
     "refrigerant": "R744",
@@ -258,6 +279,7 @@
    {
     "plant_id": "S-010-P2",
     "site_id": "S-010",
+    "name": "Freezer unit, frozen aisles",
     "name_sv": "Frysaggregat frysgondoler",
     "manufacturer": "Danfoss",
     "refrigerant": "R449A",
@@ -275,6 +297,7 @@
    {
     "plant_id": "S-011-P1",
     "site_id": "S-011",
+    "name": "Freezer unit, frozen aisles",
     "name_sv": "Frysaggregat frysgondoler",
     "manufacturer": "Bitzer",
     "refrigerant": "R744",
@@ -283,6 +306,7 @@
    {
     "plant_id": "S-011-P2",
     "site_id": "S-011",
+    "name": "Dairy cooler unit",
     "name_sv": "Kylaggregat mejerikyl",
     "manufacturer": "Carrier",
     "refrigerant": "R449A",
@@ -300,6 +324,7 @@
    {
     "plant_id": "S-012-P1",
     "site_id": "S-012",
+    "name": "Dairy cooler unit",
     "name_sv": "Kylaggregat mejerikyl",
     "manufacturer": "Copeland",
     "refrigerant": "R744",
@@ -308,6 +333,7 @@
    {
     "plant_id": "S-012-P2",
     "site_id": "S-012",
+    "name": "Freezer unit, frozen aisles",
     "name_sv": "Frysaggregat frysgondoler",
     "manufacturer": "Advansor",
     "refrigerant": "R744",
@@ -316,6 +342,7 @@
    {
     "plant_id": "S-012-P3",
     "site_id": "S-012",
+    "name": "Deli display case",
     "name_sv": "Kylmöbel chark",
     "manufacturer": "Danfoss",
     "refrigerant": "R290",
@@ -333,6 +360,7 @@
    {
     "plant_id": "S-013-P1",
     "site_id": "S-013",
+    "name": "Dairy cooler unit",
     "name_sv": "Kylaggregat mejerikyl",
     "manufacturer": "Copeland",
     "refrigerant": "R744",
@@ -350,6 +378,7 @@
    {
     "plant_id": "S-014-P1",
     "site_id": "S-014",
+    "name": "Deli display case",
     "name_sv": "Kylmöbel chark",
     "manufacturer": "Advansor",
     "refrigerant": "R290",
@@ -367,6 +396,7 @@
    {
     "plant_id": "S-015-P1",
     "site_id": "S-015",
+    "name": "Cold room, restaurant kitchen",
     "name_sv": "Kylrum restaurangkök",
     "manufacturer": "Advansor",
     "refrigerant": "R449A",
@@ -375,6 +405,7 @@
    {
     "plant_id": "S-015-P2",
     "site_id": "S-015",
+    "name": "Server room cooling unit",
     "name_sv": "Kylaggregat serverrum",
     "manufacturer": "Danfoss",
     "refrigerant": "R449A",
@@ -383,6 +414,7 @@
    {
     "plant_id": "S-015-P3",
     "site_id": "S-015",
+    "name": "Comfort cooling chiller",
     "name_sv": "Kylmaskin komfortkyla",
     "manufacturer": "Copeland",
     "refrigerant": "R449A",
@@ -400,6 +432,7 @@
    {
     "plant_id": "S-016-P1",
     "site_id": "S-016",
+    "name": "Cold room, restaurant kitchen",
     "name_sv": "Kylrum restaurangkök",
     "manufacturer": "Copeland",
     "refrigerant": "R404A",
@@ -408,6 +441,7 @@
    {
     "plant_id": "S-016-P2",
     "site_id": "S-016",
+    "name": "Server room cooling unit",
     "name_sv": "Kylaggregat serverrum",
     "manufacturer": "Carrier",
     "refrigerant": "R449A",
@@ -425,6 +459,7 @@
    {
     "plant_id": "S-017-P1",
     "site_id": "S-017",
+    "name": "Server room cooling unit",
     "name_sv": "Kylaggregat serverrum",
     "manufacturer": "Carrier",
     "refrigerant": "R449A",
@@ -433,6 +468,7 @@
    {
     "plant_id": "S-017-P2",
     "site_id": "S-017",
+    "name": "Comfort cooling chiller",
     "name_sv": "Kylmaskin komfortkyla",
     "manufacturer": "Copeland",
     "refrigerant": "R449A",
@@ -441,6 +477,7 @@
    {
     "plant_id": "S-017-P3",
     "site_id": "S-017",
+    "name": "Cold room, restaurant kitchen",
     "name_sv": "Kylrum restaurangkök",
     "manufacturer": "Copeland",
     "refrigerant": "R449A",
@@ -458,6 +495,7 @@
    {
     "plant_id": "S-018-P1",
     "site_id": "S-018",
+    "name": "Server room cooling unit",
     "name_sv": "Kylaggregat serverrum",
     "manufacturer": "Copeland",
     "refrigerant": "R290",
@@ -475,6 +513,7 @@
    {
     "plant_id": "S-019-P1",
     "site_id": "S-019",
+    "name": "Server room cooling unit",
     "name_sv": "Kylaggregat serverrum",
     "manufacturer": "Advansor",
     "refrigerant": "R290",
@@ -483,6 +522,7 @@
    {
     "plant_id": "S-019-P2",
     "site_id": "S-019",
+    "name": "Cold room, restaurant kitchen",
     "name_sv": "Kylrum restaurangkök",
     "manufacturer": "Danfoss",
     "refrigerant": "R404A",
@@ -491,6 +531,7 @@
    {
     "plant_id": "S-019-P3",
     "site_id": "S-019",
+    "name": "Comfort cooling chiller",
     "name_sv": "Kylmaskin komfortkyla",
     "manufacturer": "Danfoss",
     "refrigerant": "R449A",
@@ -508,6 +549,7 @@
    {
     "plant_id": "S-020-P1",
     "site_id": "S-020",
+    "name": "Comfort cooling chiller",
     "name_sv": "Kylmaskin komfortkyla",
     "manufacturer": "Bitzer",
     "refrigerant": "R290",
@@ -516,6 +558,7 @@
    {
     "plant_id": "S-020-P2",
     "site_id": "S-020",
+    "name": "Server room cooling unit",
     "name_sv": "Kylaggregat serverrum",
     "manufacturer": "Bitzer",
     "refrigerant": "R290",
@@ -533,6 +576,7 @@
    {
     "plant_id": "S-021-P1",
     "site_id": "S-021",
+    "name": "Comfort cooling chiller",
     "name_sv": "Kylmaskin komfortkyla",
     "manufacturer": "Danfoss",
     "refrigerant": "R449A",
@@ -541,6 +585,7 @@
    {
     "plant_id": "S-021-P2",
     "site_id": "S-021",
+    "name": "Cold room, restaurant kitchen",
     "name_sv": "Kylrum restaurangkök",
     "manufacturer": "Carrier",
     "refrigerant": "R449A",
@@ -558,6 +603,7 @@
    {
     "plant_id": "S-022-P1",
     "site_id": "S-022",
+    "name": "Cold room, restaurant kitchen",
     "name_sv": "Kylrum restaurangkök",
     "manufacturer": "Advansor",
     "refrigerant": "R404A",
@@ -566,6 +612,7 @@
    {
     "plant_id": "S-022-P2",
     "site_id": "S-022",
+    "name": "Comfort cooling chiller",
     "name_sv": "Kylmaskin komfortkyla",
     "manufacturer": "Advansor",
     "refrigerant": "R449A",
@@ -583,6 +630,7 @@
    {
     "plant_id": "S-023-P1",
     "site_id": "S-023",
+    "name": "Comfort cooling chiller",
     "name_sv": "Kylmaskin komfortkyla",
     "manufacturer": "Copeland",
     "refrigerant": "R449A",
@@ -591,6 +639,7 @@
    {
     "plant_id": "S-023-P2",
     "site_id": "S-023",
+    "name": "Server room cooling unit",
     "name_sv": "Kylaggregat serverrum",
     "manufacturer": "Carrier",
     "refrigerant": "R290",
@@ -599,6 +648,7 @@
    {
     "plant_id": "S-023-P3",
     "site_id": "S-023",
+    "name": "Cold room, restaurant kitchen",
     "name_sv": "Kylrum restaurangkök",
     "manufacturer": "Bitzer",
     "refrigerant": "R404A",
@@ -616,6 +666,7 @@
    {
     "plant_id": "S-024-P1",
     "site_id": "S-024",
+    "name": "Comfort cooling chiller",
     "name_sv": "Kylmaskin komfortkyla",
     "manufacturer": "Bitzer",
     "refrigerant": "R449A",
@@ -633,6 +684,7 @@
    {
     "plant_id": "S-025-P1",
     "site_id": "S-025",
+    "name": "Cold room, raw materials",
     "name_sv": "Kylrum råvaror",
     "manufacturer": "Danfoss",
     "refrigerant": "R449A",
@@ -641,6 +693,7 @@
    {
     "plant_id": "S-025-P2",
     "site_id": "S-025",
+    "name": "Process cooling line 1",
     "name_sv": "Processkyla linje 1",
     "manufacturer": "Copeland",
     "refrigerant": "R449A",
@@ -658,6 +711,7 @@
    {
     "plant_id": "S-026-P1",
     "site_id": "S-026",
+    "name": "Freezer room, warehouse",
     "name_sv": "Frysrum lager",
     "manufacturer": "Bitzer",
     "refrigerant": "R744",
@@ -666,6 +720,7 @@
    {
     "plant_id": "S-026-P2",
     "site_id": "S-026",
+    "name": "Process cooling line 1",
     "name_sv": "Processkyla linje 1",
     "manufacturer": "Carrier",
     "refrigerant": "R449A",
@@ -683,6 +738,7 @@
    {
     "plant_id": "S-027-P1",
     "site_id": "S-027",
+    "name": "Process cooling line 1",
     "name_sv": "Processkyla linje 1",
     "manufacturer": "Carrier",
     "refrigerant": "R744",
@@ -691,6 +747,7 @@
    {
     "plant_id": "S-027-P2",
     "site_id": "S-027",
+    "name": "Freezer room, warehouse",
     "name_sv": "Frysrum lager",
     "manufacturer": "Advansor",
     "refrigerant": "R744",
@@ -699,6 +756,7 @@
    {
     "plant_id": "S-027-P3",
     "site_id": "S-027",
+    "name": "Process cooling line 2",
     "name_sv": "Processkyla linje 2",
     "manufacturer": "Bitzer",
     "refrigerant": "R744",
@@ -716,6 +774,7 @@
    {
     "plant_id": "S-028-P1",
     "site_id": "S-028",
+    "name": "Process cooling line 1",
     "name_sv": "Processkyla linje 1",
     "manufacturer": "Copeland",
     "refrigerant": "R449A",
@@ -724,6 +783,7 @@
    {
     "plant_id": "S-028-P2",
     "site_id": "S-028",
+    "name": "Cold room, raw materials",
     "name_sv": "Kylrum råvaror",
     "manufacturer": "Bitzer",
     "refrigerant": "R449A",
@@ -732,6 +792,7 @@
    {
     "plant_id": "S-028-P3",
     "site_id": "S-028",
+    "name": "Freezer room, warehouse",
     "name_sv": "Frysrum lager",
     "manufacturer": "Carrier",
     "refrigerant": "R449A",
@@ -749,6 +810,7 @@
    {
     "plant_id": "S-029-P1",
     "site_id": "S-029",
+    "name": "Process cooling line 1",
     "name_sv": "Processkyla linje 1",
     "manufacturer": "Bitzer",
     "refrigerant": "R744",
@@ -757,6 +819,7 @@
    {
     "plant_id": "S-029-P2",
     "site_id": "S-029",
+    "name": "Cold room, raw materials",
     "name_sv": "Kylrum råvaror",
     "manufacturer": "Danfoss",
     "refrigerant": "R449A",
@@ -765,6 +828,7 @@
    {
     "plant_id": "S-029-P3",
     "site_id": "S-029",
+    "name": "Freezer room, warehouse",
     "name_sv": "Frysrum lager",
     "manufacturer": "Advansor",
     "refrigerant": "R404A",
@@ -782,6 +846,7 @@
    {
     "plant_id": "S-030-P1",
     "site_id": "S-030",
+    "name": "Process cooling line 1",
     "name_sv": "Processkyla linje 1",
     "manufacturer": "Danfoss",
     "refrigerant": "R449A",
@@ -790,6 +855,7 @@
    {
     "plant_id": "S-030-P2",
     "site_id": "S-030",
+    "name": "Cold room, raw materials",
     "name_sv": "Kylrum råvaror",
     "manufacturer": "Bitzer",
     "refrigerant": "R449A",
@@ -798,6 +864,7 @@
    {
     "plant_id": "S-030-P3",
     "site_id": "S-030",
+    "name": "Freezer room, warehouse",
     "name_sv": "Frysrum lager",
     "manufacturer": "Carrier",
     "refrigerant": "R744",
@@ -815,6 +882,7 @@
    {
     "plant_id": "S-031-P1",
     "site_id": "S-031",
+    "name": "Process cooling line 2",
     "name_sv": "Processkyla linje 2",
     "manufacturer": "Bitzer",
     "refrigerant": "R449A",
@@ -823,6 +891,7 @@
    {
     "plant_id": "S-031-P2",
     "site_id": "S-031",
+    "name": "Freezer room, warehouse",
     "name_sv": "Frysrum lager",
     "manufacturer": "Copeland",
     "refrigerant": "R404A",
@@ -840,6 +909,7 @@
    {
     "plant_id": "S-032-P1",
     "site_id": "S-032",
+    "name": "Cold room, raw materials",
     "name_sv": "Kylrum råvaror",
     "manufacturer": "Bitzer",
     "refrigerant": "R404A",
@@ -848,6 +918,7 @@
    {
     "plant_id": "S-032-P2",
     "site_id": "S-032",
+    "name": "Process cooling line 2",
     "name_sv": "Processkyla linje 2",
     "manufacturer": "Copeland",
     "refrigerant": "R744",
@@ -865,6 +936,7 @@
    {
     "plant_id": "S-033-P1",
     "site_id": "S-033",
+    "name": "Cold room, raw materials",
     "name_sv": "Kylrum råvaror",
     "manufacturer": "Copeland",
     "refrigerant": "R404A",
@@ -873,6 +945,7 @@
    {
     "plant_id": "S-033-P2",
     "site_id": "S-033",
+    "name": "Process cooling line 2",
     "name_sv": "Processkyla linje 2",
     "manufacturer": "Copeland",
     "refrigerant": "R449A",
@@ -890,6 +963,7 @@
    {
     "plant_id": "S-034-P1",
     "site_id": "S-034",
+    "name": "Freezer room, warehouse",
     "name_sv": "Frysrum lager",
     "manufacturer": "Copeland",
     "refrigerant": "R744",
@@ -898,6 +972,7 @@
    {
     "plant_id": "S-034-P2",
     "site_id": "S-034",
+    "name": "Cold room, raw materials",
     "name_sv": "Kylrum råvaror",
     "manufacturer": "Advansor",
     "refrigerant": "R404A",

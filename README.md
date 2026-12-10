@@ -1,7 +1,6 @@
 # Voice work-order assistant (MVP)
 
-After a job, a refrigeration engineer records a one to two minute voice note in
-Swedish. The system drafts the work order and invoice, compares it with the
+After a job, a refrigeration engineer records a one to two minute voice note. The system drafts the work order and invoice, compares it with the
 company's past jobs, and asks one to three yes/no questions about things that
 are usually billed on such a job but were not mentioned. The service manager
 sees the draft with the added lines highlighted and approves it in one click.
@@ -12,9 +11,9 @@ Everything runs on **synthetic data**. No real customer data is in this repo.
 
 | Screen | Path | What it does |
 |---|---|---|
-| Technician (phone) | `/` | Record a note, answer check questions, see the draft |
-| Service manager | `/manager` | Draft invoices, added lines in green, edit, approve, plant record |
-| Catch rate | `/catchrate` | How many planted misses the chain catches, and what it costs |
+| Engineer (phone) | `/` | A chat: say or type the note, tap yes or no on the check questions |
+| Manager | `/manager` | Draft invoices, added lines in green, edit, approve |
+| Results | `/catchrate` | How many planted misses the chain catches, and what it costs |
 
 ## How it works
 
@@ -70,8 +69,8 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload          # http://localhost:8000
 ```
 
-With no `AI_API_KEY` it runs in **demo mode**: pick a demo note or type text,
-structuring uses rules, and voice answers are off. Set the variables in
+With no `AI_API_KEY` it runs in **demo mode**: tap a sample job or type a note,
+structuring uses rules, and the microphone is off. Set the variables in
 `.env.example` to go live.
 
 ```bash
@@ -104,7 +103,9 @@ AI calls), and jobs stay in one browser.
 ## Synthetic data
 
 `data/generate.py` builds one fictional service company: 34 sites, 75 plants,
-12 technicians, 300 past jobs with invoices, and 100 held-back jobs. In the
+12 technicians, 300 past jobs with invoices, and 100 held-back jobs. The screens
+and notes are in English while we develop; every held-back note also has a
+Swedish twin (`note_sv`) for speech tests, and the rules read both languages. In the
 held-back jobs the engineer's note leaves out things that were really done
 (leak spray, depot time for waste oil and scrap, nitrogen, an expansion valve).
 Because we planted them, we can count how many the chain catches.
@@ -113,10 +114,10 @@ Latest run (rules for structuring, 100 held-back jobs):
 
 | | |
 |---|---|
-| Planted misses caught | 28 of 38 (74%) |
-| SEK recovered | 20,913 of 25,580 (82%) |
-| Questions per job | 0.63 |
-| Questions answered "no" | 35 of 63 (56%) |
+| Planted misses caught | 34 of 46 (74%) |
+| SEK recovered | 24,061 of 29,226 (82%) |
+| Questions per job | 0.76 |
+| Questions answered "no" | 42 of 76 (55%) |
 
 **Read these with care.** The data is synthetic and the rule-based structuring
 was written against the same phrases the generator uses, so it parses these

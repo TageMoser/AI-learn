@@ -9,6 +9,7 @@ Output goes to data/generated/*.json and is committed, so the deployed app and
 the catch-rate numbers are reproducible. Everything is seeded.
 
 Nothing here is real customer data. Names of sites and people are made up.
+Notes are written in English, with a Swedish twin of each held-back note.
 """
 from __future__ import annotations
 
@@ -69,13 +70,18 @@ SITE_SEED = [
     ("Tryckeriet Bålsta", "Bålsta Grafiska AB", "industri", "Bålsta"),
 ]
 
-PLANTS_BY_SEGMENT = {
-    "livsmedel": [("Kylaggregat mejerikyl", ["R449A", "R744", "R744"]), ("Frysaggregat frysgondoler", ["R449A", "R744", "R404A"]),
-                  ("Kylmöbel chark", ["R290", "R449A"]), ("Kylrum frukt och grönt", ["R449A", "R744"])],
-    "fastighet": [("Kylmaskin komfortkyla", ["R449A", "R290"]), ("Kylaggregat serverrum", ["R449A", "R290"]),
-                  ("Kylrum restaurangkök", ["R449A", "R404A"])],
-    "industri": [("Frysrum lager", ["R449A", "R744", "R404A"]), ("Processkyla linje 1", ["R449A", "R744"]),
-                 ("Kylrum råvaror", ["R449A", "R404A"]), ("Processkyla linje 2", ["R449A", "R744"])],
+PLANTS_BY_SEGMENT = {  # (English name, Swedish name, possible refrigerants)
+    "livsmedel": [("Dairy cooler unit", "Kylaggregat mejerikyl", ["R449A", "R744", "R744"]),
+                  ("Freezer unit, frozen aisles", "Frysaggregat frysgondoler", ["R449A", "R744", "R404A"]),
+                  ("Deli display case", "Kylmöbel chark", ["R290", "R449A"]),
+                  ("Cold room, fruit and veg", "Kylrum frukt och grönt", ["R449A", "R744"])],
+    "fastighet": [("Comfort cooling chiller", "Kylmaskin komfortkyla", ["R449A", "R290"]),
+                  ("Server room cooling unit", "Kylaggregat serverrum", ["R449A", "R290"]),
+                  ("Cold room, restaurant kitchen", "Kylrum restaurangkök", ["R449A", "R404A"])],
+    "industri": [("Freezer room, warehouse", "Frysrum lager", ["R449A", "R744", "R404A"]),
+                 ("Process cooling line 1", "Processkyla linje 1", ["R449A", "R744"]),
+                 ("Cold room, raw materials", "Kylrum råvaror", ["R449A", "R404A"]),
+                 ("Process cooling line 2", "Processkyla linje 2", ["R449A", "R744"])],
 }
 MANUFACTURERS = ["Carrier", "Bitzer", "Danfoss", "Advansor", "Copeland"]
 
@@ -107,114 +113,150 @@ RECIPES = {
         ("LSPR", 0.30, [1], 0.40, None)]),
 }
 
-# ---------------------------------------------------------------- Swedish text
+# ---------------------------------------------------------------- note text
+# Every phrase is a pair (English, Swedish). The English note is what the app
+# shows and parses while we develop; the Swedish twin is kept for speech tests.
 
+NUM_EN = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine",
+          10: "ten", 11: "eleven", 12: "twelve"}
 NUM_SV = {1: "en", 2: "två", 3: "tre", 4: "fyra", 5: "fem", 6: "sex", 7: "sju", 8: "åtta", 9: "nio",
           10: "tio", 11: "elva", 12: "tolv"}
 
 
-def hours_sv(h: float, rng: random.Random) -> str:
+def hours_txt(h: float, rng: random.Random) -> tuple[str, str]:
     whole, half = int(h), (h % 1) >= 0.5
-    if rng.random() < 0.4:                                   # digits, as STT often writes them
-        return f"{str(h).replace('.', ',') if half else whole} {'timme' if h == 1 else 'timmar'}"
+    if rng.random() < 0.4:                                   # digits, as speech-to-text often writes them
+        d = str(h) if half else str(whole)
+        return f"{d} {'hour' if h == 1 else 'hours'}", f"{d.replace('.', ',')} {'timme' if h == 1 else 'timmar'}"
     if h == 0.5:
-        return "en halvtimme"
+        return "half an hour", "en halvtimme"
     if half:
-        return f"{NUM_SV[whole]} och en halv timme"
-    return "en timme" if whole == 1 else f"{NUM_SV[whole]} timmar"
+        return f"{NUM_EN[whole]} and a half hours", f"{NUM_SV[whole]} och en halv timme"
+    return ("one hour", "en timme") if whole == 1 else (f"{NUM_EN[whole]} hours", f"{NUM_SV[whole]} timmar")
 
 
-def qty_sv(q: float, unit_word: str, rng: random.Random) -> str:
+def qty_txt(q: float, en_unit: str, sv_unit: str, rng: random.Random) -> tuple[str, str]:
     q = int(q)
-    return f"{q} {unit_word}" if rng.random() < 0.4 else f"{NUM_SV.get(q, str(q))} {unit_word}"
+    if rng.random() < 0.4:
+        return f"{q} {en_unit}", f"{q} {sv_unit}"
+    return f"{NUM_EN.get(q, str(q))} {en_unit}", f"{NUM_SV.get(q, str(q))} {sv_unit}"
 
 
-REF_SPOKEN = {"R449A": ["R449A", "449"], "R404A": ["R404A", "404"], "R744": ["koldioxid", "CO2"], "R290": ["propan", "R290"]}
+REF_SPOKEN = {"R449A": [("R449A", "R449A"), ("449", "449")], "R404A": [("R404A", "R404A"), ("404", "404")],
+              "R744": [("CO2", "koldioxid"), ("CO2", "CO2")], "R290": [("propane", "propan"), ("R290", "R290")]}
 
 INTRO = {
-    "leak_search": ["Läcksökning på {plant} hos {site}.", "Var hos {site}, {plant} tappade tryck så jag gjorde en läcksökning.",
-                    "{site}, {plant}. Lågt tryck i systemet, gjorde läcksökning."],
-    "exp_valve": ["Dålig kyleffekt på {plant} hos {site}, överhettningen var alldeles för hög.",
-                  "{plant} på {site} höll inte temperaturen, hög överhettning på förångaren.",
-                  "Var hos {site}. {plant} gav för dålig kyleffekt, överhettningen låg fel."],
-    "compressor": ["Kompressorhaveri på {plant} hos {site}.", "{site}, {plant}. Kompressorn hade skurit."],
-    "fan_motor": ["Fläkten i förångaren på {plant} hos {site} stod still.", "{site}, {plant}. Förångarfläkten gick inte, lagret hade skurit."],
-    "sensor": ["Avfrostningsfel på {plant} hos {site}.", "{site}, {plant}. Avfrostningen fungerade inte och det var is på förångaren."],
-    "preventive": ["Förebyggande underhåll på {plant} hos {site}. Gick igenom anläggningen och kollade tryck och temperaturer.",
-                   "Årsservice på {plant} hos {site}. Kontrollerade drifttryck, temperaturer och elkopplingar."],
-    "alarm": ["Larmutryckning till {site}, högtryckslarm på {plant}.", "Larm från {plant} hos {site}, anläggningen hade löst ut.",
-              "Utryckning på larm till {site}, {plant} stod still."],
+    "leak_search": [("Leak search on the {plant} at {site}.", "Läcksökning på {plant_sv} hos {site}."),
+                    ("At {site}, the {plant} was losing pressure so I did a leak search.", "Var hos {site}, {plant_sv} tappade tryck så jag gjorde en läcksökning."),
+                    ("{site}, {plant}. Low pressure in the system, did a leak search.", "{site}, {plant_sv}. Lågt tryck i systemet, gjorde läcksökning.")],
+    "exp_valve": [("Poor cooling on the {plant} at {site}, superheat was far too high.", "Dålig kyleffekt på {plant_sv} hos {site}, överhettningen var alldeles för hög."),
+                  ("The {plant} at {site} was not holding temperature, high superheat on the evaporator.", "{plant_sv} på {site} höll inte temperaturen, hög överhettning på förångaren.")],
+    "compressor": [("Compressor failure on the {plant} at {site}.", "Kompressorhaveri på {plant_sv} hos {site}."),
+                   ("{site}, {plant}. The compressor had seized.", "{site}, {plant_sv}. Kompressorn hade skurit.")],
+    "fan_motor": [("The evaporator fan on the {plant} at {site} had stopped.", "Fläkten i förångaren på {plant_sv} hos {site} stod still."),
+                  ("{site}, {plant}. The evaporator fan was not running, the bearing had seized.", "{site}, {plant_sv}. Förångarfläkten gick inte, lagret hade skurit.")],
+    "sensor": [("Defrost fault on the {plant} at {site}.", "Avfrostningsfel på {plant_sv} hos {site}."),
+               ("{site}, {plant}. Defrost was not working and there was ice on the evaporator.", "{site}, {plant_sv}. Avfrostningen fungerade inte och det var is på förångaren.")],
+    "preventive": [("Preventive maintenance on the {plant} at {site}. Went through the unit and checked pressures and temperatures.",
+                    "Förebyggande underhåll på {plant_sv} hos {site}. Gick igenom anläggningen och kollade tryck och temperaturer."),
+                   ("Annual service on the {plant} at {site}. Checked operating pressures, temperatures and electrical connections.",
+                    "Årsservice på {plant_sv} hos {site}. Kontrollerade drifttryck, temperaturer och elkopplingar.")],
+    "alarm": [("Alarm call-out to {site}, high-pressure alarm on the {plant}.", "Larmutryckning till {site}, högtryckslarm på {plant_sv}."),
+              ("Alarm from the {plant} at {site}, the unit had tripped.", "Larm från {plant_sv} hos {site}, anläggningen hade löst ut."),
+              ("Call-out on an alarm at {site}, the {plant} was down.", "Utryckning på larm till {site}, {plant_sv} stod still.")],
 }
 FINDING = {
-    "leak_search": ["Hittade läckage vid en lödskarv på sugledningen.", "Läckan satt i en flänskoppling vid kondensorn.",
-                    "Hittade en läcka på en schraderventil.", "Det läckte vid en koppling på vätskeledningen."],
-    "alarm": ["Återställde larmet och kontrollerade driften.", "Felsökte i elskåpet och fick igång anläggningen igen.",
-              "Kondensorn var igensatt, gjorde rent och startade om."],
+    "leak_search": [("Found a leak at a joint on the suction line.", "Hittade läckage vid en lödskarv på sugledningen."),
+                    ("The leak was in a flange connection by the condenser.", "Läckan satt i en flänskoppling vid kondensorn."),
+                    ("Found a leak on a Schrader valve.", "Hittade en läcka på en schraderventil."),
+                    ("It was leaking at a fitting on the liquid line.", "Det läckte vid en koppling på vätskeledningen.")],
+    "alarm": [("Reset the alarm and checked operation.", "Återställde larmet och kontrollerade driften."),
+              ("Fault-traced in the electrical cabinet and got the unit running again.", "Felsökte i elskåpet och fick igång anläggningen igen."),
+              ("The condenser was clogged, cleared it and restarted.", "Kondensorn var igensatt, gjorde rent och startade om.")],
 }
 SAID = {  # how the engineer mentions an item, when they remember to
-    "LSPR": ["Sprejade skarvarna med läckspray.", "Använde läcksökningsspray på kopplingarna.", "Gick över kopplingarna med läckspray."],
-    "KVAV": ["Tryckprovade med kvävgas.", "Tryckprovade systemet med kväve."],
-    "LOD": ["Lödde om skarven med silverlod.", "Lödde in det nya med silverlod."],
-    "RENG": ["Rengjorde kondensorn med rengöringsmedel.", "Tvättade kondensorn med rengöringsmedel."],
-    "FILT": ["Bytte torkfilter.", "Satte i ett nytt torkfilter."],
-    "TXV": ["Bytte expansionsventilen.", "Bytte den termostatiska expansionsventilen."],
-    "EXV": ["Bytte den elektroniska expansionsventilen."],
-    "FMOT": ["Bytte fläktmotorn.", "Monterade en ny fläktmotor."],
-    "KOMP": ["Bytte kompressorn.", "Monterade en ny kompressor."],
-    "KONT": ["Bytte kontaktorn till kompressorn.", "Kontaktorn var bränd så jag bytte den."],
-    "PRESS": ["Bytte pressostaten.", "Högtryckspressostaten var trasig, bytte den."],
-    "MAGV": ["Bytte spolen på magnetventilen."],
+    "LSPR": [("Sprayed the joints with leak spray.", "Sprejade skarvarna med läckspray."),
+             ("Used leak-detection spray on the fittings.", "Använde läcksökningsspray på kopplingarna."),
+             ("Went over the fittings with leak spray.", "Gick över kopplingarna med läckspray.")],
+    "KVAV": [("Pressure-tested with nitrogen.", "Tryckprovade med kvävgas."), ("Pressure-tested the system with nitrogen.", "Tryckprovade systemet med kväve.")],
+    "LOD": [("Re-brazed the joint with silver solder.", "Lödde om skarven med silverlod."), ("Brazed it in with silver solder.", "Lödde in det nya med silverlod.")],
+    "RENG": [("Cleaned the condenser with cleaning agent.", "Rengjorde kondensorn med rengöringsmedel."),
+             ("Washed the condenser with cleaning agent.", "Tvättade kondensorn med rengöringsmedel.")],
+    "FILT": [("Replaced the filter drier.", "Bytte torkfilter."), ("Fitted a new filter drier.", "Satte i ett nytt torkfilter.")],
+    "TXV": [("Replaced the expansion valve.", "Bytte expansionsventilen."), ("Replaced the thermostatic expansion valve.", "Bytte den termostatiska expansionsventilen.")],
+    "EXV": [("Replaced the electronic expansion valve.", "Bytte den elektroniska expansionsventilen.")],
+    "FMOT": [("Replaced the fan motor.", "Bytte fläktmotorn."), ("Fitted a new fan motor.", "Monterade en ny fläktmotor.")],
+    "KOMP": [("Replaced the compressor.", "Bytte kompressorn."), ("Fitted a new compressor.", "Monterade en ny kompressor.")],
+    "KONT": [("Replaced the contactor for the compressor.", "Bytte kontaktorn till kompressorn."),
+             ("The contactor was burnt so I replaced it.", "Kontaktorn var bränd så jag bytte den.")],
+    "PRESS": [("Replaced the pressure switch.", "Bytte pressostaten."), ("The high pressure switch was broken, replaced it.", "Högtryckspressostaten var trasig, bytte den.")],
+    "MAGV": [("Replaced the solenoid coil.", "Bytte spolen på magnetventilen.")],
 }
-VALVE_NOT_SAID = ["Fick ordning på överhettningen och nu håller den temperaturen.", "Efter åtgärd ligger överhettningen rätt igen."]
-VALVE_NOT_USED = ["Justerade överhettningen på ventilen och rengjorde silen, sen gick den bra.",
-                  "Ventilen satt bara fel inställd, justerade överhettningen."]
-TIME = ["Tog {h}.", "Var på plats i {h}.", "Totalt {h} arbete.", "Det blev {h} på plats."]
-DEPOT = ["Åkte förbi depån efteråt och lämnade spilloljan och skrotet, det tog {h}.",
-         "Sen {h} på depån med skrot och spillolja.", "Lämnade de gamla delarna och spilloljan på depån, {h}."]
+SENSOR = [("Replaced the defrost sensor.", "Bytte avfrostningsgivaren."), ("Replaced the temperature sensor.", "Bytte temperaturgivaren.")]
+VALVE_NOT_SAID = [("Got the superheat sorted and it holds temperature now.", "Fick ordning på överhettningen och nu håller den temperaturen."),
+                  ("After the fix the superheat is back to normal.", "Efter åtgärd ligger överhettningen rätt igen.")]
+VALVE_NOT_USED = [("Adjusted the superheat on the valve and cleaned the strainer, then it ran fine.", "Justerade överhettningen på ventilen och rengjorde silen, sen gick den bra."),
+                  ("The valve was just set wrong, adjusted the superheat.", "Ventilen satt bara fel inställd, justerade överhettningen.")]
+TIME = [("Took {h}.", "Tog {h}."), ("On site for {h}.", "Var på plats i {h}."), ("{H} of work in total.", "Totalt {h} arbete."), ("It came to {h} on site.", "Det blev {h} på plats.")]
+DEPOT = [("Dropped the waste oil and scrap at the depot afterwards, that took {h}.", "Åkte förbi depån efteråt och lämnade spilloljan och skrotet, det tog {h}."),
+         ("Then {h} at the depot with scrap and waste oil.", "Sen {h} på depån med skrot och spillolja."),
+         ("Left the old parts and the waste oil at the depot, {h}.", "Lämnade de gamla delarna och spilloljan på depån, {h}.")]
+NONE = ("", "")
 NEXT = {
-    "leak_search": ["Om det läcker igen behöver hela rörsträckan bytas.", "Föreslår uppföljande läckkontroll om en månad.", ""],
-    "exp_valve": ["Håller den inte temperaturen får vi titta på förångaren.", "Kolla överhettningen igen vid nästa service.", ""],
-    "compressor": ["Oljeprov bör tas om tre månader.", "Återbesök om en vecka för att kontrollera oljenivån."],
-    "fan_motor": ["Den andra fläktmotorn låter också illa och bör bytas snart.", ""],
-    "sensor": ["Om isbildningen kommer tillbaka får vi kolla avfrostningselementet.", ""],
-    "preventive": ["Kondensorfläkten börjar bli sliten, byte bör planeras.", "Inga anmärkningar, nästa service om ett år.", ""],
-    "alarm": ["Kommer larmet tillbaka behöver kondensorn tvättas ordentligt.", "Kunden bör hålla rent runt aggregatet.", ""],
+    "leak_search": [("If it leaks again the whole pipe run needs replacing.", "Om det läcker igen behöver hela rörsträckan bytas."),
+                    ("Suggest a follow-up leak check in a month.", "Föreslår uppföljande läckkontroll om en månad."), NONE],
+    "exp_valve": [("If it doesn't hold temperature we'll look at the evaporator.", "Håller den inte temperaturen får vi titta på förångaren."),
+                  ("Check the superheat again at the next service.", "Kolla överhettningen igen vid nästa service."), NONE],
+    "compressor": [("Oil sample should be taken in three months.", "Oljeprov bör tas om tre månader."),
+                   ("Return visit in a week to check the oil level.", "Återbesök om en vecka för att kontrollera oljenivån.")],
+    "fan_motor": [("The other fan motor also sounds bad and should be replaced soon.", "Den andra fläktmotorn låter också illa och bör bytas snart."), NONE],
+    "sensor": [("If the icing comes back we'll check the defrost heater.", "Om isbildningen kommer tillbaka får vi kolla avfrostningselementet."), NONE],
+    "preventive": [("The condenser fan is getting worn, replacement should be planned.", "Kondensorfläkten börjar bli sliten, byte bör planeras."),
+                   ("No remarks, next service in a year.", "Inga anmärkningar, nästa service om ett år."), NONE],
+    "alarm": [("If the alarm comes back the condenser needs a proper wash.", "Kommer larmet tillbaka behöver kondensorn tvättas ordentligt."),
+              ("The customer should keep the area around the unit clear.", "Kunden bör hålla rent runt aggregatet."), NONE],
 }
 
 
-def make_note(rng, job_type, site, plant, said_items, hours, depot_hours_said, valve_truth, valve_said) -> tuple[str, str]:
-    p = [rng.choice(INTRO[job_type]).format(plant=plant.name_sv.lower(), site=site.name)]
+def make_note(rng, job_type, site, plant, said_items, hours, depot_hours_said, valve_truth, valve_said) -> tuple[str, str, str]:
+    """Returns (English note, Swedish note, English next step)."""
+    fmt = dict(plant=plant.name.lower(), plant_sv=plant.name_sv.lower(), site=site.name)
+    p: list[tuple[str, str]] = []
+    add = lambda pair, **kw: p.append((pair[0].format(**fmt, **{k: v[0] for k, v in kw.items()}),
+                                       pair[1].format(**fmt, **{k: v[1] for k, v in kw.items()})))
+    add(rng.choice(INTRO[job_type]))
     if job_type in FINDING:
-        p.append(rng.choice(FINDING[job_type]))
+        add(rng.choice(FINDING[job_type]))
     if job_type == "exp_valve" and not valve_truth:
-        p.append(rng.choice(VALVE_NOT_USED))
+        add(rng.choice(VALVE_NOT_USED))
     for code, qty in said_items:
         if code in ("ARB", "RESA", "MILJ", "DEPA"):
             continue
         if code in REF_SPOKEN:
-            p.append(f"Fyllde på {qty_sv(qty, 'kilo', rng)} {rng.choice(REF_SPOKEN[code])}.")
+            add(("Topped up {q} of {r}.", "Fyllde på {q} {r}."), q=qty_txt(qty, "kilos", "kilo", rng), r=rng.choice(REF_SPOKEN[code]))
         elif code == "POE":
-            p.append(f"Fyllde på {qty_sv(qty, 'liter', rng)} ny POE-olja.")
+            add(("Topped up {q} of new POE oil.", "Fyllde på {q} ny POE-olja."), q=qty_txt(qty, "litres", "liter", rng))
         elif code == "GIV":
-            p.append("Bytte två givare." if qty == 2 else rng.choice(["Bytte avfrostningsgivaren.", "Bytte temperaturgivaren."]))
+            add(("Replaced two sensors.", "Bytte två givare.") if qty == 2 else rng.choice(SENSOR))
         else:
-            p.append(rng.choice(SAID[code]))
+            add(rng.choice(SAID[code]))
     if job_type == "exp_valve" and valve_truth and not valve_said:
-        p.append(rng.choice(VALVE_NOT_SAID))
-    p.append(rng.choice(TIME).format(h=hours_sv(hours, rng)))
+        add(rng.choice(VALVE_NOT_SAID))
+    h = hours_txt(hours, rng)
+    add(rng.choice(TIME), h=h, H=(h[0][0].upper() + h[0][1:], h[1]))
     if depot_hours_said:
-        p.append(rng.choice(DEPOT).format(h=hours_sv(depot_hours_said, rng)))
+        add(rng.choice(DEPOT), h=hours_txt(depot_hours_said, rng))
     nxt = rng.choice(NEXT[job_type])
-    if nxt:
+    if nxt[0]:
         p.append(nxt)
-    return " ".join(p), nxt
+    return " ".join(a for a, _ in p), " ".join(b for _, b in p), nxt[0]
 
 
 # ---------------------------------------------------------------- generation
 
 def mk_line(code: str, qty: float, source="history") -> InvoiceLine:
     it = PRICE[code]
-    return InvoiceLine(code=code, description=it.name_sv, qty=qty, unit=it.unit,
+    return InvoiceLine(code=code, description=it.name, qty=qty, unit=it.unit,
                        unit_price_sek=it.unit_price_sek, amount_sek=line_amount(code, qty), source=source)
 
 
@@ -223,8 +265,8 @@ def build_sites(rng) -> list[Site]:
     for i, (name, customer, segment, city) in enumerate(SITE_SEED, 1):
         sid = f"S-{i:03d}"
         plants = []
-        for k, (pname, refs) in enumerate(rng.sample(PLANTS_BY_SEGMENT[segment], rng.choice([1, 2, 2, 3])), 1):
-            plants.append(Plant(plant_id=f"{sid}-P{k}", site_id=sid, name_sv=pname, manufacturer=rng.choice(MANUFACTURERS),
+        for k, (pname, pname_sv, refs) in enumerate(rng.sample(PLANTS_BY_SEGMENT[segment], rng.choice([1, 2, 2, 3])), 1):
+            plants.append(Plant(plant_id=f"{sid}-P{k}", site_id=sid, name=pname, name_sv=pname_sv, manufacturer=rng.choice(MANUFACTURERS),
                                 refrigerant=rng.choice(refs), installed_year=rng.randint(2008, 2024)))
         sites.append(Site(site_id=sid, name=name, customer=customer, segment=segment, city=city, plants=plants))
     return sites
@@ -275,13 +317,13 @@ def one_job(rng, sites, techs):
     depot_said = 0 if "DEPA" in omitted else depot
     valve_truth = any(c in ("TXV", "EXV") for c, _ in truth)
     valve_said = any(c in ("TXV", "EXV") for c, _ in said)
-    note, nxt = make_note(rng, job_type, site, plant, said, hours, depot_said, valve_truth, valve_said)
+    note, note_sv, nxt = make_note(rng, job_type, site, plant, said, hours, depot_said, valve_truth, valve_said)
 
     true_lines = [mk_line("ARB", hours), mk_line("RESA", 1)] + [mk_line(c, q) for c, q in truth]
     if depot:
         true_lines.append(mk_line("MILJ", 1))
     return dict(site=site, plant=plant, job_type=job_type, tech=rng.choice(techs), date=random_date(rng),
-                note=note, next=nxt, true_lines=true_lines, omitted=omitted)
+                note=note, note_sv=note_sv, next=nxt, true_lines=true_lines, omitted=omitted)
 
 
 def main() -> None:
@@ -303,7 +345,7 @@ def main() -> None:
                 l.source = "manager"
         history.append(PastJob(job_id=f"J-{i:04d}", date=j["date"].isoformat(), technician_id=j["tech"].technician_id,
                                site_id=j["site"].site_id, plant_id=j["plant"].plant_id, job_type=j["job_type"],
-                               note_sv=j["note"], lines=lines, total_sek=round(sum(l.amount_sek for l in lines), 2)))
+                               note=j["note"], lines=lines, total_sek=round(sum(l.amount_sek for l in lines), 2)))
     history.sort(key=lambda j: j.date)
 
     holdout: list[HoldoutJob] = []
@@ -311,8 +353,8 @@ def main() -> None:
         j = one_job(rng, sites, techs)
         holdout.append(HoldoutJob(job_id=f"H-{i:03d}", date=(date(2026, 12, 1) + timedelta(days=i % 9)).isoformat(),
                                   technician_id=j["tech"].technician_id, site_id=j["site"].site_id,
-                                  plant_id=j["plant"].plant_id, job_type=j["job_type"], note_sv=j["note"],
-                                  true_lines=j["true_lines"], omitted_codes=j["omitted"], next_step_sv=j["next"]))
+                                  plant_id=j["plant"].plant_id, job_type=j["job_type"], note=j["note"], note_sv=j["note_sv"],
+                                  true_lines=j["true_lines"], omitted_codes=j["omitted"], next_step=j["next"]))
 
     # 18 notes to read aloud when testing Swedish speech-to-text: a spread of
     # job types, preferring ones with a planted miss so the demo shows a catch.
@@ -321,7 +363,7 @@ def main() -> None:
         if seen.get(h.job_type, 0) < 3 and len(demo) < 18:
             seen[h.job_type] = seen.get(h.job_type, 0) + 1
             demo.append({"job_id": h.job_id, "site_id": h.site_id, "plant_id": h.plant_id,
-                         "technician_id": h.technician_id, "job_type": h.job_type, "note_sv": h.note_sv})
+                         "technician_id": h.technician_id, "job_type": h.job_type, "note": h.note, "note_sv": h.note_sv})
 
     OUT.mkdir(exist_ok=True)
     dump = lambda name, objs: (OUT / name).write_text(
