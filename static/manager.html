@@ -11,7 +11,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Review draft invoices</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
@@ -45,7 +44,7 @@ function draw() {
     </div>`).join("") || '<div class="item muted">No jobs yet.</div>';
   const open = JOBS.filter(j => j.status === "review").length;
   $("#count").textContent = open ? `${open} waiting` : "all done";
-  $("#list").querySelectorAll(".item[data-id]").forEach(el => el.onclick = () => { CUR = el.dataset.id; EDIT = null; draw(); });
+  $("#list").querySelectorAll(".item[data-id]").forEach(el => el.onclick = () => { if (CUR === el.dataset.id) return; CUR = el.dataset.id; EDIT = null; morph(null, draw); });
   const j = JOBS.find(j => j.job_id === CUR);
   if (!j) { $("#detail").innerHTML = ""; return; }
   const done = j.status === "approved", lines = EDIT || j.lines;

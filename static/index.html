@@ -11,7 +11,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Work order by voice</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
@@ -116,7 +115,7 @@ function samples() {
   const seen = new Set(), picks = META.demo_notes.map((n, i) => ({ n, i })).filter(({ n }) => !seen.has(n.job_type) && seen.add(n.job_type)).slice(0, 4);
   quick(picks.map(({ n, i }) => `<button class="chip sample" data-i="${i}"><b>${esc(n.job_type_label.split(/ and | \/ /)[0])}</b><span>${esc(plantOf(n.plant_id).s.name)}</span></button>`).join(""), META.static ? "samples" : "samples line");
   quickEl.querySelectorAll(".chip").forEach(b => b.onclick = () => {
-    const n = META.demo_notes[b.dataset.i]; $("#plant").value = n.plant_id; send(n.note);
+    const n = META.demo_notes[b.dataset.i]; $("#plant").value = n.plant_id; send(n.note, null, 0, "", b);
   });
 }
 
@@ -131,7 +130,7 @@ async function init() {
   swap();
   start();
 }
-$("#tech").onchange = () => { try { localStorage.tech = $("#tech").value; } catch (e) { } start(); };
+$("#tech").onchange = () => { try { localStorage.tech = $("#tech").value; } catch (e) { } morph(null, start); };
 
 function fold(b) {
   if (b.textContent.length <= 150) return;
@@ -143,10 +142,12 @@ function note(text) {
   const b = me(text); fold(b); return b;
 }
 
-async function send(text, blob, secs, ext) {
+async function send(text, blob, secs, ext, from) {
   if (busy) return; busy = true;
-  quick(""); tidy(".hero, .cap");
-  const mine = blob ? me(`Voice note ${Math.floor(secs / 60)}:${String(Math.round(secs) % 60).padStart(2, "0")}`) : note(text);
+  const mine = await morph(from, () => {
+    quick(""); tidy(".hero, .cap");
+    return blob ? me(`Voice note ${Math.floor(secs / 60)}:${String(Math.round(secs) % 60).padStart(2, "0")}`) : note(text);
+  });
   const wait = add(DOTS, "b a");
   const fd = new FormData();
   fd.append("technician_id", $("#tech").value); fd.append("plant_id", $("#plant").value);
@@ -182,16 +183,15 @@ async function next() {
   cap(why(q));
   const chips = quick(`<button class="chip big" data-a="0">No</button><button class="chip big fill" data-a="1">Yes</button>` +
     (JOB.mock ? "" : `<button class="chip big voice" data-a="v" aria-label="Answer by voice">${ICON.mic}</button>`), "yn");
-  chips.querySelectorAll(".chip").forEach(b => b.onclick = () => b.dataset.a === "v" ? voice(q) : answer(q, b.dataset.a === "1"));
+  chips.querySelectorAll(".chip").forEach(b => b.onclick = () => b.dataset.a === "v" ? voice(q) : answer(q, b.dataset.a === "1", false, b));
 }
 
 const linesFor = q => JOB.lines.filter(l => l.question_id === q.question_id);
 const listed = lines => lines.map(l => l.description.toLowerCase()).join(" and ") + ", " + kr(lines.reduce((s, l) => s + l.amount_sek, 0));
 
-async function answer(q, yes, viaVoice) {
+async function answer(q, yes, viaVoice, from) {
   if (busy) return; busy = true;
-  quick(""); tidy(".cap, .undo");
-  const mine = me(yes ? "Yes" : "No");
+  const mine = await morph(from, () => { quick(""); tidy(".cap, .undo"); return me(yes ? "Yes" : "No"); });
   try {
     if (!viaVoice) JOB = await api(`/api/jobs/${JOB.job_id}/questions/${q.question_id}/answer`, { method: "POST", json: { yes } });
     total();
@@ -220,7 +220,7 @@ async function anythingElse(g) {
   await say("Anything else I might have missed?"); if (g !== GEN) return;
   MODE = "more";
   if (!META.static) cap("Type or say it, or tap below");
-  quick(`<button class="chip big fill">No, that's all</button>`, "one").firstChild.onclick = () => { me("No, that's all"); done(); };
+  quick(`<button class="chip big fill">No, that's all</button>`, "one").firstChild.onclick = async e => { if (busy) return; await morph(e.currentTarget, () => { quick(""); tidy(".cap, .undo"); return me("No, that's all"); }); done(); };
 }
 
 async function more(text, blob, secs, ext) {
@@ -246,7 +246,7 @@ async function done() {
   b.classList.add("sent"); b.insertAdjacentHTML("afterbegin", `<i class="ok">${ICON.check}</i>`);
   cap(`AI cost for this job: ${cost(JOB.cost.total_sek)}`);
   busy = false;
-  quick(`<button class="chip fill">New job</button>`, "one").firstChild.onclick = start;
+  quick(`<button class="chip fill">New job</button>`, "one").firstChild.onclick = () => morph(null, start);
 }
 
 // ---- voice: MediaRecorder gives webm/opus on Android and Chrome, mp4/aac on iPhone

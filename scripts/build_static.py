@@ -13,6 +13,7 @@ Run:  python -m scripts.build_static
 """
 from __future__ import annotations
 
+import base64
 import json
 import os
 import re
@@ -55,6 +56,9 @@ def main() -> None:
             "records": {pid: service.plant_record(pid) for pid in store.PLANTS}}
 
     common = (STATIC / "common.js").read_text(encoding="utf-8")
+    # a single file has no /static folder, so the font travels inside the stylesheet
+    font = base64.b64encode((STATIC / "geist-latin.woff2").read_bytes()).decode()
+    css = (STATIC / "app.css").read_text(encoding="utf-8").replace("/static/geist-latin.woff2", f"data:font/woff2;base64,{font}")
     common = re.sub(r"async function api\(.*?\n}\n", "", common, flags=re.S)       # the shim provides api()
     screens = [("tech", "index.html", "Engineer"), ("manager", "manager.html", "Manager"), ("catchrate", "catchrate.html", "Results")]
     sections, scripts = [], []
@@ -77,8 +81,7 @@ def main() -> None:
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Work orders by voice: click-through demo</title>
 <meta name="claude:search" content="Click-through demo of a voice work-order assistant for refrigeration service engineers, on synthetic data. The engineer screen is a chat: tap a sample job, answer yes or no check questions, and the draft invoice goes to the manager screen to edit and approve. A results tab shows catch-rate numbers. Warm off-white page, dark top bar, orange accent, bottom tabs on a phone.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
-<style>{(STATIC / "app.css").read_text(encoding="utf-8")}</style>
+<style>{css}</style>
 </head>
 <body>
 <header class="top"><h1>Work orders</h1><span class="badge">Demo</span><nav>{nav}</nav></header>
@@ -88,13 +91,15 @@ def main() -> None:
 <script>{common}</script>
 <script>{chr(10).join(scripts)}</script>
 <script>
-function route() {{
+function show() {{
   const s = ["tech", "manager", "catchrate"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "tech";
   document.querySelectorAll(".screen").forEach(el => el.classList.toggle("hide", el.id !== "screen-" + s));
   document.querySelectorAll("header nav a").forEach(a => a.classList.toggle("on", a.dataset.s === s));
   document.getElementById("screen-" + s).dispatchEvent(new Event("show"));
   window.scrollTo(0, 0);
 }}
+let first = true;
+function route() {{ if (first) {{ first = false; return show(); }} morph(null, show); }}
 window.addEventListener("hashchange", route); route();
 </script>
 </body>

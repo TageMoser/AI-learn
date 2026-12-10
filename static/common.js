@@ -15,5 +15,23 @@ async function api(path, opts = {}) {
   return data;
 }
 
+// Animate one step into the next. The tapped element (if any) morphs into
+// whatever update() returns; everything else cross-fades. Browsers without
+// view transitions just run update().
+async function morph(from, update) {
+  const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!document.startViewTransition || calm) return update();
+  let out;
+  if (from) from.style.viewTransitionName = "pick";
+  const t = document.startViewTransition(() => {
+    if (from) from.style.viewTransitionName = "";
+    out = update();
+    if (from && out instanceof Element) out.style.viewTransitionName = "pick";
+  });
+  try { await t.updateCallbackDone; } catch (e) { }
+  t.finished.catch(() => { }).then(() => { if (out instanceof Element) out.style.viewTransitionName = ""; });
+  return out;
+}
+
 const STATUS = { questions: "With engineer", review: "To review", approved: "Approved" };
 const why = q => `On ${q.evidence.with_item_count} of ${q.evidence.similar_count} similar jobs`;

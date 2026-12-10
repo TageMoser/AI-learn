@@ -229,3 +229,5 @@ All in `app/models.py`: `PriceItem`, `Site`, `Plant`, `Technician`, `PastJob`,
 - Jobs are kept in a JSON file or Upstash Redis. A pilot needs a database.
 - See `REDTEAM.md` for the review findings and `python -m scripts.eval_audit`
   for the stress tests.
+
+The interface font is Geist (SIL Open Font License 1.1), shipped in `static/geist-latin.woff2` so it looks the same on every device.
