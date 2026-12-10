@@ -71,8 +71,8 @@ def main() -> None:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Work orders by voice: click-through demo</title>
-<meta name="claude:search" content="Click-through demo of a voice work-order assistant for refrigeration service engineers, on synthetic data. The engineer screen is a chat: tap a sample job, answer yes or no check questions, and the draft invoice goes to the manager screen to edit and approve. A results tab shows catch-rate numbers. White cards on a grey page with a green accent.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<meta name="claude:search" content="Click-through demo of a voice work-order assistant for refrigeration service engineers, on synthetic data. The engineer screen is a chat: tap a sample job, answer yes or no check questions, and the draft invoice goes to the manager screen to edit and approve. A results tab shows catch-rate numbers. Warm off-white page, dark top bar, orange accent, bottom tabs on a phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>{(STATIC / "app.css").read_text(encoding="utf-8")}</style>
 </head>
 <body>

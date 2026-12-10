@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Work order by voice</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
@@ -14,37 +14,80 @@
   <nav><a class="on" href="/">Engineer</a><a href="/manager">Manager</a><a href="/catchrate">Results</a></nav>
 </header>
 <main class="chat">
-  <div class="ctx"><select id="tech" aria-label="Engineer"></select><select id="plant" aria-label="Site and unit"></select></div>
+  <div class="ctx"><select id="tech" aria-label="Engineer"></select><select id="plant" aria-label="Site and unit"></select>
+    <div class="jobbar hide" id="jobbar"><div class="w"><b id="jb-t"></b><span id="jb-s"></span></div><div class="n"><i id="jb-d"></i><span id="jb-n"></span></div></div></div>
   <div class="thread" id="thread"></div>
-  <div class="composer" id="composer">
-    <textarea id="text" rows="1" placeholder="Say or type what you did"></textarea>
-    <button class="round hide" id="mic" aria-label="Record a voice note">●</button>
-    <button class="round" id="send" aria-label="Send">↑</button>
+  <div class="dock">
+    <div class="chips" id="quick"></div>
+    <div class="composer" id="composer">
+      <textarea id="text" rows="1" placeholder="Say or type what you did"></textarea>
+      <button class="round hide" id="mic" aria-label="Record a voice note"></button>
+      <button class="round" id="send" aria-label="Send"></button>
+    </div>
   </div>
 </main>
 <script src="/static/common.js"></script>
 <script>
 // The whole screen is one conversation: your note, a short draft, a few
 // yes/no questions, done. Everything else lives on the manager screen.
-let META, JOB, MODE = "note", recorder, chunks = [], startedAt = 0, busy = false;
-const thread = $("#thread");
+// Replies you can tap sit in a dock at the bottom, where the thumb is.
+let META, JOB, MODE = "note", recorder, chunks = [], startedAt = 0, busy = false, GEN = 0;
+const thread = $("#thread"), quickEl = $("#quick");
+const svg = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  send: svg('<path d="M12 19V5M6 11l6-6 6 6"/>'),
+  mic: svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
+  stop: svg('<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>'),
+  check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+};
+$("#send").innerHTML = ICON.send; $("#mic").innerHTML = ICON.mic;
+const DOTS = '<span class="dots"><i></i><i></i><i></i></span>';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+function bottom() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: calm ? "auto" : "smooth" }); }
 function add(html, cls) {
   const d = document.createElement("div"); d.className = cls; d.innerHTML = html; thread.appendChild(d);
-  d.scrollIntoView({ block: "end" }); window.scrollTo(0, document.body.scrollHeight); return d;
+  bottom(); return d;
 }
-const bot = t => add(esc(t), "b a"), me = t => add(esc(t), "b u"), cap = (t, r) => add(esc(t), "cap" + (r ? " r" : ""));
+const me = t => add(esc(t), "b u"), cap = (t, r) => add(esc(t), "cap" + (r ? " r" : ""));
+const bot = t => add(esc(t), "b a");
+// The assistant "types" for a moment before each line, so replies do not jump in.
+async function say(text) {
+  const b = add(DOTS, "b a"); await sleep(calm ? 0 : 420);
+  b.textContent = text; bottom(); return b;
+}
+function quick(html, cls) { quickEl.className = "chips " + (cls || ""); quickEl.innerHTML = html || ""; bottom(); return quickEl; }
+const tidy = sel => thread.querySelectorAll(sel).forEach(el => el.remove());
 const plantOf = id => { for (const s of META.sites) for (const p of s.plants) if (p.plant_id === id) return { s, p }; };
 
+// While a job is open the top strip shows it, with a running total that
+// ticks up when a line is added. The draft card is redrawn at the same time.
+let SHOWN = 0, CARD = null;
+function total(first) {
+  const to = JOB.total_sek, from = first ? to : SHOWN, el = $("#jb-n"), t0 = performance.now();
+  if (CARD) { CARD.querySelector(".lines").innerHTML = JOB.lines.map(row).join(""); CARD.querySelector(".sum span:last-child").textContent = kr(to); }
+  if (!first && Math.round(to) !== Math.round(from)) {
+    const d = $("#jb-d"); d.textContent = (to > from ? "+" : "−") + kr(Math.abs(to - from)); d.className = ""; void d.offsetWidth; d.className = to > from ? "up" : "down";
+  }
+  SHOWN = to;
+  if (calm || first) return el.textContent = kr(to);
+  (function step(t) { const k = Math.min(1, (t - t0) / 450); el.textContent = kr(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(t0);
+}
+function strip(on) {
+  $("#jobbar").classList.toggle("hide", !on); $("#tech").classList.toggle("hide", on); $("#plant").classList.toggle("hide", on);
+  if (on) { $("#jb-t").textContent = JOB.job_type_label; $("#jb-s").textContent = `${JOB.site_name} · ${JOB.plant_name}`; total(true); }
+}
+
 function start() {
-  thread.innerHTML = ""; JOB = null; MODE = "note";
+  GEN++; thread.innerHTML = ""; JOB = null; CARD = null; MODE = "note"; busy = false; strip(false);
   const first = $("#tech").selectedOptions[0].textContent.split(" ")[0];
-  bot(`Hi ${first}. What did you do on the job?`);
+  add(`<div class="k">Hi ${esc(first)}</div><div class="t">What did you do on the job?</div>
+    <div class="s">${META.static ? "Pick a sample job below to try it." : "Tell it like you would tell a colleague. I write the work order."}</div>`, "hero");
   // four short samples, one per kind of job, so there is something to tap
   const seen = new Set(), picks = META.demo_notes.map((n, i) => ({ n, i })).filter(({ n }) => !seen.has(n.job_type) && seen.add(n.job_type)).slice(0, 4);
-  const chips = add(picks.map(({ n, i }) => `<button class="chip" data-i="${i}">${esc(n.job_type_label.split(/ and | \/ /)[0])}</button>`).join(""), "chips");
-  cap(META.static ? "Tap a sample job" : "Tap a sample, or use the box below");
-  chips.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+  quick(picks.map(({ n, i }) => `<button class="chip sample" data-i="${i}"><b>${esc(n.job_type_label.split(/ and | \/ /)[0])}</b><span>${esc(plantOf(n.plant_id).s.name)}</span></button>`).join(""), META.static ? "samples" : "samples line");
+  quickEl.querySelectorAll(".chip").forEach(b => b.onclick = () => {
     const n = META.demo_notes[b.dataset.i]; $("#plant").value = n.plant_id; send(n.note);
   });
   $("#composer").classList.toggle("hide", !!META.static);
@@ -57,59 +100,79 @@ async function init() {
   $("#plant").innerHTML = META.sites.map(s => s.plants.map(p => `<option value="${esc(p.plant_id)}">${esc(s.name)} · ${esc(p.name)}</option>`).join("")).join("");
   try { if (localStorage.tech) $("#tech").value = localStorage.tech; } catch (e) { }
   $("#mic").classList.toggle("hide", META.mock);        // no microphone without an AI key
+  if (META.mock) $("#text").placeholder = "Type what you did";
+  swap();
   start();
 }
 $("#tech").onchange = () => { try { localStorage.tech = $("#tech").value; } catch (e) { } start(); };
 
+function fold(b) {
+  if (b.textContent.length <= 150) return;
+  b.innerHTML = `<span class="fold">${esc(b.textContent)}</span><span class="moretxt">Show all</span>`;
+  b.classList.add("tap"); b.onclick = () => { b.firstChild.classList.toggle("fold"); b.lastChild.textContent = b.firstChild.classList.contains("fold") ? "Show all" : "Show less"; };
+}
+// A long note is folded to a few lines; tap to read all of it.
+function note(text) {
+  const b = me(text); fold(b); return b;
+}
+
 async function send(text, blob, secs, ext) {
   if (busy) return; busy = true;
-  thread.querySelectorAll(".chips, .cap").forEach(el => el.remove());
-  const mine = blob ? me(`Voice note ${Math.floor(secs / 60)}:${String(Math.round(secs) % 60).padStart(2, "0")}`) : me(text);
-  const wait = add('<span class="dots"><i></i><i></i><i></i></span>', "b a");
+  quick(""); tidy(".hero, .cap");
+  const mine = blob ? me(`Voice note ${Math.floor(secs / 60)}:${String(Math.round(secs) % 60).padStart(2, "0")}`) : note(text);
+  const wait = add(DOTS, "b a");
   const fd = new FormData();
   fd.append("technician_id", $("#tech").value); fd.append("plant_id", $("#plant").value);
   fd.append("site_id", plantOf($("#plant").value).s.site_id); fd.append("duration_seconds", (secs || 0).toFixed(1));
   if (blob) fd.append("audio", blob, "note." + ext); else fd.append("text", text);
   try {
-    JOB = await api("/api/jobs", { method: "POST", body: fd });
+    [JOB] = await Promise.all([api("/api/jobs", { method: "POST", body: fd }), sleep(calm ? 0 : 500)]);
     wait.remove();
-    if (blob) mine.textContent = JOB.transcript;
-    draft(); next();
-  } catch (e) { wait.remove(); bot(e.message); }
-  busy = false;
+    if (blob) { mine.textContent = JOB.transcript; fold(mine); }
+    draft(); strip(true); busy = false; next();
+  } catch (e) { wait.remove(); bot(e.message); busy = false; }
 }
 
+let BASE = new Set();
+const row = l => `<div class="li${BASE.has(l.code) ? "" : " new"}"><span class="qt">${num(l.qty)} ${esc(l.unit)}</span><span class="d">${esc(l.description)}</span><span class="n">${kr(l.amount_sek)}</span></div>`;
 function draft() {
-  const rows = JOB.lines.map(l => `<div class="li"><span>${num(l.qty)} ${esc(l.unit)} · ${esc(l.description)}</span><span>${kr(l.amount_sek)}</span></div>`).join("");
-  add(`<div class="h"><span>${esc(JOB.job_type_label)}</span><span>${kr(JOB.total_sek)}</span></div>${rows}`, "b a card");
+  BASE = new Set(JOB.lines.map(l => l.code));        // what the note itself gave; later lines are marked as added
+  CARD = add(`<div class="k">Draft work order</div><div class="h"><span>${esc(JOB.job_type_label)}</span></div>
+    <div class="sub">${esc(JOB.site_name)} · ${esc(JOB.plant_name)}</div>
+    <div class="lines">${JOB.lines.map(row).join("")}</div>
+    <div class="sum"><span>Total excl. VAT</span><span>${kr(JOB.total_sek)}</span></div>`, "b a card");
 }
 
-function next() {
-  const q = JOB.questions.find(q => q.answer === null);
-  if (!q) return anythingElse();
-  bot(q.text); cap(why(q));
-  const chips = add(`<button class="chip big fill" data-a="1">Yes</button><button class="chip big" data-a="0">No</button>` +
-    (JOB.mock ? "" : `<button class="chip big" data-a="v" aria-label="Answer by voice">●</button>`), "chips r");
-  chips.querySelectorAll(".chip").forEach(b => b.onclick = () => b.dataset.a === "v" ? voice(q, chips) : answer(q, b.dataset.a === "1", chips));
+async function next() {
+  const g = ++GEN, q = JOB.questions.find(q => q.answer === null);
+  if (!q) return anythingElse(g);
+  await say(q.text); if (g !== GEN) return;
+  cap(why(q));
+  const chips = quick(`<button class="chip big" data-a="0">No</button><button class="chip big fill" data-a="1">Yes</button>` +
+    (JOB.mock ? "" : `<button class="chip big voice" data-a="v" aria-label="Answer by voice">${ICON.mic}</button>`), "yn");
+  chips.querySelectorAll(".chip").forEach(b => b.onclick = () => b.dataset.a === "v" ? voice(q) : answer(q, b.dataset.a === "1"));
 }
 
 const linesFor = q => JOB.lines.filter(l => l.question_id === q.question_id);
 const listed = lines => lines.map(l => l.description.toLowerCase()).join(" and ") + ", " + kr(lines.reduce((s, l) => s + l.amount_sek, 0));
 
-async function answer(q, yes, chips, viaVoice) {
+async function answer(q, yes, viaVoice) {
   if (busy) return; busy = true;
-  chips.remove(); thread.querySelectorAll(".cap, .undo").forEach(el => el.remove());
+  quick(""); tidy(".cap, .undo");
   const mine = me(yes ? "Yes" : "No");
   try {
     if (!viaVoice) JOB = await api(`/api/jobs/${JOB.job_id}/questions/${q.question_id}/answer`, { method: "POST", json: { yes } });
+    total();
     if (yes) {
-      const ok = bot(`Okay, great. I'll add ${listed(linesFor(q))}.`);
+      const ok = await say(`Okay, great. I'll add ${listed(linesFor(q))}.`);
       const undo = add(`<button class="link">Not right? Undo</button>`, "undo");
       undo.firstChild.onclick = async () => {                    // take the line off again
-        if (busy) return; busy = true;
+        if (busy) return; busy = true; GEN++;
         try {
           JOB = await api(`/api/jobs/${JOB.job_id}/questions/${q.question_id}/answer`, { method: "POST", json: { yes: false } });
+          total();
           while (ok.nextSibling) ok.nextSibling.remove();
+          quick(""); MODE = "note";
           ok.textContent = "No problem, I took it off."; mine.textContent = "No";
           busy = false; next();
         } catch (e) { busy = false; bot(e.message); }
@@ -120,33 +183,38 @@ async function answer(q, yes, chips, viaVoice) {
 }
 
 // Last step: an open question, so the engineer can add what nobody asked about.
-function anythingElse() {
+async function anythingElse(g) {
+  g = g || ++GEN;
+  await say("Anything else I might have missed?"); if (g !== GEN) return;
   MODE = "more";
-  bot("Anything else I might have missed?");
   if (!META.static) cap("Type or say it, or tap below");
-  add(`<button class="chip big fill">No, that's all</button>`, "chips r").firstChild.onclick = () => { me("No, that's all"); done(); };
+  quick(`<button class="chip big fill">No, that's all</button>`, "one").firstChild.onclick = () => { me("No, that's all"); done(); };
 }
 
 async function more(text, blob, secs, ext) {
   if (busy) return; busy = true;
-  thread.querySelectorAll(".chips, .cap").forEach(el => el.remove());
+  quick(""); tidy(".cap");
   const mine = me(blob ? "Voice note" : text);
   const fd = new FormData(); fd.append("duration_seconds", (secs || 0).toFixed(1));
   if (blob) fd.append("audio", blob, "more." + ext); else fd.append("text", text);
   try {
     const r = await api(`/api/jobs/${JOB.job_id}/more`, { method: "POST", body: fd });
     JOB = r; if (blob) mine.textContent = r.heard;
-    bot(r.added_lines.length ? `Okay, I'll add ${listed(r.added_lines)}.` : "Noted. I didn't find anything new to bill in that.");
+    total();
+    await say(r.added_lines.length ? `Okay, I'll add ${listed(r.added_lines)}.` : "Noted. I didn't find anything new to bill in that.");
   } catch (e) { bot(e.message); }
   busy = false; anythingElse();
 }
 
-function done() {
-  MODE = "done";
-  thread.querySelectorAll(".chips, .cap, .undo").forEach(el => el.remove());
-  bot(`Sent to your manager. Total ${kr(JOB.total_sek)}.`);       // never tell the engineer what they "missed"
+async function done() {
+  if (busy) return; busy = true;
+  MODE = "done"; GEN++;
+  quick(""); tidy(".cap, .undo");
+  const b = await say(`Sent to your manager. Total ${kr(JOB.total_sek)}.`);       // never tell the engineer what they "missed"
+  b.classList.add("sent"); b.insertAdjacentHTML("afterbegin", `<i class="ok">${ICON.check}</i>`);
   cap(`AI cost for this job: ${cost(JOB.cost.total_sek)}`);
-  add(`<button class="chip fill">New job</button>`, "chips").firstChild.onclick = start;
+  busy = false;
+  quick(`<button class="chip fill">New job</button>`, "one").firstChild.onclick = start;
 }
 
 // ---- voice: MediaRecorder gives webm/opus on Android and Chrome, mp4/aac on iPhone
@@ -168,13 +236,13 @@ $("#mic").onclick = async () => {
   if (recorder && recorder.state === "recording") return recorder.stop();
   try {
     await record(150, (blob, secs, ext) => {
-      $("#mic").classList.remove("live"); $("#mic").textContent = "●";
+      $("#mic").classList.remove("live"); $("#mic").innerHTML = ICON.mic;
       if (MODE === "more") more("", blob, secs, ext); else { if (JOB) start(); send("", blob, secs, ext); }
     });
-    $("#mic").classList.add("live"); $("#mic").textContent = "■";
+    $("#mic").classList.add("live"); $("#mic").innerHTML = ICON.stop;
   } catch (e) { bot("I can't use the microphone. Allow it in the browser, or type instead."); }
 };
-async function voice(q, chips) {
+async function voice(q) {
   try {
     cap("Listening, say yes or no", true);
     await record(3, async (blob, secs, ext) => {
@@ -182,7 +250,7 @@ async function voice(q, chips) {
       try {
         const r = await api(`/api/jobs/${JOB.job_id}/questions/${q.question_id}/voice`, { method: "POST", body: fd });
         JOB = r;
-        if (r.understood) answer(q, JOB.questions.find(x => x.question_id === q.question_id).answer, chips, true);
+        if (r.understood) answer(q, JOB.questions.find(x => x.question_id === q.question_id).answer, true);
         else cap(`I heard "${r.heard}". Tap Yes or No.`, true);
       } catch (e) { cap(e.message, true); }
     });
@@ -191,11 +259,14 @@ async function voice(q, chips) {
 
 $("#send").onclick = () => {
   const t = $("#text").value.trim(); if (!t) return;
-  $("#text").value = "";
+  $("#text").value = ""; $("#text").style.height = "38px"; swap();
   if (MODE === "more") return more(t);
   if (JOB) start();
   send(t);
 };
+// With a microphone, the mic is the main button and Send appears once you type.
+function swap() { const typed = !!$("#text").value.trim(); $("#send").classList.toggle("hide", !META.mock && !typed); if (!META.mock) $("#mic").classList.toggle("hide", typed); }
+$("#text").oninput = () => { swap(); const t = $("#text"); t.style.height = "38px"; t.style.height = Math.min(120, t.scrollHeight) + "px"; };
 $("#text").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#send").onclick(); } };
 init().catch(e => bot(e.message));
 </script>

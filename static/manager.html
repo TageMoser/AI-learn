@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Review draft invoices</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
@@ -14,12 +14,12 @@
   <nav><a href="/">Engineer</a><a class="on" href="/manager">Manager</a><a href="/catchrate">Results</a></nav>
 </header>
 <main class="wide">
-  <div class="h1">Invoices to review</div>
+  <div class="h1">To review<span class="count" id="count"></span></div>
   <div class="split">
     <div class="card list" style="padding:0" id="list"></div>
     <div id="detail"></div>
   </div>
-  <p class="center"><button class="ghost small" id="reset">Reset demo data</button></p>
+  <p class="center"><button class="link" id="reset">Reset demo data</button></p>
 </main>
 <script src="/static/common.js"></script>
 <script>
@@ -33,31 +33,35 @@ async function load(keep) {
 
 function draw() {
   $("#list").innerHTML = JOBS.map(j => `<div class="item ${j.job_id === CUR ? "on" : ""}" data-id="${esc(j.job_id)}">
-      <div class="t">${esc(j.job_type_label)} <span class="tag st-${j.status}">${STATUS[j.status]}</span></div>
-      <div class="muted">${esc(j.site_name)} · ${kr(j.total_sek)}${j.added_sek > 0 ? ` <span class="plus">+${kr(j.added_sek)}</span>` : ""}</div>
+      <div class="t"><span>${esc(j.job_type_label)}</span><span class="amt">${kr(j.total_sek)}</span></div>
+      <div class="m"><span>${esc(j.site_name)} · ${esc(j.technician_name.split(" ")[0])}</span>${j.status !== "review" ? `<span class="st">${STATUS[j.status]}</span>` : j.added_sek > 0 ? `<span class="plus">+${kr(j.added_sek)}</span>` : ""}</div>
     </div>`).join("") || '<div class="item muted">No jobs yet.</div>';
+  const open = JOBS.filter(j => j.status === "review").length;
+  $("#count").textContent = open ? `${open} waiting` : "all done";
   $("#list").querySelectorAll(".item[data-id]").forEach(el => el.onclick = () => { CUR = el.dataset.id; EDIT = null; draw(); });
   const j = JOBS.find(j => j.job_id === CUR);
   if (!j) { $("#detail").innerHTML = ""; return; }
   const done = j.status === "approved", lines = EDIT || j.lines;
   const total = lines.reduce((s, l) => s + l.unit_price_sek * l.qty, 0);
-  const rows = lines.map((l, i) => `<tr class="${l.source === "check_question" ? "added" : l.source === "manager" ? "mgr" : ""}">
-      <td>${l.source === "check_question" ? '<span class="dot"></span>' : l.source === "manager" ? '<span class="dot m"></span>' : ""}${esc(l.description)}</td>
-      <td class="n">${done ? num(l.qty) : `<input type="number" min="0.5" step="0.5" value="${l.qty}" data-i="${i}" aria-label="Quantity" style="width:64px;padding:6px;text-align:right">`} ${esc(l.unit)}</td>
-      <td class="n">${kr(l.unit_price_sek * l.qty)}</td>
-      <td>${done ? "" : `<button class="ghost small" data-del="${i}" aria-label="Remove line">✕</button>`}</td></tr>`).join("");
+  const rows = lines.map((l, i) => `<div class="ln ${done ? "ro " : ""}${l.source === "check_question" ? "added" : l.source === "manager" ? "mgr" : ""}">
+      <div class="d">${l.source === "check_question" ? '<span class="dot"></span>' : l.source === "manager" ? '<span class="dot m"></span>' : ""}${esc(l.description)}</div>
+      <div class="qy">${done ? num(l.qty) : `<input type="number" inputmode="decimal" min="0.5" step="0.5" value="${l.qty}" data-i="${i}" aria-label="Quantity">`} ${esc(l.unit)}</div>
+      <div class="am">${kr(l.unit_price_sek * l.qty)}</div>
+      ${done ? "" : `<button class="x" data-del="${i}" aria-label="Remove line">✕</button>`}</div>`).join("");
   const qs = j.questions.map(q => `<tr><td>${esc(q.text)}<div class="muted">${esc(why(q))}</div></td><td><b>${q.answer === null ? "–" : q.answer ? "Yes" : "No"}</b></td></tr>`).join("");
   const opts = META.price_list.filter(p => !lines.find(l => l.code === p.code)).map(p => `<option value="${esc(p.code)}">${esc(p.name)}</option>`).join("");
   $("#detail").innerHTML = `<div class="card">
-      <h2>${esc(j.job_type_label)} <span class="tag st-${j.status}">${STATUS[j.status]}</span></h2>
-      <p class="muted">${esc(j.site_name)} · ${esc(j.plant_name)} · ${esc(j.technician_name)}</p>
-      <table><thead><tr><th>Line</th><th class="n">Qty</th><th class="n">Amount</th><th></th></tr></thead><tbody>${rows}</tbody></table>
-      <div class="total"><span>Total excl. VAT</span><span>${kr(total)}</span></div>
-      ${j.added_sek > 0 ? `<div class="plus"><span class="dot"></span>${kr(j.added_sek)} added by check questions</div>` : ""}
+      <div class="head"><div><div class="ttl">${esc(j.job_type_label)}</div>
+        <div class="meta">${esc(j.site_name)} · ${esc(j.plant_name)} · ${esc(j.technician_name)}</div></div>
+        <span class="tag st-${j.status}">${STATUS[j.status]}</span></div>
+      <div class="lns">${rows}</div>
+      <div class="stick"><div class="foot"><div><div class="lab">Total excl. VAT</div>
+        ${j.added_sek > 0 ? `<div class="plus"><span class="dot"></span>${kr(j.added_sek)} from check questions</div>` : ""}</div>
+        <div class="amt">${kr(total)}</div></div>
       <div id="err" class="err hide"></div>
-      <div class="row" style="margin-top:14px">${done ? `<span class="plus">Approved</span>` :
-        `${EDIT ? '<button class="ghost" id="save">Save</button>' : ""}<button id="approve">${EDIT ? "Save and approve" : "Approve"}</button>`}</div>
-      <details><summary class="muted">Details</summary>
+      <div class="acts">${done ? `<span class="okd">✓ Approved</span>` :
+        `${EDIT ? '<button class="ghost" id="save">Save</button>' : ""}<button id="approve">${EDIT ? "Save and approve" : "Approve"}</button>`}</div></div>
+      <details class="more"><summary>Details</summary>
         ${done ? "" : `<label>Add a line</label><select id="add-code"><option value="">Choose…</option>${opts}</select>`}
         <label>Engineer's note</label><div class="quote">${esc(j.transcript)}</div>
         ${j.next_step ? `<label>Next step</label><div>${esc(j.next_step)}</div>` : ""}

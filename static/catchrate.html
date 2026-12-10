@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Catch rate on held-back jobs</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
@@ -17,7 +17,7 @@
   <div class="kpis" id="kpis"></div>
   <p class="muted" id="intro"></p>
   <div class="card"><h2>By item</h2><div style="overflow-x:auto" id="codes"></div></div>
-  <details class="card"><summary><b>Every job</b></summary><div style="overflow-x:auto" id="jobs"></div></details>
+  <details class="card more" style="border-top:1px solid var(--line);margin-top:0"><summary style="padding:0">Every job</summary><div style="overflow-x:auto" id="jobs"></div></details>
 </main>
 <script src="/static/common.js"></script>
 <script>
@@ -31,10 +31,10 @@ const pct = x => Math.round(x * 100) + "%";
     k(num(s.questions_per_job), "Questions per job", `${pct(s.false_rate)} answered no`) +
     k(cost(s.cost_per_job_sek), "AI cost per job", `${kr(s.recovered_per_job_sek)} recovered per job`);
   $("#intro").textContent = `${s.jobs} synthetic jobs the system has never seen, where we know what the engineer left out. Not real customer data.`;
-  $("#codes").innerHTML = `<table><thead><tr><th>Item</th><th class="n">Missed</th><th class="n">Caught</th><th></th><th class="n">Asked</th><th class="n">No</th><th class="n">Recovered</th></tr></thead><tbody>` +
+  $("#codes").innerHTML = `<table><thead><tr><th>Item</th><th class="n">Missed</th><th class="n">Caught</th><th class="hide-s"></th><th class="n hide-s">Asked</th><th class="n hide-s">No</th><th class="n">Recovered</th></tr></thead><tbody>` +
     d.by_code.map(c => `<tr><td>${esc(c.name)}</td><td class="n">${c.planted}</td><td class="n">${c.caught}</td>
-      <td><div class="bar"><i style="width:${c.planted ? 100 * c.caught / c.planted : 0}%"></i></div></td>
-      <td class="n">${c.asked}</td><td class="n">${c.false}</td><td class="n">${kr(c.sek)}</td></tr>`).join("") + "</tbody></table>";
+      <td class="hide-s"><div class="bar"><i style="width:${c.planted ? 100 * c.caught / c.planted : 0}%"></i></div></td>
+      <td class="n hide-s">${c.asked}</td><td class="n hide-s">${c.false}</td><td class="n">${kr(c.sek)}</td></tr>`).join("") + "</tbody></table>";
   $("#jobs").innerHTML = `<table><thead><tr><th>Job</th><th>Note</th><th>Left out</th><th>Asked</th><th class="n">Missed</th><th class="n">Caught</th></tr></thead><tbody>` +
     d.jobs.filter(j => j.omitted.length || j.asked.length).map(j => `<tr><td style="white-space:nowrap">${esc(j.job_id)}</td><td class="muted">${esc(j.note)}</td>
       <td>${j.omitted.map(c => `<span class="tag ${j.caught.includes(c) ? "add" : "mgr"}">${esc(c)}</span>`).join("")}</td>
