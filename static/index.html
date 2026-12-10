@@ -22,7 +22,7 @@
 <main class="chat">
   <div class="ctx"><select id="tech" aria-label="Engineer"></select><select id="plant" aria-label="Site and unit"></select>
     <div class="jobbar hide" id="jobbar"><div class="w"><b id="jb-t"></b><span id="jb-s"></span></div><div class="n"><i id="jb-d"></i><span id="jb-n"></span></div></div></div>
-  <div class="thread" id="thread"></div>
+  <div class="thread" id="thread" role="log" aria-live="polite" aria-label="Conversation"></div>
   <div class="dock">
     <div class="chips" id="quick"></div>
     <div class="composer" id="composer">
@@ -67,9 +67,10 @@ function add(html, cls) {
 const me = t => add(esc(t), "b u"), cap = (t, r) => add(esc(t), "cap" + (r ? " r" : ""));
 const bot = t => add(esc(t), "b a");
 // The assistant "types" for a moment before each line, so replies do not jump in.
-async function say(text) {
+async function say(text, html) {
   const b = add(DOTS, "b a"); await sleep(calm ? 0 : 420);
-  b.textContent = text; bottom(); return b;
+  b.textContent = text; if (html) { b.insertAdjacentHTML("beforeend", html); b.classList.add("got"); }
+  bottom(); return b;
 }
 function quick(html, cls) { quickEl.className = "chips " + (cls || ""); quickEl.innerHTML = html || ""; bottom(); return quickEl; }
 const tidy = sel => thread.querySelectorAll(sel).forEach(el => el.remove());
@@ -187,7 +188,8 @@ async function next() {
 }
 
 const linesFor = q => JOB.lines.filter(l => l.question_id === q.question_id);
-const listed = lines => lines.map(l => l.description.toLowerCase()).join(" and ") + ", " + kr(lines.reduce((s, l) => s + l.amount_sek, 0));
+// What was just added, as invoice rows: item names have commas in them, so a sentence can't list them clearly.
+const rows = lines => `<span class="got-l">${lines.map(l => `<span><i>${num(l.qty)} ${esc(l.unit)}</i>${esc(l.description)}<b>${kr(l.amount_sek)}</b></span>`).join("")}</span>`;
 
 async function answer(q, yes, viaVoice, from) {
   if (busy) return; busy = true;
@@ -196,7 +198,7 @@ async function answer(q, yes, viaVoice, from) {
     if (!viaVoice) JOB = await api(`/api/jobs/${JOB.job_id}/questions/${q.question_id}/answer`, { method: "POST", json: { yes } });
     total();
     if (yes) {
-      const ok = await say(`Okay, great. I'll add ${listed(linesFor(q))}.`);
+      const ok = await say("Added to the invoice:", rows(linesFor(q)));
       const undo = add(`<button class="link">Not right? Undo</button>`, "undo");
       undo.firstChild.onclick = async () => {                    // take the line off again
         if (busy) return; busy = true; GEN++;
@@ -205,7 +207,7 @@ async function answer(q, yes, viaVoice, from) {
           total();
           while (ok.nextSibling) ok.nextSibling.remove();
           quick(""); MODE = "note";
-          ok.textContent = "No problem, I took it off."; mine.textContent = "No";
+          ok.textContent = "Okay, I took it off."; ok.classList.remove("got"); mine.textContent = "No";
           busy = false; next();
         } catch (e) { busy = false; bot(e.message); }
       };
@@ -233,7 +235,8 @@ async function more(text, blob, secs, ext) {
     const r = await api(`/api/jobs/${JOB.job_id}/more`, { method: "POST", body: fd });
     JOB = r; if (blob) mine.textContent = r.heard;
     total();
-    await say(r.added_lines.length ? `Okay, I'll add ${listed(r.added_lines)}.` : "Noted. I didn't find anything new to bill in that.");
+    if (r.added_lines.length) await say("Added to the invoice:", rows(r.added_lines));
+    else await say("Noted. I didn't find anything new to bill in that.");
   } catch (e) { bot(e.message); if (text) { $("#text").value = text; swap(); } }
   busy = false; anythingElse();
 }
@@ -244,7 +247,6 @@ async function done() {
   quick(""); tidy(".cap, .undo");
   const b = await say(`Sent to your manager. Total ${kr(JOB.total_sek)}.`);       // never tell the engineer what they "missed"
   b.classList.add("sent"); b.insertAdjacentHTML("afterbegin", `<i class="ok">${ICON.check}</i>`);
-  cap(`AI cost for this job: ${cost(JOB.cost.total_sek)}`);
   busy = false;
   quick(`<button class="chip fill">New job</button>`, "one").firstChild.onclick = () => morph(null, start);
 }

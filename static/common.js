@@ -33,5 +33,6 @@ async function morph(from, update) {
   return out;
 }
 
+const CHECK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const STATUS = { questions: "With engineer", review: "To review", approved: "Approved" };
 const why = q => `On ${q.evidence.with_item_count} of ${q.evidence.similar_count} similar jobs`;

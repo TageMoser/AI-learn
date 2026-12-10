@@ -43,7 +43,7 @@ def part(page: str, tag: str) -> str:
     return re.findall(rf"<{tag}[^>]*>(.*?)</{tag}>", html, re.S)[-1]
 
 
-def main() -> None:
+def main(out=OUT) -> None:
     service.startup()
     meta = {**service.meta(), "static": True}
     trees = []
@@ -105,10 +105,12 @@ window.addEventListener("hashchange", route); route();
 </body>
 </html>
 """
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(html, encoding="utf-8")
-    print(f"wrote {OUT} ({len(html) / 1024:.0f} KB, {len(trees)} demo notes)")
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+    print(f"wrote {out} ({len(html) / 1024:.0f} KB, {len(trees)} demo notes)")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    from pathlib import Path
+    main(Path(sys.argv[1]) if len(sys.argv) > 1 else OUT)

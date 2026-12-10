@@ -54,7 +54,7 @@ const pct = x => Math.round(x * 100) + "%";
     k(cost(s.cost_per_job_sek), "AI cost per job", s.note_seconds ? `for a ${s.note_seconds} second voice note` : `${kr(s.recovered_per_job_sek)} recovered per job`);
   $("#kpis").classList.toggle("plain", has);
   $("#intro").textContent = `${s.jobs} synthetic jobs the system has never seen, where we know what the engineer left out. Not real customer data${has ? `, and ${s.jobs_per_engineer_month} jobs per engineer a month is an assumption` : ""}.`;
-  $("#codes").innerHTML = `<table><thead><tr><th>Item</th><th class="n">Missed</th><th class="n">Caught</th><th class="hide-s"></th><th class="n hide-s">Asked</th><th class="n hide-s">No</th><th class="n">Recovered</th></tr></thead><tbody>` +
+  $("#codes").innerHTML = `<table><thead><tr><th>Item</th><th class="n">Missed</th><th class="n">Caught</th><th class="hide-s"><span class="sr">Share caught</span></th><th class="n hide-s">Asked</th><th class="n hide-s">No</th><th class="n">Recovered</th></tr></thead><tbody>` +
     d.by_code.filter(c => c.planted || c.asked).map(c => `<tr><td>${esc(c.name)}</td><td class="n">${c.planted}</td><td class="n">${c.caught}</td>
       <td class="hide-s"><div class="bar"><i style="width:${c.planted ? 100 * c.caught / c.planted : 0}%"></i></div></td>
       <td class="n hide-s">${c.asked}</td><td class="n hide-s">${c.false}</td><td class="n">${kr(c.sek)}</td></tr>`).join("") + "</tbody></table>";
