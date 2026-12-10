@@ -80,6 +80,15 @@ python -m scripts.catch_rate           # catch rate with rules (free)
 python -m scripts.catch_rate --llm     # catch rate with the real model
 ```
 
+### Deploy
+
+- **Vercel:** import the repo and deploy with the default settings. Vercel finds
+  the FastAPI app through `main.py`. Add `AI_API_KEY` under Environment
+  Variables to leave demo mode. Jobs are kept in memory and `/tmp`, so they can
+  disappear when Vercel restarts or scales the function. Fine for a demo; a
+  pilot needs a database.
+- **Render:** New, Blueprint, pick the repo (`render.yaml`).
+
 ### Static click-through demo (no server)
 
 ```bash

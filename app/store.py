@@ -14,7 +14,9 @@ from .models import DraftWorkOrder, HoldoutJob, PastJob, Plant, Site, Technician
 
 ROOT = Path(__file__).resolve().parent.parent
 GEN = ROOT / "data" / "generated"
-RUNTIME = Path(os.getenv("RUNTIME_DIR", ROOT / "data" / "runtime"))
+# Serverless hosts (Vercel) have a read-only code folder; only /tmp is writable.
+_default_runtime = "/tmp/rostarbetsorder" if os.getenv("VERCEL") else ROOT / "data" / "runtime"
+RUNTIME = Path(os.getenv("RUNTIME_DIR", _default_runtime))
 
 
 def _load(name: str):
@@ -42,8 +44,11 @@ def load_jobs() -> None:
 def save(job: DraftWorkOrder) -> DraftWorkOrder:
     with _lock:
         JOBS[job.job_id] = job
-        RUNTIME.mkdir(parents=True, exist_ok=True)
-        _file.write_text(json.dumps([j.model_dump() for j in JOBS.values()], ensure_ascii=False), encoding="utf-8")
+        try:
+            RUNTIME.mkdir(parents=True, exist_ok=True)
+            _file.write_text(json.dumps([j.model_dump() for j in JOBS.values()], ensure_ascii=False), encoding="utf-8")
+        except OSError as e:                      # read-only disk: keep going with memory only
+            print(f"[store] could not write {_file}: {e!r}")
     return job
 
 
