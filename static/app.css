@@ -248,3 +248,11 @@ td.wrap{white-space:normal}
 .kpi:first-child .l,.kpi:first-child .s{color:#b9b6ae}
 main{animation:fade .28s ease-out both}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}}
+/* wide screens: the engineer chat keeps its phone shape, in a framed column */
+@media(min-width:700px){
+body:has(main.chat:not(.hide)){background:#f1eee7}
+main.chat{--top:0px;margin:22px auto;height:calc(100dvh - 52px - 44px);min-height:0;overflow-y:auto;background:var(--bg);border:1px solid var(--edge);border-radius:30px;box-shadow:0 30px 60px -30px #0b0b0940;scrollbar-width:none;max-width:430px}
+main.chat::-webkit-scrollbar{display:none}
+main.chat .ctx{padding-top:14px}
+main.chat .dock{padding-bottom:14px}
+}
