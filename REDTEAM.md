@@ -1,5 +1,12 @@
 # Red-team review (10 Dec 2026)
 
+> **Note (10 Dec, later):** the numbers below were measured on the first
+> synthetic data with a question threshold of 0.25. Since then the realistic
+> data (PR 2) has replaced it, and Verdan chose a threshold of **0.10** (about
+> 1.8 questions per job). On fresh jobs that catches about 79% of misses, and
+> 62-69% of questions get a "no". The findings still hold. Rerun
+> `python -m scripts.eval_audit` for current figures.
+
 A skeptical read of the MVP as the buyer (Mikael), an engineer, and a senior
 engineer would read it. Numbers come from `python -m scripts.eval_audit`, which
 writes `data/generated/eval_audit.json`. Synthetic data only.

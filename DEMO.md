@@ -4,6 +4,12 @@ Ten minutes, on two devices: your phone as the engineer and the laptop as the
 service manager. Checked end to end in a browser on 10 Dec (phone-size
 Chromium and a 1366 px laptop), on main with PR 1 merged.
 
+> The figures in this script are from the first synthetic data. After PR 2
+> (realistic data, threshold 0.10) is merged, rerun `python -m scripts.catch_rate`
+> and tap through the samples once, then update the numbers in steps 2 and 4.
+> At 0.10 expect about two questions per job, most answered "no". That makes
+> "no is a normal answer" (step 2) more important to say.
+
 ## The day before
 
 - [ ] Vercel: **Storage, Upstash Redis** connected. `/healthz` shows `"storage": "shared"`. Without it the job made on the phone can be missing on the laptop.
@@ -16,7 +22,7 @@ Chromium and a 1366 px laptop), on main with PR 1 merged.
 ## Script
 
 1. **The problem, in his words (30 s).** "Your service managers patch invoices from memory: a half hour here, a can of leak spray there. In a heatwave they don't have time, and the money is lost."
-2. **The engineer (2 min, phone).** Tap the **Poor cooling** sample (the strongest one: a missed expansion valve, 2,450 kr). The draft appears. First question: "Did you replace the expansion valve?" Tap **Yes**. Second: "Did you pressure-test with nitrogen?" Tap **No**, to show that "no" is a normal answer. Point out that it doesn't nag: one to three questions, and only about things similar past jobs usually bill (here, 20 of 25 similar jobs had a new valve). Answer "No, that's all".
+2. **The engineer (2 min, phone).** Tap the **Poor cooling** sample (the strongest one: a missed expansion valve, 2,450 kr). The draft appears. First question: "Did you replace the expansion valve?" Tap **Yes**. Second: "Did you pressure-test with nitrogen?" Tap **No**, to show that "no" is a normal answer. Point out that it doesn't nag: about two questions, and only about things similar past jobs bill (here, 20 of 25 similar jobs had a new valve). Answer "No, that's all".
 3. **The manager (2 min, laptop).** The job is at the top, with the added line in orange and "+2,450 kr". Open **Details** to show the transcript and why it asked. Approve in one click.
 4. **The numbers (2 min, Results).** Say it straight. On synthetic data, about **7 in 10** planted misses are caught (95% interval 61-86%). The manager already catches most of these today, so the honest new money is about **4,000 SEK per engineer per month**, plus the manager's correcting time. AI cost is about **0.05 SEK per job**.
 5. **His question: does it pay for the whole chain? (1 min).** Model cost is a rounding error at this design: recorded notes rather than live calls, and code rather than an LLM for matching. The real costs are hosting, integration with their FSM system and support. Ask what those cost today with Sana.
