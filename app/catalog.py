@@ -23,6 +23,8 @@ PRICE_ITEMS: list[PriceItem] = [
     _p("DEPA", "Depot time, waste oil and scrap", "h", 895, "depot",
        ["depot", "waste oil", "scrap", "depå", "depån", "spillolja", "skrot"]),
     _p("MILJ", "Waste disposal fee", "pcs", 245, "fee"),
+    _p("JOUR", "Out-of-hours call-out surcharge", "pcs", 1650, "fee",
+       ["out-of-hours", "out of hours", "night call", "jourutryckning", "jour"]),
     # consumables
     _p("LSPR", "Leak-detection spray", "pcs", 189, "material",
        ["leak spray", "leak-detection spray", "leak detection spray", "läckspray", "läcksökningsspray", "läcksprej"]),
@@ -39,6 +41,8 @@ PRICE_ITEMS: list[PriceItem] = [
     _p("R404A", "Refrigerant R404A (reclaimed)", "kg", 1650, "refrigerant", ["r404a", "r404", "404a", "404"]),
     _p("R744", "Refrigerant R744 (CO2)", "kg", 95, "refrigerant", ["r744", "co2", "carbon dioxide", "koldioxid", "744"]),
     _p("R290", "Refrigerant R290 (propane)", "kg", 420, "refrigerant", ["r290", "propane", "propan", "290"]),
+    _p("R410A", "Refrigerant R410A", "kg", 1250, "refrigerant", ["r410a", "r410", "410a", "410"]),
+    _p("R717", "Refrigerant R717 (ammonia)", "kg", 85, "refrigerant", ["r717", "ammonia", "ammoniak", "717"]),
     # parts
     _p("FILT", "Filter drier", "pcs", 640, "part", ["filter drier", "filter dryer", "drier", "torkfilter"]),
     _p("TXV", "Thermostatic expansion valve", "pcs", 2450, "part",
@@ -53,6 +57,13 @@ PRICE_ITEMS: list[PriceItem] = [
     _p("KONT", "Contactor", "pcs", 980, "part", ["contactor", "kontaktor"]),
     _p("PRESS", "Pressure switch", "pcs", 1850, "part", ["pressure switch", "pressostat"]),
     _p("MAGV", "Solenoid valve coil", "pcs", 1150, "part", ["solenoid", "magnetventil"]),
+    # CO2 and heat-pump parts
+    _p("HPV", "High-pressure valve, CO2 gas cooler", "pcs", 9800, "part",
+       ["high-pressure valve", "high pressure valve", "högtrycksventil"]),
+    _p("TRG", "Pressure transmitter", "pcs", 2350, "part", ["pressure transmitter", "tryckgivare", "tryckgivaren"]),
+    _p("VXV", "Four-way reversing valve", "pcs", 3600, "part",
+       ["four-way valve", "4-way valve", "reversing valve", "fyrvägsventil"]),
+    _p("CIRK", "Circulation pump", "pcs", 4400, "part", ["circulation pump", "cirkulationspump"]),
 ]
 
 PRICE: dict[str, PriceItem] = {p.code: p for p in PRICE_ITEMS}
@@ -69,22 +80,30 @@ QUESTION: dict[str, str] = {
     "TXV": "Did you replace the expansion valve?",
     "EXV": "Did you replace the electronic expansion valve?",
     "FMOT": "Did you replace the fan motor?",
+    "KOMP": "Did you replace the compressor?",
     "GIV": "Did you replace a sensor?",
     "KOMP": "Did you replace the compressor?",
     "KONT": "Did you replace the contactor?",
     "PRESS": "Did you replace the pressure switch?",
     "MAGV": "Did you replace the solenoid coil?",
     "DEPA": "Any depot time for waste oil or scrap?",
+    "JOUR": "Was this an out-of-hours call-out?",
+    "HPV": "Did you replace the high-pressure valve?",
+    "TRG": "Did you replace a pressure transmitter?",
+    "VXV": "Did you replace the four-way valve?",
+    "CIRK": "Did you replace the circulation pump?",
     "REF": "Did you top up refrigerant?",
 }
 
 # Words the speech-to-text model should know how to spell (both languages).
 STT_VOCAB = (
     "Refrigeration service work order. Leak search, leak-detection spray, nitrogen pressure test, silver solder, "
-    "refrigerant, R449A, R404A, R744, CO2, R290, propane, filter drier, expansion valve, superheat, evaporator, "
+    "refrigerant, R449A, R404A, R744, CO2, R290, propane, R410A, R717, ammonia, high-pressure valve, gas cooler, "
+    "pressure transmitter, four-way valve, circulation pump, filter drier, expansion valve, superheat, evaporator, "
     "condenser, compressor, POE oil, waste oil, depot, fan motor, defrost sensor, contactor, pressure switch, solenoid. "
     "Läcksökning, läckspray, kvävgas, silverlod, köldmedium, torkfilter, expansionsventil, överhettning, förångare, "
-    "kondensor, kompressor, spillolja, depån, fläktmotor, givare, kontaktor, pressostat, magnetventil."
+    "kondensor, kompressor, spillolja, depån, fläktmotor, givare, kontaktor, pressostat, magnetventil, "
+    "högtrycksventil, gaskylare, tryckgivare, fyrvägsventil, cirkulationspump, ammoniak, jourutryckning."
 )
 
 
