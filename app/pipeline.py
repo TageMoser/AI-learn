@@ -21,11 +21,16 @@ def mk_line(code: str, qty: float, source: str, question_id: str | None = None) 
                        amount_sek=line_amount(code, qty), source=source, question_id=question_id)
 
 
-def lines_from(fields: WorkOrderExtraction) -> list[InvoiceLine]:
+def lines_from(fields: WorkOrderExtraction, refrigerant: str | None = None) -> list[InvoiceLine]:
+    """refrigerant: the plant's own, used when the note says "gas" without naming it."""
     lines = [mk_line("ARB", fields.labour_hours, "note"), mk_line("RESA", 1, "auto")]
     for m in fields.materials:
         code, qty = str(m.get("code", "")), float(m.get("qty") or 1)
-        if code in PRICE and PRICE[code].category in ("material", "refrigerant", "part") and qty > 0:
+        if code == "REF" and refrigerant:
+            code = refrigerant
+        if code == "JOUR" and qty > 0:
+            lines.append(mk_line(code, 1, "note"))
+        elif code in PRICE and PRICE[code].category in ("material", "refrigerant", "part") and qty > 0:
             lines.append(mk_line(code, qty, "note"))
     if fields.depot_hours > 0:
         lines += [mk_line("DEPA", fields.depot_hours, "note"), mk_line("MILJ", 1, "auto")]
@@ -71,7 +76,7 @@ def create_job(*, technician_id: str, site_id: str, plant_id: str, transcript: s
         job_id=job_id or store.next_job_id(), created_at=datetime.now().isoformat(timespec="seconds"),
         status="questions", technician_id=technician_id, site_id=site_id, plant_id=plant_id,
         transcript=transcript, job_type=fields.job_type, work_done=fields.work_done or transcript,
-        next_step=fields.next_step, lines=lines_from(fields), questions=[], cost=cost, structured_by=by)
+        next_step=fields.next_step, lines=lines_from(fields, store.PLANTS[plant_id].refrigerant if plant_id in store.PLANTS else None), questions=[], cost=cost, structured_by=by)
     add_questions(job, history)
     if not job.questions:
         job.status = "review"
@@ -109,7 +114,7 @@ def add_more(job: DraftWorkOrder, text: str, audio_seconds: float, use_llm: bool
         job.cost.llm_input_tokens += len(providers.SYSTEM) // 3 + len(text) // 3
         job.cost.llm_output_tokens += 60 + 15 * len(fields.materials)
     have = {l.code for l in job.lines}
-    new = [l for l in lines_from(fields) if l.code not in have and l.code not in ("ARB", "RESA")]
+    new = [l for l in lines_from(fields, store.PLANTS[job.plant_id].refrigerant if job.plant_id in store.PLANTS else None) if l.code not in have and l.code not in ("ARB", "RESA")]
     job.lines += new
     job.transcript = f"{job.transcript} {text}".strip()
     job.cost.stt_seconds += audio_seconds

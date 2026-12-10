@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 
+from . import config
 from .catalog import PRICE, PRICE_ITEMS, REFRIGERANTS
 from .models import WorkOrderExtraction
 
@@ -35,7 +36,54 @@ def hours_in(sentence: str) -> float:
     m = re.search(rf"\b{_NUMBER}{_HALF}\s*{_HOUR}", s)
     if m:
         return _num(m.group(1)) + (0.5 if m.group(2) else 0.0)
+    if config.PARSE_CLOCK:
+        span = clock_span(s)
+        if span:
+            return span
     return 1.0 if re.search(r"\ban hour\b", s) else 0.0
+
+
+# ---- clock times: "from quarter past eight to half eleven", "kom dit 7.30, åkte runt ett"
+_CLOCK_WORD = r"(?:\d{1,2}|" + "|".join(k for k, v in NUM.items() if v <= 12) + r")"
+_TIME = re.compile(
+    r"\b(?:(\d{1,2})[:.](\d{2})(?!\d)"                                   # 8:15, 8.15
+    rf"|(quarter past|quarter to|half|kvart över|kvart i|halv)\s+({_CLOCK_WORD})\b"
+    rf"|(?:from|till|to|until|around|runt|dit|arrived|left|at|kl)\s+({_CLOCK_WORD})\b(?!\s*(?:bar|kilo|kg|hours|timm|liter|litre|percent|procent|grader|degrees)))",
+    re.IGNORECASE)
+_SPAN_CUE = re.compile(r"\b(from|till|until|to|left|arrived|got there|från|kom dit|åkte|mellan|between)\b", re.IGNORECASE)
+
+
+def _clock(m: re.Match) -> float | None:
+    if m.group(1):
+        h, mi = int(m.group(1)), int(m.group(2))
+        return h + mi / 60 if h <= 23 and mi < 60 else None
+    if m.group(3):
+        word, n = m.group(3).lower(), m.group(4).lower()
+        h = int(n) if n.isdigit() else NUM[n]
+        if word in ("quarter past", "kvart över"):
+            return h + 0.25
+        if word in ("quarter to", "kvart i"):
+            return h - 0.25
+        # "half ten" is 10:30 in British English; Swedish "halv elva" is also 10:30
+        return h + 0.5 if word == "half" else h - 0.5
+    n = m.group(5).lower()
+    return float(int(n) if n.isdigit() else NUM[n])
+
+
+def clock_span(sentence: str) -> float:
+    """Hours between two clock times in one sentence, rounded up to the half hour. 0 if none."""
+    if not _SPAN_CUE.search(sentence):
+        return 0.0
+    times = [t for t in (_clock(m) for m in _TIME.finditer(sentence)) if t is not None]
+    if len(times) != 2:
+        return 0.0
+    a, b = times
+    if a < 6:
+        a += 12                                       # work starts in the morning
+    if b <= a:
+        b += 12                                       # "half eight to one": one in the afternoon
+    d = b - a
+    return min(-(-d * 2 // 1) / 2, 14.0) if 0 < d <= 14 else 0.0
 
 
 def qty_before(sentence: str, unit_words: str) -> float | None:
@@ -73,6 +121,49 @@ def classify(text: str) -> str:
     if has("sensor", "defrost", "givare", "avfrostning"):
         return "sensor"
     return "alarm"
+
+
+# ---- trade slang. Written from how engineers talk, not from the generator's
+# lists; VOCAB=unseen in data/generate.py checks that it carries beyond them.
+# Each entry: code -> regexes on the lower-cased clause.
+_SLANG = {
+    "LSPR": [r"snoop", r"bubble[- ]?test", r"soap spray", r"såpsprej", r"såpspray", r"bubbeltest", r"läcksökspray"],
+    "KVAV": [r"\bn2\b", r"\bofn\b", r"\bnitro\b", r"kvävgas", r"kväve"],
+    "LOD": [r"\btorch\b", r"hard[- ]?sold", r"hårdlöd", r"\blött\b", r"brazing rod", r"brännaren"],
+    "RENG": [r"\bfoam", r"coil wash", r"skumm"],
+    "FILT": [r"dr[iy]er core", r"\bdryer\b", r"torkkärna", r"\bny tork\b", r"\btorken\b"],
+    "TXV": [r"\btev\b", r"\btx[- ]?valve", r"\btx-ventil", r"termostatiska"],
+    "EXV": [r"\beev\b", r"\bakv\b", r"electronic valve", r"elektronisk ventil"],
+    "HPV": [r"\bccmt\b", r"\bhp[- ]valve", r"\bhp-ventil"],
+    "FMOT": [r"\bec[- ]motor", r"(?:swapped|replaced|changed|new)\s+(?:the\s+)?fan\b", r"bytte fläkten", r"\bny fläkt\b"],
+    "KOMP": [r"(?:swapped|replaced|changed out|changed|new)\s+(?:the\s+)?(?:comp|compressor)\b", r"bytte kompen",
+             r"bytte kompressorn", r"ny kompressor"],
+    "KONT": [r"\bk1\b", r"\bk1:an\b"],
+    "PRESS": [r"\b[hl]p[- ]switch", r"\b[hl]p-press", r"pressostat"],
+    "MAGV": [r"coil on the .{0,25}valve", r"spolen på .{0,20}ventil"],
+    "TRG": [r"pressure (?:sensor|transmitter)", r"trycksensor", r"tryckgivar", r"transmitter"],
+    "VXV": [r"4-way", r"four-way", r"fyrvägs"],
+    "CIRK": [r"grundfos", r"\bwilo\b", r"circ(?:ulation)? pump", r"cirk(?:ulations)?pump"],
+    "POE": [r"emkarate"],
+    "GIV": [r"\bprobes?\b", r"\bntc\b", r"proben", r"probarna"],
+}
+_JOUR = re.compile(r"out[- ]of[- ]hours|night call|in the night|evening (?:job|call)|jourutryck|kvällsjobb|på natten|\bjour\b")
+_FILL_VERB = re.compile(r"topped up|charged|filled|put .{0,20}\bin\b|added|fyllde|laddade|påfyllning|hällde")
+_ASIDE = re.compile(r"other unit|worth a look|sounds (?:rough|bad)|need to order|almost empty|in the van|"
+                    r"andra aggregatet|låter illa|värt att titta|måste beställa|nästan slut|i bilen")
+
+
+def _slang_hits(low: str) -> dict[str, float]:
+    out: dict[str, float] = {}
+    for code, pats in _SLANG.items():
+        for pat in pats:
+            m = re.search(pat, low)
+            if m and not any(n in low[: m.start()][-25:] for n in _NEGATED):
+                out[code] = 1
+                break
+    if "TRG" in out:
+        out.pop("GIV", None)
+    return out
 
 
 _NEXT_START = ("if ", "suggest", "recommend", "check ", "no remarks", "return visit", "follow",
@@ -131,7 +222,19 @@ def extract(text: str) -> WorkOrderExtraction:
             if not s:
                 continue
             h = hours_in(s)
+        if config.PARSE_ASIDES and _ASIDE.search(low):
+            # an aside about another unit or the van is not work done: drop that clause only
+            parts = re.split(r",\s+(?:and then\s+|och sen\s+)?|\s+and then\s+|\s+och sen\s+", s)
+            keep = [c for c in parts if not _ASIDE.search(c.lower())]
+            nxt += [c for c in parts if _ASIDE.search(c.lower())]
+            s = ", ".join(keep).strip()
+            low = s.lower()
+            if not s:
+                continue
+            h = hours_in(s)
         if any(w in low for w in _DEPOT):
+            if config.PARSE_SLANG and re.search(r"\bno depot|ingen depå|inte till depå", low):
+                continue
             depot = max(depot, h or 0.5)                # hours in a depot sentence are depot time
         elif h:
             labour = max(labour, h)
@@ -146,8 +249,10 @@ def extract(text: str) -> WorkOrderExtraction:
                 continue
             if item.category == "part" and not _REPLACED.search(low):
                 continue                                # "adjusted the valve" is not a replacement
+            if item.category == "part" and item.code == "GIV" and re.search(r"pressure sens|trycksens|tryckgiv", low):
+                continue                                # a pressure sensor is a transmitter, not a temperature sensor
             if item.code in REFRIGERANTS:
-                q = qty_before(s, "kilos|kilo|kg")
+                q = qty_before(s, "kilos|kilo|kg|litres|liters|liter" if config.PARSE_SLANG else "kilos|kilo|kg")
                 if q is None:
                     continue                            # naming the refrigerant is not the same as filling it
                 materials[item.code] = q
@@ -162,6 +267,31 @@ def extract(text: str) -> WorkOrderExtraction:
                 materials["GIV"] = qty_before(s, "sensors|givare") or 1
             else:
                 materials[item.code] = 1
+        if config.PARSE_SLANG:
+            for code, q in _slang_hits(low).items():
+                if code == "POE":
+                    materials.setdefault("POE", qty_before(s, "litres|liters|litre|liter|l") or 1)
+                    continue
+                if code in PRICE and PRICE[code].category == "part" and not _REPLACED.search(low) and code != "TRG":
+                    continue
+                if code == "TRG" and not _REPLACED.search(low):
+                    continue
+                if code == "EXV":
+                    materials.pop("TXV", None)
+                if code == "TXV" and "EXV" in materials:
+                    continue
+                materials.setdefault(code, q)
+            if "POE" not in materials and re.search(r"\boil\b|olja", low) and _FILL_VERB.search(low + " ") and \
+                    not re.search(r"waste oil|spillolj|oil level|oljenivå|oil sample|oljeprov", low):
+                materials["POE"] = qty_before(s, "litres|liters|litre|liter|l") or 1
+            if not any(c in materials for c in REFRIGERANTS) and _FILL_VERB.search(low) and \
+                    not any(n in low for n in _NEGATED[:4]):
+                q = qty_before(s, "kilos|kilo|kg") or (re.search(r"\bgas\b|refrigerant|köldmedi", low) and
+                                                         qty_before(s, "litres|liters|liter"))
+                if q and not re.search(r"\boil\b|olja|emkarate", low):
+                    materials["REF"] = q                # refrigerant not named: the plant's own (pipeline)
+            if _JOUR.search(low):
+                materials["JOUR"] = 1
     return WorkOrderExtraction(
         job_type=classify(text), work_done=" ".join(done), labour_hours=labour, depot_hours=depot,
-        materials=[{"code": c, "qty": q} for c, q in materials.items() if c in PRICE], next_step=" ".join(nxt))
+        materials=[{"code": c, "qty": q} for c, q in materials.items() if c in PRICE or c == "REF"], next_step=" ".join(nxt))

@@ -1,0 +1,290 @@
+{
+ "by_style": {
+  "all": {
+   "jobs": 150,
+   "job_type_right": 0.933,
+   "hours_right": 0.893,
+   "said_items_parsed": 0.979,
+   "jargon_items_parsed": 0.968,
+   "spurious_lines_per_job": 0.04,
+   "planted": 65,
+   "caught": 48,
+   "catch_rate": 0.738,
+   "questions": 173,
+   "false_questions": 120,
+   "questions_on_decoys": 76,
+   "invoice_total_exact": 0.647,
+   "invoice_sek_off": 0.065
+  },
+  "terse": {
+   "jobs": 9,
+   "job_type_right": 0.889,
+   "hours_right": 0.889,
+   "said_items_parsed": 0.917,
+   "jargon_items_parsed": 1.0,
+   "spurious_lines_per_job": 0.111,
+   "planted": 7,
+   "caught": 5,
+   "catch_rate": 0.714,
+   "questions": 14,
+   "false_questions": 8,
+   "questions_on_decoys": 7,
+   "invoice_total_exact": 0.333,
+   "invoice_sek_off": 0.082
+  },
+  "rambler": {
+   "jobs": 27,
+   "job_type_right": 0.778,
+   "hours_right": 0.815,
+   "said_items_parsed": 0.976,
+   "jargon_items_parsed": 0.8,
+   "spurious_lines_per_job": 0.074,
+   "planted": 13,
+   "caught": 7,
+   "catch_rate": 0.538,
+   "questions": 33,
+   "false_questions": 26,
+   "questions_on_decoys": 15,
+   "invoice_total_exact": 0.481,
+   "invoice_sek_off": 0.246
+  },
+  "tidy": {
+   "jobs": 71,
+   "job_type_right": 1.0,
+   "hours_right": 0.958,
+   "said_items_parsed": 0.985,
+   "jargon_items_parsed": 0.938,
+   "spurious_lines_per_job": 0.014,
+   "planted": 26,
+   "caught": 21,
+   "catch_rate": 0.808,
+   "questions": 79,
+   "false_questions": 56,
+   "questions_on_decoys": 35,
+   "invoice_total_exact": 0.761,
+   "invoice_sek_off": 0.022
+  },
+  "jargon": {
+   "jobs": 15,
+   "job_type_right": 0.8,
+   "hours_right": 1.0,
+   "said_items_parsed": 1.0,
+   "jargon_items_parsed": 1.0,
+   "spurious_lines_per_job": 0.0,
+   "planted": 9,
+   "caught": 7,
+   "catch_rate": 0.778,
+   "questions": 13,
+   "false_questions": 6,
+   "questions_on_decoys": 1,
+   "invoice_total_exact": 0.8,
+   "invoice_sek_off": 0.011
+  },
+  "l2": {
+   "jobs": 15,
+   "job_type_right": 1.0,
+   "hours_right": 0.933,
+   "said_items_parsed": 0.938,
+   "jargon_items_parsed": 1.0,
+   "spurious_lines_per_job": 0.0,
+   "planted": 6,
+   "caught": 5,
+   "catch_rate": 0.833,
+   "questions": 25,
+   "false_questions": 18,
+   "questions_on_decoys": 12,
+   "invoice_total_exact": 0.733,
+   "invoice_sek_off": 0.023
+  },
+  "clock": {
+   "jobs": 13,
+   "job_type_right": 1.0,
+   "hours_right": 0.538,
+   "said_items_parsed": 1.0,
+   "jargon_items_parsed": 1.0,
+   "spurious_lines_per_job": 0.154,
+   "planted": 4,
+   "caught": 3,
+   "catch_rate": 0.75,
+   "questions": 9,
+   "false_questions": 6,
+   "questions_on_decoys": 6,
+   "invoice_total_exact": 0.308,
+   "invoice_sek_off": 0.113
+  }
+ },
+ "decoys": {
+  "not used": {
+   "count": 78,
+   "asked": 38
+  },
+  "mentioned, not used": {
+   "count": 21,
+   "asked": 2
+  },
+  "said not used": {
+   "count": 25,
+   "asked": 10
+  },
+  "normal hours": {
+   "count": 10,
+   "asked": 10
+  },
+  "service agreement": {
+   "count": 14,
+   "asked": 8
+  },
+  "adjusted, not replaced": {
+   "count": 5,
+   "asked": 5
+  },
+  "ammonia plant": {
+   "count": 3,
+   "asked": 3
+  }
+ },
+ "parser_failures": [
+  {
+   "job_id": "H-001",
+   "style": "terse",
+   "note": "Poor heat from the ground-source heat pump at Kontorshus Kista Entré, superheat all over the place, new electronic expansions valve, fixed the joint with the torch, 15 percent rod, pressure-tested the system with nitrogen, on site for 5 hours.",
+   "true_type": "exp_valve",
+   "parsed_type": "exp_valve",
+   "said_not_parsed": [
+    "VALVE"
+   ],
+   "spurious": [],
+   "true_hours": 5.0,
+   "parsed_hours": 5.0
+  },
+  {
+   "job_id": "H-004",
+   "style": "rambler",
+   "note": "Yeah, the cold room, fruit and veg, it had lost charge, so I went looking. Eh, leak was on the gas cooler header. Topped up 6 kilos of CO2, and then eh, it was an out-of-hours call-out. And eh no nitrogen test needed this time, and then on site for 3 hours.",
+   "true_type": "leak_search",
+   "parsed_type": "alarm",
+   "said_not_parsed": [],
+   "spurious": [],
+   "true_hours": 3.0,
+   "parsed_hours": 3.0
+  },
+  {
+   "job_id": "H-026",
+   "style": "l2",
+   "note": "Preventive maintenance on the deli display case at Saluhallen Uppsala. Went through the unit and checked pressures and temperatures. Cleaned the condenser with cleaning agent. Sprayed the joints with lake spray. Four hours of work in total. The condenser fan is getting worn, replacement should be planned.",
+   "true_type": "preventive",
+   "parsed_type": "preventive",
+   "said_not_parsed": [
+    "LSPR"
+   ],
+   "spurious": [],
+   "true_hours": 4.0,
+   "parsed_hours": 4.0
+  },
+  {
+   "job_id": "H-061",
+   "style": "rambler",
+   "note": "And eh the dairy cooler unit, compressor had burnt out, motor winding. Swapped the Bitzer, and then topped up three litres of new POE oil, and then um, parking was a nightmare as usual, and then um, new dryer in, and then um, the unit had been off for about 4 hours before I got there, and then pressure-tested the system with nitrogen, and then so re-brazed the joint with silver solder, and then topped up eight kilos of for 49, and then eh, the unit had been off for about two hours before I got there. Right, leak spray can is almost empty, need to order more, and then so got there quarter past eight, left around 16:15, and then box temperature was minus 18 when I left, and then return visit in a week to check the oil level.",
+   "true_type": "compressor",
+   "parsed_type": "alarm",
+   "said_not_parsed": [
+    "KOMP"
+   ],
+   "spurious": [],
+   "true_hours": 8.0,
+   "parsed_hours": 4.0
+  },
+  {
+   "job_id": "H-062",
+   "style": "rambler",
+   "note": "Service visit, Brf Lärkan, cold room, restaurant kitchen, and then condenser was clean so no cleaning agent. Okay so around four and a half hours, give or take. Yeah so no remarks, next service in a year.",
+   "true_type": "preventive",
+   "parsed_type": "alarm",
+   "said_not_parsed": [],
+   "spurious": [],
+   "true_hours": 4.5,
+   "parsed_hours": 4.5
+  },
+  {
+   "job_id": "H-084",
+   "style": "jargon",
+   "note": "Routine round on the ground-source heat pump at Brf Lärkan, all the usual checks. Took 4 hours.",
+   "true_type": "preventive",
+   "parsed_type": "alarm",
+   "said_not_parsed": [],
+   "spurious": [],
+   "true_hours": 4.0,
+   "parsed_hours": 4.0
+  },
+  {
+   "job_id": "H-085",
+   "style": "jargon",
+   "note": "Eh, process cooling line 1, bubbles in the sight glass. Pinhole in the evaporator, vibration damage. Bubble-tested the fittings. Fixed the joint with the torch, 15 percent rod. Put four kilos of gas in. So two hours of work in total.",
+   "true_type": "leak_search",
+   "parsed_type": "alarm",
+   "said_not_parsed": [],
+   "spurious": [],
+   "true_hours": 2.0,
+   "parsed_hours": 2.0
+  },
+  {
+   "job_id": "H-086",
+   "style": "l2",
+   "note": "Poor cooling on the process cooling line 2 at Charkfabriken Köping, superheat was far too high. Replaced the thermostatic expansions valve. Pressure-tested the system with nitrogen. Topped up 2 kilos of 449. Right, sorted it, pulls down fine now. On site for 3 hours.",
+   "true_type": "exp_valve",
+   "parsed_type": "exp_valve",
+   "said_not_parsed": [
+    "VALVE"
+   ],
+   "spurious": [],
+   "true_hours": 3.0,
+   "parsed_hours": 3.0
+  },
+  {
+   "job_id": "H-095",
+   "style": "rambler",
+   "note": "Um, routine round on the comfort cooling chiller at Brf Lärkan, all the usual checks, and then cleaned the condenser with cleaning agent. Right, drove an hour each way, and then didn't have a filter drier in the van anyway, and then yeah so around three hours, give or take, and then drove an hour each way, and then yeah so the condenser fan is getting worn, replacement should be planned.",
+   "true_type": "preventive",
+   "parsed_type": "alarm",
+   "said_not_parsed": [],
+   "spurious": [],
+   "true_hours": 3.0,
+   "parsed_hours": 3.0
+  },
+  {
+   "job_id": "H-108",
+   "style": "jargon",
+   "note": "Right, routine round on the freezer room, warehouse at Bryggeriet Arboga, all the usual checks. Gave the coil a wash with the foam. Eh, bubble-tested the fittings. Took 5 hours. And eh the condenser fan is getting worn, replacement should be planned.",
+   "true_type": "preventive",
+   "parsed_type": "alarm",
+   "said_not_parsed": [],
+   "spurious": [],
+   "true_hours": 5.0,
+   "parsed_hours": 5.0
+  },
+  {
+   "job_id": "H-109",
+   "style": "tidy",
+   "note": "Defrost fault on the cold room, raw materials at Mejeriet Hallstahammar. Replaced two censuss. Was there from 9:00 to eleven. If the icing comes back we'll check the defrost heater.",
+   "true_type": "sensor",
+   "parsed_type": "sensor",
+   "said_not_parsed": [
+    "GIV"
+   ],
+   "spurious": [],
+   "true_hours": 2.0,
+   "parsed_hours": 2.0
+  },
+  {
+   "job_id": "H-117",
+   "style": "terse",
+   "note": "Routine round on the ammonia plant, engine room at Tryckeriet Bålsta, all the usual checks, washed the condenser with cleaning agent, it came to 5 hours on site.",
+   "true_type": "preventive",
+   "parsed_type": "alarm",
+   "said_not_parsed": [],
+   "spurious": [],
+   "true_hours": 5.0,
+   "parsed_hours": 5.0
+  }
+ ]
+}

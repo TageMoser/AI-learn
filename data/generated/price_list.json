@@ -40,6 +40,20 @@
   "spoken": []
  },
  {
+  "code": "JOUR",
+  "name": "Out-of-hours call-out surcharge",
+  "unit": "pcs",
+  "unit_price_sek": 1650.0,
+  "category": "fee",
+  "spoken": [
+   "out-of-hours",
+   "out of hours",
+   "night call",
+   "jourutryckning",
+   "jour"
+  ]
+ },
+ {
   "code": "LSPR",
   "name": "Leak-detection spray",
   "unit": "pcs",
@@ -167,6 +181,32 @@
   ]
  },
  {
+  "code": "R410A",
+  "name": "Refrigerant R410A",
+  "unit": "kg",
+  "unit_price_sek": 1250.0,
+  "category": "refrigerant",
+  "spoken": [
+   "r410a",
+   "r410",
+   "410a",
+   "410"
+  ]
+ },
+ {
+  "code": "R717",
+  "name": "Refrigerant R717 (ammonia)",
+  "unit": "kg",
+  "unit_price_sek": 85.0,
+  "category": "refrigerant",
+  "spoken": [
+   "r717",
+   "ammonia",
+   "ammoniak",
+   "717"
+  ]
+ },
+ {
   "code": "FILT",
   "name": "Filter drier",
   "unit": "pcs",
@@ -188,6 +228,8 @@
   "spoken": [
    "thermostatic expansion valve",
    "expansion valve",
+   "tx valve",
+   "txv",
    "termostatiska expansionsventilen",
    "expansionsventil"
   ]
@@ -272,6 +314,54 @@
   "spoken": [
    "solenoid",
    "magnetventil"
+  ]
+ },
+ {
+  "code": "HPV",
+  "name": "High-pressure valve, CO2 gas cooler",
+  "unit": "pcs",
+  "unit_price_sek": 9800.0,
+  "category": "part",
+  "spoken": [
+   "high-pressure valve",
+   "high pressure valve",
+   "högtrycksventil"
+  ]
+ },
+ {
+  "code": "TRG",
+  "name": "Pressure transmitter",
+  "unit": "pcs",
+  "unit_price_sek": 2350.0,
+  "category": "part",
+  "spoken": [
+   "pressure transmitter",
+   "tryckgivare",
+   "tryckgivaren"
+  ]
+ },
+ {
+  "code": "VXV",
+  "name": "Four-way reversing valve",
+  "unit": "pcs",
+  "unit_price_sek": 3600.0,
+  "category": "part",
+  "spoken": [
+   "four-way valve",
+   "4-way valve",
+   "reversing valve",
+   "fyrvägsventil"
+  ]
+ },
+ {
+  "code": "CIRK",
+  "name": "Circulation pump",
+  "unit": "pcs",
+  "unit_price_sek": 4400.0,
+  "category": "part",
+  "spoken": [
+   "circulation pump",
+   "cirkulationspump"
   ]
  }
 ]

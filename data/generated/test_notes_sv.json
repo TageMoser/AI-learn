@@ -1,0 +1,234 @@
+[
+ {
+  "job_id": "H-001",
+  "style": "terse",
+  "technician": "Emil Sandberg",
+  "note_sv": "Dålig värme från bergvärmepump hos Kontorshus Kista Entré, överhettningen hoppade överallt, bytt den elektroniska expansions ventilen, fixade skarven med brännaren, femtonprocentig, tryckprovade systemet med kväve, var på plats i 5 timmar.",
+  "note_en": "Poor heat from the ground-source heat pump at Kontorshus Kista Entré, superheat all over the place, new electronic expansions valve, fixed the joint with the torch, 15 percent rod, pressure-tested the system with nitrogen, on site for 5 hours.",
+  "planted_misses": [
+   "DEPA"
+  ],
+  "decoys": [
+   "FILT",
+   "REF"
+  ]
+ },
+ {
+  "job_id": "H-002",
+  "style": "rambler",
+  "technician": "Peter Hellström",
+  "note_sv": "Förebyggande underhåll på processkyla linje 1 hos Plastindustrin Fagersta. Gick igenom anläggningen och kollade tryck och temperaturer. Använde läcksökningsspray på kopplingarna, och sen satte i ett nytt torkfilter, och sen och öh fläktmotorn på det andra aggregatet låter illa, värt att titta på, och sen alltså, kom dit halv nio, åkte därifrån runt ett. Det var minus 18 i rummet när jag åkte, och sen öh, kondensorfläkten börjar bli sliten, byte bör planeras.",
+  "note_en": "Preventive maintenance on the process cooling line 1 at Plastindustrin Fagersta. Went through the unit and checked pressures and temperatures. Used leak-detection spray on the fittings, and then fitted a new filter drier, and then and eh the fan motor on the other unit sounds rough, worth a look, and then right, got there half eight, left around one. Box temperature was minus 18 when I left, and then eh, the condenser fan is getting worn, replacement should be planned.",
+  "planted_misses": [
+   "RENG"
+  ],
+  "decoys": [
+   "FMOT"
+  ]
+ },
+ {
+  "job_id": "H-003",
+  "style": "tidy",
+  "technician": "Johan Lindqvist",
+  "note_sv": "Bryggeriet Arboga, frysrum lager. Lågt tryck i systemet, gjorde läcksökning. Hittade en läcka på en schraderventil. Gick över kopplingarna med läckspray. Tryckprovade med kvävgas. Alltså, var på plats i tre och en halv timme.",
+  "note_en": "Bryggeriet Arboga, freezer room, warehouse. Low pressure in the system, did a leak search. Found a leak on a Schrader valve. Went over the fittings with leak spray. Pressure-tested with night rogen. Right, on site for three and a half hours.",
+  "planted_misses": [
+   "LOD",
+   "R449A"
+  ],
+  "decoys": []
+ },
+ {
+  "job_id": "H-004",
+  "style": "rambler",
+  "technician": "Mattias Berglund",
+  "note_sv": "Ja, kylrum frukt och grönt, den hade tappat fyllning, så jag letade. Öh, läckan satt på gaskylarens samlingsrör. Fyllde på 6 kilo CO2, och sen öh, det var en jourutryckning. Och öh ingen kvävgasprovning behövdes den här gången, och sen var på plats i 3 timmar.",
+  "note_en": "Yeah, the cold room, fruit and veg, it had lost charge, so I went looking. Eh, leak was on the gas cooler header. Topped up 6 kilos of CO2, and then eh, it was an out-of-hours call-out. And eh no nitrogen test needed this time, and then on site for 3 hours.",
+  "planted_misses": [],
+  "decoys": [
+   "KVAV",
+   "LOD",
+   "LSPR"
+  ]
+ },
+ {
+  "job_id": "H-005",
+  "style": "tidy",
+  "technician": "Johan Lindqvist",
+  "note_sv": "Avfrostningsfel på kylrum restaurangkök hos Datahall Borlänge Syd. Bytte två givare. Totalt 2,5 timmar arbete. Om isbildningen kommer tillbaka får vi kolla avfrostningselementet.",
+  "note_en": "Defrost fault on the cold room, restaurant kitchen at Datahall Borlänge Syd. Replaced two sensors. 2.5 hours of work in total. If the icing comes back we'll check the defrost heater.",
+  "planted_misses": [],
+  "decoys": []
+ },
+ {
+  "job_id": "H-006",
+  "style": "tidy",
+  "technician": "Sara Öhman",
+  "note_sv": "Närlivs Enköping, kylrum frukt och grönt. Förångarfläkten gick inte, lagret hade skurit. Ny EC-motor på fläkten. Runt 1,5 timmar, ungefär. Den andra fläktmotorn låter också illa och bör bytas snart.",
+  "note_en": "Närlivs Enköping, cold room, fruit and veg. The evaporator fan was not running, the bearing had seized. New EC motor on the fan. Around 1.5 hours, give or take. The other fan motor also sounds bad and should be replaced soon.",
+  "planted_misses": [],
+  "decoys": [
+   "DEPA"
+  ]
+ },
+ {
+  "job_id": "H-007",
+  "style": "rambler",
+  "technician": "Peter Hellström",
+  "note_sv": "Processkyla linje 1 på Läkemedelslagret Strängnäs, isklump på batteriet, och sen och öh bytte avfrostningsgivaren, och sen det var minus 18 i rummet när jag åkte. Så hade inget tork filter i bilen ändå, och sen tog 1 timme. Det var minus 18 i rummet när jag åkte.",
+  "note_en": "The process cooling line 1 at Läkemedelslagret Strängnäs, block of ice on the coil, and then and eh replaced the defrost sensor, and then box temperature was minus 18 when I left. So didn't have a filter drier in the van anyway, and then took 1 hour. Box temperature was minus 18 when I left.",
+  "planted_misses": [],
+  "decoys": [
+   "FILT"
+  ]
+ },
+ {
+  "job_id": "H-008",
+  "style": "tidy",
+  "technician": "Johan Lindqvist",
+  "note_sv": "Luft/vatten-värmepump hos Datahall Borlänge Syd löste ut på lågtryck hela tiden, gjorde läcksökning. Gick över kopplingarna med läckspray. Var på plats i två och en halv timme. Om det läcker igen behöver hela rörsträckan bytas.",
+  "note_en": "The air-to-water heat pump at Datahall Borlänge Syd kept tripping on low pressure, did a leak search. Went over the fittings with leak spray. On site for two and a half hours. If it leaks again the whole pipe run needs replacing.",
+  "planted_misses": [],
+  "decoys": [
+   "KVAV",
+   "LOD",
+   "REF"
+  ]
+ },
+ {
+  "job_id": "H-011",
+  "style": "rambler",
+  "technician": "Mattias Berglund",
+  "note_sv": "Bostadsrättsföreningen Ekbacken. kylrum restaurangkök stod, kunden fick panik, och sen felsökte i elskåpet och fick igång anläggningen igen. Sprejade skarvarna med läckspray, och sen asså det blev en timme på plats, och sen en timmes körning åt varje håll.",
+  "note_en": "Bostadsrättsföreningen Ekbacken. cold room, restaurant kitchen down, customer was panicking, and then fault-traced in the electrical cabinet and got the unit running again. Sprayed the joints with leak spray, and then okay so it came to one hour on site, and then drove an hour each way.",
+  "planted_misses": [],
+  "decoys": [
+   "JOUR"
+  ]
+ },
+ {
+  "job_id": "H-018",
+  "style": "jargon",
+  "technician": "Oskar Nyström",
+  "note_sv": "Köpcentrum Tuna Park, bergvärmepump gav fel framledningstemperatur, trasig givare. Bytte framledningsgivaren. Alltså, var där från 9.00 till halv elva.",
+  "note_en": "Köpcentrum Tuna Park, ground-source heat pump gave the wrong supply temperature, faulty sensor. Replaced the supply temperature sensor. Right, was there from 9:00 to half ten.",
+  "planted_misses": [],
+  "decoys": []
+ },
+ {
+  "job_id": "H-020",
+  "style": "terse",
+  "technician": "Jonas Ek",
+  "note_sv": "Larm på bergvärmepump hos Kontorshus Kista Entré, högtrycksfel, återställde och kontrollerade flödena, tog 1 timme, kunden bör hålla rent runt aggregatet.",
+  "note_en": "Alarm on the ground-source heat pump at Kontorshus Kista Entré, high-pressure trip, reset the trip and checked the flows, took 1 hour, the customer should keep the area around the unit clear.",
+  "planted_misses": [
+   "JOUR"
+  ],
+  "decoys": [
+   "LSPR"
+  ]
+ },
+ {
+  "job_id": "H-026",
+  "style": "l2",
+  "technician": "Marko Nieminen",
+  "note_sv": "Förebyggande underhåll på kylmöbel chark hos Saluhallen Uppsala. Gick igenom anläggningen och kollade tryck och temperaturer. Rengjorde kondensorn med rengöringsmedel. Sprejade skarvarna med läckspray. Totalt fyra timmar arbete. Kondensorfläkten börjar bli sliten, byte bör planeras.",
+  "note_en": "Preventive maintenance on the deli display case at Saluhallen Uppsala. Went through the unit and checked pressures and temperatures. Cleaned the condenser with cleaning agent. Sprayed the joints with lake spray. Four hours of work in total. The condenser fan is getting worn, replacement should be planned.",
+  "planted_misses": [],
+  "decoys": []
+ },
+ {
+  "job_id": "H-027",
+  "style": "clock",
+  "technician": "Amir Haddad",
+  "note_sv": "Var hos Matbutiken Solna Centrum, kylrum frukt och grönt tappade tryck så jag gjorde en läcksökning. Hittade en läcka på en schraderventil. Var på plats i två och en halv timme. Använde läcksökningsspray på kopplingarna. Lödde in det nya med silverlod. Tryckprovade systemet med kväve.",
+  "note_en": "At Matbutiken Solna Centrum, the cold room, fruit and veg was losing pressure so I did a leak search. Found a leak on a Schrader valve. On site for two and a half hours. Used leak-detection spray on the fittings. Brazed it in with silver solder. Pressure-tested the system with nitrogen.",
+  "planted_misses": [],
+  "decoys": [
+   "LSPR",
+   "REF"
+  ]
+ },
+ {
+  "job_id": "H-028",
+  "style": "clock",
+  "technician": "Amir Haddad",
+  "note_sv": "Förebyggande underhåll på kylaggregat mejerikyl hos Närlivs Sundbyberg. Gick igenom anläggningen och kollade tryck och temperaturer. Rengjorde kondensorn med rengöringsmedel. Sprejade skarvarna med läckspray. Bytte torkkärnan. Öh, var där från 7.30 till halv elva. Kondensorfläkten börjar bli sliten, byte bör planeras.",
+  "note_en": "Preventive maintenance on the dairy cooler unit at Närlivs Sundbyberg. Went through the unit and checked pressures and temperatures. Cleaned the condenser with cleaning agent. Sprayed the joints with leak spray. Swapped the drier core. Eh, was there from 7:30 to half ten. The condenser fan is getting worn, replacement should be planned.",
+  "planted_misses": [],
+  "decoys": []
+ },
+ {
+  "job_id": "H-033",
+  "style": "clock",
+  "technician": "Amir Haddad",
+  "note_sv": "Kylmöbel chark på Närlivs Upplands Väsby höll inte temperaturen, hög över hettning på förångaren. Kom dit sju, åkte därifrån runt 9.15. Bytte den termostatiska expansionsventilen. Lödde in det nya med silver lod. Satte i ett nytt torkfilter. Fläktmotorn på det andra aggregatet låter illa, värt att titta på.",
+  "note_en": "The deli display case at Närlivs Upplands Väsby was not holding temperature, high superheat on the evaporator. Got there seven, left around 9:15. Replaced the thermostatic expansion valve. Brazed it in with silver solder. Fitted a new filter drier. The fan motor on the other unit sounds rough, worth a look.",
+  "planted_misses": [
+   "KVAV"
+  ],
+  "decoys": [
+   "DEPA",
+   "FMOT",
+   "REF"
+  ]
+ },
+ {
+  "job_id": "H-035",
+  "style": "jargon",
+  "technician": "Oskar Nyström",
+  "note_sv": "Glassfabriken Sala, frystunnel co2. Lågt tryck i systemet, gjorde läcksökning. Hittade läckage vid en lödskarv på sugledningen. Lödde om skarven med silverlod. Fyllde på sex kilo gas. Ingen kvävgasprovning behövdes den här gången. Det blev fyra timmar på plats. Föreslår uppföljande läckkontroll om en månad.",
+  "note_en": "Glassfabriken Sala, co2 freezer tunnel. Low pressure in the system, did a leak search. Found a leak at a joint on the suction line. Re-brazed the joint with silver solder. Put six kilos of gas in. No nitrogen test needed this time. It came to four hours on site. Suggest a follow-up leak check in a month.",
+  "planted_misses": [
+   "LSPR"
+  ],
+  "decoys": [
+   "KVAV"
+  ]
+ },
+ {
+  "job_id": "H-038",
+  "style": "clock",
+  "technician": "Amir Haddad",
+  "note_sv": "Fläkten i förångaren på kylrum frukt och grönt hos Matbutiken Västerås City stod still. Ny EC-motor på fläkten. Kom dit 8.00, åkte därifrån runt 10.45. Åkte förbi depån efteråt och lämnade spilloljan och skrotet, det tog en halvtimme.",
+  "note_en": "The evaporator fan on the cold room, fruit and veg at Matbutiken Västerås City had stopped. New EC motor on the fan. Got there 8:00, left around 10:45. Dropped the waste oil and scrap at the depot afterwards, that took half an hour.",
+  "planted_misses": [],
+  "decoys": []
+ },
+ {
+  "job_id": "H-039",
+  "style": "jargon",
+  "technician": "Oskar Nyström",
+  "note_sv": "Läcksökning på processkyla linje 1 hos Charkfabriken Köping. Ett nålstick i förångaren, vibrationsskada. Satte N2 på den, höll 30 bar. Laddade 6 kilo. Fläktmotorn på det andra aggregatet låter illa, värt att titta på. Tog 3 timmar. Om det läcker igen behöver hela rörsträckan bytas.",
+  "note_en": "Leak search on the process cooling line 1 at Charkfabriken Köping. Pinhole in the evaporator, vibration damage. Put N2 on it, held 30 bar. Charged 6 kilos. The fan motor on the other unit sounds rough, worth a look. Took 3 hours. If it leaks again the whole pipe run needs replacing.",
+  "planted_misses": [
+   "LSPR"
+  ],
+  "decoys": [
+   "FMOT",
+   "LOD"
+  ]
+ },
+ {
+  "job_id": "H-059",
+  "style": "jargon",
+  "technician": "Oskar Nyström",
+  "note_sv": "Utryckning på larm till Charkfabriken Köping, processkyla linje 1 stod still. Asså hade löst på högtryck, återställde och tittade på den en stund. Var där från 8.00 till elva.",
+  "note_en": "Call-out on an alarm at Charkfabriken Köping, the process cooling line 1 was down. Okay so tripped on high pressure, reset it and watched it for a while. Was there from 8:00 to eleven.",
+  "planted_misses": [],
+  "decoys": [
+   "JOUR"
+  ]
+ },
+ {
+  "job_id": "H-063",
+  "style": "l2",
+  "technician": "Marko Nieminen",
+  "note_sv": "Larm på bergvärmepump hos Kontorshus Solna Strand, högtrycksfel. Lågt köldbärarflöde, luftade köldbärarkretsen och startade om. Bytte fyrvägsventilen. Vanlig arbetstid. Och öh tog 0,5 timmar, nej vänta, en och en halv timme. Kunden bör hålla rent runt aggregatet.",
+  "note_en": "Alarm on the ground-source heat pump at Kontorshus Solna Strand, high-pressure trip. Low brine flow, bled the brine circuit and restarted. Replaced the four-way valve. Normal working hours. And eh took 0.5 hours, no wait, one and a half hours. The customer should keep the area around the unit clear.",
+  "planted_misses": [],
+  "decoys": [
+   "JOUR"
+  ]
+ }
+]

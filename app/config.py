@@ -27,8 +27,23 @@ MOCK = not AI_API_KEY
 
 # Matching knobs (see app/matching.py).
 SIMILAR_K = int(os.getenv("SIMILAR_K", "25"))
-ASK_THRESHOLD = float(os.getenv("ASK_THRESHOLD", "0.25"))
+ASK_THRESHOLD = float(os.getenv("ASK_THRESHOLD", "0.10"))   # chosen by Verdan, 10 Dec: about 1.8 questions per job
 MAX_QUESTIONS = int(os.getenv("MAX_QUESTIONS", "3"))
+
+# Improvements from the realistic-data round. Each can be switched off to
+# measure what it adds (README, "What lifts the catch rate"). The three MATCH_
+# signals are OFF: at the same number of questions per job they caught fewer
+# misses than simply lowering ASK_THRESHOLD, so they are kept only to re-test.
+def _flag(name: str, default: str = "1") -> bool:
+    return os.getenv(name, default) not in ("0", "false", "no", "")
+
+
+PARSE_CLOCK = _flag("PARSE_CLOCK")        # "from quarter past eight to half eleven" -> hours
+PARSE_SLANG = _flag("PARSE_SLANG")        # trade slang, a bare "gas", oil by the litre, out-of-hours
+PARSE_ASIDES = _flag("PARSE_ASIDES")      # "the fan on the other unit sounds rough" is not work done
+MATCH_BASE_RATE = _flag("MATCH_BASE_RATE", "0")  # how often similar jobs bill it x how often people forget it
+MATCH_TOGETHER = _flag("MATCH_TOGETHER", "0")    # items that go together across all past invoices
+MATCH_DEPOT = _flag("MATCH_DEPOT", "0")          # a part swapped or oil changed: ask about the depot
 # Learning from past yes/no answers (app/matching.py). PRIOR is how many
 # answers the similar-jobs estimate is worth.
 LEARN_FROM_ANSWERS = os.getenv("LEARN_FROM_ANSWERS", "1") == "1"

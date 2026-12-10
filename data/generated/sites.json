@@ -11,18 +11,18 @@
     "site_id": "S-001",
     "name": "Cold room, fruit and veg",
     "name_sv": "Kylrum frukt och grönt",
-    "manufacturer": "Bitzer",
+    "manufacturer": "Copeland",
     "refrigerant": "R449A",
-    "installed_year": 2021
+    "installed_year": 2010
    },
    {
     "plant_id": "S-001-P2",
     "site_id": "S-001",
-    "name": "Freezer unit, frozen aisles",
-    "name_sv": "Frysaggregat frysgondoler",
-    "manufacturer": "Danfoss",
-    "refrigerant": "R744",
-    "installed_year": 2011
+    "name": "Plug-in display cases",
+    "name_sv": "Pluginmöbler",
+    "manufacturer": "AHT",
+    "refrigerant": "R290",
+    "installed_year": 2015
    }
   ]
  },
@@ -36,20 +36,20 @@
    {
     "plant_id": "S-002-P1",
     "site_id": "S-002",
-    "name": "Freezer unit, frozen aisles",
-    "name_sv": "Frysaggregat frysgondoler",
-    "manufacturer": "Bitzer",
+    "name": "CO2 booster rack",
+    "name_sv": "Kylcentral CO2 transkritisk",
+    "manufacturer": "Danfoss",
     "refrigerant": "R744",
-    "installed_year": 2009
+    "installed_year": 2020
    },
    {
     "plant_id": "S-002-P2",
     "site_id": "S-002",
-    "name": "Deli display case",
-    "name_sv": "Kylmöbel chark",
-    "manufacturer": "Copeland",
-    "refrigerant": "R290",
-    "installed_year": 2015
+    "name": "Freezer unit, frozen aisles",
+    "name_sv": "Frysaggregat frysgondoler",
+    "manufacturer": "Carrier",
+    "refrigerant": "R404A",
+    "installed_year": 2007
    }
   ]
  },
@@ -63,29 +63,20 @@
    {
     "plant_id": "S-003-P1",
     "site_id": "S-003",
-    "name": "Dairy cooler unit",
-    "name_sv": "Kylaggregat mejerikyl",
-    "manufacturer": "Advansor",
-    "refrigerant": "R449A",
-    "installed_year": 2020
-   },
-   {
-    "plant_id": "S-003-P2",
-    "site_id": "S-003",
-    "name": "Freezer unit, frozen aisles",
-    "name_sv": "Frysaggregat frysgondoler",
-    "manufacturer": "Copeland",
+    "name": "Cold room, fruit and veg",
+    "name_sv": "Kylrum frukt och grönt",
+    "manufacturer": "Carrier",
     "refrigerant": "R744",
     "installed_year": 2018
    },
    {
-    "plant_id": "S-003-P3",
+    "plant_id": "S-003-P2",
     "site_id": "S-003",
-    "name": "Deli display case",
-    "name_sv": "Kylmöbel chark",
-    "manufacturer": "Advansor",
+    "name": "Dairy cooler unit",
+    "name_sv": "Kylaggregat mejerikyl",
+    "manufacturer": "Copeland",
     "refrigerant": "R449A",
-    "installed_year": 2021
+    "installed_year": 2018
    }
   ]
  },
@@ -103,16 +94,16 @@
     "name_sv": "Kylrum frukt och grönt",
     "manufacturer": "Danfoss",
     "refrigerant": "R744",
-    "installed_year": 2015
+    "installed_year": 2016
    },
    {
     "plant_id": "S-004-P2",
     "site_id": "S-004",
-    "name": "Dairy cooler unit",
-    "name_sv": "Kylaggregat mejerikyl",
-    "manufacturer": "Bitzer",
+    "name": "Deli display case",
+    "name_sv": "Kylmöbel chark",
+    "manufacturer": "Danfoss",
     "refrigerant": "R449A",
-    "installed_year": 2023
+    "installed_year": 2007
    }
   ]
  },
@@ -126,20 +117,29 @@
    {
     "plant_id": "S-005-P1",
     "site_id": "S-005",
-    "name": "Deli display case",
-    "name_sv": "Kylmöbel chark",
-    "manufacturer": "Danfoss",
-    "refrigerant": "R290",
-    "installed_year": 2022
+    "name": "CO2 booster rack",
+    "name_sv": "Kylcentral CO2 transkritisk",
+    "manufacturer": "Carrier",
+    "refrigerant": "R744",
+    "installed_year": 2021
    },
    {
     "plant_id": "S-005-P2",
     "site_id": "S-005",
-    "name": "Dairy cooler unit",
-    "name_sv": "Kylaggregat mejerikyl",
+    "name": "Freezer unit, frozen aisles",
+    "name_sv": "Frysaggregat frysgondoler",
     "manufacturer": "Carrier",
     "refrigerant": "R744",
-    "installed_year": 2023
+    "installed_year": 2009
+   },
+   {
+    "plant_id": "S-005-P3",
+    "site_id": "S-005",
+    "name": "Plug-in display cases",
+    "name_sv": "Pluginmöbler",
+    "manufacturer": "AHT",
+    "refrigerant": "R290",
+    "installed_year": 2020
    }
   ]
  },
@@ -155,27 +155,27 @@
     "site_id": "S-006",
     "name": "Cold room, fruit and veg",
     "name_sv": "Kylrum frukt och grönt",
-    "manufacturer": "Bitzer",
-    "refrigerant": "R449A",
+    "manufacturer": "Advansor",
+    "refrigerant": "R744",
     "installed_year": 2012
    },
    {
     "plant_id": "S-006-P2",
     "site_id": "S-006",
-    "name": "Freezer unit, frozen aisles",
-    "name_sv": "Frysaggregat frysgondoler",
-    "manufacturer": "Bitzer",
-    "refrigerant": "R744",
-    "installed_year": 2016
+    "name": "Plug-in display cases",
+    "name_sv": "Pluginmöbler",
+    "manufacturer": "AHT",
+    "refrigerant": "R290",
+    "installed_year": 2010
    },
    {
     "plant_id": "S-006-P3",
     "site_id": "S-006",
-    "name": "Dairy cooler unit",
-    "name_sv": "Kylaggregat mejerikyl",
-    "manufacturer": "Carrier",
+    "name": "CO2 booster rack",
+    "name_sv": "Kylcentral CO2 transkritisk",
+    "manufacturer": "Advansor",
     "refrigerant": "R744",
-    "installed_year": 2011
+    "installed_year": 2014
    }
   ]
  },
@@ -191,18 +191,27 @@
     "site_id": "S-007",
     "name": "Dairy cooler unit",
     "name_sv": "Kylaggregat mejerikyl",
-    "manufacturer": "Carrier",
+    "manufacturer": "Danfoss",
     "refrigerant": "R744",
-    "installed_year": 2010
+    "installed_year": 2007
    },
    {
     "plant_id": "S-007-P2",
     "site_id": "S-007",
-    "name": "Freezer unit, frozen aisles",
-    "name_sv": "Frysaggregat frysgondoler",
-    "manufacturer": "Bitzer",
-    "refrigerant": "R744",
+    "name": "Deli display case",
+    "name_sv": "Kylmöbel chark",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R290",
     "installed_year": 2012
+   },
+   {
+    "plant_id": "S-007-P3",
+    "site_id": "S-007",
+    "name": "Plug-in display cases",
+    "name_sv": "Pluginmöbler",
+    "manufacturer": "AHT",
+    "refrigerant": "R290",
+    "installed_year": 2020
    }
   ]
  },
@@ -216,29 +225,20 @@
    {
     "plant_id": "S-008-P1",
     "site_id": "S-008",
-    "name": "Dairy cooler unit",
-    "name_sv": "Kylaggregat mejerikyl",
-    "manufacturer": "Bitzer",
-    "refrigerant": "R744",
-    "installed_year": 2012
+    "name": "Freezer unit, frozen aisles",
+    "name_sv": "Frysaggregat frysgondoler",
+    "manufacturer": "Copeland",
+    "refrigerant": "R404A",
+    "installed_year": 2010
    },
    {
     "plant_id": "S-008-P2",
     "site_id": "S-008",
-    "name": "Cold room, fruit and veg",
-    "name_sv": "Kylrum frukt och grönt",
-    "manufacturer": "Advansor",
-    "refrigerant": "R449A",
-    "installed_year": 2012
-   },
-   {
-    "plant_id": "S-008-P3",
-    "site_id": "S-008",
-    "name": "Deli display case",
-    "name_sv": "Kylmöbel chark",
-    "manufacturer": "Copeland",
-    "refrigerant": "R449A",
-    "installed_year": 2014
+    "name": "Plug-in display cases",
+    "name_sv": "Pluginmöbler",
+    "manufacturer": "Carrier",
+    "refrigerant": "R290",
+    "installed_year": 2010
    }
   ]
  },
@@ -252,11 +252,20 @@
    {
     "plant_id": "S-009-P1",
     "site_id": "S-009",
+    "name": "Dairy cooler unit",
+    "name_sv": "Kylaggregat mejerikyl",
+    "manufacturer": "Carrier",
+    "refrigerant": "R744",
+    "installed_year": 2015
+   },
+   {
+    "plant_id": "S-009-P2",
+    "site_id": "S-009",
     "name": "Freezer unit, frozen aisles",
     "name_sv": "Frysaggregat frysgondoler",
-    "manufacturer": "Danfoss",
-    "refrigerant": "R744",
-    "installed_year": 2014
+    "manufacturer": "Carrier",
+    "refrigerant": "R449A",
+    "installed_year": 2017
    }
   ]
  },
@@ -270,20 +279,29 @@
    {
     "plant_id": "S-010-P1",
     "site_id": "S-010",
-    "name": "Dairy cooler unit",
-    "name_sv": "Kylaggregat mejerikyl",
+    "name": "Deli display case",
+    "name_sv": "Kylmöbel chark",
     "manufacturer": "Danfoss",
-    "refrigerant": "R744",
-    "installed_year": 2018
+    "refrigerant": "R449A",
+    "installed_year": 2006
    },
    {
     "plant_id": "S-010-P2",
     "site_id": "S-010",
-    "name": "Freezer unit, frozen aisles",
-    "name_sv": "Frysaggregat frysgondoler",
-    "manufacturer": "Danfoss",
-    "refrigerant": "R449A",
-    "installed_year": 2019
+    "name": "Cold room, fruit and veg",
+    "name_sv": "Kylrum frukt och grönt",
+    "manufacturer": "Advansor",
+    "refrigerant": "R744",
+    "installed_year": 2011
+   },
+   {
+    "plant_id": "S-010-P3",
+    "site_id": "S-010",
+    "name": "Plug-in display cases",
+    "name_sv": "Pluginmöbler",
+    "manufacturer": "AHT",
+    "refrigerant": "R290",
+    "installed_year": 2021
    }
   ]
  },
@@ -297,20 +315,11 @@
    {
     "plant_id": "S-011-P1",
     "site_id": "S-011",
-    "name": "Freezer unit, frozen aisles",
-    "name_sv": "Frysaggregat frysgondoler",
-    "manufacturer": "Bitzer",
-    "refrigerant": "R744",
-    "installed_year": 2009
-   },
-   {
-    "plant_id": "S-011-P2",
-    "site_id": "S-011",
     "name": "Dairy cooler unit",
     "name_sv": "Kylaggregat mejerikyl",
     "manufacturer": "Carrier",
-    "refrigerant": "R449A",
-    "installed_year": 2020
+    "refrigerant": "R744",
+    "installed_year": 2018
    }
   ]
  },
@@ -324,29 +333,11 @@
    {
     "plant_id": "S-012-P1",
     "site_id": "S-012",
-    "name": "Dairy cooler unit",
-    "name_sv": "Kylaggregat mejerikyl",
-    "manufacturer": "Copeland",
-    "refrigerant": "R744",
-    "installed_year": 2017
-   },
-   {
-    "plant_id": "S-012-P2",
-    "site_id": "S-012",
-    "name": "Freezer unit, frozen aisles",
-    "name_sv": "Frysaggregat frysgondoler",
-    "manufacturer": "Advansor",
-    "refrigerant": "R744",
-    "installed_year": 2018
-   },
-   {
-    "plant_id": "S-012-P3",
-    "site_id": "S-012",
     "name": "Deli display case",
     "name_sv": "Kylmöbel chark",
     "manufacturer": "Danfoss",
-    "refrigerant": "R290",
-    "installed_year": 2014
+    "refrigerant": "R449A",
+    "installed_year": 2025
    }
   ]
  },
@@ -360,11 +351,29 @@
    {
     "plant_id": "S-013-P1",
     "site_id": "S-013",
-    "name": "Dairy cooler unit",
-    "name_sv": "Kylaggregat mejerikyl",
-    "manufacturer": "Copeland",
+    "name": "Deli display case",
+    "name_sv": "Kylmöbel chark",
+    "manufacturer": "Carrier",
+    "refrigerant": "R290",
+    "installed_year": 2012
+   },
+   {
+    "plant_id": "S-013-P2",
+    "site_id": "S-013",
+    "name": "Plug-in display cases",
+    "name_sv": "Pluginmöbler",
+    "manufacturer": "Carrier",
+    "refrigerant": "R290",
+    "installed_year": 2023
+   },
+   {
+    "plant_id": "S-013-P3",
+    "site_id": "S-013",
+    "name": "CO2 booster rack",
+    "name_sv": "Kylcentral CO2 transkritisk",
+    "manufacturer": "Carrier",
     "refrigerant": "R744",
-    "installed_year": 2020
+    "installed_year": 2008
    }
   ]
  },
@@ -378,11 +387,29 @@
    {
     "plant_id": "S-014-P1",
     "site_id": "S-014",
-    "name": "Deli display case",
-    "name_sv": "Kylmöbel chark",
+    "name": "Dairy cooler unit",
+    "name_sv": "Kylaggregat mejerikyl",
+    "manufacturer": "Carrier",
+    "refrigerant": "R744",
+    "installed_year": 2023
+   },
+   {
+    "plant_id": "S-014-P2",
+    "site_id": "S-014",
+    "name": "Cold room, fruit and veg",
+    "name_sv": "Kylrum frukt och grönt",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R449A",
+    "installed_year": 2021
+   },
+   {
+    "plant_id": "S-014-P3",
+    "site_id": "S-014",
+    "name": "CO2 booster rack",
+    "name_sv": "Kylcentral CO2 transkritisk",
     "manufacturer": "Advansor",
-    "refrigerant": "R290",
-    "installed_year": 2020
+    "refrigerant": "R744",
+    "installed_year": 2009
    }
   ]
  },
@@ -396,29 +423,20 @@
    {
     "plant_id": "S-015-P1",
     "site_id": "S-015",
-    "name": "Cold room, restaurant kitchen",
-    "name_sv": "Kylrum restaurangkök",
-    "manufacturer": "Advansor",
-    "refrigerant": "R449A",
+    "name": "Server room cooling unit",
+    "name_sv": "Kylaggregat serverrum",
+    "manufacturer": "Copeland",
+    "refrigerant": "R290",
     "installed_year": 2024
    },
    {
     "plant_id": "S-015-P2",
     "site_id": "S-015",
-    "name": "Server room cooling unit",
-    "name_sv": "Kylaggregat serverrum",
-    "manufacturer": "Danfoss",
+    "name": "Cold room, restaurant kitchen",
+    "name_sv": "Kylrum restaurangkök",
+    "manufacturer": "Carrier",
     "refrigerant": "R449A",
-    "installed_year": 2011
-   },
-   {
-    "plant_id": "S-015-P3",
-    "site_id": "S-015",
-    "name": "Comfort cooling chiller",
-    "name_sv": "Kylmaskin komfortkyla",
-    "manufacturer": "Copeland",
-    "refrigerant": "R449A",
-    "installed_year": 2013
+    "installed_year": 2006
    }
   ]
  },
@@ -432,20 +450,20 @@
    {
     "plant_id": "S-016-P1",
     "site_id": "S-016",
-    "name": "Cold room, restaurant kitchen",
-    "name_sv": "Kylrum restaurangkök",
-    "manufacturer": "Copeland",
-    "refrigerant": "R404A",
-    "installed_year": 2010
+    "name": "Air-to-water heat pump",
+    "name_sv": "Luft/vatten-värmepump",
+    "manufacturer": "Nibe",
+    "refrigerant": "R290",
+    "installed_year": 2009
    },
    {
     "plant_id": "S-016-P2",
     "site_id": "S-016",
-    "name": "Server room cooling unit",
-    "name_sv": "Kylaggregat serverrum",
-    "manufacturer": "Carrier",
-    "refrigerant": "R449A",
-    "installed_year": 2017
+    "name": "Ground-source heat pump",
+    "name_sv": "Bergvärmepump",
+    "manufacturer": "Nibe",
+    "refrigerant": "R410A",
+    "installed_year": 2024
    }
   ]
  },
@@ -459,29 +477,11 @@
    {
     "plant_id": "S-017-P1",
     "site_id": "S-017",
-    "name": "Server room cooling unit",
-    "name_sv": "Kylaggregat serverrum",
-    "manufacturer": "Carrier",
-    "refrigerant": "R449A",
-    "installed_year": 2010
-   },
-   {
-    "plant_id": "S-017-P2",
-    "site_id": "S-017",
-    "name": "Comfort cooling chiller",
-    "name_sv": "Kylmaskin komfortkyla",
-    "manufacturer": "Copeland",
-    "refrigerant": "R449A",
-    "installed_year": 2009
-   },
-   {
-    "plant_id": "S-017-P3",
-    "site_id": "S-017",
-    "name": "Cold room, restaurant kitchen",
-    "name_sv": "Kylrum restaurangkök",
-    "manufacturer": "Copeland",
-    "refrigerant": "R449A",
-    "installed_year": 2016
+    "name": "Air-to-water heat pump",
+    "name_sv": "Luft/vatten-värmepump",
+    "manufacturer": "IVT",
+    "refrigerant": "R410A",
+    "installed_year": 2007
    }
   ]
  },
@@ -495,11 +495,20 @@
    {
     "plant_id": "S-018-P1",
     "site_id": "S-018",
-    "name": "Server room cooling unit",
-    "name_sv": "Kylaggregat serverrum",
-    "manufacturer": "Copeland",
+    "name": "Cold room, restaurant kitchen",
+    "name_sv": "Kylrum restaurangkök",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R404A",
+    "installed_year": 2022
+   },
+   {
+    "plant_id": "S-018-P2",
+    "site_id": "S-018",
+    "name": "Comfort cooling chiller",
+    "name_sv": "Kylmaskin komfortkyla",
+    "manufacturer": "Danfoss",
     "refrigerant": "R290",
-    "installed_year": 2017
+    "installed_year": 2021
    }
   ]
  },
@@ -513,29 +522,20 @@
    {
     "plant_id": "S-019-P1",
     "site_id": "S-019",
-    "name": "Server room cooling unit",
-    "name_sv": "Kylaggregat serverrum",
-    "manufacturer": "Advansor",
-    "refrigerant": "R290",
-    "installed_year": 2013
+    "name": "Cold room, restaurant kitchen",
+    "name_sv": "Kylrum restaurangkök",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R404A",
+    "installed_year": 2023
    },
    {
     "plant_id": "S-019-P2",
     "site_id": "S-019",
-    "name": "Cold room, restaurant kitchen",
-    "name_sv": "Kylrum restaurangkök",
-    "manufacturer": "Danfoss",
-    "refrigerant": "R404A",
-    "installed_year": 2009
-   },
-   {
-    "plant_id": "S-019-P3",
-    "site_id": "S-019",
-    "name": "Comfort cooling chiller",
-    "name_sv": "Kylmaskin komfortkyla",
-    "manufacturer": "Danfoss",
-    "refrigerant": "R449A",
-    "installed_year": 2012
+    "name": "Ground-source heat pump",
+    "name_sv": "Bergvärmepump",
+    "manufacturer": "IVT",
+    "refrigerant": "R410A",
+    "installed_year": 2021
    }
   ]
  },
@@ -549,20 +549,11 @@
    {
     "plant_id": "S-020-P1",
     "site_id": "S-020",
-    "name": "Comfort cooling chiller",
-    "name_sv": "Kylmaskin komfortkyla",
-    "manufacturer": "Bitzer",
-    "refrigerant": "R290",
-    "installed_year": 2017
-   },
-   {
-    "plant_id": "S-020-P2",
-    "site_id": "S-020",
-    "name": "Server room cooling unit",
-    "name_sv": "Kylaggregat serverrum",
-    "manufacturer": "Bitzer",
-    "refrigerant": "R290",
-    "installed_year": 2008
+    "name": "Cold room, restaurant kitchen",
+    "name_sv": "Kylrum restaurangkök",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R449A",
+    "installed_year": 2010
    }
   ]
  },
@@ -576,20 +567,11 @@
    {
     "plant_id": "S-021-P1",
     "site_id": "S-021",
-    "name": "Comfort cooling chiller",
-    "name_sv": "Kylmaskin komfortkyla",
-    "manufacturer": "Danfoss",
-    "refrigerant": "R449A",
-    "installed_year": 2009
-   },
-   {
-    "plant_id": "S-021-P2",
-    "site_id": "S-021",
     "name": "Cold room, restaurant kitchen",
     "name_sv": "Kylrum restaurangkök",
-    "manufacturer": "Carrier",
+    "manufacturer": "Copeland",
     "refrigerant": "R449A",
-    "installed_year": 2017
+    "installed_year": 2025
    }
   ]
  },
@@ -603,20 +585,20 @@
    {
     "plant_id": "S-022-P1",
     "site_id": "S-022",
-    "name": "Cold room, restaurant kitchen",
-    "name_sv": "Kylrum restaurangkök",
-    "manufacturer": "Advansor",
-    "refrigerant": "R404A",
-    "installed_year": 2020
+    "name": "Server room cooling unit",
+    "name_sv": "Kylaggregat serverrum",
+    "manufacturer": "Carrier",
+    "refrigerant": "R449A",
+    "installed_year": 2017
    },
    {
     "plant_id": "S-022-P2",
     "site_id": "S-022",
-    "name": "Comfort cooling chiller",
-    "name_sv": "Kylmaskin komfortkyla",
-    "manufacturer": "Advansor",
-    "refrigerant": "R449A",
-    "installed_year": 2024
+    "name": "Ground-source heat pump",
+    "name_sv": "Bergvärmepump",
+    "manufacturer": "Nibe",
+    "refrigerant": "R410A",
+    "installed_year": 2017
    }
   ]
  },
@@ -632,27 +614,9 @@
     "site_id": "S-023",
     "name": "Comfort cooling chiller",
     "name_sv": "Kylmaskin komfortkyla",
-    "manufacturer": "Copeland",
+    "manufacturer": "Danfoss",
     "refrigerant": "R449A",
-    "installed_year": 2013
-   },
-   {
-    "plant_id": "S-023-P2",
-    "site_id": "S-023",
-    "name": "Server room cooling unit",
-    "name_sv": "Kylaggregat serverrum",
-    "manufacturer": "Carrier",
-    "refrigerant": "R290",
-    "installed_year": 2014
-   },
-   {
-    "plant_id": "S-023-P3",
-    "site_id": "S-023",
-    "name": "Cold room, restaurant kitchen",
-    "name_sv": "Kylrum restaurangkök",
-    "manufacturer": "Bitzer",
-    "refrigerant": "R404A",
-    "installed_year": 2022
+    "installed_year": 2015
    }
   ]
  },
@@ -666,317 +630,335 @@
    {
     "plant_id": "S-024-P1",
     "site_id": "S-024",
-    "name": "Comfort cooling chiller",
-    "name_sv": "Kylmaskin komfortkyla",
-    "manufacturer": "Bitzer",
-    "refrigerant": "R449A",
-    "installed_year": 2023
+    "name": "Ground-source heat pump",
+    "name_sv": "Bergvärmepump",
+    "manufacturer": "IVT",
+    "refrigerant": "R290",
+    "installed_year": 2015
    }
   ]
  },
  {
   "site_id": "S-025",
+  "name": "Brf Lärkan",
+  "customer": "Brf Lärkan",
+  "segment": "fastighet",
+  "city": "Sollentuna",
+  "plants": [
+   {
+    "plant_id": "S-025-P1",
+    "site_id": "S-025",
+    "name": "Ground-source heat pump",
+    "name_sv": "Bergvärmepump",
+    "manufacturer": "Nibe",
+    "refrigerant": "R290",
+    "installed_year": 2019
+   },
+   {
+    "plant_id": "S-025-P2",
+    "site_id": "S-025",
+    "name": "Comfort cooling chiller",
+    "name_sv": "Kylmaskin komfortkyla",
+    "manufacturer": "Carrier",
+    "refrigerant": "R290",
+    "installed_year": 2009
+   },
+   {
+    "plant_id": "S-025-P3",
+    "site_id": "S-025",
+    "name": "Cold room, restaurant kitchen",
+    "name_sv": "Kylrum restaurangkök",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R449A",
+    "installed_year": 2007
+   }
+  ]
+ },
+ {
+  "site_id": "S-026",
+  "name": "Förskolan Solrosen",
+  "customer": "Sollentuna Kommunfastigheter",
+  "segment": "fastighet",
+  "city": "Sollentuna",
+  "plants": [
+   {
+    "plant_id": "S-026-P1",
+    "site_id": "S-026",
+    "name": "Server room cooling unit",
+    "name_sv": "Kylaggregat serverrum",
+    "manufacturer": "Carrier",
+    "refrigerant": "R290",
+    "installed_year": 2006
+   },
+   {
+    "plant_id": "S-026-P2",
+    "site_id": "S-026",
+    "name": "Ground-source heat pump",
+    "name_sv": "Bergvärmepump",
+    "manufacturer": "IVT",
+    "refrigerant": "R410A",
+    "installed_year": 2006
+   }
+  ]
+ },
+ {
+  "site_id": "S-027",
+  "name": "Datahall Borlänge Syd",
+  "customer": "Dalnät Datacenter AB",
+  "segment": "fastighet",
+  "city": "Borlänge",
+  "plants": [
+   {
+    "plant_id": "S-027-P1",
+    "site_id": "S-027",
+    "name": "Server room cooling unit",
+    "name_sv": "Kylaggregat serverrum",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R290",
+    "installed_year": 2022
+   },
+   {
+    "plant_id": "S-027-P2",
+    "site_id": "S-027",
+    "name": "Cold room, restaurant kitchen",
+    "name_sv": "Kylrum restaurangkök",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R449A",
+    "installed_year": 2023
+   },
+   {
+    "plant_id": "S-027-P3",
+    "site_id": "S-027",
+    "name": "Air-to-water heat pump",
+    "name_sv": "Luft/vatten-värmepump",
+    "manufacturer": "Nibe",
+    "refrigerant": "R290",
+    "installed_year": 2015
+   }
+  ]
+ },
+ {
+  "site_id": "S-028",
   "name": "Mejeriet Hallstahammar",
   "customer": "Mälardalens Mejeri AB",
   "segment": "industri",
   "city": "Hallstahammar",
   "plants": [
    {
-    "plant_id": "S-025-P1",
-    "site_id": "S-025",
-    "name": "Cold room, raw materials",
-    "name_sv": "Kylrum råvaror",
+    "plant_id": "S-028-P1",
+    "site_id": "S-028",
+    "name": "CO2 freezer tunnel",
+    "name_sv": "Frystunnel CO2",
     "manufacturer": "Danfoss",
-    "refrigerant": "R449A",
-    "installed_year": 2011
+    "refrigerant": "R744",
+    "installed_year": 2006
    },
    {
-    "plant_id": "S-025-P2",
-    "site_id": "S-025",
+    "plant_id": "S-028-P2",
+    "site_id": "S-028",
     "name": "Process cooling line 1",
     "name_sv": "Processkyla linje 1",
     "manufacturer": "Copeland",
     "refrigerant": "R449A",
-    "installed_year": 2022
+    "installed_year": 2012
+   },
+   {
+    "plant_id": "S-028-P3",
+    "site_id": "S-028",
+    "name": "Cold room, raw materials",
+    "name_sv": "Kylrum råvaror",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R449A",
+    "installed_year": 2007
    }
   ]
  },
  {
-  "site_id": "S-026",
+  "site_id": "S-029",
   "name": "Bageriet Kungsängen",
   "customer": "Stenugnsbagarn AB",
   "segment": "industri",
   "city": "Kungsängen",
   "plants": [
    {
-    "plant_id": "S-026-P1",
-    "site_id": "S-026",
-    "name": "Freezer room, warehouse",
-    "name_sv": "Frysrum lager",
-    "manufacturer": "Bitzer",
-    "refrigerant": "R744",
-    "installed_year": 2017
-   },
-   {
-    "plant_id": "S-026-P2",
-    "site_id": "S-026",
-    "name": "Process cooling line 1",
-    "name_sv": "Processkyla linje 1",
-    "manufacturer": "Carrier",
-    "refrigerant": "R449A",
-    "installed_year": 2014
+    "plant_id": "S-029-P1",
+    "site_id": "S-029",
+    "name": "Cold room, raw materials",
+    "name_sv": "Kylrum råvaror",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R404A",
+    "installed_year": 2019
    }
   ]
  },
  {
-  "site_id": "S-027",
+  "site_id": "S-030",
   "name": "Charkfabriken Köping",
   "customer": "Köpings Chark AB",
   "segment": "industri",
   "city": "Köping",
   "plants": [
    {
-    "plant_id": "S-027-P1",
-    "site_id": "S-027",
+    "plant_id": "S-030-P1",
+    "site_id": "S-030",
     "name": "Process cooling line 1",
     "name_sv": "Processkyla linje 1",
-    "manufacturer": "Carrier",
-    "refrigerant": "R744",
-    "installed_year": 2023
+    "manufacturer": "Bitzer",
+    "refrigerant": "R449A",
+    "installed_year": 2019
    },
    {
-    "plant_id": "S-027-P2",
-    "site_id": "S-027",
-    "name": "Freezer room, warehouse",
-    "name_sv": "Frysrum lager",
-    "manufacturer": "Advansor",
-    "refrigerant": "R744",
-    "installed_year": 2018
-   },
-   {
-    "plant_id": "S-027-P3",
-    "site_id": "S-027",
+    "plant_id": "S-030-P2",
+    "site_id": "S-030",
     "name": "Process cooling line 2",
     "name_sv": "Processkyla linje 2",
-    "manufacturer": "Bitzer",
-    "refrigerant": "R744",
-    "installed_year": 2014
+    "manufacturer": "Carrier",
+    "refrigerant": "R449A",
+    "installed_year": 2025
    }
   ]
  },
  {
-  "site_id": "S-028",
+  "site_id": "S-031",
   "name": "Fryslagret Jordbro",
   "customer": "Nordfrys Logistik AB",
   "segment": "industri",
   "city": "Haninge",
   "plants": [
    {
-    "plant_id": "S-028-P1",
-    "site_id": "S-028",
-    "name": "Process cooling line 1",
-    "name_sv": "Processkyla linje 1",
-    "manufacturer": "Copeland",
-    "refrigerant": "R449A",
-    "installed_year": 2008
-   },
-   {
-    "plant_id": "S-028-P2",
-    "site_id": "S-028",
-    "name": "Cold room, raw materials",
-    "name_sv": "Kylrum råvaror",
-    "manufacturer": "Bitzer",
-    "refrigerant": "R449A",
-    "installed_year": 2014
-   },
-   {
-    "plant_id": "S-028-P3",
-    "site_id": "S-028",
-    "name": "Freezer room, warehouse",
-    "name_sv": "Frysrum lager",
-    "manufacturer": "Carrier",
-    "refrigerant": "R449A",
-    "installed_year": 2009
-   }
-  ]
- },
- {
-  "site_id": "S-029",
-  "name": "Bryggeriet Arboga",
-  "customer": "Arboga Bryggeri AB",
-  "segment": "industri",
-  "city": "Arboga",
-  "plants": [
-   {
-    "plant_id": "S-029-P1",
-    "site_id": "S-029",
-    "name": "Process cooling line 1",
-    "name_sv": "Processkyla linje 1",
-    "manufacturer": "Bitzer",
-    "refrigerant": "R744",
-    "installed_year": 2020
-   },
-   {
-    "plant_id": "S-029-P2",
-    "site_id": "S-029",
-    "name": "Cold room, raw materials",
-    "name_sv": "Kylrum råvaror",
-    "manufacturer": "Danfoss",
-    "refrigerant": "R449A",
-    "installed_year": 2016
-   },
-   {
-    "plant_id": "S-029-P3",
-    "site_id": "S-029",
-    "name": "Freezer room, warehouse",
-    "name_sv": "Frysrum lager",
-    "manufacturer": "Advansor",
-    "refrigerant": "R404A",
-    "installed_year": 2013
-   }
-  ]
- },
- {
-  "site_id": "S-030",
-  "name": "Plastindustrin Fagersta",
-  "customer": "Fagersta Polymer AB",
-  "segment": "industri",
-  "city": "Fagersta",
-  "plants": [
-   {
-    "plant_id": "S-030-P1",
-    "site_id": "S-030",
-    "name": "Process cooling line 1",
-    "name_sv": "Processkyla linje 1",
-    "manufacturer": "Danfoss",
-    "refrigerant": "R449A",
-    "installed_year": 2011
-   },
-   {
-    "plant_id": "S-030-P2",
-    "site_id": "S-030",
-    "name": "Cold room, raw materials",
-    "name_sv": "Kylrum råvaror",
-    "manufacturer": "Bitzer",
-    "refrigerant": "R449A",
-    "installed_year": 2008
-   },
-   {
-    "plant_id": "S-030-P3",
-    "site_id": "S-030",
-    "name": "Freezer room, warehouse",
-    "name_sv": "Frysrum lager",
-    "manufacturer": "Carrier",
-    "refrigerant": "R744",
-    "installed_year": 2021
-   }
-  ]
- },
- {
-  "site_id": "S-031",
-  "name": "Läkemedelslagret Strängnäs",
-  "customer": "Mälarpharma AB",
-  "segment": "industri",
-  "city": "Strängnäs",
-  "plants": [
-   {
     "plant_id": "S-031-P1",
     "site_id": "S-031",
-    "name": "Process cooling line 2",
-    "name_sv": "Processkyla linje 2",
-    "manufacturer": "Bitzer",
-    "refrigerant": "R449A",
-    "installed_year": 2024
-   },
-   {
-    "plant_id": "S-031-P2",
-    "site_id": "S-031",
-    "name": "Freezer room, warehouse",
-    "name_sv": "Frysrum lager",
-    "manufacturer": "Copeland",
-    "refrigerant": "R404A",
+    "name": "CO2 freezer tunnel",
+    "name_sv": "Frystunnel CO2",
+    "manufacturer": "Advansor",
+    "refrigerant": "R744",
     "installed_year": 2011
    }
   ]
  },
  {
   "site_id": "S-032",
+  "name": "Bryggeriet Arboga",
+  "customer": "Arboga Bryggeri AB",
+  "segment": "industri",
+  "city": "Arboga",
+  "plants": [
+   {
+    "plant_id": "S-032-P1",
+    "site_id": "S-032",
+    "name": "Freezer room, warehouse",
+    "name_sv": "Frysrum lager",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R449A",
+    "installed_year": 2021
+   }
+  ]
+ },
+ {
+  "site_id": "S-033",
+  "name": "Plastindustrin Fagersta",
+  "customer": "Fagersta Polymer AB",
+  "segment": "industri",
+  "city": "Fagersta",
+  "plants": [
+   {
+    "plant_id": "S-033-P1",
+    "site_id": "S-033",
+    "name": "Process cooling line 1",
+    "name_sv": "Processkyla linje 1",
+    "manufacturer": "Carrier",
+    "refrigerant": "R744",
+    "installed_year": 2023
+   }
+  ]
+ },
+ {
+  "site_id": "S-034",
+  "name": "Läkemedelslagret Strängnäs",
+  "customer": "Mälarpharma AB",
+  "segment": "industri",
+  "city": "Strängnäs",
+  "plants": [
+   {
+    "plant_id": "S-034-P1",
+    "site_id": "S-034",
+    "name": "CO2 freezer tunnel",
+    "name_sv": "Frystunnel CO2",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R744",
+    "installed_year": 2020
+   },
+   {
+    "plant_id": "S-034-P2",
+    "site_id": "S-034",
+    "name": "Process cooling line 1",
+    "name_sv": "Processkyla linje 1",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R449A",
+    "installed_year": 2021
+   }
+  ]
+ },
+ {
+  "site_id": "S-035",
   "name": "Fiskgrossisten Årsta",
   "customer": "Skärgårdsfisk AB",
   "segment": "industri",
   "city": "Stockholm",
   "plants": [
    {
-    "plant_id": "S-032-P1",
-    "site_id": "S-032",
+    "plant_id": "S-035-P1",
+    "site_id": "S-035",
     "name": "Cold room, raw materials",
     "name_sv": "Kylrum råvaror",
     "manufacturer": "Bitzer",
-    "refrigerant": "R404A",
+    "refrigerant": "R449A",
     "installed_year": 2009
-   },
-   {
-    "plant_id": "S-032-P2",
-    "site_id": "S-032",
-    "name": "Process cooling line 2",
-    "name_sv": "Processkyla linje 2",
-    "manufacturer": "Copeland",
-    "refrigerant": "R744",
-    "installed_year": 2012
    }
   ]
  },
  {
-  "site_id": "S-033",
+  "site_id": "S-036",
   "name": "Glassfabriken Sala",
   "customer": "Sala Glass AB",
   "segment": "industri",
   "city": "Sala",
   "plants": [
    {
-    "plant_id": "S-033-P1",
-    "site_id": "S-033",
-    "name": "Cold room, raw materials",
-    "name_sv": "Kylrum råvaror",
-    "manufacturer": "Copeland",
-    "refrigerant": "R404A",
-    "installed_year": 2015
+    "plant_id": "S-036-P1",
+    "site_id": "S-036",
+    "name": "Freezer room, warehouse",
+    "name_sv": "Frysrum lager",
+    "manufacturer": "Carrier",
+    "refrigerant": "R744",
+    "installed_year": 2019
    },
    {
-    "plant_id": "S-033-P2",
-    "site_id": "S-033",
-    "name": "Process cooling line 2",
-    "name_sv": "Processkyla linje 2",
-    "manufacturer": "Copeland",
-    "refrigerant": "R449A",
-    "installed_year": 2016
+    "plant_id": "S-036-P2",
+    "site_id": "S-036",
+    "name": "CO2 freezer tunnel",
+    "name_sv": "Frystunnel CO2",
+    "manufacturer": "Advansor",
+    "refrigerant": "R744",
+    "installed_year": 2006
    }
   ]
  },
  {
-  "site_id": "S-034",
+  "site_id": "S-037",
   "name": "Tryckeriet Bålsta",
   "customer": "Bålsta Grafiska AB",
   "segment": "industri",
   "city": "Bålsta",
   "plants": [
    {
-    "plant_id": "S-034-P1",
-    "site_id": "S-034",
-    "name": "Freezer room, warehouse",
-    "name_sv": "Frysrum lager",
-    "manufacturer": "Copeland",
-    "refrigerant": "R744",
-    "installed_year": 2016
-   },
-   {
-    "plant_id": "S-034-P2",
-    "site_id": "S-034",
-    "name": "Cold room, raw materials",
-    "name_sv": "Kylrum råvaror",
-    "manufacturer": "Advansor",
-    "refrigerant": "R404A",
-    "installed_year": 2012
+    "plant_id": "S-037-P1",
+    "site_id": "S-037",
+    "name": "Ammonia plant, engine room",
+    "name_sv": "Ammoniakanläggning maskinrum",
+    "manufacturer": "GEA",
+    "refrigerant": "R717",
+    "installed_year": 2024
    }
   ]
  }

@@ -102,6 +102,12 @@ class HoldoutJob(BaseModel):
     true_lines: list[InvoiceLine]        # what should be billed
     omitted_codes: list[str]             # planted misses: done but not said
     next_step: str = ""
+    # Added with the realistic data (all optional, for the reports):
+    said_codes: list[str] = []           # billable items the note does mention, in any wording
+    jargon_codes: list[str] = []         # of those, said in slang/brand/garbled words a keyword list may miss
+    decoys: list[dict] = []              # [{"code", "reason"}]: typical items NOT billable here; asking is a false question
+    style: str = ""                      # the technician's speaking style
+    true_labour_hours: float = 0.0
 
 
 class Evidence(BaseModel):
