@@ -223,8 +223,15 @@ def extract(text: str) -> WorkOrderExtraction:
                 continue
             h = hours_in(s)
         if config.PARSE_ASIDES and _ASIDE.search(low):
-            nxt.append(s)                               # an aside about another unit or the van, not work done
-            continue
+            # an aside about another unit or the van is not work done: drop that clause only
+            parts = re.split(r",\s+(?:and then\s+|och sen\s+)?|\s+and then\s+|\s+och sen\s+", s)
+            keep = [c for c in parts if not _ASIDE.search(c.lower())]
+            nxt += [c for c in parts if _ASIDE.search(c.lower())]
+            s = ", ".join(keep).strip()
+            low = s.lower()
+            if not s:
+                continue
+            h = hours_in(s)
         if any(w in low for w in _DEPOT):
             if config.PARSE_SLANG and re.search(r"\bno depot|ingen depå|inte till depå", low):
                 continue

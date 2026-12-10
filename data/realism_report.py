@@ -25,7 +25,7 @@ from app.matching import _group
 from app.store import GEN, HOLDOUT
 from scripts.catch_rate import run
 
-BILLABLE_CATS = ("material", "refrigerant", "part")
+BILLABLE_CATS = ("material", "refrigerant", "part", "fee")   # fee: the out-of-hours surcharge
 
 
 def main() -> dict:

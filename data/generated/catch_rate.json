@@ -10,10 +10,10 @@
   "planted_sek": 56666,
   "caught_sek": 18593,
   "sek_rate": 0.328,
-  "questions": 59,
-  "questions_per_job": 0.39,
-  "false_questions": 35,
-  "false_rate": 0.593,
+  "questions": 60,
+  "questions_per_job": 0.4,
+  "false_questions": 37,
+  "false_rate": 0.617,
   "cost_per_job_sek": 0.054,
   "recovered_per_job_sek": 124.0,
   "jobs_per_engineer_month": 60,
@@ -44,7 +44,7 @@
    "name": "Leak-detection spray",
    "planted": 12,
    "caught": 2,
-   "asked": 14,
+   "asked": 13,
    "false": 10,
    "sek": 378
   },
@@ -107,8 +107,8 @@
    "name": "Expansion valve",
    "planted": 2,
    "caught": 2,
-   "asked": 9,
-   "false": 5,
+   "asked": 11,
+   "false": 7,
    "sek": 4900
   },
   {
@@ -193,16 +193,14 @@
    "omitted": [
     "RENG"
    ],
-   "asked": [
-    "LSPR"
-   ],
+   "asked": [],
    "caught": [],
    "false": [],
    "planted_sek": 290,
    "caught_sek": 0,
-   "draft_total": 684,
+   "draft_total": 5352,
    "true_total": 5642,
-   "cost_sek": 0.0542,
+   "cost_sek": 0.0553,
    "structured_by": "rules"
   },
   {
@@ -282,9 +280,9 @@
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 1185,
+   "draft_total": 2080,
    "true_total": 2080,
-   "cost_sek": 0.0541,
+   "cost_sek": 0.0542,
    "structured_by": "rules"
   },
   {
@@ -1038,10 +1036,12 @@
    "note": "Poor cooling on the comfort cooling chiller at Bostadsrättsföreningen Ekbacken, superheat was far too high. Adjusted the superheat on the valve and cleaned the strainer, then it ran fine. Fitted a new filter drier. Topped up 1 kilo of R290. Sorted it, pulls down fine now. Leak spray can is almost empty, need to order more. It came to four hours on site. Yeah so if it doesn't hold temperature we'll look at the evaporator.",
    "omitted": [],
    "asked": [
+    "VALVE",
     "LOD"
    ],
    "caught": [],
    "false": [
+    "VALVE",
     "LOD"
    ],
    "planted_sek": 0,
@@ -2556,9 +2556,13 @@
    "job_type": "exp_valve",
    "note": "Poor cooling on the dairy cooler unit at Grossistlagret Årsta, superheat was far too high. New HP valve in. Re-brazed the joint with silver soldier. Charged six kilos. 3 hours of work in total. Check the superheat again at the next service.",
    "omitted": [],
-   "asked": [],
+   "asked": [
+    "VALVE"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "VALVE"
+   ],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 13760,

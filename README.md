@@ -173,6 +173,48 @@ All numbers are still synthetic. They show where the chain breaks, not what a
 real company would recover. That needs 6 to 12 months of real work orders and
 invoices.
 
+## What lifts the catch rate (round 2)
+
+Every change was measured on its own, on three sets: the held-back jobs it was
+developed on (dev), 150 new jobs from another seed (fresh), and the same new
+jobs with every slang word and speech-to-text garble swapped for a second list
+the parser never saw (unseen, `VOCAB=unseen`). Rule parser, threshold 0.25.
+
+| Change | Caught, fresh | Caught, unseen | Invoice total off, unseen | Keep? |
+|---|---|---|---|---|
+| none of the below | 9% | 9% | 25% | |
+| Learning from engineers' answers (red-team branch) | 27% | 27% | 22% | yes |
+| Parser: clock times | same | same | 22% to 17% (hours right 67% to 80%) | yes, it generalises |
+| Parser: slang, bare "gas", oil by the litre, out-of-hours | same | same | small gain | yes, but see below |
+| Parser: drop asides ("the fan on the other unit sounds rough") | same | same | fewer false lines | yes |
+| Matching: base rate x forget rate | 35% | 44% | | no |
+| Matching: items that go together | 42% | 41% | | no |
+| Matching: depot after a part swap | 41% | 42% | | no |
+
+**Red-teaming the gains.** The three matching signals raise the catch rate only
+because they ask more questions. Lowering the threshold from 0.25 to 0.15
+without them catches more at the same number of questions (fresh: 62% at 1.1
+questions per job, against 51% at 1.1 for all three signals together). So they
+are switched off (`MATCH_*` in `app/config.py`) and kept only to re-test on real
+data. The honest lever is the question budget, and that is a product choice:
+
+| Threshold | Questions per job | Caught (fresh / unseen) | Answered "no" |
+|---|---|---|---|
+| 0.25 (now) | 0.4 to 0.6 | 26% / 27% | 49% to 62% |
+| 0.15 | 1.1 to 1.5 | 62% / 65% | 59% to 65% |
+| 0.10 | 1.7 to 1.8 | 79% / 76% | 62% to 69% |
+
+**The slang list is mostly overfit.** It reads 94% of the slang in the
+generator's own words and 21% of unseen slang. Clock times generalise; slang
+does not. That is the job for the language model, and the unseen set is the test
+to hold it to. Speech-to-text garbles ("contractor", "depo") are not handled in
+the parser on purpose: that belongs to a better Swedish speech model and its
+vocabulary prompt.
+
+**Still open.** `test_holdout_without_punctuation_parses_like_with` fails: 37 of
+150 realistic notes parse differently with and without full stops. A regex
+parser cannot be made robust to run-on speech without fitting each phrase.
+
 ## Data shapes
 
 All in `app/models.py`: `PriceItem`, `Site`, `Plant`, `Technician`, `PastJob`,

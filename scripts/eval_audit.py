@@ -163,16 +163,15 @@ def fresh_jobs(n=1500, seed=777):
     seed (same sites and plants). 100 jobs is too few to tell a real change in
     the false-question rate from noise; 1,500 is enough."""
     from data import generate as G
-    from app.models import HoldoutJob, Technician
+    from app.models import HoldoutJob
     from app.store import PLANTS
-    sites = G.build_sites(random.Random(G.SEED))
+    sites, techs, regular = G.setup()
     if [p.plant_id for s in sites for p in s.plants] != list(PLANTS):
         return []                                       # data was regenerated differently; skip
-    techs = [Technician(technician_id=f"T-{i:02d}", name=x) for i, x in enumerate(G.TECH_NAMES, 1)]
-    rng, out = random.Random(seed), []
+    out = []
     for i in range(n):
-        j = G.one_job(rng, sites, techs)
-        out.append(HoldoutJob(job_id=f"F-{i:04d}", date="2026-12-05", technician_id=j["tech"].technician_id,
+        j = G.one_job(f"audit{seed}-{i}", sites, techs, regular)
+        out.append(HoldoutJob(job_id=f"F-{i:04d}", date="2026-12-05", technician_id=j["tech"],
                               site_id=j["site"].site_id, plant_id=j["plant"].plant_id, job_type=j["job_type"],
                               note=j["note"], note_sv=j["note_sv"], true_lines=j["true_lines"],
                               omitted_codes=j["omitted"]))
