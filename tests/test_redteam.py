@@ -35,6 +35,13 @@ def test_holdout_without_punctuation_parses_like_with():
         assert {m["code"] for m in a.materials} == {m["code"] for m in b.materials}, h.job_id
 
 
+def test_compressor_jobs_from_any_phrasing():
+    assert rules.classify("compressor was dead, swapped it for a new one, eight hours") == "compressor"
+    assert rules.classify("kompressorn hade gått sönder bytte den mot en ny") == "compressor"
+    assert rules.classify("Replaced the contactor for the compressor. 1 hour.") != "compressor"
+    assert rules.classify("the compressor was running fine but the evaporator fan failed") != "compressor"
+
+
 def test_unsure_or_mixed_answer_asks_for_a_tap():
     for t in ("not sure", "I'm not sure", "vet inte", "kanske", "ja, det gjorde jag inte", "yes, but not the spray"):
         assert pipeline.yes_no(t) is None, t

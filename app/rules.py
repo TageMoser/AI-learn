@@ -54,8 +54,10 @@ def classify(text: str) -> str:
     # Any clause that names the compressor as broken or replaced (but is not
     # about its contactor) makes this a compressor job, however it is phrased.
     for clause in re.split(r"[.!?]\s+", t):
-        if re.search(r"compressor|kompressor", clause) and not re.search(r"contactor|kontaktor", clause) \
-                and (_REPLACED.search(clause) or _BROKEN.search(clause)):
+        # "broken" must be said of the compressor: "compressor fine, fan failed" is not a compressor job.
+        near = re.search(r"(?:compressor|kompressor)\w*((?:\W+\w+){0,4})", clause)
+        if near and not re.search(r"contactor|kontaktor", clause) and \
+                (_BROKEN.search(near.group(1)) or re.search(r"(?:replac|new|swapped|changed|bytte|ny)\w*\W+(?:\w+\W+)?(?:the\W+)?(?:compressor|kompressor)", clause)):
             return "compressor"
     if has("replaced the compressor", "new compressor", "compressor failure", "compressor had seized",
            "bytte kompressorn", "ny kompressor", "kompressorhaveri", "kompressorn hade skurit"):
