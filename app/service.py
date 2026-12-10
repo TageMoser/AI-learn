@@ -7,14 +7,64 @@ demo can be hosted as a static site with no server at all.
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime
 
-from . import config, pipeline, providers, store
+from . import config, matching, pipeline, providers, rules, store
 from .catalog import PRICE, PRICE_ITEMS
 from .matching import _group
 from .models import JOB_TYPE_LABEL, DraftWorkOrder, PlantRecordEntry
 
 MAX_AUDIO_BYTES = 8 * 1024 * 1024          # a 2 minute phone recording is well under 2 MB
+
+
+# ---------------------------------------------------------------- AI budget
+# A ceiling on paid calls, so a public link can't run up a bill. Counted per
+# instance (shared storage would make it global, but per instance is already a
+# hard cap times the few instances a demo ever gets).
+_spent: dict[str, float] = {}
+_BYTES_PER_AUDIO_SECOND = 4000       # ~32 kbit/s Opus; the client's own duration is not trusted for billing
+
+
+def _today() -> str:
+    return datetime.now().date().isoformat()
+
+
+def spent_today() -> float:
+    return _spent.get(_today(), 0.0)
+
+
+def _charge(sek: float) -> None:
+    _spent[_today()] = spent_today() + max(0.0, sek)
+
+
+def _ai_ok() -> bool:
+    return not config.MOCK and spent_today() < config.AI_BUDGET_SEK_PER_DAY
+
+
+def _stt_sek(seconds: float) -> float:
+    return seconds / 60 * config.STT_EUR_PER_MIN * config.SEK_PER_EUR
+
+
+def _audio_seconds(reported: float, audio: bytes) -> float:
+    return max(float(reported or 0), len(audio) / _BYTES_PER_AUDIO_SECOND)
+
+
+def _need_ai_budget() -> None:
+    if not _ai_ok():
+        raise ServiceError(429, "The AI budget for today is used up. Type the note or tap instead.")
+
+
+def deploy_warnings() -> list[str]:
+    out = []
+    if store.storage() == "memory-per-instance":
+        out.append("Jobs are kept per server instance: a job made on one device may be missing on another. "
+                   "Connect Upstash Redis (Vercel Marketplace) or deploy on Render.")
+    if not config.MOCK and not config.DEMO_KEY:
+        out.append("An AI key is set but DEMO_KEY is not: anyone with the link can spend AI money up to the daily budget.")
+    if not config.DEMO_KEY:
+        out.append("No DEMO_KEY: anyone with the link can reset the demo.")
+    return out
 
 
 class ServiceError(Exception):
@@ -25,15 +75,18 @@ class ServiceError(Exception):
 
 def seed_demo_jobs() -> None:
     """Three finished drafts so the manager view is not empty on first open."""
+    store.refresh()
     if store.JOBS:
         return
-    truth = {h.job_id: h for h in store.HOLDOUT}
+    # Three different job types, each with a planted miss, and none of them a
+    # sample the phone offers: otherwise the first sample tapped in a demo shows
+    # up twice in the manager's list.
+    samples = {n["job_id"] for n in store.DEMO_NOTES}
     picks, types = [], set()
-    for n in store.DEMO_NOTES:                       # three different job types, each with a planted miss
-        if truth[n["job_id"]].omitted_codes and n["job_type"] not in types and len(picks) < 3:
-            picks.append(n); types.add(n["job_type"])
-    for i, n in enumerate(picks):
-        h = truth[n["job_id"]]
+    for h in store.HOLDOUT:
+        if h.job_id not in samples and h.omitted_codes and h.job_type not in types and len(picks) < 3:
+            picks.append(h); types.add(h.job_type)
+    for i, h in enumerate(picks):
         job = pipeline.create_job(technician_id=h.technician_id, site_id=h.site_id, plant_id=h.plant_id,
                                   transcript=h.note, audio_seconds=round(len(h.note.split()) / 2.3 + 2, 1),
                                   use_llm=False, job_id=f"N-{1001 + i}")
@@ -45,9 +98,10 @@ def seed_demo_jobs() -> None:
 
 
 def _job(job_id: str) -> DraftWorkOrder:
-    if job_id not in store.JOBS:
+    job = store.get(job_id)
+    if job is None:
         raise ServiceError(404, "Job not found")
-    return store.JOBS[job_id]
+    return job
 
 
 def _view(job: DraftWorkOrder) -> dict:
@@ -76,21 +130,42 @@ def create_job(technician_id: str, site_id: str, plant_id: str, text: str = "", 
     if technician_id not in store.TECHS or site_id not in store.SITES or plant_id not in store.PLANTS:
         raise ServiceError(400, "Unknown technician, site or unit")
     transcript, seconds = text.strip(), max(0.0, min(float(duration_seconds or 0), 600))
+    paid = 0.0
     if audio is not None and not config.MOCK:
         if len(audio) > MAX_AUDIO_BYTES:
             raise ServiceError(413, "The recording is too long")
+        _need_ai_budget()
+        seconds = _audio_seconds(seconds, audio)
+        paid += _stt_sek(seconds)
         try:
             transcript = providers.transcribe(audio, filename)
         except Exception as e:
             print(f"[stt] failed: {e!r}")
+            _charge(paid)
             raise ServiceError(502, "Could not transcribe. Try again or type the note.")
     if not transcript:
         raise ServiceError(400, "No note yet: record, pick a sample or type")
     if not seconds:
         seconds = round(len(transcript.split()) / 2.3 + 2, 1)        # typed text: estimate speaking time
+    _check_is_a_note(transcript)
     job = pipeline.create_job(technician_id=technician_id, site_id=site_id, plant_id=plant_id,
-                              transcript=transcript, audio_seconds=seconds, use_llm=not config.MOCK)
+                              transcript=transcript, audio_seconds=seconds, use_llm=_ai_ok())
+    _charge(paid + (job.cost.llm_sek if job.structured_by == "llm" else 0))
     return _view(store.save(job))
+
+
+def _check_is_a_note(text: str) -> None:
+    """A note with no time, no materials and no known job words is not a work
+    order ("hello", a pocket recording, Whisper's "Tack för att du tittade").
+    Sending a 0-hour draft to the manager looks broken in a demo and wastes the
+    manager's time in real use, so ask again instead."""
+    fields = rules.extract(text)
+    if fields.labour_hours or fields.depot_hours or fields.materials:
+        return
+    words = re.findall(r"[a-zåäö]+", text.lower())
+    if len(words) >= 8:                     # a real description with no numbers: let the manager fill in hours
+        return
+    raise ServiceError(400, "I didn't catch the job. Say what you did, what you used and how long it took.")
 
 
 def get_job(job_id: str) -> dict:
@@ -116,12 +191,15 @@ def answer_voice(job_id: str, question_id: str, duration_seconds: float, audio: 
     job = _open_question(job_id, question_id)
     if len(audio) > MAX_AUDIO_BYTES:
         raise ServiceError(413, "The recording is too long")
+    _need_ai_budget()
+    secs = _audio_seconds(duration_seconds, audio)
+    _charge(_stt_sek(secs))
     try:
         heard = providers.transcribe(audio, filename)
     except Exception as e:
         print(f"[stt] failed: {e!r}")
         raise ServiceError(502, "Couldn't hear that. Tap Yes or No.")
-    job.cost.stt_seconds += max(1.0, min(float(duration_seconds or 0), 30))
+    job.cost.stt_seconds += max(1.0, min(secs, 30))
     yes = pipeline.yes_no(heard)
     if yes is None:
         return {**_view(store.save(pipeline.recalc(job))), "understood": False, "heard": heard}
@@ -138,6 +216,9 @@ def add_more(job_id: str, text: str = "", duration_seconds: float = 0, audio: by
     if audio is not None and not config.MOCK:
         if len(audio) > MAX_AUDIO_BYTES:
             raise ServiceError(413, "The recording is too long")
+        _need_ai_budget()
+        seconds = _audio_seconds(seconds, audio)
+        _charge(_stt_sek(seconds))
         try:
             text = providers.transcribe(audio, filename)
         except Exception as e:
@@ -145,11 +226,16 @@ def add_more(job_id: str, text: str = "", duration_seconds: float = 0, audio: by
             raise ServiceError(502, "Could not transcribe. Try again or type it.")
     if not text:
         raise ServiceError(400, "Nothing to add")
-    added = pipeline.add_more(job, text, seconds or round(len(text.split()) / 2.3 + 1, 1), use_llm=not config.MOCK)
+    before = job.cost.llm_sek
+    use_llm = _ai_ok()
+    added = pipeline.add_more(job, text, seconds or round(len(text.split()) / 2.3 + 1, 1), use_llm=use_llm)
+    if use_llm:
+        _charge(job.cost.llm_sek - before)
     return {**_view(store.save(job)), "heard": text, "added_lines": [l.model_dump() for l in added]}
 
 
 def manager_jobs() -> list[dict]:
+    store.refresh()
     jobs = sorted(store.JOBS.values(), key=lambda j: j.created_at, reverse=True)
     return [_view(j) for j in jobs]
 
@@ -175,6 +261,15 @@ def edit_lines(job_id: str, lines: list[dict]) -> dict:
 
 def approve(job_id: str) -> dict:
     job = _job(job_id)
+    if job.status != "approved":
+        # Learn from what was finally billed, not from the tap alone: if the
+        # engineer said "no" and the manager added the item anyway, that is a
+        # "yes". Learning from taps alone let lazy "no"s switch questions off
+        # (40% lazy "no"s cut the catch rate from 73% to 56% in a simulation).
+        billed = {_group(l.code) for l in job.lines}
+        for q in job.questions:
+            if q.answer is not None:
+                matching.record_answer(job.job_type, q.code, _group(q.code) in billed)
     for q in job.questions:                       # unanswered questions do not block the manager
         if q.answer is None:
             q.answer = False
@@ -187,6 +282,7 @@ def plant_record(plant_id: str) -> dict:
     if plant_id not in store.PLANTS:
         raise ServiceError(404, "Unit not found")
     plant = store.PLANTS[plant_id]
+    store.refresh()
     entries = [PlantRecordEntry(job_id=j.job_id, date=j.approved_at[:10], technician_id=j.technician_id, job_type=j.job_type,
                                 work_done=j.work_done, next_step=j.next_step, total_sek=j.total_sek)
                for j in store.JOBS.values() if j.plant_id == plant_id and j.status == "approved"]

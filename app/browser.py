@@ -17,7 +17,7 @@ ROUTES = [
                                                              b.get("text", ""), b.get("duration_seconds", 0))),
     ("GET", r"/api/jobs/([\w-]+)", lambda m, b: service.get_job(m[1])),
     ("POST", r"/api/jobs/([\w-]+)/questions/([\w-]+)/answer", lambda m, b: service.answer_tap(m[1], m[2], b["yes"])),
-    ("POST", r"/api/jobs/([\\w-]+)/more", lambda m, b: service.add_more(m[1], b.get("text", ""))),
+    ("POST", r"/api/jobs/([\w-]+)/more", lambda m, b: service.add_more(m[1], b.get("text", ""))),
     ("GET", r"/api/manager/jobs", lambda m, b: service.manager_jobs()),
     ("PUT", r"/api/jobs/([\w-]+)/lines", lambda m, b: service.edit_lines(m[1], b["lines"])),
     ("POST", r"/api/jobs/([\w-]+)/approve", lambda m, b: service.approve(m[1])),

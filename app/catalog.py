@@ -42,7 +42,8 @@ PRICE_ITEMS: list[PriceItem] = [
     # parts
     _p("FILT", "Filter drier", "pcs", 640, "part", ["filter drier", "filter dryer", "drier", "torkfilter"]),
     _p("TXV", "Thermostatic expansion valve", "pcs", 2450, "part",
-       ["thermostatic expansion valve", "expansion valve", "termostatiska expansionsventilen", "expansionsventil"]),
+       ["thermostatic expansion valve", "expansion valve", "tx valve", "txv", "termostatiska expansionsventilen",
+        "expansionsventil"]),
     _p("EXV", "Electronic expansion valve", "pcs", 4900, "part",
        ["electronic expansion valve", "elektroniska expansionsventilen", "elektronisk expansionsventil"]),
     _p("FMOT", "Evaporator fan motor", "pcs", 3200, "part", ["fan motor", "fläktmotor"]),
@@ -69,6 +70,7 @@ QUESTION: dict[str, str] = {
     "EXV": "Did you replace the electronic expansion valve?",
     "FMOT": "Did you replace the fan motor?",
     "GIV": "Did you replace a sensor?",
+    "KOMP": "Did you replace the compressor?",
     "KONT": "Did you replace the contactor?",
     "PRESS": "Did you replace the pressure switch?",
     "MAGV": "Did you replace the solenoid coil?",

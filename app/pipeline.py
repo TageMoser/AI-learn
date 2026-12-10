@@ -118,17 +118,22 @@ def add_more(job: DraftWorkOrder, text: str, audio_seconds: float, use_llm: bool
 
 
 _YES = re.compile(r"\b(yes|yeah|yep|yup|sure|correct|i did|ja|jo|japp|absolut|precis|stämmer)\b")
+# "Not sure" must not count as "no", and "sure" in it must not count as "yes".
+_UNSURE = re.compile(r"\b(not sure|don'?t know|do not know|maybe|can'?t remember|don'?t remember|"
+                     r"vet inte|kanske|osäker|minns inte|kommer inte ihåg)\b")
 _NO = re.compile(r"\b(no|nope|not|never|didn't|nej|nä|nää|nix|inte|aldrig)\b")
 
 
 def yes_no(text: str) -> bool | None:
     """Reads a spoken answer. None means 'did not understand, ask to tap'."""
     t = text.lower()
+    if _UNSURE.search(t):
+        return None
     no, yes = _NO.search(t), _YES.search(t)
     if no and not yes:
         return False
     if yes and not no:
         return True
-    if yes and no:
-        return yes.start() < no.start()               # "ja, det gjorde jag inte"? first word wins
+    # Both, as in "ja, det gjorde jag inte" or "yes, but not the spray". Guessing
+    # here bills or drops a line on a coin toss, so ask for a tap instead.
     return None
