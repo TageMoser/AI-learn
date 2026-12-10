@@ -54,6 +54,42 @@ Also from the 1,500 jobs: a "yes" adds the typical quantity, which bills about
 rather than over-bills, but it is money left on the table on refrigerant and
 depot hours. Asking for the quantity on those two would close it.
 
+## Round 3: learning from past answers
+
+Built: every yes/no is counted per job type and item, and blended with the
+similar-jobs estimate, `p = (yes + 10 * p_similar) / (asked + 10)`. It is
+seeded from 600 simulated first-months jobs (`scripts/simulate_answers.py`,
+its own seed) and updated whenever a manager approves a job.
+
+Measured on the 1,500 fresh jobs:
+
+| | Caught | SEK caught | Questions per job | "No" answers |
+|---|---|---|---|---|
+| Without learning, threshold 0.25 | 72.6% | 395,000 | 0.75 | 50.5% |
+| With learning, threshold 0.25 (default now) | 70.7% | 374,000 | 0.71 | 48.5% |
+| Without learning, threshold 0.30 | 51.5% | 302,000 | 0.48 | 45.1% |
+| With learning, threshold 0.35 | 62.3% | 316,000 | 0.59 | 45.4% |
+
+The honest verdict: **a small gain, not a fix.** At the same threshold it
+trades 5% of the SEK for 2 points fewer "no"s. What it does buy is a better
+dial: to get "no"s down to about 45%, it keeps 62% of misses instead of 52%.
+The threshold (0.25) was picked on a separate validation split of the
+warm-up jobs, not on the 1,500.
+
+Red-teaming the learning itself:
+
+- **Lazy "no"s switch questions off.** If engineers lazily answer "no" to 40%
+  of real yeses, learning from taps cuts the catch rate from 73% to 56%.
+  Fixed: on approval the system learns from the final invoice, so a "no" the
+  manager overrides counts as a "yes". That only helps as far as the manager
+  catches it.
+- **Once a question is switched off, it never gets a new answer**, so it can't
+  come back if habits change. A pilot should still ask a small random share
+  of switched-off questions.
+- Live learning is kept in memory per server instance and the seed log is
+  rebuilt from the generator, so it resets on restart. A pilot needs it in the
+  database.
+
 ## What still makes the numbers optimistic
 
 - History and held-back jobs come from the same generator, with fixed

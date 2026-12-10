@@ -219,6 +219,10 @@ def main():
     if fresh:
         rows = [run_one(h, h.note) for h in fresh]
         out["fresh_1500"] = summarise(rows)
+        old = config.LEARN_FROM_ANSWERS
+        config.LEARN_FROM_ANSWERS = False
+        out["fresh_1500_without_learning"] = summarise([run_one(h, h.note) for h in fresh])
+        config.LEARN_FROM_ANSWERS = old
         out["fresh_1500_yes_rate_by_question"] = yes_rate_by_question(fresh)
     tuned = tune_on_history()
     out["threshold_tuned_on_history"] = dict(scores=tuned, best=max(tuned, key=lambda t: tuned[t]["score"]),

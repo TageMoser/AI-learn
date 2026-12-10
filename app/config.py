@@ -29,6 +29,10 @@ MOCK = not AI_API_KEY
 SIMILAR_K = int(os.getenv("SIMILAR_K", "25"))
 ASK_THRESHOLD = float(os.getenv("ASK_THRESHOLD", "0.25"))
 MAX_QUESTIONS = int(os.getenv("MAX_QUESTIONS", "3"))
+# Learning from past yes/no answers (app/matching.py). PRIOR is how many
+# answers the similar-jobs estimate is worth.
+LEARN_FROM_ANSWERS = os.getenv("LEARN_FROM_ANSWERS", "1") == "1"
+ANSWER_PRIOR = float(os.getenv("ANSWER_PRIOR", "10"))
 
 # Protection for a public link (see app/main.py, guard()).
 # DEMO_KEY: when set, every change (new job, answer, edit, approve, reset) needs

@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from datetime import datetime
 
-from . import config, pipeline, providers, store
+from . import config, matching, pipeline, providers, store
 from .catalog import PRICE, PRICE_ITEMS
 from .matching import _group
 from .models import JOB_TYPE_LABEL, DraftWorkOrder, PlantRecordEntry
@@ -243,6 +243,15 @@ def edit_lines(job_id: str, lines: list[dict]) -> dict:
 
 def approve(job_id: str) -> dict:
     job = _job(job_id)
+    if job.status != "approved":
+        # Learn from what was finally billed, not from the tap alone: if the
+        # engineer said "no" and the manager added the item anyway, that is a
+        # "yes". Learning from taps alone let lazy "no"s switch questions off
+        # (40% lazy "no"s cut the catch rate from 73% to 56% in a simulation).
+        billed = {_group(l.code) for l in job.lines}
+        for q in job.questions:
+            if q.answer is not None:
+                matching.record_answer(job.job_type, q.code, _group(q.code) in billed)
     for q in job.questions:                       # unanswered questions do not block the manager
         if q.answer is None:
             q.answer = False

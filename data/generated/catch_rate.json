@@ -8,23 +8,23 @@
   "caught": 34,
   "catch_rate": 0.739,
   "planted_sek": 29226,
-  "caught_sek": 23613,
-  "sek_rate": 0.808,
-  "questions": 76,
-  "questions_per_job": 0.76,
-  "false_questions": 42,
-  "false_rate": 0.553,
+  "caught_sek": 23429,
+  "sek_rate": 0.802,
+  "questions": 72,
+  "questions_per_job": 0.72,
+  "false_questions": 38,
+  "false_rate": 0.528,
   "cost_per_job_sek": 0.054,
-  "recovered_per_job_sek": 236.1,
+  "recovered_per_job_sek": 234.3,
   "jobs_per_engineer_month": 60,
-  "recovered_per_engineer_month_sek": 14168,
+  "recovered_per_engineer_month_sek": 14057,
   "cost_per_engineer_month_sek": 3.24,
   "catch_rate_ci95": [
-   0.61,
-   0.857
+   0.627,
+   0.852
   ],
   "manager_catch_today": 0.7,
-  "new_money_per_engineer_month_sek": 4250,
+  "new_money_per_engineer_month_sek": 4217,
   "note_seconds": 90,
   "threshold": 0.25,
   "k": 25
@@ -34,27 +34,27 @@
    "code": "LSPR",
    "name": "Leak-detection spray",
    "planted": 16,
-   "caught": 11,
-   "asked": 19,
-   "false": 8,
-   "sek": 2079
+   "caught": 15,
+   "asked": 24,
+   "false": 9,
+   "sek": 2835
   },
   {
    "code": "DEPA",
    "name": "Depot time, waste oil and scrap",
    "planted": 10,
-   "caught": 10,
-   "asked": 23,
-   "false": 13,
-   "sek": 8268
+   "caught": 5,
+   "asked": 14,
+   "false": 9,
+   "sek": 4805
   },
   {
    "code": "KVAV",
    "name": "Nitrogen for pressure test",
    "planted": 7,
    "caught": 4,
-   "asked": 7,
-   "false": 3,
+   "asked": 8,
+   "false": 4,
    "sek": 1400
   },
   {
@@ -80,8 +80,8 @@
    "name": "Condenser cleaning agent",
    "planted": 2,
    "caught": 2,
-   "asked": 12,
-   "false": 10,
+   "asked": 13,
+   "false": 11,
    "sek": 580
   },
   {
@@ -89,18 +89,18 @@
    "name": "Brazing material, silver solder",
    "planted": 2,
    "caught": 1,
-   "asked": 6,
-   "false": 5,
+   "asked": 2,
+   "false": 1,
    "sek": 210
   },
   {
    "code": "REF",
    "name": "Refrigerant",
    "planted": 1,
-   "caught": 0,
-   "asked": 2,
-   "false": 2,
-   "sek": 0
+   "caught": 1,
+   "asked": 4,
+   "false": 3,
+   "sek": 2520
   }
  ],
  "jobs": [
@@ -220,12 +220,16 @@
    "omitted": [
     "LSPR"
    ],
-   "asked": [],
-   "caught": [],
+   "asked": [
+    "LSPR"
+   ],
+   "caught": [
+    "LSPR"
+   ],
    "false": [],
    "planted_sek": 189,
-   "caught_sek": 0,
-   "draft_total": 4365,
+   "caught_sek": 189,
+   "draft_total": 4554,
    "true_total": 4554,
    "cost_sek": 0.0538,
    "structured_by": "rules"
@@ -265,9 +269,15 @@
    "job_type": "preventive",
    "note": "Preventive maintenance on the dairy cooler unit at Närlivs Strängnäs. Went through the unit and checked pressures and temperatures. Replaced the filter drier. On site for two and a half hours. The condenser fan is getting worn, replacement should be planned.",
    "omitted": [],
-   "asked": [],
+   "asked": [
+    "RENG",
+    "LSPR"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "RENG",
+    "LSPR"
+   ],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 3372,
@@ -352,9 +362,13 @@
    "job_type": "leak_search",
    "note": "At Glassfabriken Sala, the process cooling line 2 was losing pressure so I did a leak search. It was leaking at a fitting on the liquid line. Used leak-detection spray on the fittings. Took two hours. If it leaks again the whole pipe run needs replacing.",
    "omitted": [],
-   "asked": [],
+   "asked": [
+    "REF"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "REF"
+   ],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 2474,
@@ -384,11 +398,13 @@
    "omitted": [],
    "asked": [
     "VALVE",
+    "KVAV",
     "LOD"
    ],
    "caught": [],
    "false": [
     "VALVE",
+    "KVAV",
     "LOD"
    ],
    "planted_sek": 0,
@@ -437,13 +453,9 @@
    "job_type": "leak_search",
    "note": "At Plastindustrin Fagersta, the freezer room, warehouse was losing pressure so I did a leak search. The leak was in a flange connection by the condenser. Sprayed the joints with leak spray. Topped up six kilos of CO2. Replaced the filter drier. Two hours of work in total. If it leaks again the whole pipe run needs replacing.",
    "omitted": [],
-   "asked": [
-    "LOD"
-   ],
+   "asked": [],
    "caught": [],
-   "false": [
-    "LOD"
-   ],
+   "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 3684,
@@ -535,15 +547,18 @@
     "REF"
    ],
    "asked": [
+    "REF",
     "LSPR"
    ],
-   "caught": [],
+   "caught": [
+    "REF"
+   ],
    "false": [
     "LSPR"
    ],
    "planted_sek": 1680,
-   "caught_sek": 0,
-   "draft_total": 3180,
+   "caught_sek": 2520,
+   "draft_total": 5700,
    "true_total": 4860,
    "cost_sek": 0.0533,
    "structured_by": "rules"
@@ -556,7 +571,6 @@
     "LOD"
    ],
    "asked": [
-    "DEPA",
     "KVAV",
     "LOD"
    ],
@@ -564,7 +578,6 @@
     "LOD"
    ],
    "false": [
-    "DEPA",
     "KVAV"
    ],
    "planted_sek": 210,
@@ -627,18 +640,15 @@
     "DEPA"
    ],
    "asked": [
-    "DEPA",
     "KVAV"
    ],
-   "caught": [
-    "DEPA"
-   ],
+   "caught": [],
    "false": [
     "KVAV"
    ],
    "planted_sek": 692,
-   "caught_sek": 692,
-   "draft_total": 8878,
+   "caught_sek": 0,
+   "draft_total": 8185,
    "true_total": 8878,
    "cost_sek": 0.0544,
    "structured_by": "rules"
@@ -651,15 +661,12 @@
     "LSPR"
    ],
    "asked": [
-    "LSPR",
-    "LOD"
+    "LSPR"
    ],
    "caught": [
     "LSPR"
    ],
-   "false": [
-    "LOD"
-   ],
+   "false": [],
    "planted_sek": 189,
    "caught_sek": 189,
    "draft_total": 15416,
@@ -717,9 +724,13 @@
    "job_type": "preventive",
    "note": "Preventive maintenance on the dairy cooler unit at Matbutiken Täby. Went through the unit and checked pressures and temperatures. Cleaned the condenser with cleaning agent. 2 hours of work in total. The condenser fan is getting worn, replacement should be planned.",
    "omitted": [],
-   "asked": [],
+   "asked": [
+    "LSPR"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "LSPR"
+   ],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 2575,
@@ -771,11 +782,13 @@
    "note": "Annual service on the cold room, restaurant kitchen at Serverhall Kista Norra. Checked operating pressures, temperatures and electrical connections. On site for two and a half hours. No remarks, next service in a year.",
    "omitted": [],
    "asked": [
-    "RENG"
+    "RENG",
+    "LSPR"
    ],
    "caught": [],
    "false": [
-    "RENG"
+    "RENG",
+    "LSPR"
    ],
    "planted_sek": 0,
    "caught_sek": 0,
@@ -789,13 +802,9 @@
    "job_type": "alarm",
    "note": "Call-out on an alarm at Fryslagret Jordbro, the freezer room, warehouse was down. The condenser was clogged, cleared it and restarted. Replaced the solenoid coil. 3 hours of work in total.",
    "omitted": [],
-   "asked": [
-    "LSPR"
-   ],
+   "asked": [],
    "caught": [],
-   "false": [
-    "LSPR"
-   ],
+   "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 4330,
@@ -934,15 +943,12 @@
     "KVAV"
    ],
    "asked": [
-    "DEPA",
     "KVAV"
    ],
    "caught": [
     "KVAV"
    ],
-   "false": [
-    "DEPA"
-   ],
+   "false": [],
    "planted_sek": 350,
    "caught_sek": 350,
    "draft_total": 6830,
@@ -993,16 +999,12 @@
    "omitted": [
     "DEPA"
    ],
-   "asked": [
-    "DEPA"
-   ],
-   "caught": [
-    "DEPA"
-   ],
+   "asked": [],
+   "caught": [],
    "false": [],
    "planted_sek": 692,
-   "caught_sek": 692,
-   "draft_total": 9720,
+   "caught_sek": 0,
+   "draft_total": 9028,
    "true_total": 9720,
    "cost_sek": 0.0554,
    "structured_by": "rules"
@@ -1037,15 +1039,12 @@
     "LSPR"
    ],
    "asked": [
-    "LSPR",
-    "LOD"
+    "LSPR"
    ],
    "caught": [
     "LSPR"
    ],
-   "false": [
-    "LOD"
-   ],
+   "false": [],
    "planted_sek": 829,
    "caught_sek": 189,
    "draft_total": 4926,
@@ -1225,15 +1224,18 @@
     "LSPR"
    ],
    "asked": [
-    "RENG"
+    "RENG",
+    "LSPR"
    ],
-   "caught": [],
+   "caught": [
+    "LSPR"
+   ],
    "false": [
     "RENG"
    ],
    "planted_sek": 189,
-   "caught_sek": 0,
-   "draft_total": 3180,
+   "caught_sek": 189,
+   "draft_total": 3369,
    "true_total": 3369,
    "cost_sek": 0.0534,
    "structured_by": "rules"
@@ -1243,13 +1245,9 @@
    "job_type": "alarm",
    "note": "Alarm from the comfort cooling chiller at Galleria Västerport, the unit had tripped. Reset the alarm and checked operation. Replaced the contactor for the compressor. It came to 2.5 hours on site.",
    "omitted": [],
-   "asked": [
-    "LSPR"
-   ],
+   "asked": [],
    "caught": [],
-   "false": [
-    "LSPR"
-   ],
+   "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 3712,
@@ -1322,13 +1320,9 @@
    "job_type": "alarm",
    "note": "Alarm from the process cooling line 2 at Läkemedelslagret Strängnäs, the unit had tripped. The condenser was clogged, cleared it and restarted. Replaced the pressure switch. Replaced the solenoid coil. It came to 2 hours on site. The customer should keep the area around the unit clear.",
    "omitted": [],
-   "asked": [
-    "LSPR"
-   ],
+   "asked": [],
    "caught": [],
-   "false": [
-    "LSPR"
-   ],
+   "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 5285,
@@ -1439,19 +1433,17 @@
    ],
    "asked": [
     "VALVE",
-    "DEPA",
     "KVAV"
    ],
    "caught": [
-    "VALVE",
-    "DEPA"
+    "VALVE"
    ],
    "false": [
     "KVAV"
    ],
    "planted_sek": 3142,
-   "caught_sek": 3142,
-   "draft_total": 9070,
+   "caught_sek": 2450,
+   "draft_total": 8378,
    "true_total": 9070,
    "cost_sek": 0.0548,
    "structured_by": "rules"
@@ -1482,12 +1474,16 @@
    "omitted": [
     "LSPR"
    ],
-   "asked": [],
-   "caught": [],
+   "asked": [
+    "LSPR"
+   ],
+   "caught": [
+    "LSPR"
+   ],
    "false": [],
    "planted_sek": 189,
-   "caught_sek": 0,
-   "draft_total": 3022,
+   "caught_sek": 189,
+   "draft_total": 3212,
    "true_total": 3212,
    "cost_sek": 0.0539,
    "structured_by": "rules"
@@ -1497,13 +1493,9 @@
    "job_type": "exp_valve",
    "note": "The dairy cooler unit at Stormarknad Erikslund was not holding temperature, high superheat on the evaporator. Replaced the expansion valve. Re-brazed the joint with silver solder. Pressure-tested with nitrogen. Topped up six kilos of CO2. On site for four and a half hours.",
    "omitted": [],
-   "asked": [
-    "DEPA"
-   ],
+   "asked": [],
    "caught": [],
-   "false": [
-    "DEPA"
-   ],
+   "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 8102,
@@ -1575,15 +1567,18 @@
     "LSPR"
    ],
    "asked": [
-    "RENG"
+    "RENG",
+    "LSPR"
    ],
-   "caught": [],
+   "caught": [
+    "LSPR"
+   ],
    "false": [
     "RENG"
    ],
    "planted_sek": 189,
-   "caught_sek": 0,
-   "draft_total": 3180,
+   "caught_sek": 189,
+   "draft_total": 3369,
    "true_total": 3369,
    "cost_sek": 0.0532,
    "structured_by": "rules"
@@ -1692,9 +1687,13 @@
    "job_type": "preventive",
    "note": "Annual service on the comfort cooling chiller at Kontorshus Solna Strand. Checked operating pressures, temperatures and electrical connections. Cleaned the condenser with cleaning agent. It came to 3 hours on site. No remarks, next service in a year.",
    "omitted": [],
-   "asked": [],
+   "asked": [
+    "LSPR"
+   ],
    "caught": [],
-   "false": [],
+   "false": [
+    "LSPR"
+   ],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 3470,
@@ -1730,15 +1729,12 @@
     "LSPR"
    ],
    "asked": [
-    "LSPR",
-    "LOD"
+    "LSPR"
    ],
    "caught": [
     "LSPR"
    ],
-   "false": [
-    "LOD"
-   ],
+   "false": [],
    "planted_sek": 829,
    "caught_sek": 189,
    "draft_total": 8614,
@@ -1770,17 +1766,15 @@
     "VALVE"
    ],
    "asked": [
-    "VALVE",
-    "DEPA"
+    "VALVE"
    ],
    "caught": [
-    "VALVE",
-    "DEPA"
+    "VALVE"
    ],
    "false": [],
    "planted_sek": 3142,
-   "caught_sek": 3142,
-   "draft_total": 9312,
+   "caught_sek": 2450,
+   "draft_total": 8620,
    "true_total": 9312,
    "cost_sek": 0.0547,
    "structured_by": "rules"
@@ -1829,13 +1823,9 @@
    "job_type": "exp_valve",
    "note": "The dairy cooler unit at Närlivs Upplands Väsby was not holding temperature, high superheat on the evaporator. Replaced the expansion valve. Brazed it in with silver solder. Pressure-tested the system with nitrogen. Fitted a new filter drier. It came to 3.5 hours on site. Check the superheat again at the next service.",
    "omitted": [],
-   "asked": [
-    "DEPA"
-   ],
+   "asked": [],
    "caught": [],
-   "false": [
-    "DEPA"
-   ],
+   "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
    "draft_total": 7278,
@@ -1944,17 +1934,15 @@
     "VALVE"
    ],
    "asked": [
-    "VALVE",
-    "DEPA"
+    "VALVE"
    ],
    "caught": [
-    "VALVE",
-    "DEPA"
+    "VALVE"
    ],
    "false": [],
    "planted_sek": 3142,
-   "caught_sek": 3142,
-   "draft_total": 9435,
+   "caught_sek": 2450,
+   "draft_total": 8742,
    "true_total": 9435,
    "cost_sek": 0.0553,
    "structured_by": "rules"
