@@ -178,7 +178,7 @@ invoices.
 Every change was measured on its own, on three sets: the held-back jobs it was
 developed on (dev), 150 new jobs from another seed (fresh), and the same new
 jobs with every slang word and speech-to-text garble swapped for a second list
-the parser never saw (unseen, `VOCAB=unseen`). Rule parser, threshold 0.25.
+the parser never saw (unseen, `VOCAB=unseen`). Rule parser, threshold 0.25 (the default then).
 
 | Change | Caught, fresh | Caught, unseen | Invoice total off, unseen | Keep? |
 |---|---|---|---|---|
@@ -200,9 +200,9 @@ data. The honest lever is the question budget, and that is a product choice:
 
 | Threshold | Questions per job | Caught (fresh / unseen) | Answered "no" |
 |---|---|---|---|
-| 0.25 (now) | 0.4 to 0.6 | 26% / 27% | 49% to 62% |
+| 0.25 (before) | 0.4 to 0.6 | 26% / 27% | 49% to 62% |
 | 0.15 | 1.1 to 1.5 | 62% / 65% | 59% to 65% |
-| 0.10 | 1.7 to 1.8 | 79% / 76% | 62% to 69% |
+| 0.10 (chosen, now the default) | 1.7 to 1.8 | 79% / 76% | 62% to 69% |
 
 **The slang list is mostly overfit.** It reads 94% of the slang in the
 generator's own words and 21% of unseen slang. Clock times generalise; slang
