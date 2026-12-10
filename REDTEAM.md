@@ -90,6 +90,26 @@ Red-teaming the learning itself:
   rebuilt from the generator, so it resets on restart. A pilot needs it in the
   database.
 
+## Round 3b: the AI path, proven apart from the key
+
+`tests/test_ai_path.py` runs phone audio, then Whisper, then Qwen, then the
+draft, then a spoken answer through the real `openai` client against a fake
+Scaleway over real HTTP (`tests/fake_scaleway.py`). It checks the key, the
+model names, the Swedish vocabulary hint, `language=sv`, JSON mode, token
+counting and the budget. What it found and fixed:
+
+- **One stray word threw away a good reply.** Qwen 3 is a reasoning model and
+  can put a `<think>` block or a ``` fence around the JSON, or write
+  `"2,5"` for hours or `"Leak search"` for the job type. Any of these used to
+  send the whole note to the free rules. Now each field is repaired on its own.
+- **A slow model could hold the engineer for 2 minutes** (60 s timeout plus a
+  retry). Now it waits 20 s, then falls back to the rules.
+- `STT_LANGUAGE=sv` is now in `.env.example`: language detection on a
+  two-second "ja" is unreliable.
+
+Still unproven: real Swedish audio from a real phone through real Whisper,
+and how well Qwen reads it. That needs the key and 15 to 20 recorded notes.
+
 ## What still makes the numbers optimistic
 
 - History and held-back jobs come from the same generator, with fixed

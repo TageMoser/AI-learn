@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 
 from . import config
 from .catalog import PRICE_ITEMS, STT_VOCAB
@@ -58,9 +59,46 @@ Rules:
 
 def structure(transcript: str) -> tuple[WorkOrderExtraction, int, int]:
     """Transcript to work-order fields. Returns (fields, input tokens, output tokens)."""
-    r = _client(config.AI_BASE_URL, config.AI_API_KEY).chat.completions.create(
+    # 20 s, no retry: past that the free rules give a draft faster than waiting
+    # (the brief promises a draft in under a minute, and Whisper came first).
+    r = _client(config.AI_BASE_URL, config.AI_API_KEY).with_options(timeout=20, max_retries=0).chat.completions.create(
         model=config.LLM_MODEL, temperature=0, max_tokens=700,
         response_format={"type": "json_object"},
         messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": transcript}])
-    data = json.loads(r.choices[0].message.content)
-    return WorkOrderExtraction(**data), r.usage.prompt_tokens, r.usage.completion_tokens
+    data = parse_reply(r.choices[0].message.content or "", transcript)
+    usage = r.usage
+    return WorkOrderExtraction(**data), (usage.prompt_tokens if usage else 0), (usage.completion_tokens if usage else 0)
+
+
+_THINK = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+
+
+def _number(v) -> float:
+    if isinstance(v, (int, float)):
+        return float(v)
+    m = re.search(r"\d+(?:[.,]\d+)?", str(v or ""))
+    return float(m.group(0).replace(",", ".")) if m else 0.0
+
+
+def parse_reply(text: str, transcript: str) -> dict:
+    """The model's reply as clean fields. Open-weight models do not always obey
+    "ONLY a JSON object": reasoning models (Qwen 3) can prefix <think> blocks,
+    others wrap the JSON in ``` fences or write "2,5" for hours. One unknown job
+    type used to throw away an otherwise good reply, so each field is repaired
+    on its own and the rules fill in only what is missing."""
+    text = _THINK.sub("", text)
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end <= start:
+        raise ValueError(f"no JSON object in reply: {text[:120]!r}")
+    data = json.loads(text[start:end + 1])
+    if data.get("job_type") not in JOB_TYPE_LABEL:
+        from .rules import classify
+        data["job_type"] = classify(transcript)
+    data["labour_hours"] = max(0.0, _number(data.get("labour_hours")))
+    data["depot_hours"] = max(0.0, _number(data.get("depot_hours")))
+    mats = data.get("materials") or []
+    data["materials"] = [{"code": str(m.get("code", "")).upper().strip(), "qty": _number(m.get("qty", 1)) or 1.0}
+                         for m in mats if isinstance(m, dict)]
+    data["work_done"] = str(data.get("work_done") or "")
+    data["next_step"] = str(data.get("next_step") or "")
+    return data
