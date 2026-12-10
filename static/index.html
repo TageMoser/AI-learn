@@ -21,6 +21,7 @@
     <div class="chips" id="quick"></div>
     <div class="composer" id="composer">
       <textarea id="text" rows="1" placeholder="Say or type what you did"></textarea>
+      <div class="recline hide" id="recline"><button class="x" id="cancel" aria-label="Discard recording">✕</button><i class="dotr"></i><span id="clock">0:00</span><div class="wave" id="wave"></div></div>
       <button class="round hide" id="mic" aria-label="Record a voice note"></button>
       <button class="round" id="send" aria-label="Send"></button>
     </div>
@@ -83,7 +84,9 @@ function start() {
   GEN++; thread.innerHTML = ""; JOB = null; CARD = null; MODE = "note"; busy = false; strip(false);
   const first = $("#tech").selectedOptions[0].textContent.split(" ")[0];
   add(`<div class="k">Hi ${esc(first)}</div><div class="t">What did you do on the job?</div>
-    <div class="s">${META.static ? "Pick a sample job below to try it." : "Tell it like you would tell a colleague. I write the work order."}</div>`, "hero");
+    <div class="s">${META.static ? "Pick a sample job below to try it." : "Tell it like you would tell a colleague. I write the work order."}</div>
+    ${META.mock ? "" : `<button class="talk" id="talk" aria-label="Record a voice note">${ICON.mic}</button><div class="talkcap">Tap to talk</div>`}`, "hero");
+  if ($("#talk")) $("#talk").onclick = () => $("#mic").onclick();
   // four short samples, one per kind of job, so there is something to tap
   const seen = new Set(), picks = META.demo_notes.map((n, i) => ({ n, i })).filter(({ n }) => !seen.has(n.job_type) && seen.add(n.job_type)).slice(0, 4);
   quick(picks.map(({ n, i }) => `<button class="chip sample" data-i="${i}"><b>${esc(n.job_type_label.split(/ and | \/ /)[0])}</b><span>${esc(plantOf(n.plant_id).s.name)}</span></button>`).join(""), META.static ? "samples" : "samples line");
@@ -230,17 +233,44 @@ async function record(maxSeconds, onDone) {
     onDone(new Blob(chunks, { type: recorder.mimeType }), (Date.now() - startedAt) / 1000, recorder.mimeType.includes("mp4") ? "m4a" : "webm");
   };
   recorder.start();
-  setTimeout(() => recorder && recorder.state === "recording" && recorder.stop(), maxSeconds * 1000);
+  const mine = recorder;
+  setTimeout(() => mine.state === "recording" && mine.stop(), maxSeconds * 1000);
+  return stream;
 }
+// While recording, the text box becomes a timer with a live sound level, so
+// the engineer can see that the phone hears them. ✕ throws the recording away.
+let dropped = false, meter = 0;
+const BARS = 28; $("#wave").innerHTML = "<i></i>".repeat(BARS);
+function recUI(on, stream) {
+  $("#recline").classList.toggle("hide", !on); $("#text").classList.toggle("hide", on);
+  $("#mic").classList.toggle("live", on); $("#mic").innerHTML = on ? ICON.stop : ICON.mic;
+  $("#mic").setAttribute("aria-label", on ? "Stop and send" : "Record a voice note");
+  cancelAnimationFrame(meter); if (!on) return;
+  const bars = [...$("#wave").children], levels = bars.map(() => 0); let read = () => 0, last = 0;
+  try {                                                          // sound level from the same microphone stream
+    const ac = new (window.AudioContext || window.webkitAudioContext)(), an = ac.createAnalyser(), buf = new Uint8Array(256);
+    ac.createMediaStreamSource(stream).connect(an); an.fftSize = 256;
+    read = () => { an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); return Math.min(1, m / 60); };
+    recorder.addEventListener("stop", () => ac.close().catch(() => { }));
+  } catch (e) { }
+  (function tick(t) {
+    const s = Math.floor((Date.now() - startedAt) / 1000); $("#clock").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    if (t - last > 70) { last = t; levels.push(read()); levels.shift(); bars.forEach((b, i) => b.style.height = 4 + Math.round(levels[i] * 22) + "px"); }
+    meter = requestAnimationFrame(tick);
+  })(0);
+}
+$("#cancel").onclick = () => { dropped = true; recorder && recorder.state === "recording" && recorder.stop(); };
 $("#mic").onclick = async () => {
   if (recorder && recorder.state === "recording") return recorder.stop();
   try {
-    await record(150, (blob, secs, ext) => {
-      $("#mic").classList.remove("live"); $("#mic").innerHTML = ICON.mic;
+    dropped = false;
+    const stream = await record(150, (blob, secs, ext) => {
+      recUI(false);
+      if (dropped) return;
       if (MODE === "more") more("", blob, secs, ext); else { if (JOB) start(); send("", blob, secs, ext); }
     });
-    $("#mic").classList.add("live"); $("#mic").innerHTML = ICON.stop;
-  } catch (e) { bot("I can't use the microphone. Allow it in the browser, or type instead."); }
+    recUI(true, stream); tidy(".talk, .talkcap");
+  } catch (e) { recUI(false); bot("I can't use the microphone. Allow it in the browser, or type instead."); }
 };
 async function voice(q) {
   try {

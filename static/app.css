@@ -225,3 +225,13 @@ td.wrap{white-space:normal}
 .chips.samples.line .chip{flex:0 0 auto;padding:9px 14px;border-radius:99px}
 .chips.samples.line .chip span{display:none}
 .chips.samples.line .chip b{font-size:14px;white-space:nowrap}
+.recline{flex:1;display:flex;align-items:center;gap:8px;height:38px;min-width:0;font-variant-numeric:tabular-nums;font-size:15px}
+.recline .dotr{width:8px;height:8px;border-radius:50%;background:var(--no);animation:blinkr 1.2s infinite}
+@keyframes blinkr{50%{opacity:.25}}
+.wave{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:3px;height:30px;overflow:hidden;padding-right:4px}
+.wave i{flex:none;width:3px;height:4px;border-radius:2px;background:var(--ink);opacity:.75;transition:height .08s}
+.split{align-items:start}
+.talk{width:92px;height:92px;border-radius:50%;margin:34px auto 0;display:grid;place-items:center;background:var(--brand);box-shadow:0 0 0 10px #fc5e0d1a,0 14px 30px -12px #fc5e0d99;transition:transform .15s}
+.talk:active{transform:scale(.95)}
+.talk svg{width:34px;height:34px}
+.talkcap{text-align:center;font-size:13px;color:var(--muted);margin-top:18px}
