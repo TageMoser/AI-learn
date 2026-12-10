@@ -1,0 +1,146 @@
+[
+ {
+  "job_id": "H-098",
+  "site_id": "S-021",
+  "plant_id": "S-021-P1",
+  "technician_id": "T-01",
+  "job_type": "compressor",
+  "note_sv": "Kompressorhaveri på kylmaskin komfortkyla hos Serverhall Kista Norra. Bytte kompressorn. Fyllde på fem liter ny POE-olja. Satte i ett nytt torkfilter. Fyllde på tio kilo R449A. Totalt sju och en halv timme arbete. Återbesök om en vecka för att kontrollera oljenivån."
+ },
+ {
+  "job_id": "H-030",
+  "site_id": "S-010",
+  "plant_id": "S-010-P2",
+  "technician_id": "T-08",
+  "job_type": "preventive",
+  "note_sv": "Årsservice på frysaggregat frysgondoler hos Närlivs Enköping. Kontrollerade drifttryck, temperaturer och elkopplingar. Bytte torkfilter. Tog fyra och en halv timme."
+ },
+ {
+  "job_id": "H-072",
+  "site_id": "S-019",
+  "plant_id": "S-019-P1",
+  "technician_id": "T-12",
+  "job_type": "compressor",
+  "note_sv": "Kompressorhaveri på kylaggregat serverrum hos Hotell Strandvik. Monterade en ny kompressor. Fyllde på fem liter ny POE-olja. Lödde om skarven med silverlod. Fyllde på tolv kilo propan. Tog 7 timmar. Åkte förbi depån efteråt och lämnade spilloljan och skrotet, det tog en timme. Oljeprov bör tas om tre månader."
+ },
+ {
+  "job_id": "H-090",
+  "site_id": "S-016",
+  "plant_id": "S-016-P2",
+  "technician_id": "T-05",
+  "job_type": "exp_valve",
+  "note_sv": "Var hos Kontorshus Kista Entré. kylaggregat serverrum gav för dålig kyleffekt, överhettningen låg fel. Bytte den elektroniska expansionsventilen. Lödde in det nya med silverlod. Tryckprovade systemet med kväve. Fyllde på 1 kilo 449. Totalt tre timmar arbete. Kolla överhettningen igen vid nästa service."
+ },
+ {
+  "job_id": "H-092",
+  "site_id": "S-019",
+  "plant_id": "S-019-P2",
+  "technician_id": "T-08",
+  "job_type": "leak_search",
+  "note_sv": "Läcksökning på kylrum restaurangkök hos Hotell Strandvik. Det läckte vid en koppling på vätskeledningen. Lödde in det nya med silverlod. Var på plats i 1,5 timmar. Föreslår uppföljande läckkontroll om en månad."
+ },
+ {
+  "job_id": "H-001",
+  "site_id": "S-001",
+  "plant_id": "S-001-P1",
+  "technician_id": "T-02",
+  "job_type": "leak_search",
+  "note_sv": "Var hos Matbutiken Solna Centrum, kylrum frukt och grönt tappade tryck så jag gjorde en läcksökning. Hittade en läcka på en schraderventil. Lödde in det nya med silverlod. Fyllde på två kilo R449A. Det blev 2,5 timmar på plats."
+ },
+ {
+  "job_id": "H-004",
+  "site_id": "S-014",
+  "plant_id": "S-014-P1",
+  "technician_id": "T-02",
+  "job_type": "leak_search",
+  "note_sv": "Läcksökning på kylmöbel chark hos Grossistlagret Årsta. Det läckte vid en koppling på vätskeledningen. Lödde in det nya med silverlod. Tryckprovade systemet med kväve. Fyllde på 2 kilo propan. Var på plats i 2,5 timmar. Föreslår uppföljande läckkontroll om en månad."
+ },
+ {
+  "job_id": "H-007",
+  "site_id": "S-007",
+  "plant_id": "S-007-P1",
+  "technician_id": "T-06",
+  "job_type": "fan_motor",
+  "note_sv": "Fläkten i förångaren på kylaggregat mejerikyl hos Stormarknad Erikslund stod still. Monterade en ny fläktmotor. Var på plats i 3 timmar. Den andra fläktmotorn låter också illa och bör bytas snart."
+ },
+ {
+  "job_id": "H-011",
+  "site_id": "S-029",
+  "plant_id": "S-029-P3",
+  "technician_id": "T-08",
+  "job_type": "exp_valve",
+  "note_sv": "Dålig kyleffekt på frysrum lager hos Bryggeriet Arboga, överhettningen var alldeles för hög. Bytte den termostatiska expansionsventilen. Tryckprovade systemet med kväve. Fyllde på 3 kilo 404. Totalt fem timmar arbete. Kolla överhettningen igen vid nästa service."
+ },
+ {
+  "job_id": "H-014",
+  "site_id": "S-025",
+  "plant_id": "S-025-P2",
+  "technician_id": "T-07",
+  "job_type": "sensor",
+  "note_sv": "Avfrostningsfel på processkyla linje 1 hos Mejeriet Hallstahammar. Tog två och en halv timme. Om isbildningen kommer tillbaka får vi kolla avfrostningselementet."
+ },
+ {
+  "job_id": "H-023",
+  "site_id": "S-001",
+  "plant_id": "S-001-P1",
+  "technician_id": "T-04",
+  "job_type": "alarm",
+  "note_sv": "Larm från kylrum frukt och grönt hos Matbutiken Solna Centrum, anläggningen hade löst ut. Återställde larmet och kontrollerade driften. Sprejade skarvarna med läckspray. Det blev 1,5 timmar på plats. Kommer larmet tillbaka behöver kondensorn tvättas ordentligt."
+ },
+ {
+  "job_id": "H-025",
+  "site_id": "S-011",
+  "plant_id": "S-011-P2",
+  "technician_id": "T-11",
+  "job_type": "preventive",
+  "note_sv": "Förebyggande underhåll på kylaggregat mejerikyl hos Närlivs Strängnäs. Gick igenom anläggningen och kollade tryck och temperaturer. Använde läcksökningsspray på kopplingarna. Det blev 2,5 timmar på plats. Inga anmärkningar, nästa service om ett år."
+ },
+ {
+  "job_id": "H-035",
+  "site_id": "S-005",
+  "plant_id": "S-005-P1",
+  "technician_id": "T-01",
+  "job_type": "preventive",
+  "note_sv": "Förebyggande underhåll på kylmöbel chark hos Matbutiken Eskilstuna. Gick igenom anläggningen och kollade tryck och temperaturer. Gick över kopplingarna med läckspray. Totalt två och en halv timme arbete. Inga anmärkningar, nästa service om ett år."
+ },
+ {
+  "job_id": "H-038",
+  "site_id": "S-001",
+  "plant_id": "S-001-P1",
+  "technician_id": "T-11",
+  "job_type": "exp_valve",
+  "note_sv": "Var hos Matbutiken Solna Centrum. kylrum frukt och grönt gav för dålig kyleffekt, överhettningen låg fel. Bytte den elektroniska expansionsventilen. Satte i ett nytt torkfilter. Det blev 2,5 timmar på plats."
+ },
+ {
+  "job_id": "H-040",
+  "site_id": "S-001",
+  "plant_id": "S-001-P2",
+  "technician_id": "T-09",
+  "job_type": "alarm",
+  "note_sv": "Larmutryckning till Matbutiken Solna Centrum, högtryckslarm på frysaggregat frysgondoler. Kondensorn var igensatt, gjorde rent och startade om. Totalt 1 timme arbete."
+ },
+ {
+  "job_id": "H-049",
+  "site_id": "S-032",
+  "plant_id": "S-032-P2",
+  "technician_id": "T-05",
+  "job_type": "compressor",
+  "note_sv": "Kompressorhaveri på processkyla linje 2 hos Fiskgrossisten Årsta. Monterade en ny kompressor. Fyllde på fem liter ny POE-olja. Tryckprovade med kvävgas. Lödde om skarven med silverlod. Fyllde på 24 kilo koldioxid. Totalt åtta timmar arbete. Lämnade de gamla delarna och spilloljan på depån, en timme. Oljeprov bör tas om tre månader."
+ },
+ {
+  "job_id": "H-080",
+  "site_id": "S-008",
+  "plant_id": "S-008-P3",
+  "technician_id": "T-08",
+  "job_type": "fan_motor",
+  "note_sv": "Fläkten i förångaren på kylmöbel chark hos Stormarknad Bromma stod still. Bytte fläktmotorn. Tog två timmar. Den andra fläktmotorn låter också illa och bör bytas snart."
+ },
+ {
+  "job_id": "H-002",
+  "site_id": "S-032",
+  "plant_id": "S-032-P1",
+  "technician_id": "T-11",
+  "job_type": "fan_motor",
+  "note_sv": "Fiskgrossisten Årsta, kylrum råvaror. Förångarfläkten gick inte, lagret hade skurit. Bytte fläktmotorn. Var på plats i en och en halv timme. Sen 0,5 timmar på depån med skrot och spillolja. Den andra fläktmotorn låter också illa och bör bytas snart."
+ }
+]

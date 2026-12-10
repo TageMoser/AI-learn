@@ -1,0 +1,14 @@
+# One-click deploy on Render: New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: rostarbetsorder
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: AI_API_KEY        # Scaleway key. Leave empty to run in demo mode.
+        sync: false
+      - key: LLM_MODEL
+        value: qwen3.6-35b-a3b
+      - key: STT_MODEL
+        value: whisper-large-v3

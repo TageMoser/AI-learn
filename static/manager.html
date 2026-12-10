@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arbetsledare: granska fakturautkast</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <h1>Fakturautkast att granska</h1>
+  <span class="badge" id="mode"></span>
+  <nav><a href="/">Tekniker</a><a class="on" href="/manager">Arbetsledare</a><a href="/catchrate">Träffsäkerhet</a></nav>
+</header>
+<main class="wide">
+  <div class="split">
+    <div class="card list" style="padding:0" id="list"></div>
+    <div id="detail"><div class="card muted">Välj ett jobb i listan.</div></div>
+  </div>
+  <p class="muted center"><button class="ghost small" id="reset">Återställ demodata</button></p>
+</main>
+<script src="/static/common.js"></script>
+<script>
+let META, JOBS = [], CUR = null, EDIT = null;   // EDIT = working copy of the lines while the manager edits
+
+async function load(keep) {
+  JOBS = await api("/api/manager/jobs");
+  if (!keep || !JOBS.find(j => j.job_id === CUR)) CUR = (JOBS.find(j => j.status === "review") || JOBS[0] || {}).job_id;
+  EDIT = null; draw();
+}
+
+function draw() {
+  $("#list").innerHTML = JOBS.map(j => `<div class="item ${j.job_id === CUR ? "on" : ""}" data-id="${esc(j.job_id)}">
+      <div class="t">${esc(j.job_type_sv)} <span class="tag st-${j.status}">${STATUS_SV[j.status]}</span></div>
+      <div class="muted">${esc(j.site_name)}. ${esc(j.technician_name)}</div>
+      <div class="muted">${kr(j.total_sek)}${j.added_sek > 0 ? ` <span class="plus">+${kr(j.added_sek)} tillagt</span>` : ""}</div>
+    </div>`).join("") || '<div class="item muted">Inga jobb än.</div>';
+  $("#list").querySelectorAll(".item[data-id]").forEach(el => el.onclick = () => { CUR = el.dataset.id; EDIT = null; draw(); });
+  const j = JOBS.find(j => j.job_id === CUR);
+  if (!j) return;
+  const done = j.status === "approved";
+  const lines = EDIT || j.lines;
+  const total = lines.reduce((s, l) => s + l.unit_price_sek * l.qty, 0);
+  const rows = lines.map((l, i) => `<tr class="${l.source === "check_question" ? "added" : l.source === "manager" ? "mgr" : ""}">
+      <td>${esc(l.description)}${SOURCE_TAG[l.source] || ""}</td>
+      <td class="n">${done ? num(l.qty) : `<input type="number" min="0.5" step="0.5" value="${l.qty}" data-i="${i}" style="width:84px;padding:6px;text-align:right">`} ${esc(l.unit)}</td>
+      <td class="n">${kr(l.unit_price_sek)}</td><td class="n">${kr(l.unit_price_sek * l.qty)}</td>
+      <td>${done ? "" : `<button class="ghost small" data-del="${i}" title="Ta bort raden">Ta bort</button>`}</td></tr>`).join("");
+  const answered = j.questions.map(q => `<tr><td>${esc(q.text_sv)}<div class="muted">${esc(whyText(q))}</div></td>
+      <td>${q.answer === null ? "Obesvarad" : q.answer ? "<b>Ja</b>" : "Nej"}${q.answered_via === "voice" ? " (röst)" : ""}</td></tr>`).join("");
+  const opts = META.price_list.filter(p => !lines.find(l => l.code === p.code)).map(p => `<option value="${esc(p.code)}">${esc(p.name_sv)} (${kr(p.unit_price_sek)}/${esc(p.unit)})</option>`).join("");
+  $("#detail").innerHTML = `<div class="card">
+      <h2>${esc(j.job_type_sv)} <span class="tag st-${j.status}">${STATUS_SV[j.status]}</span></h2>
+      <p class="muted">${esc(j.customer)}, ${esc(j.site_name)}, ${esc(j.plant_name)}. Tekniker ${esc(j.technician_name)}. ${esc(j.created_at.replace("T", " "))}.
+        <a href="#" id="rec-link">Visa anläggningsjournal</a></p>
+      <label>Utfört arbete</label><div>${esc(j.work_done_sv)}</div>
+      ${j.next_step_sv ? `<label>Nästa steg</label><div>${esc(j.next_step_sv)}</div>` : ""}
+      <label>Fakturautkast</label>
+      <table><thead><tr><th>Rad</th><th class="n">Antal</th><th class="n">À-pris</th><th class="n">Belopp</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+      ${done ? "" : `<div class="row" style="margin-top:10px;align-items:center"><select id="add-code"><option value="">Lägg till rad…</option>${opts}</select></div>`}
+      <div class="total"><span>Summa exkl. moms</span><span>${kr(total)}</span></div>
+      ${j.added_sek > 0 ? `<div class="plus">varav ${kr(j.added_sek)} tillagt via kontrollfrågor (grönmarkerade rader)</div>` : ""}
+      <p class="muted">${costLine(j)}</p>
+      <div id="err" class="err hide"></div>
+      ${done ? `<p class="plus">Godkänd ${esc((j.approved_at || "").replace("T", " "))}. Förd till anläggningsjournal och fakturaunderlag.</p>`
+             : `<div class="row">${EDIT ? '<button class="ghost" id="save">Spara ändringar</button>' : ""}<button class="yes" id="approve">${EDIT ? "Spara och godkänn" : "Godkänn faktura"}</button></div>`}
+    </div>
+    ${answered ? `<div class="card"><h2>Kontrollfrågor till teknikern</h2><table><tbody>${answered}</tbody></table></div>` : ""}
+    <div class="card"><h2>Teknikerns anteckning (transkriberad)</h2><div class="quote">${esc(j.transcript_sv)}</div></div>
+    <div class="card hide" id="record"></div>`;
+
+  const startEdit = () => { if (!EDIT) EDIT = j.lines.map(l => ({ ...l })); };
+  $("#detail").querySelectorAll("input[data-i]").forEach(inp => inp.onchange = () => {
+    startEdit(); const l = EDIT[inp.dataset.i], v = parseFloat(inp.value);
+    if (v > 0 && v !== l.qty) { l.qty = v; l.source = "manager"; } draw();
+  });
+  $("#detail").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { startEdit(); EDIT.splice(b.dataset.del, 1); draw(); });
+  if ($("#add-code")) $("#add-code").onchange = e => {
+    const p = META.price_list.find(p => p.code === e.target.value); if (!p) return;
+    startEdit(); EDIT.push({ code: p.code, description: p.name_sv, qty: 1, unit: p.unit, unit_price_sek: p.unit_price_sek, source: "manager" }); draw();
+  };
+  const save = async () => { if (EDIT) await api(`/api/jobs/${j.job_id}/lines`, { method: "PUT", json: { lines: EDIT.map(l => ({ code: l.code, qty: l.qty })) } }); };
+  const guard = fn => async () => { try { await fn(); await load(true); } catch (e) { const el = $("#err"); el.textContent = e.message; el.classList.remove("hide"); } };
+  if ($("#save")) $("#save").onclick = guard(save);
+  if ($("#approve")) $("#approve").onclick = guard(async () => { await save(); await api(`/api/jobs/${j.job_id}/approve`, { method: "POST" }); });
+  $("#rec-link").onclick = async e => {
+    e.preventDefault();
+    const r = await api(`/api/plants/${j.plant_id}/record`), box = $("#record");
+    box.classList.remove("hide");
+    box.innerHTML = `<h2>Anläggningsjournal: ${esc(r.plant.name_sv)}, ${esc(r.site_name)}</h2>
+      <p class="muted">${esc(r.plant.manufacturer)}, köldmedium ${esc(r.plant.refrigerant)}, installerad ${r.plant.installed_year}. ${r.entries.length} jobb.</p>
+      <table><thead><tr><th>Datum</th><th>Jobb</th><th>Utfört</th><th class="n">Belopp</th></tr></thead><tbody>${r.entries.map(x =>
+        `<tr><td style="white-space:nowrap">${esc(x.date)}</td><td>${esc(x.job_type_sv)}<div class="muted">${esc(x.technician_name)}</div></td>
+         <td>${esc(x.work_done_sv)}${x.next_step_sv ? `<div class="muted">Nästa steg: ${esc(x.next_step_sv)}</div>` : ""}</td><td class="n">${kr(x.total_sek)}</td></tr>`).join("")}</tbody></table>`;
+    box.scrollIntoView({ behavior: "smooth" });
+  };
+}
+
+$("#reset").onclick = async () => { await api("/api/demo/reset", { method: "POST" }); load(); };
+(async () => { META = await api("/api/meta"); $("#mode").textContent = META.mock ? "Demoläge utan AI-nyckel" : "Live"; await load(); })();
+setInterval(() => { if (!EDIT) load(true); }, 8000);     // new drafts from the phones appear by themselves
+</script>
+</body>
+</html>

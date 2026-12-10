@@ -1,0 +1,5742 @@
+[
+ {
+  "job_id": "H-001",
+  "date": "2026-12-02",
+  "technician_id": "T-02",
+  "site_id": "S-001",
+  "plant_id": "S-001-P1",
+  "job_type": "leak_search",
+  "note_sv": "Var hos Matbutiken Solna Centrum, kylrum frukt och grönt tappade tryck så jag gjorde en läcksökning. Hittade en läcka på en schraderventil. Lödde in det nya med silverlod. Fyllde på två kilo R449A. Det blev 2,5 timmar på plats.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R449A",
+    "description": "Köldmedium R449A",
+    "qty": 2.0,
+    "unit": "kg",
+    "unit_price_sek": 1450.0,
+    "amount_sek": 2900.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "LSPR"
+  ],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-002",
+  "date": "2026-12-03",
+  "technician_id": "T-11",
+  "site_id": "S-032",
+  "plant_id": "S-032-P1",
+  "job_type": "fan_motor",
+  "note_sv": "Fiskgrossisten Årsta, kylrum råvaror. Förångarfläkten gick inte, lagret hade skurit. Bytte fläktmotorn. Var på plats i en och en halv timme. Sen 0,5 timmar på depån med skrot och spillolja. Den andra fläktmotorn låter också illa och bör bytas snart.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1342.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FMOT",
+    "description": "Fläktmotor förångare",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 3200.0,
+    "amount_sek": 3200.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "DEPA",
+    "description": "Depåtid, hantering av spillolja och skrot",
+    "qty": 0.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 447.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "MILJ",
+    "description": "Miljöavgift avfall",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 245.0,
+    "amount_sek": 245.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Den andra fläktmotorn låter också illa och bör bytas snart."
+ },
+ {
+  "job_id": "H-003",
+  "date": "2026-12-04",
+  "technician_id": "T-04",
+  "site_id": "S-033",
+  "plant_id": "S-033-P2",
+  "job_type": "alarm",
+  "note_sv": "Utryckning på larm till Glassfabriken Sala, processkyla linje 2 stod still. Återställde larmet och kontrollerade driften. Bytte kontaktorn till kompressorn. Tog en timme. Kommer larmet tillbaka behöver kondensorn tvättas ordentligt.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 895.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KONT",
+    "description": "Kontaktor",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 980.0,
+    "amount_sek": 980.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Kommer larmet tillbaka behöver kondensorn tvättas ordentligt."
+ },
+ {
+  "job_id": "H-004",
+  "date": "2026-12-05",
+  "technician_id": "T-02",
+  "site_id": "S-014",
+  "plant_id": "S-014-P1",
+  "job_type": "leak_search",
+  "note_sv": "Läcksökning på kylmöbel chark hos Grossistlagret Årsta. Det läckte vid en koppling på vätskeledningen. Lödde in det nya med silverlod. Tryckprovade systemet med kväve. Fyllde på 2 kilo propan. Var på plats i 2,5 timmar. Föreslår uppföljande läckkontroll om en månad.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R290",
+    "description": "Köldmedium R290 (propan)",
+    "qty": 2.0,
+    "unit": "kg",
+    "unit_price_sek": 420.0,
+    "amount_sek": 840.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "LSPR"
+  ],
+  "next_step_sv": "Föreslår uppföljande läckkontroll om en månad."
+ },
+ {
+  "job_id": "H-005",
+  "date": "2026-12-06",
+  "technician_id": "T-04",
+  "site_id": "S-010",
+  "plant_id": "S-010-P1",
+  "job_type": "leak_search",
+  "note_sv": "Var hos Närlivs Enköping, kylaggregat mejerikyl tappade tryck så jag gjorde en läcksökning. Läckan satt i en flänskoppling vid kondensorn. Sprejade skarvarna med läckspray. Fyllde på sex kilo CO2. Totalt 4 timmar arbete. Föreslår uppföljande läckkontroll om en månad.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 4.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 3580.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R744",
+    "description": "Köldmedium R744 (koldioxid)",
+    "qty": 6.0,
+    "unit": "kg",
+    "unit_price_sek": 95.0,
+    "amount_sek": 570.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "KVAV"
+  ],
+  "next_step_sv": "Föreslår uppföljande läckkontroll om en månad."
+ },
+ {
+  "job_id": "H-006",
+  "date": "2026-12-07",
+  "technician_id": "T-11",
+  "site_id": "S-019",
+  "plant_id": "S-019-P1",
+  "job_type": "preventive",
+  "note_sv": "Årsservice på kylaggregat serverrum hos Hotell Strandvik. Kontrollerade drifttryck, temperaturer och elkopplingar. Rengjorde kondensorn med rengöringsmedel. Tog två och en halv timme. Kondensorfläkten börjar bli sliten, byte bör planeras.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RENG",
+    "description": "Rengöringsmedel kondensor",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 290.0,
+    "amount_sek": 290.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Kondensorfläkten börjar bli sliten, byte bör planeras."
+ },
+ {
+  "job_id": "H-007",
+  "date": "2026-12-08",
+  "technician_id": "T-06",
+  "site_id": "S-007",
+  "plant_id": "S-007-P1",
+  "job_type": "fan_motor",
+  "note_sv": "Fläkten i förångaren på kylaggregat mejerikyl hos Stormarknad Erikslund stod still. Monterade en ny fläktmotor. Var på plats i 3 timmar. Den andra fläktmotorn låter också illa och bör bytas snart.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2685.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FMOT",
+    "description": "Fläktmotor förångare",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 3200.0,
+    "amount_sek": 3200.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "DEPA",
+    "description": "Depåtid, hantering av spillolja och skrot",
+    "qty": 0.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 447.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "MILJ",
+    "description": "Miljöavgift avfall",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 245.0,
+    "amount_sek": 245.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "DEPA"
+  ],
+  "next_step_sv": "Den andra fläktmotorn låter också illa och bör bytas snart."
+ },
+ {
+  "job_id": "H-008",
+  "date": "2026-12-09",
+  "technician_id": "T-08",
+  "site_id": "S-026",
+  "plant_id": "S-026-P2",
+  "job_type": "leak_search",
+  "note_sv": "Läcksökning på processkyla linje 1 hos Bageriet Kungsängen. Det läckte vid en koppling på vätskeledningen. Fyllde på 6 kilo R449A. Var på plats i 1,5 timmar. Om det läcker igen behöver hela rörsträckan bytas.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1342.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R449A",
+    "description": "Köldmedium R449A",
+    "qty": 6.0,
+    "unit": "kg",
+    "unit_price_sek": 1450.0,
+    "amount_sek": 8700.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "LSPR"
+  ],
+  "next_step_sv": "Om det läcker igen behöver hela rörsträckan bytas."
+ },
+ {
+  "job_id": "H-009",
+  "date": "2026-12-01",
+  "technician_id": "T-10",
+  "site_id": "S-008",
+  "plant_id": "S-008-P1",
+  "job_type": "alarm",
+  "note_sv": "Utryckning på larm till Stormarknad Bromma, kylaggregat mejerikyl stod still. Återställde larmet och kontrollerade driften. Det blev tre timmar på plats.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2685.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-010",
+  "date": "2026-12-02",
+  "technician_id": "T-10",
+  "site_id": "S-014",
+  "plant_id": "S-014-P1",
+  "job_type": "leak_search",
+  "note_sv": "Grossistlagret Årsta, kylmöbel chark. Lågt tryck i systemet, gjorde läcksökning. Hittade läckage vid en lödskarv på sugledningen. Gick över kopplingarna med läckspray. Tryckprovade systemet med kväve. Fyllde på 8 kilo propan. Totalt 2,5 timmar arbete.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R290",
+    "description": "Köldmedium R290 (propan)",
+    "qty": 8.0,
+    "unit": "kg",
+    "unit_price_sek": 420.0,
+    "amount_sek": 3360.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-011",
+  "date": "2026-12-03",
+  "technician_id": "T-08",
+  "site_id": "S-029",
+  "plant_id": "S-029-P3",
+  "job_type": "exp_valve",
+  "note_sv": "Dålig kyleffekt på frysrum lager hos Bryggeriet Arboga, överhettningen var alldeles för hög. Bytte den termostatiska expansionsventilen. Tryckprovade systemet med kväve. Fyllde på 3 kilo 404. Totalt fem timmar arbete. Kolla överhettningen igen vid nästa service.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 5.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 4475.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "TXV",
+    "description": "Termostatisk expansionsventil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 2450.0,
+    "amount_sek": 2450.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R404A",
+    "description": "Köldmedium R404A (återvunnet)",
+    "qty": 3.0,
+    "unit": "kg",
+    "unit_price_sek": 1650.0,
+    "amount_sek": 4950.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "DEPA",
+    "description": "Depåtid, hantering av spillolja och skrot",
+    "qty": 0.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 447.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "MILJ",
+    "description": "Miljöavgift avfall",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 245.0,
+    "amount_sek": 245.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "DEPA"
+  ],
+  "next_step_sv": "Kolla överhettningen igen vid nästa service."
+ },
+ {
+  "job_id": "H-012",
+  "date": "2026-12-04",
+  "technician_id": "T-08",
+  "site_id": "S-029",
+  "plant_id": "S-029-P2",
+  "job_type": "preventive",
+  "note_sv": "Förebyggande underhåll på kylrum råvaror hos Bryggeriet Arboga. Gick igenom anläggningen och kollade tryck och temperaturer. Sprejade skarvarna med läckspray. Totalt 2 timmar arbete. Kondensorfläkten börjar bli sliten, byte bör planeras.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1790.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Kondensorfläkten börjar bli sliten, byte bör planeras."
+ },
+ {
+  "job_id": "H-013",
+  "date": "2026-12-05",
+  "technician_id": "T-12",
+  "site_id": "S-028",
+  "plant_id": "S-028-P1",
+  "job_type": "fan_motor",
+  "note_sv": "Fryslagret Jordbro, processkyla linje 1. Förångarfläkten gick inte, lagret hade skurit. Bytte fläktmotorn. Totalt 1,5 timmar arbete. Sen en halvtimme på depån med skrot och spillolja.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1342.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FMOT",
+    "description": "Fläktmotor förångare",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 3200.0,
+    "amount_sek": 3200.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "DEPA",
+    "description": "Depåtid, hantering av spillolja och skrot",
+    "qty": 0.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 447.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "MILJ",
+    "description": "Miljöavgift avfall",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 245.0,
+    "amount_sek": 245.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-014",
+  "date": "2026-12-06",
+  "technician_id": "T-07",
+  "site_id": "S-025",
+  "plant_id": "S-025-P2",
+  "job_type": "sensor",
+  "note_sv": "Avfrostningsfel på processkyla linje 1 hos Mejeriet Hallstahammar. Tog två och en halv timme. Om isbildningen kommer tillbaka får vi kolla avfrostningselementet.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "GIV",
+    "description": "Temperaturgivare",
+    "qty": 2.0,
+    "unit": "st",
+    "unit_price_sek": 690.0,
+    "amount_sek": 1380.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "GIV"
+  ],
+  "next_step_sv": "Om isbildningen kommer tillbaka får vi kolla avfrostningselementet."
+ },
+ {
+  "job_id": "H-015",
+  "date": "2026-12-07",
+  "technician_id": "T-08",
+  "site_id": "S-012",
+  "plant_id": "S-012-P1",
+  "job_type": "preventive",
+  "note_sv": "Årsservice på kylaggregat mejerikyl hos Närlivs Upplands Väsby. Kontrollerade drifttryck, temperaturer och elkopplingar. Gick över kopplingarna med läckspray. Det blev tre och en halv timme på plats.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 3132.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-016",
+  "date": "2026-12-08",
+  "technician_id": "T-12",
+  "site_id": "S-028",
+  "plant_id": "S-028-P3",
+  "job_type": "exp_valve",
+  "note_sv": "Dålig kyleffekt på frysrum lager hos Fryslagret Jordbro, överhettningen var alldeles för hög. Justerade överhettningen på ventilen och rengjorde silen, sen gick den bra. Satte i ett nytt torkfilter. Fyllde på tre kilo 449. Det blev 4 timmar på plats. Håller den inte temperaturen får vi titta på förångaren.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 4.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 3580.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FILT",
+    "description": "Torkfilter",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 640.0,
+    "amount_sek": 640.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R449A",
+    "description": "Köldmedium R449A",
+    "qty": 3.0,
+    "unit": "kg",
+    "unit_price_sek": 1450.0,
+    "amount_sek": 4350.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Håller den inte temperaturen får vi titta på förångaren."
+ },
+ {
+  "job_id": "H-017",
+  "date": "2026-12-09",
+  "technician_id": "T-04",
+  "site_id": "S-010",
+  "plant_id": "S-010-P2",
+  "job_type": "leak_search",
+  "note_sv": "Närlivs Enköping, frysaggregat frysgondoler. Lågt tryck i systemet, gjorde läcksökning. Hittade en läcka på en schraderventil. Sprejade skarvarna med läckspray. Lödde om skarven med silverlod. Tryckprovade systemet med kväve. Fyllde på 5 kilo R449A. Det blev 1,5 timmar på plats. Om det läcker igen behöver hela rörsträckan bytas.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1342.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R449A",
+    "description": "Köldmedium R449A",
+    "qty": 5.0,
+    "unit": "kg",
+    "unit_price_sek": 1450.0,
+    "amount_sek": 7250.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Om det läcker igen behöver hela rörsträckan bytas."
+ },
+ {
+  "job_id": "H-018",
+  "date": "2026-12-01",
+  "technician_id": "T-05",
+  "site_id": "S-023",
+  "plant_id": "S-023-P1",
+  "job_type": "leak_search",
+  "note_sv": "Var hos Simhallen Enköping, kylmaskin komfortkyla tappade tryck så jag gjorde en läcksökning. Hittade läckage vid en lödskarv på sugledningen. Sprejade skarvarna med läckspray. Fyllde på sex kilo 449. Tog två timmar. Föreslår uppföljande läckkontroll om en månad.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1790.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R449A",
+    "description": "Köldmedium R449A",
+    "qty": 6.0,
+    "unit": "kg",
+    "unit_price_sek": 1450.0,
+    "amount_sek": 8700.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Föreslår uppföljande läckkontroll om en månad."
+ },
+ {
+  "job_id": "H-019",
+  "date": "2026-12-02",
+  "technician_id": "T-09",
+  "site_id": "S-033",
+  "plant_id": "S-033-P2",
+  "job_type": "leak_search",
+  "note_sv": "Var hos Glassfabriken Sala, processkyla linje 2 tappade tryck så jag gjorde en läcksökning. Det läckte vid en koppling på vätskeledningen. Använde läcksökningsspray på kopplingarna. Tog 2 timmar. Föreslår uppföljande läckkontroll om en månad.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1790.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Föreslår uppföljande läckkontroll om en månad."
+ },
+ {
+  "job_id": "H-020",
+  "date": "2026-12-03",
+  "technician_id": "T-02",
+  "site_id": "S-015",
+  "plant_id": "S-015-P1",
+  "job_type": "sensor",
+  "note_sv": "Kontorshus Kungsholmen 12, kylrum restaurangkök. Avfrostningen fungerade inte och det var is på förångaren. Bytte avfrostningsgivaren. Totalt 1 timme arbete.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 895.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "GIV",
+    "description": "Temperaturgivare",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 690.0,
+    "amount_sek": 690.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-021",
+  "date": "2026-12-04",
+  "technician_id": "T-01",
+  "site_id": "S-017",
+  "plant_id": "S-017-P3",
+  "job_type": "exp_valve",
+  "note_sv": "Var hos Galleria Västerport. kylrum restaurangkök gav för dålig kyleffekt, överhettningen låg fel. Justerade överhettningen på ventilen och rengjorde silen, sen gick den bra. Fyllde på 2 kilo 449. Var på plats i fyra och en halv timme. Håller den inte temperaturen får vi titta på förångaren.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 4.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 4027.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R449A",
+    "description": "Köldmedium R449A",
+    "qty": 2.0,
+    "unit": "kg",
+    "unit_price_sek": 1450.0,
+    "amount_sek": 2900.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Håller den inte temperaturen får vi titta på förångaren."
+ },
+ {
+  "job_id": "H-022",
+  "date": "2026-12-05",
+  "technician_id": "T-08",
+  "site_id": "S-009",
+  "plant_id": "S-009-P1",
+  "job_type": "leak_search",
+  "note_sv": "Närlivs Sundbyberg, frysaggregat frysgondoler. Lågt tryck i systemet, gjorde läcksökning. Det läckte vid en koppling på vätskeledningen. Lödde in det nya med silverlod. Fyllde på 18 kilo CO2. Totalt 1,5 timmar arbete.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1342.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R744",
+    "description": "Köldmedium R744 (koldioxid)",
+    "qty": 18.0,
+    "unit": "kg",
+    "unit_price_sek": 95.0,
+    "amount_sek": 1710.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-023",
+  "date": "2026-12-06",
+  "technician_id": "T-04",
+  "site_id": "S-001",
+  "plant_id": "S-001-P1",
+  "job_type": "alarm",
+  "note_sv": "Larm från kylrum frukt och grönt hos Matbutiken Solna Centrum, anläggningen hade löst ut. Återställde larmet och kontrollerade driften. Sprejade skarvarna med läckspray. Det blev 1,5 timmar på plats. Kommer larmet tillbaka behöver kondensorn tvättas ordentligt.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1342.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "PRESS",
+    "description": "Pressostat",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 1850.0,
+    "amount_sek": 1850.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "PRESS"
+  ],
+  "next_step_sv": "Kommer larmet tillbaka behöver kondensorn tvättas ordentligt."
+ },
+ {
+  "job_id": "H-024",
+  "date": "2026-12-07",
+  "technician_id": "T-02",
+  "site_id": "S-028",
+  "plant_id": "S-028-P3",
+  "job_type": "exp_valve",
+  "note_sv": "Var hos Fryslagret Jordbro. frysrum lager gav för dålig kyleffekt, överhettningen låg fel. Bytte expansionsventilen. Lödde om skarven med silverlod. Tryckprovade med kvävgas. Satte i ett nytt torkfilter. Totalt tre timmar arbete. Håller den inte temperaturen får vi titta på förångaren.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2685.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "TXV",
+    "description": "Termostatisk expansionsventil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 2450.0,
+    "amount_sek": 2450.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FILT",
+    "description": "Torkfilter",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 640.0,
+    "amount_sek": 640.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Håller den inte temperaturen får vi titta på förångaren."
+ },
+ {
+  "job_id": "H-025",
+  "date": "2026-12-08",
+  "technician_id": "T-11",
+  "site_id": "S-011",
+  "plant_id": "S-011-P2",
+  "job_type": "preventive",
+  "note_sv": "Förebyggande underhåll på kylaggregat mejerikyl hos Närlivs Strängnäs. Gick igenom anläggningen och kollade tryck och temperaturer. Använde läcksökningsspray på kopplingarna. Det blev 2,5 timmar på plats. Inga anmärkningar, nästa service om ett år.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RENG",
+    "description": "Rengöringsmedel kondensor",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 290.0,
+    "amount_sek": 290.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "RENG"
+  ],
+  "next_step_sv": "Inga anmärkningar, nästa service om ett år."
+ },
+ {
+  "job_id": "H-026",
+  "date": "2026-12-09",
+  "technician_id": "T-06",
+  "site_id": "S-010",
+  "plant_id": "S-010-P2",
+  "job_type": "leak_search",
+  "note_sv": "Läcksökning på frysaggregat frysgondoler hos Närlivs Enköping. Hittade en läcka på en schraderventil. Lödde om skarven med silverlod. Fyllde på 8 kilo R449A. Tog 2,5 timmar.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R449A",
+    "description": "Köldmedium R449A",
+    "qty": 8.0,
+    "unit": "kg",
+    "unit_price_sek": 1450.0,
+    "amount_sek": 11600.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "LSPR"
+  ],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-027",
+  "date": "2026-12-01",
+  "technician_id": "T-02",
+  "site_id": "S-004",
+  "plant_id": "S-004-P2",
+  "job_type": "preventive",
+  "note_sv": "Förebyggande underhåll på kylaggregat mejerikyl hos Matbutiken Västerås City. Gick igenom anläggningen och kollade tryck och temperaturer. Rengjorde kondensorn med rengöringsmedel. Gick över kopplingarna med läckspray. Tog två och en halv timme.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RENG",
+    "description": "Rengöringsmedel kondensor",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 290.0,
+    "amount_sek": 290.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-028",
+  "date": "2026-12-02",
+  "technician_id": "T-09",
+  "site_id": "S-029",
+  "plant_id": "S-029-P3",
+  "job_type": "fan_motor",
+  "note_sv": "Bryggeriet Arboga, frysrum lager. Förångarfläkten gick inte, lagret hade skurit. Monterade en ny fläktmotor. Var på plats i 2 timmar. Den andra fläktmotorn låter också illa och bör bytas snart.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1790.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FMOT",
+    "description": "Fläktmotor förångare",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 3200.0,
+    "amount_sek": 3200.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Den andra fläktmotorn låter också illa och bör bytas snart."
+ },
+ {
+  "job_id": "H-029",
+  "date": "2026-12-03",
+  "technician_id": "T-11",
+  "site_id": "S-007",
+  "plant_id": "S-007-P2",
+  "job_type": "preventive",
+  "note_sv": "Årsservice på frysaggregat frysgondoler hos Stormarknad Erikslund. Kontrollerade drifttryck, temperaturer och elkopplingar. Tvättade kondensorn med rengöringsmedel. Var på plats i 4,5 timmar. Inga anmärkningar, nästa service om ett år.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 4.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 4027.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RENG",
+    "description": "Rengöringsmedel kondensor",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 290.0,
+    "amount_sek": 290.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Inga anmärkningar, nästa service om ett år."
+ },
+ {
+  "job_id": "H-030",
+  "date": "2026-12-04",
+  "technician_id": "T-08",
+  "site_id": "S-010",
+  "plant_id": "S-010-P2",
+  "job_type": "preventive",
+  "note_sv": "Årsservice på frysaggregat frysgondoler hos Närlivs Enköping. Kontrollerade drifttryck, temperaturer och elkopplingar. Bytte torkfilter. Tog fyra och en halv timme.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 4.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 4027.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RENG",
+    "description": "Rengöringsmedel kondensor",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 290.0,
+    "amount_sek": 290.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FILT",
+    "description": "Torkfilter",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 640.0,
+    "amount_sek": 640.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "RENG",
+   "LSPR"
+  ],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-031",
+  "date": "2026-12-05",
+  "technician_id": "T-10",
+  "site_id": "S-025",
+  "plant_id": "S-025-P1",
+  "job_type": "alarm",
+  "note_sv": "Utryckning på larm till Mejeriet Hallstahammar, kylrum råvaror stod still. Återställde larmet och kontrollerade driften. Totalt 2 timmar arbete. Kommer larmet tillbaka behöver kondensorn tvättas ordentligt.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1790.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Kommer larmet tillbaka behöver kondensorn tvättas ordentligt."
+ },
+ {
+  "job_id": "H-032",
+  "date": "2026-12-06",
+  "technician_id": "T-06",
+  "site_id": "S-008",
+  "plant_id": "S-008-P2",
+  "job_type": "leak_search",
+  "note_sv": "Var hos Stormarknad Bromma, kylrum frukt och grönt tappade tryck så jag gjorde en läcksökning. Hittade en läcka på en schraderventil. Gick över kopplingarna med läckspray. Det blev två och en halv timme på plats. Föreslår uppföljande läckkontroll om en månad.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Föreslår uppföljande läckkontroll om en månad."
+ },
+ {
+  "job_id": "H-033",
+  "date": "2026-12-07",
+  "technician_id": "T-03",
+  "site_id": "S-024",
+  "plant_id": "S-024-P1",
+  "job_type": "fan_motor",
+  "note_sv": "Fläkten i förångaren på kylmaskin komfortkyla hos Köpcentrum Tuna Park stod still. Bytte fläktmotorn. Var på plats i en och en halv timme. Den andra fläktmotorn låter också illa och bör bytas snart.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1342.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FMOT",
+    "description": "Fläktmotor förångare",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 3200.0,
+    "amount_sek": 3200.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Den andra fläktmotorn låter också illa och bör bytas snart."
+ },
+ {
+  "job_id": "H-034",
+  "date": "2026-12-08",
+  "technician_id": "T-02",
+  "site_id": "S-018",
+  "plant_id": "S-018-P1",
+  "job_type": "preventive",
+  "note_sv": "Förebyggande underhåll på kylaggregat serverrum hos Bostadsrättsföreningen Ekbacken. Gick igenom anläggningen och kollade tryck och temperaturer. Rengjorde kondensorn med rengöringsmedel. Gick över kopplingarna med läckspray. Det blev fyra timmar på plats.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 4.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 3580.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RENG",
+    "description": "Rengöringsmedel kondensor",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 290.0,
+    "amount_sek": 290.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-035",
+  "date": "2026-12-09",
+  "technician_id": "T-01",
+  "site_id": "S-005",
+  "plant_id": "S-005-P1",
+  "job_type": "preventive",
+  "note_sv": "Förebyggande underhåll på kylmöbel chark hos Matbutiken Eskilstuna. Gick igenom anläggningen och kollade tryck och temperaturer. Gick över kopplingarna med läckspray. Totalt två och en halv timme arbete. Inga anmärkningar, nästa service om ett år.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RENG",
+    "description": "Rengöringsmedel kondensor",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 290.0,
+    "amount_sek": 290.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "RENG"
+  ],
+  "next_step_sv": "Inga anmärkningar, nästa service om ett år."
+ },
+ {
+  "job_id": "H-036",
+  "date": "2026-12-01",
+  "technician_id": "T-03",
+  "site_id": "S-015",
+  "plant_id": "S-015-P1",
+  "job_type": "alarm",
+  "note_sv": "Utryckning på larm till Kontorshus Kungsholmen 12, kylrum restaurangkök stod still. Kondensorn var igensatt, gjorde rent och startade om. Gick över kopplingarna med läckspray. Totalt 1,5 timmar arbete. Kunden bör hålla rent runt aggregatet.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1342.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Kunden bör hålla rent runt aggregatet."
+ },
+ {
+  "job_id": "H-037",
+  "date": "2026-12-02",
+  "technician_id": "T-04",
+  "site_id": "S-024",
+  "plant_id": "S-024-P1",
+  "job_type": "leak_search",
+  "note_sv": "Läcksökning på kylmaskin komfortkyla hos Köpcentrum Tuna Park. Läckan satt i en flänskoppling vid kondensorn. Sprejade skarvarna med läckspray. Fyllde på åtta kilo 449. Tog tre och en halv timme. Föreslår uppföljande läckkontroll om en månad.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 3132.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R449A",
+    "description": "Köldmedium R449A",
+    "qty": 8.0,
+    "unit": "kg",
+    "unit_price_sek": 1450.0,
+    "amount_sek": 11600.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Föreslår uppföljande läckkontroll om en månad."
+ },
+ {
+  "job_id": "H-038",
+  "date": "2026-12-03",
+  "technician_id": "T-11",
+  "site_id": "S-001",
+  "plant_id": "S-001-P1",
+  "job_type": "exp_valve",
+  "note_sv": "Var hos Matbutiken Solna Centrum. kylrum frukt och grönt gav för dålig kyleffekt, överhettningen låg fel. Bytte den elektroniska expansionsventilen. Satte i ett nytt torkfilter. Det blev 2,5 timmar på plats.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "EXV",
+    "description": "Elektronisk expansionsventil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 4900.0,
+    "amount_sek": 4900.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FILT",
+    "description": "Torkfilter",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 640.0,
+    "amount_sek": 640.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "KVAV"
+  ],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-039",
+  "date": "2026-12-04",
+  "technician_id": "T-05",
+  "site_id": "S-004",
+  "plant_id": "S-004-P1",
+  "job_type": "leak_search",
+  "note_sv": "Matbutiken Västerås City, kylrum frukt och grönt. Lågt tryck i systemet, gjorde läcksökning. Hittade en läcka på en schraderventil. Fyllde på 15 kilo CO2. Satte i ett nytt torkfilter. Totalt tre timmar arbete.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2685.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R744",
+    "description": "Köldmedium R744 (koldioxid)",
+    "qty": 15.0,
+    "unit": "kg",
+    "unit_price_sek": 95.0,
+    "amount_sek": 1425.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FILT",
+    "description": "Torkfilter",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 640.0,
+    "amount_sek": 640.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "LSPR"
+  ],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-040",
+  "date": "2026-12-05",
+  "technician_id": "T-09",
+  "site_id": "S-001",
+  "plant_id": "S-001-P2",
+  "job_type": "alarm",
+  "note_sv": "Larmutryckning till Matbutiken Solna Centrum, högtryckslarm på frysaggregat frysgondoler. Kondensorn var igensatt, gjorde rent och startade om. Totalt 1 timme arbete.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 895.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "LSPR"
+  ],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-041",
+  "date": "2026-12-06",
+  "technician_id": "T-12",
+  "site_id": "S-002",
+  "plant_id": "S-002-P1",
+  "job_type": "sensor",
+  "note_sv": "Matbutiken Hägersten, frysaggregat frysgondoler. Avfrostningen fungerade inte och det var is på förångaren. Bytte två givare. Var på plats i 1,5 timmar. Om isbildningen kommer tillbaka får vi kolla avfrostningselementet.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1342.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "GIV",
+    "description": "Temperaturgivare",
+    "qty": 2.0,
+    "unit": "st",
+    "unit_price_sek": 690.0,
+    "amount_sek": 1380.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Om isbildningen kommer tillbaka får vi kolla avfrostningselementet."
+ },
+ {
+  "job_id": "H-042",
+  "date": "2026-12-07",
+  "technician_id": "T-12",
+  "site_id": "S-011",
+  "plant_id": "S-011-P1",
+  "job_type": "sensor",
+  "note_sv": "Avfrostningsfel på frysaggregat frysgondoler hos Närlivs Strängnäs. Bytte avfrostningsgivaren. Var på plats i 2 timmar. Om isbildningen kommer tillbaka får vi kolla avfrostningselementet.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1790.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "GIV",
+    "description": "Temperaturgivare",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 690.0,
+    "amount_sek": 690.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Om isbildningen kommer tillbaka får vi kolla avfrostningselementet."
+ },
+ {
+  "job_id": "H-043",
+  "date": "2026-12-08",
+  "technician_id": "T-09",
+  "site_id": "S-028",
+  "plant_id": "S-028-P1",
+  "job_type": "sensor",
+  "note_sv": "Fryslagret Jordbro, processkyla linje 1. Avfrostningen fungerade inte och det var is på förångaren. Bytte två givare. Totalt två timmar arbete.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1790.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "GIV",
+    "description": "Temperaturgivare",
+    "qty": 2.0,
+    "unit": "st",
+    "unit_price_sek": 690.0,
+    "amount_sek": 1380.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-044",
+  "date": "2026-12-09",
+  "technician_id": "T-04",
+  "site_id": "S-019",
+  "plant_id": "S-019-P1",
+  "job_type": "leak_search",
+  "note_sv": "Hotell Strandvik, kylaggregat serverrum. Lågt tryck i systemet, gjorde läcksökning. Läckan satt i en flänskoppling vid kondensorn. Fyllde på åtta kilo R290. Det blev 2,5 timmar på plats.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R290",
+    "description": "Köldmedium R290 (propan)",
+    "qty": 8.0,
+    "unit": "kg",
+    "unit_price_sek": 420.0,
+    "amount_sek": 3360.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-045",
+  "date": "2026-12-01",
+  "technician_id": "T-05",
+  "site_id": "S-028",
+  "plant_id": "S-028-P3",
+  "job_type": "alarm",
+  "note_sv": "Utryckning på larm till Fryslagret Jordbro, frysrum lager stod still. Kondensorn var igensatt, gjorde rent och startade om. Bytte spolen på magnetventilen. Totalt tre timmar arbete.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2685.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "MAGV",
+    "description": "Spole magnetventil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 1150.0,
+    "amount_sek": 1150.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-046",
+  "date": "2026-12-02",
+  "technician_id": "T-02",
+  "site_id": "S-003",
+  "plant_id": "S-003-P2",
+  "job_type": "leak_search",
+  "note_sv": "Läcksökning på frysaggregat frysgondoler hos Matbutiken Täby. Hittade en läcka på en schraderventil. Använde läcksökningsspray på kopplingarna. Fyllde på 18 kilo koldioxid. Var på plats i fyra timmar. Föreslår uppföljande läckkontroll om en månad.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 4.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 3580.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R744",
+    "description": "Köldmedium R744 (koldioxid)",
+    "qty": 18.0,
+    "unit": "kg",
+    "unit_price_sek": 95.0,
+    "amount_sek": 1710.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "KVAV"
+  ],
+  "next_step_sv": "Föreslår uppföljande läckkontroll om en månad."
+ },
+ {
+  "job_id": "H-047",
+  "date": "2026-12-03",
+  "technician_id": "T-09",
+  "site_id": "S-033",
+  "plant_id": "S-033-P1",
+  "job_type": "preventive",
+  "note_sv": "Årsservice på kylrum råvaror hos Glassfabriken Sala. Kontrollerade drifttryck, temperaturer och elkopplingar. Tvättade kondensorn med rengöringsmedel. Gick över kopplingarna med läckspray. Det blev tre timmar på plats. Kondensorfläkten börjar bli sliten, byte bör planeras.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2685.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RENG",
+    "description": "Rengöringsmedel kondensor",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 290.0,
+    "amount_sek": 290.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Kondensorfläkten börjar bli sliten, byte bör planeras."
+ },
+ {
+  "job_id": "H-048",
+  "date": "2026-12-04",
+  "technician_id": "T-12",
+  "site_id": "S-022",
+  "plant_id": "S-022-P2",
+  "job_type": "leak_search",
+  "note_sv": "Kontorshus Solna Strand, kylmaskin komfortkyla. Lågt tryck i systemet, gjorde läcksökning. Det läckte vid en koppling på vätskeledningen. Gick över kopplingarna med läckspray. Lödde in det nya med silverlod. Fyllde på fyra kilo 449. Tog tre och en halv timme.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 3132.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R449A",
+    "description": "Köldmedium R449A",
+    "qty": 4.0,
+    "unit": "kg",
+    "unit_price_sek": 1450.0,
+    "amount_sek": 5800.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-049",
+  "date": "2026-12-05",
+  "technician_id": "T-05",
+  "site_id": "S-032",
+  "plant_id": "S-032-P2",
+  "job_type": "compressor",
+  "note_sv": "Kompressorhaveri på processkyla linje 2 hos Fiskgrossisten Årsta. Monterade en ny kompressor. Fyllde på fem liter ny POE-olja. Tryckprovade med kvävgas. Lödde om skarven med silverlod. Fyllde på 24 kilo koldioxid. Totalt åtta timmar arbete. Lämnade de gamla delarna och spilloljan på depån, en timme. Oljeprov bör tas om tre månader.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 8.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 7160.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KOMP",
+    "description": "Kompressor semihermetisk",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 38500.0,
+    "amount_sek": 38500.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "POE",
+    "description": "Kompressorolja POE",
+    "qty": 5.0,
+    "unit": "liter",
+    "unit_price_sek": 480.0,
+    "amount_sek": 2400.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FILT",
+    "description": "Torkfilter",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 640.0,
+    "amount_sek": 640.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R744",
+    "description": "Köldmedium R744 (koldioxid)",
+    "qty": 24.0,
+    "unit": "kg",
+    "unit_price_sek": 95.0,
+    "amount_sek": 2280.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "DEPA",
+    "description": "Depåtid, hantering av spillolja och skrot",
+    "qty": 1.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 895.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "MILJ",
+    "description": "Miljöavgift avfall",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 245.0,
+    "amount_sek": 245.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "FILT"
+  ],
+  "next_step_sv": "Oljeprov bör tas om tre månader."
+ },
+ {
+  "job_id": "H-050",
+  "date": "2026-12-06",
+  "technician_id": "T-05",
+  "site_id": "S-011",
+  "plant_id": "S-011-P1",
+  "job_type": "compressor",
+  "note_sv": "Närlivs Strängnäs, frysaggregat frysgondoler. Kompressorn hade skurit. Monterade en ny kompressor. Satte i ett nytt torkfilter. Tryckprovade systemet med kväve. Lödde om skarven med silverlod. Var på plats i elva timmar. Återbesök om en vecka för att kontrollera oljenivån.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 11.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 9845.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KOMP",
+    "description": "Kompressor semihermetisk",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 38500.0,
+    "amount_sek": 38500.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FILT",
+    "description": "Torkfilter",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 640.0,
+    "amount_sek": 640.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Återbesök om en vecka för att kontrollera oljenivån."
+ },
+ {
+  "job_id": "H-051",
+  "date": "2026-12-07",
+  "technician_id": "T-06",
+  "site_id": "S-026",
+  "plant_id": "S-026-P1",
+  "job_type": "leak_search",
+  "note_sv": "Bageriet Kungsängen, frysrum lager. Lågt tryck i systemet, gjorde läcksökning. Hittade läckage vid en lödskarv på sugledningen. Använde läcksökningsspray på kopplingarna. Lödde in det nya med silverlod. Fyllde på 24 kilo CO2. Totalt tre timmar arbete. Föreslår uppföljande läckkontroll om en månad.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2685.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R744",
+    "description": "Köldmedium R744 (koldioxid)",
+    "qty": 24.0,
+    "unit": "kg",
+    "unit_price_sek": 95.0,
+    "amount_sek": 2280.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Föreslår uppföljande läckkontroll om en månad."
+ },
+ {
+  "job_id": "H-052",
+  "date": "2026-12-08",
+  "technician_id": "T-01",
+  "site_id": "S-033",
+  "plant_id": "S-033-P1",
+  "job_type": "preventive",
+  "note_sv": "Årsservice på kylrum råvaror hos Glassfabriken Sala. Kontrollerade drifttryck, temperaturer och elkopplingar. Använde läcksökningsspray på kopplingarna. Det blev fem timmar på plats. Inga anmärkningar, nästa service om ett år.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 5.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 4475.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Inga anmärkningar, nästa service om ett år."
+ },
+ {
+  "job_id": "H-053",
+  "date": "2026-12-09",
+  "technician_id": "T-12",
+  "site_id": "S-018",
+  "plant_id": "S-018-P1",
+  "job_type": "leak_search",
+  "note_sv": "Var hos Bostadsrättsföreningen Ekbacken, kylaggregat serverrum tappade tryck så jag gjorde en läcksökning. Läckan satt i en flänskoppling vid kondensorn. Använde läcksökningsspray på kopplingarna. Fyllde på två kilo propan. Totalt fyra timmar arbete. Om det läcker igen behöver hela rörsträckan bytas.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 4.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 3580.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R290",
+    "description": "Köldmedium R290 (propan)",
+    "qty": 2.0,
+    "unit": "kg",
+    "unit_price_sek": 420.0,
+    "amount_sek": 840.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Om det läcker igen behöver hela rörsträckan bytas."
+ },
+ {
+  "job_id": "H-054",
+  "date": "2026-12-01",
+  "technician_id": "T-02",
+  "site_id": "S-031",
+  "plant_id": "S-031-P2",
+  "job_type": "sensor",
+  "note_sv": "Avfrostningsfel på frysrum lager hos Läkemedelslagret Strängnäs. Bytte temperaturgivaren. Tog två och en halv timme.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "GIV",
+    "description": "Temperaturgivare",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 690.0,
+    "amount_sek": 690.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-055",
+  "date": "2026-12-02",
+  "technician_id": "T-03",
+  "site_id": "S-002",
+  "plant_id": "S-002-P1",
+  "job_type": "leak_search",
+  "note_sv": "Läcksökning på frysaggregat frysgondoler hos Matbutiken Hägersten. Hittade läckage vid en lödskarv på sugledningen. Använde läcksökningsspray på kopplingarna. Lödde in det nya med silverlod. Tryckprovade systemet med kväve. Fyllde på 15 kilo CO2. Det blev tre och en halv timme på plats. Föreslår uppföljande läckkontroll om en månad.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 3132.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R744",
+    "description": "Köldmedium R744 (koldioxid)",
+    "qty": 15.0,
+    "unit": "kg",
+    "unit_price_sek": 95.0,
+    "amount_sek": 1425.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Föreslår uppföljande läckkontroll om en månad."
+ },
+ {
+  "job_id": "H-056",
+  "date": "2026-12-03",
+  "technician_id": "T-01",
+  "site_id": "S-032",
+  "plant_id": "S-032-P2",
+  "job_type": "exp_valve",
+  "note_sv": "Dålig kyleffekt på processkyla linje 2 hos Fiskgrossisten Årsta, överhettningen var alldeles för hög. Bytte expansionsventilen. Lödde in det nya med silverlod. Tryckprovade systemet med kväve. Bytte torkfilter. Fyllde på nio kilo koldioxid. Totalt fyra och en halv timme arbete. Kolla överhettningen igen vid nästa service.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 4.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 4027.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "TXV",
+    "description": "Termostatisk expansionsventil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 2450.0,
+    "amount_sek": 2450.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FILT",
+    "description": "Torkfilter",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 640.0,
+    "amount_sek": 640.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R744",
+    "description": "Köldmedium R744 (koldioxid)",
+    "qty": 9.0,
+    "unit": "kg",
+    "unit_price_sek": 95.0,
+    "amount_sek": 855.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "DEPA",
+    "description": "Depåtid, hantering av spillolja och skrot",
+    "qty": 0.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 447.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "MILJ",
+    "description": "Miljöavgift avfall",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 245.0,
+    "amount_sek": 245.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "DEPA"
+  ],
+  "next_step_sv": "Kolla överhettningen igen vid nästa service."
+ },
+ {
+  "job_id": "H-057",
+  "date": "2026-12-04",
+  "technician_id": "T-11",
+  "site_id": "S-001",
+  "plant_id": "S-001-P1",
+  "job_type": "sensor",
+  "note_sv": "Avfrostningsfel på kylrum frukt och grönt hos Matbutiken Solna Centrum. Bytte avfrostningsgivaren. Var på plats i 2 timmar. Om isbildningen kommer tillbaka får vi kolla avfrostningselementet.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1790.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "GIV",
+    "description": "Temperaturgivare",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 690.0,
+    "amount_sek": 690.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Om isbildningen kommer tillbaka får vi kolla avfrostningselementet."
+ },
+ {
+  "job_id": "H-058",
+  "date": "2026-12-05",
+  "technician_id": "T-02",
+  "site_id": "S-027",
+  "plant_id": "S-027-P1",
+  "job_type": "preventive",
+  "note_sv": "Årsservice på processkyla linje 1 hos Charkfabriken Köping. Kontrollerade drifttryck, temperaturer och elkopplingar. Rengjorde kondensorn med rengöringsmedel. Det blev 3,5 timmar på plats.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 3132.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RENG",
+    "description": "Rengöringsmedel kondensor",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 290.0,
+    "amount_sek": 290.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-059",
+  "date": "2026-12-06",
+  "technician_id": "T-01",
+  "site_id": "S-017",
+  "plant_id": "S-017-P3",
+  "job_type": "preventive",
+  "note_sv": "Årsservice på kylrum restaurangkök hos Galleria Västerport. Kontrollerade drifttryck, temperaturer och elkopplingar. Bytte torkfilter. Det blev 3 timmar på plats. Kondensorfläkten börjar bli sliten, byte bör planeras.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2685.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RENG",
+    "description": "Rengöringsmedel kondensor",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 290.0,
+    "amount_sek": 290.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FILT",
+    "description": "Torkfilter",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 640.0,
+    "amount_sek": 640.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "RENG"
+  ],
+  "next_step_sv": "Kondensorfläkten börjar bli sliten, byte bör planeras."
+ },
+ {
+  "job_id": "H-060",
+  "date": "2026-12-07",
+  "technician_id": "T-02",
+  "site_id": "S-007",
+  "plant_id": "S-007-P2",
+  "job_type": "leak_search",
+  "note_sv": "Läcksökning på frysaggregat frysgondoler hos Stormarknad Erikslund. Hittade en läcka på en schraderventil. Gick över kopplingarna med läckspray. Tryckprovade med kvävgas. Fyllde på tolv kilo CO2. Tog 3 timmar.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2685.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R744",
+    "description": "Köldmedium R744 (koldioxid)",
+    "qty": 12.0,
+    "unit": "kg",
+    "unit_price_sek": 95.0,
+    "amount_sek": 1140.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-061",
+  "date": "2026-12-08",
+  "technician_id": "T-10",
+  "site_id": "S-008",
+  "plant_id": "S-008-P1",
+  "job_type": "preventive",
+  "note_sv": "Årsservice på kylaggregat mejerikyl hos Stormarknad Bromma. Kontrollerade drifttryck, temperaturer och elkopplingar. Tvättade kondensorn med rengöringsmedel. Gick över kopplingarna med läckspray. Var på plats i tre och en halv timme. Kondensorfläkten börjar bli sliten, byte bör planeras.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 3132.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RENG",
+    "description": "Rengöringsmedel kondensor",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 290.0,
+    "amount_sek": 290.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Kondensorfläkten börjar bli sliten, byte bör planeras."
+ },
+ {
+  "job_id": "H-062",
+  "date": "2026-12-09",
+  "technician_id": "T-08",
+  "site_id": "S-018",
+  "plant_id": "S-018-P1",
+  "job_type": "fan_motor",
+  "note_sv": "Bostadsrättsföreningen Ekbacken, kylaggregat serverrum. Förångarfläkten gick inte, lagret hade skurit. Monterade en ny fläktmotor. Totalt två och en halv timme arbete. Den andra fläktmotorn låter också illa och bör bytas snart.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FMOT",
+    "description": "Fläktmotor förångare",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 3200.0,
+    "amount_sek": 3200.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Den andra fläktmotorn låter också illa och bör bytas snart."
+ },
+ {
+  "job_id": "H-063",
+  "date": "2026-12-01",
+  "technician_id": "T-03",
+  "site_id": "S-034",
+  "plant_id": "S-034-P2",
+  "job_type": "leak_search",
+  "note_sv": "Tryckeriet Bålsta, kylrum råvaror. Lågt tryck i systemet, gjorde läcksökning. Hittade läckage vid en lödskarv på sugledningen. Sprejade skarvarna med läckspray. Tryckprovade med kvävgas. Fyllde på åtta kilo 404. Var på plats i 4 timmar. Föreslår uppföljande läckkontroll om en månad.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 4.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 3580.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R404A",
+    "description": "Köldmedium R404A (återvunnet)",
+    "qty": 8.0,
+    "unit": "kg",
+    "unit_price_sek": 1650.0,
+    "amount_sek": 13200.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Föreslår uppföljande läckkontroll om en månad."
+ },
+ {
+  "job_id": "H-064",
+  "date": "2026-12-02",
+  "technician_id": "T-08",
+  "site_id": "S-013",
+  "plant_id": "S-013-P1",
+  "job_type": "compressor",
+  "note_sv": "Saluhallen Uppsala, kylaggregat mejerikyl. Kompressorn hade skurit. Bytte kompressorn. Fyllde på fem liter ny POE-olja. Bytte torkfilter. Tryckprovade systemet med kväve. Lödde om skarven med silverlod. Fyllde på 36 kilo CO2. Det blev 7 timmar på plats. Återbesök om en vecka för att kontrollera oljenivån.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 7.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 6265.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KOMP",
+    "description": "Kompressor semihermetisk",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 38500.0,
+    "amount_sek": 38500.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "POE",
+    "description": "Kompressorolja POE",
+    "qty": 5.0,
+    "unit": "liter",
+    "unit_price_sek": 480.0,
+    "amount_sek": 2400.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FILT",
+    "description": "Torkfilter",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 640.0,
+    "amount_sek": 640.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R744",
+    "description": "Köldmedium R744 (koldioxid)",
+    "qty": 36.0,
+    "unit": "kg",
+    "unit_price_sek": 95.0,
+    "amount_sek": 3420.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "DEPA",
+    "description": "Depåtid, hantering av spillolja och skrot",
+    "qty": 0.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 447.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "MILJ",
+    "description": "Miljöavgift avfall",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 245.0,
+    "amount_sek": 245.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "DEPA"
+  ],
+  "next_step_sv": "Återbesök om en vecka för att kontrollera oljenivån."
+ },
+ {
+  "job_id": "H-065",
+  "date": "2026-12-03",
+  "technician_id": "T-01",
+  "site_id": "S-014",
+  "plant_id": "S-014-P1",
+  "job_type": "sensor",
+  "note_sv": "Grossistlagret Årsta, kylmöbel chark. Avfrostningen fungerade inte och det var is på förångaren. Bytte två givare. Tog två och en halv timme.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "GIV",
+    "description": "Temperaturgivare",
+    "qty": 2.0,
+    "unit": "st",
+    "unit_price_sek": 690.0,
+    "amount_sek": 1380.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-066",
+  "date": "2026-12-04",
+  "technician_id": "T-10",
+  "site_id": "S-005",
+  "plant_id": "S-005-P2",
+  "job_type": "fan_motor",
+  "note_sv": "Fläkten i förångaren på kylaggregat mejerikyl hos Matbutiken Eskilstuna stod still. Monterade en ny fläktmotor. Var på plats i två och en halv timme. Lämnade de gamla delarna och spilloljan på depån, 0,5 timmar. Den andra fläktmotorn låter också illa och bör bytas snart.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FMOT",
+    "description": "Fläktmotor förångare",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 3200.0,
+    "amount_sek": 3200.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "DEPA",
+    "description": "Depåtid, hantering av spillolja och skrot",
+    "qty": 0.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 447.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "MILJ",
+    "description": "Miljöavgift avfall",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 245.0,
+    "amount_sek": 245.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Den andra fläktmotorn låter också illa och bör bytas snart."
+ },
+ {
+  "job_id": "H-067",
+  "date": "2026-12-05",
+  "technician_id": "T-02",
+  "site_id": "S-028",
+  "plant_id": "S-028-P2",
+  "job_type": "preventive",
+  "note_sv": "Årsservice på kylrum råvaror hos Fryslagret Jordbro. Kontrollerade drifttryck, temperaturer och elkopplingar. Sprejade skarvarna med läckspray. Totalt 3 timmar arbete. Kondensorfläkten börjar bli sliten, byte bör planeras.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2685.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Kondensorfläkten börjar bli sliten, byte bör planeras."
+ },
+ {
+  "job_id": "H-068",
+  "date": "2026-12-06",
+  "technician_id": "T-12",
+  "site_id": "S-034",
+  "plant_id": "S-034-P1",
+  "job_type": "sensor",
+  "note_sv": "Avfrostningsfel på frysrum lager hos Tryckeriet Bålsta. Bytte avfrostningsgivaren. Tog en och en halv timme.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1342.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "GIV",
+    "description": "Temperaturgivare",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 690.0,
+    "amount_sek": 690.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-069",
+  "date": "2026-12-07",
+  "technician_id": "T-05",
+  "site_id": "S-015",
+  "plant_id": "S-015-P1",
+  "job_type": "preventive",
+  "note_sv": "Förebyggande underhåll på kylrum restaurangkök hos Kontorshus Kungsholmen 12. Gick igenom anläggningen och kollade tryck och temperaturer. Var på plats i tre timmar. Inga anmärkningar, nästa service om ett år.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2685.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "LSPR"
+  ],
+  "next_step_sv": "Inga anmärkningar, nästa service om ett år."
+ },
+ {
+  "job_id": "H-070",
+  "date": "2026-12-08",
+  "technician_id": "T-08",
+  "site_id": "S-017",
+  "plant_id": "S-017-P2",
+  "job_type": "alarm",
+  "note_sv": "Larm från kylmaskin komfortkyla hos Galleria Västerport, anläggningen hade löst ut. Återställde larmet och kontrollerade driften. Bytte kontaktorn till kompressorn. Var på plats i två och en halv timme.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KONT",
+    "description": "Kontaktor",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 980.0,
+    "amount_sek": 980.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-071",
+  "date": "2026-12-09",
+  "technician_id": "T-06",
+  "site_id": "S-029",
+  "plant_id": "S-029-P3",
+  "job_type": "leak_search",
+  "note_sv": "Bryggeriet Arboga, frysrum lager. Lågt tryck i systemet, gjorde läcksökning. Läckan satt i en flänskoppling vid kondensorn. Gick över kopplingarna med läckspray. Lödde om skarven med silverlod. Tryckprovade systemet med kväve. Totalt 3,5 timmar arbete.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 3132.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-072",
+  "date": "2026-12-01",
+  "technician_id": "T-12",
+  "site_id": "S-019",
+  "plant_id": "S-019-P1",
+  "job_type": "compressor",
+  "note_sv": "Kompressorhaveri på kylaggregat serverrum hos Hotell Strandvik. Monterade en ny kompressor. Fyllde på fem liter ny POE-olja. Lödde om skarven med silverlod. Fyllde på tolv kilo propan. Tog 7 timmar. Åkte förbi depån efteråt och lämnade spilloljan och skrotet, det tog en timme. Oljeprov bör tas om tre månader.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 7.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 6265.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KOMP",
+    "description": "Kompressor semihermetisk",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 38500.0,
+    "amount_sek": 38500.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "POE",
+    "description": "Kompressorolja POE",
+    "qty": 5.0,
+    "unit": "liter",
+    "unit_price_sek": 480.0,
+    "amount_sek": 2400.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FILT",
+    "description": "Torkfilter",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 640.0,
+    "amount_sek": 640.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R290",
+    "description": "Köldmedium R290 (propan)",
+    "qty": 12.0,
+    "unit": "kg",
+    "unit_price_sek": 420.0,
+    "amount_sek": 5040.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "DEPA",
+    "description": "Depåtid, hantering av spillolja och skrot",
+    "qty": 1.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 895.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "MILJ",
+    "description": "Miljöavgift avfall",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 245.0,
+    "amount_sek": 245.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "FILT",
+   "KVAV"
+  ],
+  "next_step_sv": "Oljeprov bör tas om tre månader."
+ },
+ {
+  "job_id": "H-073",
+  "date": "2026-12-02",
+  "technician_id": "T-10",
+  "site_id": "S-029",
+  "plant_id": "S-029-P3",
+  "job_type": "leak_search",
+  "note_sv": "Läcksökning på frysrum lager hos Bryggeriet Arboga. Hittade läckage vid en lödskarv på sugledningen. Lödde in det nya med silverlod. Tryckprovade med kvävgas. Fyllde på 8 kilo R404A. Det blev två och en halv timme på plats. Om det läcker igen behöver hela rörsträckan bytas.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R404A",
+    "description": "Köldmedium R404A (återvunnet)",
+    "qty": 8.0,
+    "unit": "kg",
+    "unit_price_sek": 1650.0,
+    "amount_sek": 13200.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "LSPR"
+  ],
+  "next_step_sv": "Om det läcker igen behöver hela rörsträckan bytas."
+ },
+ {
+  "job_id": "H-074",
+  "date": "2026-12-03",
+  "technician_id": "T-02",
+  "site_id": "S-034",
+  "plant_id": "S-034-P1",
+  "job_type": "alarm",
+  "note_sv": "Larm från frysrum lager hos Tryckeriet Bålsta, anläggningen hade löst ut. Kondensorn var igensatt, gjorde rent och startade om. Bytte pressostaten. Bytte spolen på magnetventilen. Var på plats i två timmar. Kunden bör hålla rent runt aggregatet.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1790.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "PRESS",
+    "description": "Pressostat",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 1850.0,
+    "amount_sek": 1850.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "MAGV",
+    "description": "Spole magnetventil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 1150.0,
+    "amount_sek": 1150.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Kunden bör hålla rent runt aggregatet."
+ },
+ {
+  "job_id": "H-075",
+  "date": "2026-12-04",
+  "technician_id": "T-02",
+  "site_id": "S-009",
+  "plant_id": "S-009-P1",
+  "job_type": "preventive",
+  "note_sv": "Förebyggande underhåll på frysaggregat frysgondoler hos Närlivs Sundbyberg. Gick igenom anläggningen och kollade tryck och temperaturer. Var på plats i fyra och en halv timme.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 4.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 4027.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "LSPR"
+  ],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-076",
+  "date": "2026-12-05",
+  "technician_id": "T-05",
+  "site_id": "S-027",
+  "plant_id": "S-027-P1",
+  "job_type": "exp_valve",
+  "note_sv": "Var hos Charkfabriken Köping. processkyla linje 1 gav för dålig kyleffekt, överhettningen låg fel. Bytte den termostatiska expansionsventilen. Lödde om skarven med silverlod. Fyllde på sex kilo CO2. Tog 5 timmar. Sen en halvtimme på depån med skrot och spillolja. Håller den inte temperaturen får vi titta på förångaren.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 5.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 4475.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "TXV",
+    "description": "Termostatisk expansionsventil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 2450.0,
+    "amount_sek": 2450.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R744",
+    "description": "Köldmedium R744 (koldioxid)",
+    "qty": 6.0,
+    "unit": "kg",
+    "unit_price_sek": 95.0,
+    "amount_sek": 570.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "DEPA",
+    "description": "Depåtid, hantering av spillolja och skrot",
+    "qty": 0.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 447.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "MILJ",
+    "description": "Miljöavgift avfall",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 245.0,
+    "amount_sek": 245.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Håller den inte temperaturen får vi titta på förångaren."
+ },
+ {
+  "job_id": "H-077",
+  "date": "2026-12-06",
+  "technician_id": "T-09",
+  "site_id": "S-033",
+  "plant_id": "S-033-P2",
+  "job_type": "leak_search",
+  "note_sv": "Var hos Glassfabriken Sala, processkyla linje 2 tappade tryck så jag gjorde en läcksökning. Hittade en läcka på en schraderventil. Använde läcksökningsspray på kopplingarna. Tryckprovade systemet med kväve. Fyllde på 5 kilo R449A. Tog 2,5 timmar. Om det läcker igen behöver hela rörsträckan bytas.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R449A",
+    "description": "Köldmedium R449A",
+    "qty": 5.0,
+    "unit": "kg",
+    "unit_price_sek": 1450.0,
+    "amount_sek": 7250.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Om det läcker igen behöver hela rörsträckan bytas."
+ },
+ {
+  "job_id": "H-078",
+  "date": "2026-12-07",
+  "technician_id": "T-07",
+  "site_id": "S-008",
+  "plant_id": "S-008-P1",
+  "job_type": "leak_search",
+  "note_sv": "Var hos Stormarknad Bromma, kylaggregat mejerikyl tappade tryck så jag gjorde en läcksökning. Det läckte vid en koppling på vätskeledningen. Fyllde på 15 kilo CO2. Tog 3 timmar.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2685.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R744",
+    "description": "Köldmedium R744 (koldioxid)",
+    "qty": 15.0,
+    "unit": "kg",
+    "unit_price_sek": 95.0,
+    "amount_sek": 1425.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "LSPR"
+  ],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-079",
+  "date": "2026-12-08",
+  "technician_id": "T-09",
+  "site_id": "S-034",
+  "plant_id": "S-034-P1",
+  "job_type": "alarm",
+  "note_sv": "Larmutryckning till Tryckeriet Bålsta, högtryckslarm på frysrum lager. Återställde larmet och kontrollerade driften. Bytte kontaktorn till kompressorn. Tog en timme. Kunden bör hålla rent runt aggregatet.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 895.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KONT",
+    "description": "Kontaktor",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 980.0,
+    "amount_sek": 980.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Kunden bör hålla rent runt aggregatet."
+ },
+ {
+  "job_id": "H-080",
+  "date": "2026-12-09",
+  "technician_id": "T-08",
+  "site_id": "S-008",
+  "plant_id": "S-008-P3",
+  "job_type": "fan_motor",
+  "note_sv": "Fläkten i förångaren på kylmöbel chark hos Stormarknad Bromma stod still. Bytte fläktmotorn. Tog två timmar. Den andra fläktmotorn låter också illa och bör bytas snart.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1790.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FMOT",
+    "description": "Fläktmotor förångare",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 3200.0,
+    "amount_sek": 3200.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "DEPA",
+    "description": "Depåtid, hantering av spillolja och skrot",
+    "qty": 0.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 447.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "MILJ",
+    "description": "Miljöavgift avfall",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 245.0,
+    "amount_sek": 245.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "DEPA"
+  ],
+  "next_step_sv": "Den andra fläktmotorn låter också illa och bör bytas snart."
+ },
+ {
+  "job_id": "H-081",
+  "date": "2026-12-01",
+  "technician_id": "T-01",
+  "site_id": "S-003",
+  "plant_id": "S-003-P3",
+  "job_type": "preventive",
+  "note_sv": "Årsservice på kylmöbel chark hos Matbutiken Täby. Kontrollerade drifttryck, temperaturer och elkopplingar. Använde läcksökningsspray på kopplingarna. Totalt tre och en halv timme arbete. Kondensorfläkten börjar bli sliten, byte bör planeras.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 3132.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Kondensorfläkten börjar bli sliten, byte bör planeras."
+ },
+ {
+  "job_id": "H-082",
+  "date": "2026-12-02",
+  "technician_id": "T-06",
+  "site_id": "S-033",
+  "plant_id": "S-033-P1",
+  "job_type": "preventive",
+  "note_sv": "Förebyggande underhåll på kylrum råvaror hos Glassfabriken Sala. Gick igenom anläggningen och kollade tryck och temperaturer. Tvättade kondensorn med rengöringsmedel. Var på plats i två och en halv timme. Inga anmärkningar, nästa service om ett år.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RENG",
+    "description": "Rengöringsmedel kondensor",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 290.0,
+    "amount_sek": 290.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "LSPR"
+  ],
+  "next_step_sv": "Inga anmärkningar, nästa service om ett år."
+ },
+ {
+  "job_id": "H-083",
+  "date": "2026-12-03",
+  "technician_id": "T-07",
+  "site_id": "S-007",
+  "plant_id": "S-007-P1",
+  "job_type": "exp_valve",
+  "note_sv": "kylaggregat mejerikyl på Stormarknad Erikslund höll inte temperaturen, hög överhettning på förångaren. Bytte expansionsventilen. Lödde om skarven med silverlod. Tryckprovade med kvävgas. Fyllde på sex kilo CO2. Var på plats i fyra och en halv timme. Kolla överhettningen igen vid nästa service.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 4.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 4027.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "TXV",
+    "description": "Termostatisk expansionsventil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 2450.0,
+    "amount_sek": 2450.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R744",
+    "description": "Köldmedium R744 (koldioxid)",
+    "qty": 6.0,
+    "unit": "kg",
+    "unit_price_sek": 95.0,
+    "amount_sek": 570.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Kolla överhettningen igen vid nästa service."
+ },
+ {
+  "job_id": "H-084",
+  "date": "2026-12-04",
+  "technician_id": "T-08",
+  "site_id": "S-023",
+  "plant_id": "S-023-P1",
+  "job_type": "fan_motor",
+  "note_sv": "Simhallen Enköping, kylmaskin komfortkyla. Förångarfläkten gick inte, lagret hade skurit. Bytte fläktmotorn. Det blev en och en halv timme på plats.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1342.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FMOT",
+    "description": "Fläktmotor förångare",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 3200.0,
+    "amount_sek": 3200.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-085",
+  "date": "2026-12-05",
+  "technician_id": "T-10",
+  "site_id": "S-002",
+  "plant_id": "S-002-P2",
+  "job_type": "preventive",
+  "note_sv": "Årsservice på kylmöbel chark hos Matbutiken Hägersten. Kontrollerade drifttryck, temperaturer och elkopplingar. Använde läcksökningsspray på kopplingarna. Tog två timmar. Inga anmärkningar, nästa service om ett år.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1790.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Inga anmärkningar, nästa service om ett år."
+ },
+ {
+  "job_id": "H-086",
+  "date": "2026-12-06",
+  "technician_id": "T-03",
+  "site_id": "S-010",
+  "plant_id": "S-010-P2",
+  "job_type": "alarm",
+  "note_sv": "Larm från frysaggregat frysgondoler hos Närlivs Enköping, anläggningen hade löst ut. Felsökte i elskåpet och fick igång anläggningen igen. Högtryckspressostaten var trasig, bytte den. Var på plats i en och en halv timme.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1342.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "PRESS",
+    "description": "Pressostat",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 1850.0,
+    "amount_sek": 1850.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-087",
+  "date": "2026-12-07",
+  "technician_id": "T-08",
+  "site_id": "S-019",
+  "plant_id": "S-019-P1",
+  "job_type": "alarm",
+  "note_sv": "Larm från kylaggregat serverrum hos Hotell Strandvik, anläggningen hade löst ut. Återställde larmet och kontrollerade driften. Kontaktorn var bränd så jag bytte den. Det blev 1 timme på plats.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 895.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KONT",
+    "description": "Kontaktor",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 980.0,
+    "amount_sek": 980.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-088",
+  "date": "2026-12-08",
+  "technician_id": "T-04",
+  "site_id": "S-021",
+  "plant_id": "S-021-P2",
+  "job_type": "preventive",
+  "note_sv": "Årsservice på kylrum restaurangkök hos Serverhall Kista Norra. Kontrollerade drifttryck, temperaturer och elkopplingar. Rengjorde kondensorn med rengöringsmedel. Satte i ett nytt torkfilter. Totalt två timmar arbete.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1790.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RENG",
+    "description": "Rengöringsmedel kondensor",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 290.0,
+    "amount_sek": 290.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FILT",
+    "description": "Torkfilter",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 640.0,
+    "amount_sek": 640.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-089",
+  "date": "2026-12-09",
+  "technician_id": "T-03",
+  "site_id": "S-006",
+  "plant_id": "S-006-P2",
+  "job_type": "fan_motor",
+  "note_sv": "Fläkten i förångaren på frysaggregat frysgondoler hos Stormarknad Barkarby stod still. Bytte fläktmotorn. Det blev två timmar på plats.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1790.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FMOT",
+    "description": "Fläktmotor förångare",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 3200.0,
+    "amount_sek": 3200.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-090",
+  "date": "2026-12-01",
+  "technician_id": "T-05",
+  "site_id": "S-016",
+  "plant_id": "S-016-P2",
+  "job_type": "exp_valve",
+  "note_sv": "Var hos Kontorshus Kista Entré. kylaggregat serverrum gav för dålig kyleffekt, överhettningen låg fel. Bytte den elektroniska expansionsventilen. Lödde in det nya med silverlod. Tryckprovade systemet med kväve. Fyllde på 1 kilo 449. Totalt tre timmar arbete. Kolla överhettningen igen vid nästa service.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2685.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "EXV",
+    "description": "Elektronisk expansionsventil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 4900.0,
+    "amount_sek": 4900.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FILT",
+    "description": "Torkfilter",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 640.0,
+    "amount_sek": 640.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R449A",
+    "description": "Köldmedium R449A",
+    "qty": 1.0,
+    "unit": "kg",
+    "unit_price_sek": 1450.0,
+    "amount_sek": 1450.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "DEPA",
+    "description": "Depåtid, hantering av spillolja och skrot",
+    "qty": 0.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 447.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "MILJ",
+    "description": "Miljöavgift avfall",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 245.0,
+    "amount_sek": 245.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "FILT",
+   "DEPA"
+  ],
+  "next_step_sv": "Kolla överhettningen igen vid nästa service."
+ },
+ {
+  "job_id": "H-091",
+  "date": "2026-12-02",
+  "technician_id": "T-09",
+  "site_id": "S-026",
+  "plant_id": "S-026-P2",
+  "job_type": "exp_valve",
+  "note_sv": "processkyla linje 1 på Bageriet Kungsängen höll inte temperaturen, hög överhettning på förångaren. Bytte den termostatiska expansionsventilen. Lödde om skarven med silverlod. Fyllde på tre kilo R449A. Tog 5 timmar. Åkte förbi depån efteråt och lämnade spilloljan och skrotet, det tog en halvtimme.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 5.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 4475.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "TXV",
+    "description": "Termostatisk expansionsventil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 2450.0,
+    "amount_sek": 2450.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R449A",
+    "description": "Köldmedium R449A",
+    "qty": 3.0,
+    "unit": "kg",
+    "unit_price_sek": 1450.0,
+    "amount_sek": 4350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "DEPA",
+    "description": "Depåtid, hantering av spillolja och skrot",
+    "qty": 0.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 447.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "MILJ",
+    "description": "Miljöavgift avfall",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 245.0,
+    "amount_sek": 245.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-092",
+  "date": "2026-12-03",
+  "technician_id": "T-08",
+  "site_id": "S-019",
+  "plant_id": "S-019-P2",
+  "job_type": "leak_search",
+  "note_sv": "Läcksökning på kylrum restaurangkök hos Hotell Strandvik. Det läckte vid en koppling på vätskeledningen. Lödde in det nya med silverlod. Var på plats i 1,5 timmar. Föreslår uppföljande läckkontroll om en månad.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1342.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R404A",
+    "description": "Köldmedium R404A (återvunnet)",
+    "qty": 4.0,
+    "unit": "kg",
+    "unit_price_sek": 1650.0,
+    "amount_sek": 6600.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "KVAV",
+   "R404A"
+  ],
+  "next_step_sv": "Föreslår uppföljande läckkontroll om en månad."
+ },
+ {
+  "job_id": "H-093",
+  "date": "2026-12-04",
+  "technician_id": "T-04",
+  "site_id": "S-032",
+  "plant_id": "S-032-P1",
+  "job_type": "leak_search",
+  "note_sv": "Läcksökning på kylrum råvaror hos Fiskgrossisten Årsta. Läckan satt i en flänskoppling vid kondensorn. Sprejade skarvarna med läckspray. Tryckprovade med kvävgas. Fyllde på fem kilo 404. Var på plats i 3 timmar.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2685.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R404A",
+    "description": "Köldmedium R404A (återvunnet)",
+    "qty": 5.0,
+    "unit": "kg",
+    "unit_price_sek": 1650.0,
+    "amount_sek": 8250.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-094",
+  "date": "2026-12-05",
+  "technician_id": "T-09",
+  "site_id": "S-016",
+  "plant_id": "S-016-P1",
+  "job_type": "sensor",
+  "note_sv": "Kontorshus Kista Entré, kylrum restaurangkök. Avfrostningen fungerade inte och det var is på förångaren. Bytte temperaturgivaren. Det blev 1,5 timmar på plats. Om isbildningen kommer tillbaka får vi kolla avfrostningselementet.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1342.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "GIV",
+    "description": "Temperaturgivare",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 690.0,
+    "amount_sek": 690.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Om isbildningen kommer tillbaka får vi kolla avfrostningselementet."
+ },
+ {
+  "job_id": "H-095",
+  "date": "2026-12-06",
+  "technician_id": "T-04",
+  "site_id": "S-003",
+  "plant_id": "S-003-P3",
+  "job_type": "fan_motor",
+  "note_sv": "Fläkten i förångaren på kylmöbel chark hos Matbutiken Täby stod still. Monterade en ny fläktmotor. Totalt två och en halv timme arbete. Åkte förbi depån efteråt och lämnade spilloljan och skrotet, det tog 0,5 timmar. Den andra fläktmotorn låter också illa och bör bytas snart.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FMOT",
+    "description": "Fläktmotor förångare",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 3200.0,
+    "amount_sek": 3200.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "DEPA",
+    "description": "Depåtid, hantering av spillolja och skrot",
+    "qty": 0.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 447.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "MILJ",
+    "description": "Miljöavgift avfall",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 245.0,
+    "amount_sek": 245.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Den andra fläktmotorn låter också illa och bör bytas snart."
+ },
+ {
+  "job_id": "H-096",
+  "date": "2026-12-07",
+  "technician_id": "T-11",
+  "site_id": "S-016",
+  "plant_id": "S-016-P2",
+  "job_type": "leak_search",
+  "note_sv": "Kontorshus Kista Entré, kylaggregat serverrum. Lågt tryck i systemet, gjorde läcksökning. Hittade läckage vid en lödskarv på sugledningen. Sprejade skarvarna med läckspray. Lödde om skarven med silverlod. Var på plats i två och en halv timme. Om det läcker igen behöver hela rörsträckan bytas.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LSPR",
+    "description": "Läcksökningsspray",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 189.0,
+    "amount_sek": 189.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "KVAV"
+  ],
+  "next_step_sv": "Om det läcker igen behöver hela rörsträckan bytas."
+ },
+ {
+  "job_id": "H-097",
+  "date": "2026-12-08",
+  "technician_id": "T-04",
+  "site_id": "S-020",
+  "plant_id": "S-020-P1",
+  "job_type": "exp_valve",
+  "note_sv": "kylmaskin komfortkyla på Vårdcentralen Tunaberg höll inte temperaturen, hög överhettning på förångaren. Efter åtgärd ligger överhettningen rätt igen. Tog två och en halv timme.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 2.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 2237.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "TXV",
+    "description": "Termostatisk expansionsventil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 2450.0,
+    "amount_sek": 2450.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "TXV"
+  ],
+  "next_step_sv": ""
+ },
+ {
+  "job_id": "H-098",
+  "date": "2026-12-09",
+  "technician_id": "T-01",
+  "site_id": "S-021",
+  "plant_id": "S-021-P1",
+  "job_type": "compressor",
+  "note_sv": "Kompressorhaveri på kylmaskin komfortkyla hos Serverhall Kista Norra. Bytte kompressorn. Fyllde på fem liter ny POE-olja. Satte i ett nytt torkfilter. Fyllde på tio kilo R449A. Totalt sju och en halv timme arbete. Återbesök om en vecka för att kontrollera oljenivån.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 7.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 6712.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KOMP",
+    "description": "Kompressor semihermetisk",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 38500.0,
+    "amount_sek": 38500.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "POE",
+    "description": "Kompressorolja POE",
+    "qty": 5.0,
+    "unit": "liter",
+    "unit_price_sek": 480.0,
+    "amount_sek": 2400.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FILT",
+    "description": "Torkfilter",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 640.0,
+    "amount_sek": 640.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "R449A",
+    "description": "Köldmedium R449A",
+    "qty": 10.0,
+    "unit": "kg",
+    "unit_price_sek": 1450.0,
+    "amount_sek": 14500.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "DEPA",
+    "description": "Depåtid, hantering av spillolja och skrot",
+    "qty": 1.0,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 895.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "MILJ",
+    "description": "Miljöavgift avfall",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 245.0,
+    "amount_sek": 245.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [
+   "KVAV",
+   "LOD",
+   "DEPA"
+  ],
+  "next_step_sv": "Återbesök om en vecka för att kontrollera oljenivån."
+ },
+ {
+  "job_id": "H-099",
+  "date": "2026-12-01",
+  "technician_id": "T-09",
+  "site_id": "S-012",
+  "plant_id": "S-012-P1",
+  "job_type": "exp_valve",
+  "note_sv": "kylaggregat mejerikyl på Närlivs Upplands Väsby höll inte temperaturen, hög överhettning på förångaren. Bytte expansionsventilen. Lödde in det nya med silverlod. Tryckprovade systemet med kväve. Satte i ett nytt torkfilter. Totalt tre och en halv timme arbete. Kolla överhettningen igen vid nästa service.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 3.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 3132.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "TXV",
+    "description": "Termostatisk expansionsventil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 2450.0,
+    "amount_sek": 2450.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "LOD",
+    "description": "Lödmaterial silverlod",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 210.0,
+    "amount_sek": 210.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "KVAV",
+    "description": "Kvävgas för tryckprovning",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 350.0,
+    "amount_sek": 350.0,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "FILT",
+    "description": "Torkfilter",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 640.0,
+    "amount_sek": 640.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": "Kolla överhettningen igen vid nästa service."
+ },
+ {
+  "job_id": "H-100",
+  "date": "2026-12-02",
+  "technician_id": "T-02",
+  "site_id": "S-004",
+  "plant_id": "S-004-P2",
+  "job_type": "alarm",
+  "note_sv": "Utryckning på larm till Matbutiken Västerås City, kylaggregat mejerikyl stod still. Felsökte i elskåpet och fick igång anläggningen igen. Det blev en och en halv timme på plats.",
+  "true_lines": [
+   {
+    "code": "ARB",
+    "description": "Arbetstid kyltekniker",
+    "qty": 1.5,
+    "unit": "tim",
+    "unit_price_sek": 895.0,
+    "amount_sek": 1342.5,
+    "source": "history",
+    "question_id": null
+   },
+   {
+    "code": "RESA",
+    "description": "Framkörning servicebil",
+    "qty": 1.0,
+    "unit": "st",
+    "unit_price_sek": 495.0,
+    "amount_sek": 495.0,
+    "source": "history",
+    "question_id": null
+   }
+  ],
+  "omitted_codes": [],
+  "next_step_sv": ""
+ }
+]

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Träffsäkerhet på undanhållna jobb</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <h1>Träffsäkerhet</h1>
+  <nav><a href="/">Tekniker</a><a href="/manager">Arbetsledare</a><a class="on" href="/catchrate">Träffsäkerhet</a></nav>
+</header>
+<main class="wide">
+  <div class="card">
+    <h2>Vad mäts här?</h2>
+    <p class="muted" id="intro"></p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card"><h2>Per artikel</h2><div id="codes"></div></div>
+  <div class="card"><h2>Per jobb</h2><div style="overflow-x:auto" id="jobs"></div></div>
+</main>
+<script src="/static/common.js"></script>
+<script>
+const pct = x => Math.round(x * 100) + " %";
+(async () => {
+  const d = await api("/api/catchrate"), s = d.summary;
+  $("#intro").textContent = `${s.jobs} syntetiska jobb som systemet aldrig har sett. I ${s.planted_misses} fall har teknikern gjort något men inte sagt det ` +
+    `i sin anteckning (värde ${kr(s.planted_sek)}). Vi kör anteckningarna genom samma kedja som appen, svarar sanningsenligt på kontrollfrågorna och räknar ` +
+    `vad som fångas. Allt är syntetiskt: siffrorna visar att kedjan fungerar, inte vad ett riktigt bolag skulle få. Strukturering: ${s.structured_by === "llm" ? "språkmodell (" + s.llm_model + ")" : "regler (ingen språkmodell)"}.`;
+  const k = (v, l, sub) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div>${sub ? `<div class="s">${sub}</div>` : ""}</div>`;
+  $("#kpis").innerHTML =
+    k(pct(s.catch_rate), "Missade rader fångade", `${s.caught} av ${s.planted_misses}`) +
+    k(kr(s.caught_sek), "Återvunnet belopp", `${pct(s.sek_rate)} av ${kr(s.planted_sek)}`) +
+    k(num(s.questions_per_job), "Frågor per jobb", `${s.questions} frågor totalt`) +
+    k(s.false_questions, "Frågor med svaret nej", `${pct(s.false_rate)} av frågorna`) +
+    k(ore(s.cost_per_job_sek), "AI-kostnad per jobb", "tal till text och språkmodell") +
+    k(kr(s.recovered_per_job_sek), "Återvunnet per jobb", "snitt över alla jobb, även de utan miss") +
+    k(kr(s.recovered_per_engineer_month_sek), "Per tekniker och månad", `antagande: ${s.jobs_per_engineer_month} jobb per månad`);
+  $("#codes").innerHTML = `<table><thead><tr><th>Artikel</th><th class="n">Missade</th><th class="n">Fångade</th><th>Andel</th><th class="n">Frågor</th><th class="n">Svar nej</th><th class="n">Återvunnet</th></tr></thead><tbody>` +
+    d.by_code.map(c => `<tr><td>${esc(c.name_sv)}</td><td class="n">${c.planted}</td><td class="n">${c.caught}</td>
+      <td><div class="bar"><i style="width:${c.planted ? 100 * c.caught / c.planted : 0}%"></i></div></td>
+      <td class="n">${c.asked}</td><td class="n">${c.false}</td><td class="n">${kr(c.sek)}</td></tr>`).join("") + "</tbody></table>";
+  $("#jobs").innerHTML = `<table><thead><tr><th>Jobb</th><th>Anteckning</th><th>Utelämnat</th><th>Frågat om</th><th class="n">Missat</th><th class="n">Fångat</th></tr></thead><tbody>` +
+    d.jobs.filter(j => j.omitted.length || j.asked.length).map(j => `<tr><td style="white-space:nowrap">${esc(j.job_id)}</td><td class="muted">${esc(j.note_sv)}</td>
+      <td>${j.omitted.map(c => `<span class="tag ${j.caught.includes(c) ? "add" : "mgr"}">${esc(c)}</span>`).join("")}</td>
+      <td>${j.asked.map(c => `<span class="tag ${j.false.includes(c) ? "auto" : "add"}">${esc(c)}</span>`).join("")}</td>
+      <td class="n">${kr(j.planted_sek)}</td><td class="n">${kr(j.caught_sek)}</td></tr>`).join("") + "</tbody></table>";
+})().catch(e => { $("#intro").textContent = e.message; });
+</script>
+</body>
+</html>

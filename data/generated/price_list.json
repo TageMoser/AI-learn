@@ -1,0 +1,260 @@
+[
+ {
+  "code": "ARB",
+  "name_sv": "Arbetstid kyltekniker",
+  "unit": "tim",
+  "unit_price_sek": 895.0,
+  "category": "labour",
+  "spoken_sv": []
+ },
+ {
+  "code": "RESA",
+  "name_sv": "Framkörning servicebil",
+  "unit": "st",
+  "unit_price_sek": 495.0,
+  "category": "travel",
+  "spoken_sv": []
+ },
+ {
+  "code": "DEPA",
+  "name_sv": "Depåtid, hantering av spillolja och skrot",
+  "unit": "tim",
+  "unit_price_sek": 895.0,
+  "category": "depot",
+  "spoken_sv": [
+   "depå",
+   "depån",
+   "spillolja",
+   "skrot",
+   "skrotade",
+   "återvinning"
+  ]
+ },
+ {
+  "code": "MILJ",
+  "name_sv": "Miljöavgift avfall",
+  "unit": "st",
+  "unit_price_sek": 245.0,
+  "category": "fee",
+  "spoken_sv": []
+ },
+ {
+  "code": "LSPR",
+  "name_sv": "Läcksökningsspray",
+  "unit": "st",
+  "unit_price_sek": 189.0,
+  "category": "material",
+  "spoken_sv": [
+   "läckspray",
+   "läcksökningsspray",
+   "läcksökarspray",
+   "läcksprej"
+  ]
+ },
+ {
+  "code": "KVAV",
+  "name_sv": "Kvävgas för tryckprovning",
+  "unit": "st",
+  "unit_price_sek": 350.0,
+  "category": "material",
+  "spoken_sv": [
+   "kväve",
+   "kvävgas",
+   "tryckprova"
+  ]
+ },
+ {
+  "code": "LOD",
+  "name_sv": "Lödmaterial silverlod",
+  "unit": "st",
+  "unit_price_sek": 210.0,
+  "category": "material",
+  "spoken_sv": [
+   "lödde",
+   "löda",
+   "silverlod",
+   "lödning",
+   "lödmaterial"
+  ]
+ },
+ {
+  "code": "RENG",
+  "name_sv": "Rengöringsmedel kondensor",
+  "unit": "st",
+  "unit_price_sek": 290.0,
+  "category": "material",
+  "spoken_sv": [
+   "rengöringsmedel",
+   "tvättade kondensorn",
+   "rengjorde kondensorn"
+  ]
+ },
+ {
+  "code": "POE",
+  "name_sv": "Kompressorolja POE",
+  "unit": "liter",
+  "unit_price_sek": 480.0,
+  "category": "material",
+  "spoken_sv": [
+   "poe-olja",
+   "kompressorolja",
+   "ny olja",
+   "liter olja"
+  ]
+ },
+ {
+  "code": "R449A",
+  "name_sv": "Köldmedium R449A",
+  "unit": "kg",
+  "unit_price_sek": 1450.0,
+  "category": "refrigerant",
+  "spoken_sv": [
+   "r449a",
+   "r449",
+   "449a",
+   "449"
+  ]
+ },
+ {
+  "code": "R404A",
+  "name_sv": "Köldmedium R404A (återvunnet)",
+  "unit": "kg",
+  "unit_price_sek": 1650.0,
+  "category": "refrigerant",
+  "spoken_sv": [
+   "r404a",
+   "r404",
+   "404a",
+   "404"
+  ]
+ },
+ {
+  "code": "R744",
+  "name_sv": "Köldmedium R744 (koldioxid)",
+  "unit": "kg",
+  "unit_price_sek": 95.0,
+  "category": "refrigerant",
+  "spoken_sv": [
+   "r744",
+   "koldioxid",
+   "co2",
+   "744"
+  ]
+ },
+ {
+  "code": "R290",
+  "name_sv": "Köldmedium R290 (propan)",
+  "unit": "kg",
+  "unit_price_sek": 420.0,
+  "category": "refrigerant",
+  "spoken_sv": [
+   "r290",
+   "propan",
+   "290"
+  ]
+ },
+ {
+  "code": "FILT",
+  "name_sv": "Torkfilter",
+  "unit": "st",
+  "unit_price_sek": 640.0,
+  "category": "part",
+  "spoken_sv": [
+   "torkfilter",
+   "torkfiltret"
+  ]
+ },
+ {
+  "code": "TXV",
+  "name_sv": "Termostatisk expansionsventil",
+  "unit": "st",
+  "unit_price_sek": 2450.0,
+  "category": "part",
+  "spoken_sv": [
+   "termostatiska expansionsventilen",
+   "termostatisk expansionsventil",
+   "expansionsventilen",
+   "expansionsventil"
+  ]
+ },
+ {
+  "code": "EXV",
+  "name_sv": "Elektronisk expansionsventil",
+  "unit": "st",
+  "unit_price_sek": 4900.0,
+  "category": "part",
+  "spoken_sv": [
+   "elektroniska expansionsventilen",
+   "elektronisk expansionsventil"
+  ]
+ },
+ {
+  "code": "FMOT",
+  "name_sv": "Fläktmotor förångare",
+  "unit": "st",
+  "unit_price_sek": 3200.0,
+  "category": "part",
+  "spoken_sv": [
+   "fläktmotor",
+   "fläktmotorn"
+  ]
+ },
+ {
+  "code": "GIV",
+  "name_sv": "Temperaturgivare",
+  "unit": "st",
+  "unit_price_sek": 690.0,
+  "category": "part",
+  "spoken_sv": [
+   "givare",
+   "givaren",
+   "temperaturgivare",
+   "avfrostningsgivare"
+  ]
+ },
+ {
+  "code": "KOMP",
+  "name_sv": "Kompressor semihermetisk",
+  "unit": "st",
+  "unit_price_sek": 38500.0,
+  "category": "part",
+  "spoken_sv": [
+   "bytte kompressorn",
+   "ny kompressor",
+   "kompressorbyte"
+  ]
+ },
+ {
+  "code": "KONT",
+  "name_sv": "Kontaktor",
+  "unit": "st",
+  "unit_price_sek": 980.0,
+  "category": "part",
+  "spoken_sv": [
+   "kontaktor",
+   "kontaktorn"
+  ]
+ },
+ {
+  "code": "PRESS",
+  "name_sv": "Pressostat",
+  "unit": "st",
+  "unit_price_sek": 1850.0,
+  "category": "part",
+  "spoken_sv": [
+   "pressostat",
+   "pressostaten"
+  ]
+ },
+ {
+  "code": "MAGV",
+  "name_sv": "Spole magnetventil",
+  "unit": "st",
+  "unit_price_sek": 1150.0,
+  "category": "part",
+  "spoken_sv": [
+   "magnetventil",
+   "magnetventilen"
+  ]
+ }
+]

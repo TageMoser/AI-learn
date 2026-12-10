@@ -1,0 +1,117 @@
+# Voice work-order assistant (MVP)
+
+After a job, a refrigeration engineer records a one to two minute voice note in
+Swedish. The system drafts the work order and invoice, compares it with the
+company's past jobs, and asks one to three yes/no questions about things that
+are usually billed on such a job but were not mentioned. The service manager
+sees the draft with the added lines highlighted and approves it in one click.
+
+Everything runs on **synthetic data**. No real customer data is in this repo.
+
+## The three screens
+
+| Screen | Path | What it does |
+|---|---|---|
+| Technician (phone) | `/` | Record a note, answer check questions, see the draft |
+| Service manager | `/manager` | Draft invoices, added lines in green, edit, approve, plant record |
+| Catch rate | `/catchrate` | How many planted misses the chain catches, and what it costs |
+
+## How it works
+
+```
+voice note ──► speech-to-text ──► transcript ──► structuring ──► invoice lines
+               (Whisper, paid)                   (LLM, paid)     (price list, code)
+                                                                      │
+   service manager ◄── updated draft ◄── answers ◄── 1-3 questions ◄──┘
+   (approve)                             (tap/voice)  (matching, code, free)
+```
+
+| Step | File | Costs money? | Why this choice |
+|---|---|---|---|
+| Speech to text | `app/providers.py` | Yes, per audio minute | A recorded note, not a live call. Live voice was what made this too expensive for the buyer. |
+| Structuring | `app/providers.py`, fallback `app/rules.py` | Yes, a few hundred tokens | Free speech is messy, so this is the one place a language model earns its cost. |
+| Pricing | `app/pipeline.py` | No | A lookup in the price list. Never let a model invent prices. |
+| Matching and questions | `app/matching.py` | No | "What do similar jobs bill that this one lacks?" is counting. Code does it free, instantly, and every question can show its evidence. |
+| Yes/no answers | `app/pipeline.py` | Tap is free, voice is a 3 second clip | |
+
+The matching uses one signal worth knowing about: lines the **service manager
+added afterwards** in past jobs. If the engineer did not mention leak spray, and
+on similar jobs the manager had to add it 6 times out of 9, it is worth asking.
+
+### Cost per job
+
+Prices are list prices for open-weight models hosted in Paris by Scaleway
+(December 2026): Whisper large-v3 at EUR 0.003 per audio minute, Qwen at
+EUR 0.25 / 1.50 per million tokens in / out.
+
+| | Usage | Cost |
+|---|---|---|
+| Speech to text | 2 minute note | about 0.07 SEK |
+| Structuring | about 900 tokens in, 200 out | about 0.006 SEK |
+| Matching, questions, pricing | plain code | 0 |
+| **Total** | | **under 0.1 SEK per job** |
+
+The cost meter on every job shows the real figure. Without an API key it shows
+an estimate from the same prices.
+
+### Swappable by design
+
+Speech and language model are reached through the OpenAI-compatible API that
+most hosts of open-weight models offer. Changing provider or model is a change
+of environment variables (`AI_BASE_URL`, `STT_BASE_URL`, `STT_MODEL`,
+`LLM_MODEL`), not code. That is how we can later compare standard Whisper with
+KB-Whisper (the Swedish National Library's model, roughly half the word error
+rate on Swedish, but self-hosted).
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+uvicorn app.main:app --reload          # http://localhost:8000
+```
+
+With no `AI_API_KEY` it runs in **demo mode**: pick a demo note or type text,
+structuring uses rules, and voice answers are off. Set the variables in
+`.env.example` to go live.
+
+```bash
+python -m data.generate                # rebuild the synthetic data (seeded)
+python -m scripts.catch_rate           # catch rate with rules (free)
+python -m scripts.catch_rate --llm     # catch rate with the real model
+```
+
+## Synthetic data
+
+`data/generate.py` builds one fictional service company: 34 sites, 75 plants,
+12 technicians, 300 past jobs with invoices, and 100 held-back jobs. In the
+held-back jobs the engineer's note leaves out things that were really done
+(leak spray, depot time for waste oil and scrap, nitrogen, an expansion valve).
+Because we planted them, we can count how many the chain catches.
+
+Latest run (rules for structuring, 100 held-back jobs):
+
+| | |
+|---|---|
+| Planted misses caught | 28 of 38 (74%) |
+| SEK recovered | 20,913 of 25,580 (82%) |
+| Questions per job | 0.63 |
+| Questions answered "no" | 35 of 63 (56%) |
+
+**Read these with care.** The data is synthetic and the rule-based structuring
+was written against the same phrases the generator uses, so it parses these
+notes perfectly. Real speech will be messier. The numbers show that the chain
+works end to end, not what a real company would recover. That needs 6 to 12
+months of real work orders and invoices.
+
+## Data shapes
+
+All in `app/models.py`: `PriceItem`, `Site`, `Plant`, `Technician`, `PastJob`,
+`InvoiceLine`, `DraftWorkOrder`, `CheckQuestion` (with `Evidence`),
+`CostBreakdown`, `PlantRecordEntry`. The API is documented at `/docs`.
+
+## Not done yet
+
+- Real speech has only been wired, not tested: it needs an API key.
+- No login. Anyone with the link can open every screen. Fine for a demo on
+  synthetic data, not for a pilot.
+- Jobs are kept in a JSON file, which a free host wipes on restart.

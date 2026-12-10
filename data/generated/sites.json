@@ -1,0 +1,908 @@
+[
+ {
+  "site_id": "S-001",
+  "name": "Matbutiken Solna Centrum",
+  "customer": "Matbutiken Sverige AB",
+  "segment": "livsmedel",
+  "city": "Solna",
+  "plants": [
+   {
+    "plant_id": "S-001-P1",
+    "site_id": "S-001",
+    "name_sv": "Kylrum frukt och grönt",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R449A",
+    "installed_year": 2021
+   },
+   {
+    "plant_id": "S-001-P2",
+    "site_id": "S-001",
+    "name_sv": "Frysaggregat frysgondoler",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R744",
+    "installed_year": 2011
+   }
+  ]
+ },
+ {
+  "site_id": "S-002",
+  "name": "Matbutiken Hägersten",
+  "customer": "Matbutiken Sverige AB",
+  "segment": "livsmedel",
+  "city": "Stockholm",
+  "plants": [
+   {
+    "plant_id": "S-002-P1",
+    "site_id": "S-002",
+    "name_sv": "Frysaggregat frysgondoler",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R744",
+    "installed_year": 2009
+   },
+   {
+    "plant_id": "S-002-P2",
+    "site_id": "S-002",
+    "name_sv": "Kylmöbel chark",
+    "manufacturer": "Copeland",
+    "refrigerant": "R290",
+    "installed_year": 2015
+   }
+  ]
+ },
+ {
+  "site_id": "S-003",
+  "name": "Matbutiken Täby",
+  "customer": "Matbutiken Sverige AB",
+  "segment": "livsmedel",
+  "city": "Täby",
+  "plants": [
+   {
+    "plant_id": "S-003-P1",
+    "site_id": "S-003",
+    "name_sv": "Kylaggregat mejerikyl",
+    "manufacturer": "Advansor",
+    "refrigerant": "R449A",
+    "installed_year": 2020
+   },
+   {
+    "plant_id": "S-003-P2",
+    "site_id": "S-003",
+    "name_sv": "Frysaggregat frysgondoler",
+    "manufacturer": "Copeland",
+    "refrigerant": "R744",
+    "installed_year": 2018
+   },
+   {
+    "plant_id": "S-003-P3",
+    "site_id": "S-003",
+    "name_sv": "Kylmöbel chark",
+    "manufacturer": "Advansor",
+    "refrigerant": "R449A",
+    "installed_year": 2021
+   }
+  ]
+ },
+ {
+  "site_id": "S-004",
+  "name": "Matbutiken Västerås City",
+  "customer": "Matbutiken Sverige AB",
+  "segment": "livsmedel",
+  "city": "Västerås",
+  "plants": [
+   {
+    "plant_id": "S-004-P1",
+    "site_id": "S-004",
+    "name_sv": "Kylrum frukt och grönt",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R744",
+    "installed_year": 2015
+   },
+   {
+    "plant_id": "S-004-P2",
+    "site_id": "S-004",
+    "name_sv": "Kylaggregat mejerikyl",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R449A",
+    "installed_year": 2023
+   }
+  ]
+ },
+ {
+  "site_id": "S-005",
+  "name": "Matbutiken Eskilstuna",
+  "customer": "Matbutiken Sverige AB",
+  "segment": "livsmedel",
+  "city": "Eskilstuna",
+  "plants": [
+   {
+    "plant_id": "S-005-P1",
+    "site_id": "S-005",
+    "name_sv": "Kylmöbel chark",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R290",
+    "installed_year": 2022
+   },
+   {
+    "plant_id": "S-005-P2",
+    "site_id": "S-005",
+    "name_sv": "Kylaggregat mejerikyl",
+    "manufacturer": "Carrier",
+    "refrigerant": "R744",
+    "installed_year": 2023
+   }
+  ]
+ },
+ {
+  "site_id": "S-006",
+  "name": "Stormarknad Barkarby",
+  "customer": "Norrlivs Stormarknad AB",
+  "segment": "livsmedel",
+  "city": "Järfälla",
+  "plants": [
+   {
+    "plant_id": "S-006-P1",
+    "site_id": "S-006",
+    "name_sv": "Kylrum frukt och grönt",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R449A",
+    "installed_year": 2012
+   },
+   {
+    "plant_id": "S-006-P2",
+    "site_id": "S-006",
+    "name_sv": "Frysaggregat frysgondoler",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R744",
+    "installed_year": 2016
+   },
+   {
+    "plant_id": "S-006-P3",
+    "site_id": "S-006",
+    "name_sv": "Kylaggregat mejerikyl",
+    "manufacturer": "Carrier",
+    "refrigerant": "R744",
+    "installed_year": 2011
+   }
+  ]
+ },
+ {
+  "site_id": "S-007",
+  "name": "Stormarknad Erikslund",
+  "customer": "Norrlivs Stormarknad AB",
+  "segment": "livsmedel",
+  "city": "Västerås",
+  "plants": [
+   {
+    "plant_id": "S-007-P1",
+    "site_id": "S-007",
+    "name_sv": "Kylaggregat mejerikyl",
+    "manufacturer": "Carrier",
+    "refrigerant": "R744",
+    "installed_year": 2010
+   },
+   {
+    "plant_id": "S-007-P2",
+    "site_id": "S-007",
+    "name_sv": "Frysaggregat frysgondoler",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R744",
+    "installed_year": 2012
+   }
+  ]
+ },
+ {
+  "site_id": "S-008",
+  "name": "Stormarknad Bromma",
+  "customer": "Norrlivs Stormarknad AB",
+  "segment": "livsmedel",
+  "city": "Stockholm",
+  "plants": [
+   {
+    "plant_id": "S-008-P1",
+    "site_id": "S-008",
+    "name_sv": "Kylaggregat mejerikyl",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R744",
+    "installed_year": 2012
+   },
+   {
+    "plant_id": "S-008-P2",
+    "site_id": "S-008",
+    "name_sv": "Kylrum frukt och grönt",
+    "manufacturer": "Advansor",
+    "refrigerant": "R449A",
+    "installed_year": 2012
+   },
+   {
+    "plant_id": "S-008-P3",
+    "site_id": "S-008",
+    "name_sv": "Kylmöbel chark",
+    "manufacturer": "Copeland",
+    "refrigerant": "R449A",
+    "installed_year": 2014
+   }
+  ]
+ },
+ {
+  "site_id": "S-009",
+  "name": "Närlivs Sundbyberg",
+  "customer": "Närlivs Butiker AB",
+  "segment": "livsmedel",
+  "city": "Sundbyberg",
+  "plants": [
+   {
+    "plant_id": "S-009-P1",
+    "site_id": "S-009",
+    "name_sv": "Frysaggregat frysgondoler",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R744",
+    "installed_year": 2014
+   }
+  ]
+ },
+ {
+  "site_id": "S-010",
+  "name": "Närlivs Enköping",
+  "customer": "Närlivs Butiker AB",
+  "segment": "livsmedel",
+  "city": "Enköping",
+  "plants": [
+   {
+    "plant_id": "S-010-P1",
+    "site_id": "S-010",
+    "name_sv": "Kylaggregat mejerikyl",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R744",
+    "installed_year": 2018
+   },
+   {
+    "plant_id": "S-010-P2",
+    "site_id": "S-010",
+    "name_sv": "Frysaggregat frysgondoler",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R449A",
+    "installed_year": 2019
+   }
+  ]
+ },
+ {
+  "site_id": "S-011",
+  "name": "Närlivs Strängnäs",
+  "customer": "Närlivs Butiker AB",
+  "segment": "livsmedel",
+  "city": "Strängnäs",
+  "plants": [
+   {
+    "plant_id": "S-011-P1",
+    "site_id": "S-011",
+    "name_sv": "Frysaggregat frysgondoler",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R744",
+    "installed_year": 2009
+   },
+   {
+    "plant_id": "S-011-P2",
+    "site_id": "S-011",
+    "name_sv": "Kylaggregat mejerikyl",
+    "manufacturer": "Carrier",
+    "refrigerant": "R449A",
+    "installed_year": 2020
+   }
+  ]
+ },
+ {
+  "site_id": "S-012",
+  "name": "Närlivs Upplands Väsby",
+  "customer": "Närlivs Butiker AB",
+  "segment": "livsmedel",
+  "city": "Upplands Väsby",
+  "plants": [
+   {
+    "plant_id": "S-012-P1",
+    "site_id": "S-012",
+    "name_sv": "Kylaggregat mejerikyl",
+    "manufacturer": "Copeland",
+    "refrigerant": "R744",
+    "installed_year": 2017
+   },
+   {
+    "plant_id": "S-012-P2",
+    "site_id": "S-012",
+    "name_sv": "Frysaggregat frysgondoler",
+    "manufacturer": "Advansor",
+    "refrigerant": "R744",
+    "installed_year": 2018
+   },
+   {
+    "plant_id": "S-012-P3",
+    "site_id": "S-012",
+    "name_sv": "Kylmöbel chark",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R290",
+    "installed_year": 2014
+   }
+  ]
+ },
+ {
+  "site_id": "S-013",
+  "name": "Saluhallen Uppsala",
+  "customer": "Uppsala Saluhall AB",
+  "segment": "livsmedel",
+  "city": "Uppsala",
+  "plants": [
+   {
+    "plant_id": "S-013-P1",
+    "site_id": "S-013",
+    "name_sv": "Kylaggregat mejerikyl",
+    "manufacturer": "Copeland",
+    "refrigerant": "R744",
+    "installed_year": 2020
+   }
+  ]
+ },
+ {
+  "site_id": "S-014",
+  "name": "Grossistlagret Årsta",
+  "customer": "Mälarfrukt Grossist AB",
+  "segment": "livsmedel",
+  "city": "Stockholm",
+  "plants": [
+   {
+    "plant_id": "S-014-P1",
+    "site_id": "S-014",
+    "name_sv": "Kylmöbel chark",
+    "manufacturer": "Advansor",
+    "refrigerant": "R290",
+    "installed_year": 2020
+   }
+  ]
+ },
+ {
+  "site_id": "S-015",
+  "name": "Kontorshus Kungsholmen 12",
+  "customer": "Mälarstaden Fastigheter AB",
+  "segment": "fastighet",
+  "city": "Stockholm",
+  "plants": [
+   {
+    "plant_id": "S-015-P1",
+    "site_id": "S-015",
+    "name_sv": "Kylrum restaurangkök",
+    "manufacturer": "Advansor",
+    "refrigerant": "R449A",
+    "installed_year": 2024
+   },
+   {
+    "plant_id": "S-015-P2",
+    "site_id": "S-015",
+    "name_sv": "Kylaggregat serverrum",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R449A",
+    "installed_year": 2011
+   },
+   {
+    "plant_id": "S-015-P3",
+    "site_id": "S-015",
+    "name_sv": "Kylmaskin komfortkyla",
+    "manufacturer": "Copeland",
+    "refrigerant": "R449A",
+    "installed_year": 2013
+   }
+  ]
+ },
+ {
+  "site_id": "S-016",
+  "name": "Kontorshus Kista Entré",
+  "customer": "Mälarstaden Fastigheter AB",
+  "segment": "fastighet",
+  "city": "Kista",
+  "plants": [
+   {
+    "plant_id": "S-016-P1",
+    "site_id": "S-016",
+    "name_sv": "Kylrum restaurangkök",
+    "manufacturer": "Copeland",
+    "refrigerant": "R404A",
+    "installed_year": 2010
+   },
+   {
+    "plant_id": "S-016-P2",
+    "site_id": "S-016",
+    "name_sv": "Kylaggregat serverrum",
+    "manufacturer": "Carrier",
+    "refrigerant": "R449A",
+    "installed_year": 2017
+   }
+  ]
+ },
+ {
+  "site_id": "S-017",
+  "name": "Galleria Västerport",
+  "customer": "Mälarstaden Fastigheter AB",
+  "segment": "fastighet",
+  "city": "Västerås",
+  "plants": [
+   {
+    "plant_id": "S-017-P1",
+    "site_id": "S-017",
+    "name_sv": "Kylaggregat serverrum",
+    "manufacturer": "Carrier",
+    "refrigerant": "R449A",
+    "installed_year": 2010
+   },
+   {
+    "plant_id": "S-017-P2",
+    "site_id": "S-017",
+    "name_sv": "Kylmaskin komfortkyla",
+    "manufacturer": "Copeland",
+    "refrigerant": "R449A",
+    "installed_year": 2009
+   },
+   {
+    "plant_id": "S-017-P3",
+    "site_id": "S-017",
+    "name_sv": "Kylrum restaurangkök",
+    "manufacturer": "Copeland",
+    "refrigerant": "R449A",
+    "installed_year": 2016
+   }
+  ]
+ },
+ {
+  "site_id": "S-018",
+  "name": "Bostadsrättsföreningen Ekbacken",
+  "customer": "Brf Ekbacken",
+  "segment": "fastighet",
+  "city": "Nacka",
+  "plants": [
+   {
+    "plant_id": "S-018-P1",
+    "site_id": "S-018",
+    "name_sv": "Kylaggregat serverrum",
+    "manufacturer": "Copeland",
+    "refrigerant": "R290",
+    "installed_year": 2017
+   }
+  ]
+ },
+ {
+  "site_id": "S-019",
+  "name": "Hotell Strandvik",
+  "customer": "Strandvik Hotell AB",
+  "segment": "fastighet",
+  "city": "Södertälje",
+  "plants": [
+   {
+    "plant_id": "S-019-P1",
+    "site_id": "S-019",
+    "name_sv": "Kylaggregat serverrum",
+    "manufacturer": "Advansor",
+    "refrigerant": "R290",
+    "installed_year": 2013
+   },
+   {
+    "plant_id": "S-019-P2",
+    "site_id": "S-019",
+    "name_sv": "Kylrum restaurangkök",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R404A",
+    "installed_year": 2009
+   },
+   {
+    "plant_id": "S-019-P3",
+    "site_id": "S-019",
+    "name_sv": "Kylmaskin komfortkyla",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R449A",
+    "installed_year": 2012
+   }
+  ]
+ },
+ {
+  "site_id": "S-020",
+  "name": "Vårdcentralen Tunaberg",
+  "customer": "Region Fastigheter",
+  "segment": "fastighet",
+  "city": "Uppsala",
+  "plants": [
+   {
+    "plant_id": "S-020-P1",
+    "site_id": "S-020",
+    "name_sv": "Kylmaskin komfortkyla",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R290",
+    "installed_year": 2017
+   },
+   {
+    "plant_id": "S-020-P2",
+    "site_id": "S-020",
+    "name_sv": "Kylaggregat serverrum",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R290",
+    "installed_year": 2008
+   }
+  ]
+ },
+ {
+  "site_id": "S-021",
+  "name": "Serverhall Kista Norra",
+  "customer": "Nordnät Drift AB",
+  "segment": "fastighet",
+  "city": "Kista",
+  "plants": [
+   {
+    "plant_id": "S-021-P1",
+    "site_id": "S-021",
+    "name_sv": "Kylmaskin komfortkyla",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R449A",
+    "installed_year": 2009
+   },
+   {
+    "plant_id": "S-021-P2",
+    "site_id": "S-021",
+    "name_sv": "Kylrum restaurangkök",
+    "manufacturer": "Carrier",
+    "refrigerant": "R449A",
+    "installed_year": 2017
+   }
+  ]
+ },
+ {
+  "site_id": "S-022",
+  "name": "Kontorshus Solna Strand",
+  "customer": "Solna Strand Förvaltning AB",
+  "segment": "fastighet",
+  "city": "Solna",
+  "plants": [
+   {
+    "plant_id": "S-022-P1",
+    "site_id": "S-022",
+    "name_sv": "Kylrum restaurangkök",
+    "manufacturer": "Advansor",
+    "refrigerant": "R404A",
+    "installed_year": 2020
+   },
+   {
+    "plant_id": "S-022-P2",
+    "site_id": "S-022",
+    "name_sv": "Kylmaskin komfortkyla",
+    "manufacturer": "Advansor",
+    "refrigerant": "R449A",
+    "installed_year": 2024
+   }
+  ]
+ },
+ {
+  "site_id": "S-023",
+  "name": "Simhallen Enköping",
+  "customer": "Enköpings Kommunfastigheter",
+  "segment": "fastighet",
+  "city": "Enköping",
+  "plants": [
+   {
+    "plant_id": "S-023-P1",
+    "site_id": "S-023",
+    "name_sv": "Kylmaskin komfortkyla",
+    "manufacturer": "Copeland",
+    "refrigerant": "R449A",
+    "installed_year": 2013
+   },
+   {
+    "plant_id": "S-023-P2",
+    "site_id": "S-023",
+    "name_sv": "Kylaggregat serverrum",
+    "manufacturer": "Carrier",
+    "refrigerant": "R290",
+    "installed_year": 2014
+   },
+   {
+    "plant_id": "S-023-P3",
+    "site_id": "S-023",
+    "name_sv": "Kylrum restaurangkök",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R404A",
+    "installed_year": 2022
+   }
+  ]
+ },
+ {
+  "site_id": "S-024",
+  "name": "Köpcentrum Tuna Park",
+  "customer": "Tuna Park Förvaltning AB",
+  "segment": "fastighet",
+  "city": "Eskilstuna",
+  "plants": [
+   {
+    "plant_id": "S-024-P1",
+    "site_id": "S-024",
+    "name_sv": "Kylmaskin komfortkyla",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R449A",
+    "installed_year": 2023
+   }
+  ]
+ },
+ {
+  "site_id": "S-025",
+  "name": "Mejeriet Hallstahammar",
+  "customer": "Mälardalens Mejeri AB",
+  "segment": "industri",
+  "city": "Hallstahammar",
+  "plants": [
+   {
+    "plant_id": "S-025-P1",
+    "site_id": "S-025",
+    "name_sv": "Kylrum råvaror",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R449A",
+    "installed_year": 2011
+   },
+   {
+    "plant_id": "S-025-P2",
+    "site_id": "S-025",
+    "name_sv": "Processkyla linje 1",
+    "manufacturer": "Copeland",
+    "refrigerant": "R449A",
+    "installed_year": 2022
+   }
+  ]
+ },
+ {
+  "site_id": "S-026",
+  "name": "Bageriet Kungsängen",
+  "customer": "Stenugnsbagarn AB",
+  "segment": "industri",
+  "city": "Kungsängen",
+  "plants": [
+   {
+    "plant_id": "S-026-P1",
+    "site_id": "S-026",
+    "name_sv": "Frysrum lager",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R744",
+    "installed_year": 2017
+   },
+   {
+    "plant_id": "S-026-P2",
+    "site_id": "S-026",
+    "name_sv": "Processkyla linje 1",
+    "manufacturer": "Carrier",
+    "refrigerant": "R449A",
+    "installed_year": 2014
+   }
+  ]
+ },
+ {
+  "site_id": "S-027",
+  "name": "Charkfabriken Köping",
+  "customer": "Köpings Chark AB",
+  "segment": "industri",
+  "city": "Köping",
+  "plants": [
+   {
+    "plant_id": "S-027-P1",
+    "site_id": "S-027",
+    "name_sv": "Processkyla linje 1",
+    "manufacturer": "Carrier",
+    "refrigerant": "R744",
+    "installed_year": 2023
+   },
+   {
+    "plant_id": "S-027-P2",
+    "site_id": "S-027",
+    "name_sv": "Frysrum lager",
+    "manufacturer": "Advansor",
+    "refrigerant": "R744",
+    "installed_year": 2018
+   },
+   {
+    "plant_id": "S-027-P3",
+    "site_id": "S-027",
+    "name_sv": "Processkyla linje 2",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R744",
+    "installed_year": 2014
+   }
+  ]
+ },
+ {
+  "site_id": "S-028",
+  "name": "Fryslagret Jordbro",
+  "customer": "Nordfrys Logistik AB",
+  "segment": "industri",
+  "city": "Haninge",
+  "plants": [
+   {
+    "plant_id": "S-028-P1",
+    "site_id": "S-028",
+    "name_sv": "Processkyla linje 1",
+    "manufacturer": "Copeland",
+    "refrigerant": "R449A",
+    "installed_year": 2008
+   },
+   {
+    "plant_id": "S-028-P2",
+    "site_id": "S-028",
+    "name_sv": "Kylrum råvaror",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R449A",
+    "installed_year": 2014
+   },
+   {
+    "plant_id": "S-028-P3",
+    "site_id": "S-028",
+    "name_sv": "Frysrum lager",
+    "manufacturer": "Carrier",
+    "refrigerant": "R449A",
+    "installed_year": 2009
+   }
+  ]
+ },
+ {
+  "site_id": "S-029",
+  "name": "Bryggeriet Arboga",
+  "customer": "Arboga Bryggeri AB",
+  "segment": "industri",
+  "city": "Arboga",
+  "plants": [
+   {
+    "plant_id": "S-029-P1",
+    "site_id": "S-029",
+    "name_sv": "Processkyla linje 1",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R744",
+    "installed_year": 2020
+   },
+   {
+    "plant_id": "S-029-P2",
+    "site_id": "S-029",
+    "name_sv": "Kylrum råvaror",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R449A",
+    "installed_year": 2016
+   },
+   {
+    "plant_id": "S-029-P3",
+    "site_id": "S-029",
+    "name_sv": "Frysrum lager",
+    "manufacturer": "Advansor",
+    "refrigerant": "R404A",
+    "installed_year": 2013
+   }
+  ]
+ },
+ {
+  "site_id": "S-030",
+  "name": "Plastindustrin Fagersta",
+  "customer": "Fagersta Polymer AB",
+  "segment": "industri",
+  "city": "Fagersta",
+  "plants": [
+   {
+    "plant_id": "S-030-P1",
+    "site_id": "S-030",
+    "name_sv": "Processkyla linje 1",
+    "manufacturer": "Danfoss",
+    "refrigerant": "R449A",
+    "installed_year": 2011
+   },
+   {
+    "plant_id": "S-030-P2",
+    "site_id": "S-030",
+    "name_sv": "Kylrum råvaror",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R449A",
+    "installed_year": 2008
+   },
+   {
+    "plant_id": "S-030-P3",
+    "site_id": "S-030",
+    "name_sv": "Frysrum lager",
+    "manufacturer": "Carrier",
+    "refrigerant": "R744",
+    "installed_year": 2021
+   }
+  ]
+ },
+ {
+  "site_id": "S-031",
+  "name": "Läkemedelslagret Strängnäs",
+  "customer": "Mälarpharma AB",
+  "segment": "industri",
+  "city": "Strängnäs",
+  "plants": [
+   {
+    "plant_id": "S-031-P1",
+    "site_id": "S-031",
+    "name_sv": "Processkyla linje 2",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R449A",
+    "installed_year": 2024
+   },
+   {
+    "plant_id": "S-031-P2",
+    "site_id": "S-031",
+    "name_sv": "Frysrum lager",
+    "manufacturer": "Copeland",
+    "refrigerant": "R404A",
+    "installed_year": 2011
+   }
+  ]
+ },
+ {
+  "site_id": "S-032",
+  "name": "Fiskgrossisten Årsta",
+  "customer": "Skärgårdsfisk AB",
+  "segment": "industri",
+  "city": "Stockholm",
+  "plants": [
+   {
+    "plant_id": "S-032-P1",
+    "site_id": "S-032",
+    "name_sv": "Kylrum råvaror",
+    "manufacturer": "Bitzer",
+    "refrigerant": "R404A",
+    "installed_year": 2009
+   },
+   {
+    "plant_id": "S-032-P2",
+    "site_id": "S-032",
+    "name_sv": "Processkyla linje 2",
+    "manufacturer": "Copeland",
+    "refrigerant": "R744",
+    "installed_year": 2012
+   }
+  ]
+ },
+ {
+  "site_id": "S-033",
+  "name": "Glassfabriken Sala",
+  "customer": "Sala Glass AB",
+  "segment": "industri",
+  "city": "Sala",
+  "plants": [
+   {
+    "plant_id": "S-033-P1",
+    "site_id": "S-033",
+    "name_sv": "Kylrum råvaror",
+    "manufacturer": "Copeland",
+    "refrigerant": "R404A",
+    "installed_year": 2015
+   },
+   {
+    "plant_id": "S-033-P2",
+    "site_id": "S-033",
+    "name_sv": "Processkyla linje 2",
+    "manufacturer": "Copeland",
+    "refrigerant": "R449A",
+    "installed_year": 2016
+   }
+  ]
+ },
+ {
+  "site_id": "S-034",
+  "name": "Tryckeriet Bålsta",
+  "customer": "Bålsta Grafiska AB",
+  "segment": "industri",
+  "city": "Bålsta",
+  "plants": [
+   {
+    "plant_id": "S-034-P1",
+    "site_id": "S-034",
+    "name_sv": "Frysrum lager",
+    "manufacturer": "Copeland",
+    "refrigerant": "R744",
+    "installed_year": 2016
+   },
+   {
+    "plant_id": "S-034-P2",
+    "site_id": "S-034",
+    "name_sv": "Kylrum råvaror",
+    "manufacturer": "Advansor",
+    "refrigerant": "R404A",
+    "installed_year": 2012
+   }
+  ]
+ }
+]

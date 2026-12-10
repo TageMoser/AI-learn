@@ -1,0 +1,50 @@
+[
+ {
+  "technician_id": "T-01",
+  "name": "Johan Lindqvist"
+ },
+ {
+  "technician_id": "T-02",
+  "name": "Emil Sandberg"
+ },
+ {
+  "technician_id": "T-03",
+  "name": "Sara Öhman"
+ },
+ {
+  "technician_id": "T-04",
+  "name": "Mattias Berglund"
+ },
+ {
+  "technician_id": "T-05",
+  "name": "Oskar Nyström"
+ },
+ {
+  "technician_id": "T-06",
+  "name": "Amir Haddad"
+ },
+ {
+  "technician_id": "T-07",
+  "name": "Linnea Forsberg"
+ },
+ {
+  "technician_id": "T-08",
+  "name": "Peter Hellström"
+ },
+ {
+  "technician_id": "T-09",
+  "name": "Jonas Ek"
+ },
+ {
+  "technician_id": "T-10",
+  "name": "Karin Wallin"
+ },
+ {
+  "technician_id": "T-11",
+  "name": "Daniel Sjöberg"
+ },
+ {
+  "technician_id": "T-12",
+  "name": "Marko Nieminen"
+ }
+]

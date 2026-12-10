@@ -1,0 +1,29 @@
+"""Settings, all from environment variables so no secret ever lives in the repo.
+
+With no AI_API_KEY the app runs in mock mode: transcription is simulated from a
+demo note or typed text, structuring uses the rule-based fallback, and the cost
+meter shows what the job would have cost at the configured prices.
+"""
+import os
+
+AI_API_KEY = os.getenv("AI_API_KEY", "")
+# Any OpenAI-compatible endpoint works here (Scaleway, Groq, a self-hosted
+# vLLM or faster-whisper server), which is what keeps the models swappable.
+AI_BASE_URL = os.getenv("AI_BASE_URL", "https://api.scaleway.ai/v1")
+STT_BASE_URL = os.getenv("STT_BASE_URL", AI_BASE_URL)
+STT_API_KEY = os.getenv("STT_API_KEY", AI_API_KEY)
+STT_MODEL = os.getenv("STT_MODEL", "whisper-large-v3")
+LLM_MODEL = os.getenv("LLM_MODEL", "qwen3.6-35b-a3b")
+
+# Prices used by the cost meter (EUR, Scaleway list prices, Dec 2026).
+STT_EUR_PER_MIN = float(os.getenv("STT_EUR_PER_MIN", "0.003"))
+LLM_EUR_PER_M_IN = float(os.getenv("LLM_EUR_PER_M_IN", "0.25"))
+LLM_EUR_PER_M_OUT = float(os.getenv("LLM_EUR_PER_M_OUT", "1.50"))
+SEK_PER_EUR = float(os.getenv("SEK_PER_EUR", "11.0"))
+
+MOCK = not AI_API_KEY
+
+# Matching knobs (see app/matching.py).
+SIMILAR_K = int(os.getenv("SIMILAR_K", "25"))
+ASK_THRESHOLD = float(os.getenv("ASK_THRESHOLD", "0.25"))
+MAX_QUESTIONS = int(os.getenv("MAX_QUESTIONS", "3"))
