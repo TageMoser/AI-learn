@@ -47,7 +47,11 @@ from pathlib import Path
 from app.catalog import PRICE, PRICE_ITEMS, REFRIGERANTS, line_amount
 from app.models import HoldoutJob, InvoiceLine, PastJob, Plant, Site, Technician
 
-SEED = 20261210
+SEED = int(os.getenv("DATA_SEED", "20261210"))   # another seed = a fresh test set
+# VOCAB=unseen swaps every slang word and speech-to-text garble for a second
+# list that the parser was never tuned on. Improvements to the parser must hold
+# up there too, otherwise they only learned this file's phrasebook.
+VOCAB = os.getenv("VOCAB", "dev")
 # Switch realism features off one at a time to see what each costs, e.g.
 #   REALISM_OFF=speech,nodiff python -m data.generate
 # speech: every technician speaks like the tidy ones, no slang/garbling/clock times
@@ -438,6 +442,39 @@ STT_SV = [("läckspray", "läck spray"), ("kontaktorn", "kontakt torn"), ("depå
           ("silverlod", "silver lod"), ("kvävgas", "kväve gas"), ("expansionsventil", "expansions ventil"), ("givare", "gi vare")]
 
 
+UNSEEN = {  # real trade words, written before the parser was improved, never added to it
+    "LSPR": [("Went round with the Big Blu.", "Gick runt med Big Blu."), ("Soaped the joints.", "Tvålade skarvarna.")],
+    "KVAV": [("Did a strength test, 30 bar for a while.", "Gjorde hållfasthetsprov, 30 bar en stund.")],
+    "LOD": [("Silfossed it back together.", "Silfosade ihop den."), ("Gas-welded the joint.", "Gassvetsade skarven.")],
+    "RENG": [("Jet-washed the condenser with the chemical.", "Spolade kondensorn med kemen.")],
+    "FILT": [("Changed the DML.", "Bytte DML:en."), ("New drier shell.", "Nytt torkfilterhus.")],
+    "TXV": [("Swapped the TES2.", "Bytte TES2:an."), ("Changed the thermostatic.", "Bytte termostatventilen.")],
+    "EXV": [("Put in a new ETS.", "Satte i en ny ETS.")],
+    "HPV": [("Changed the gas cooler valve.", "Bytte gaskylarventilen.")],
+    "FMOT": [("The fan was dead, put a new one in.", "Fläkten var död, satte i en ny."), ("Replaced the ebm.", "Bytte ebm:en.")],
+    "KOMP": [("Swapped the scroll.", "Bytte scrollen."), ("Put in a new Copeland.", "Satte i en ny Copeland.")],
+    "KONT": [("Changed the relay for the compressor, contacts were burnt.", "Bytte reläet till kompressorn.")],
+    "PRESS": [("Changed the KP5.", "Bytte KP5:an.")],
+    "MAGV": [("Swapped the EVR coil.", "Bytte EVR-spolen.")],
+    "TRG": [("Changed the AKS 2050.", "Bytte AKS 2050.")],
+    "VXV": [("Changed the slide valve on the heat pump.", "Bytte slidventilen på värmepumpen.")],
+    "CIRK": [("Changed the brine pump.", "Bytte köldbärarpumpen.")],
+    "JOUR": [("Came out on the on-call phone.", "Åkte på jourtelefonen.")],
+}
+UNSEEN_GIV = [("Swapped the PT1000.", "Bytte PT1000:an.")]
+UNSEEN_REF = [("Gassed it up, {q} {u}.", "Gasade upp, {q} {u}."), ("Added {q} {u} of freon.", "Fyllde {q} {u} freon.")]
+UNSEEN_POE = ("Put {q} litres of the ester oil in.", "Hällde i {q} liter esterolja.")
+UNSEEN_DEPOT = [("Took the junk and the old oil back to the yard.", "Körde skrotet och gamla oljan till gården.")]
+UNSEEN_STT_EN = [("leak spray", "leaks pray"), ("contactor", "contact her"), ("compressor", "compress or"),
+                 ("drier", "dry ear"), ("valve", "vowel"), ("depot", "deep pot"), ("nitrogen", "night region")]
+if VOCAB == "unseen":
+    for _c, _v in UNSEEN.items():
+        SAY[_c]["jargon"] = _v
+    GIV_SAY["jargon"] = UNSEEN_GIV
+    DEPOT_LOOSE = UNSEEN_DEPOT
+    STT_EN = UNSEEN_STT_EN
+
+
 def fmt(pair, **kw):
     en, sv = pair
     return en.format(**{k: v[0] for k, v in kw.items()}), sv.format(**{k: v[1] for k, v in kw.items()})
@@ -465,7 +502,7 @@ def say_item(code: str, qty: float, hb: Habits, rng) -> tuple[tuple[str, str], b
             unit = (unit[0].rstrip("s"), unit[1])
         if jarg:
             q = num_txt(qty, hb.digits, rng)
-            return fmt(rng.choice([("Put {q} {u} of gas in.", "Fyllde på {q} {u} gas."), ("Charged {q} {u}.", "Laddade {q} {u}.")]),
+            return fmt(rng.choice(UNSEEN_REF if VOCAB == "unseen" else [("Put {q} {u} of gas in.", "Fyllde på {q} {u} gas."), ("Charged {q} {u}.", "Laddade {q} {u}.")]),
                        q=q, u=unit), True
         if rng.random() < hb.slip and qty > 1:
             wrong = num_txt(qty - 1, hb.digits, rng)
@@ -477,13 +514,13 @@ def say_item(code: str, qty: float, hb: Habits, rng) -> tuple[tuple[str, str], b
     if code == "POE":
         q = num_txt(qty, hb.digits, rng)
         if jarg:
-            return fmt(("Put in {q} litres of Emkarate.", "Hällde i {q} liter Emkarate."), q=q), True
+            return fmt(UNSEEN_POE if VOCAB == "unseen" else ("Put in {q} litres of Emkarate.", "Hällde i {q} liter Emkarate."), q=q), True
         if rng.random() < hb.units:
             return fmt(("Topped up {q} cans of oil.", "Fyllde på {q} burkar olja."), q=q), True
         return fmt(("Topped up {q} litres of new POE oil.", "Fyllde på {q} liter ny POE-olja."), q=q), False
     if code == "GIV":
         if qty == 2:
-            return (("Swapped both probes.", "Bytte båda probarna."), True) if jarg else (("Replaced two sensors.", "Bytte två givare."), False)
+            return ((("Swapped both PT1000s.", "Bytte båda PT1000.") if VOCAB == "unseen" else ("Swapped both probes.", "Bytte båda probarna.")), True) if jarg else (("Replaced two sensors.", "Bytte två givare."), False)
         return (rng.choice(GIV_SAY["jargon"]), True) if jarg else (rng.choice(GIV_SAY["clean"]), False)
     variants = SAY[code]
     if jarg and variants.get("jargon"):
