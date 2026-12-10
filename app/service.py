@@ -1,0 +1,197 @@
+"""What the app can do, as plain functions.
+
+Two front doors call these: the FastAPI server (app/main.py) and the in-browser
+build (app/browser.py), which runs this same Python inside the web page so the
+demo can be hosted as a static site with no server at all.
+"""
+from __future__ import annotations
+
+import json
+from datetime import datetime
+
+from . import config, pipeline, providers, store
+from .catalog import PRICE, PRICE_ITEMS
+from .matching import _group
+from .models import JOB_TYPE_SV, DraftWorkOrder, PlantRecordEntry
+
+MAX_AUDIO_BYTES = 8 * 1024 * 1024          # a 2 minute phone recording is well under 2 MB
+
+
+class ServiceError(Exception):
+    def __init__(self, status: int, message: str):
+        super().__init__(message)
+        self.status, self.message = status, message
+
+
+def seed_demo_jobs() -> None:
+    """Three finished drafts so the manager view is not empty on first open."""
+    if store.JOBS:
+        return
+    truth = {h.job_id: h for h in store.HOLDOUT}
+    picks, types = [], set()
+    for n in store.DEMO_NOTES:                       # three different job types, each with a planted miss
+        if truth[n["job_id"]].omitted_codes and n["job_type"] not in types and len(picks) < 3:
+            picks.append(n); types.add(n["job_type"])
+    for i, n in enumerate(picks):
+        h = truth[n["job_id"]]
+        job = pipeline.create_job(technician_id=h.technician_id, site_id=h.site_id, plant_id=h.plant_id,
+                                  transcript=h.note_sv, audio_seconds=round(len(h.note_sv.split()) / 2.3 + 2, 1),
+                                  use_llm=False, job_id=f"N-{1001 + i}")
+        used = {_group(l.code) for l in h.true_lines}
+        while job.status == "questions":
+            q = next(q for q in job.questions if q.answer is None)
+            pipeline.answer(job, q.question_id, _group(q.code) in used, "tap")
+        store.save(job)
+
+
+def _job(job_id: str) -> DraftWorkOrder:
+    if job_id not in store.JOBS:
+        raise ServiceError(404, "Jobbet finns inte")
+    return store.JOBS[job_id]
+
+
+def _view(job: DraftWorkOrder) -> dict:
+    """A job plus the names a screen needs, so screens never join data themselves."""
+    site, plant = store.SITES[job.site_id], store.PLANTS[job.plant_id]
+    return {**job.model_dump(), "site_name": site.name, "customer": site.customer, "plant_name": plant.name_sv,
+            "technician_name": store.TECHS[job.technician_id].name, "job_type_sv": JOB_TYPE_SV[job.job_type],
+            "mock": config.MOCK}
+
+
+
+def meta() -> dict:
+    return {
+        "mock": config.MOCK, "stt_model": config.STT_MODEL, "llm_model": config.LLM_MODEL,
+        "technicians": [t.model_dump() for t in store.TECHS.values()],
+        "sites": [s.model_dump() for s in store.SITES.values()],
+        "price_list": [p.model_dump(exclude={"spoken_sv"}) for p in PRICE_ITEMS],
+        "demo_notes": [{**n, "site_name": store.SITES[n["site_id"]].name, "plant_name": store.PLANTS[n["plant_id"]].name_sv,
+                        "job_type_sv": JOB_TYPE_SV[n["job_type"]]} for n in store.DEMO_NOTES],
+    }
+
+
+def create_job(technician_id: str, site_id: str, plant_id: str, text: str = "", duration_seconds: float = 0,
+               audio: bytes | None = None, filename: str = "note.webm") -> dict:
+    """Create a draft from a voice note (audio) or from text (typed, or a demo note in mock mode)."""
+    if technician_id not in store.TECHS or site_id not in store.SITES or plant_id not in store.PLANTS:
+        raise ServiceError(400, "Okänd tekniker, kund eller anläggning")
+    transcript, seconds = text.strip(), max(0.0, min(float(duration_seconds or 0), 600))
+    if audio is not None and not config.MOCK:
+        if len(audio) > MAX_AUDIO_BYTES:
+            raise ServiceError(413, "Inspelningen är för lång")
+        try:
+            transcript = providers.transcribe(audio, filename)
+        except Exception as e:
+            print(f"[stt] failed: {e!r}")
+            raise ServiceError(502, "Transkriberingen misslyckades. Försök igen eller skriv in texten.")
+    if not transcript:
+        raise ServiceError(400, "Ingen anteckning: spela in, välj en demoanteckning eller skriv text")
+    if not seconds:
+        seconds = round(len(transcript.split()) / 2.3 + 2, 1)        # typed text: estimate speaking time
+    job = pipeline.create_job(technician_id=technician_id, site_id=site_id, plant_id=plant_id,
+                              transcript=transcript, audio_seconds=seconds, use_llm=not config.MOCK)
+    return _view(store.save(job))
+
+
+def get_job(job_id: str) -> dict:
+    return _view(_job(job_id))
+
+
+def _open_question(job_id: str, question_id: str) -> DraftWorkOrder:
+    job = _job(job_id)
+    if job.status == "approved" or not any(q.question_id == question_id for q in job.questions):
+        raise ServiceError(400, "Frågan kan inte besvaras")
+    return job
+
+
+def answer_tap(job_id: str, question_id: str, yes: bool) -> dict:
+    job = _open_question(job_id, question_id)
+    return _view(store.save(pipeline.answer(job, question_id, bool(yes), "tap")))
+
+
+def answer_voice(job_id: str, question_id: str, duration_seconds: float, audio: bytes, filename: str = "answer.webm") -> dict:
+    """A spoken ja/nej. Returns understood=false when unclear so the app asks for a tap."""
+    if config.MOCK:
+        raise ServiceError(400, "Röstsvar kräver en API-nyckel. Tryck Ja eller Nej.")
+    job = _open_question(job_id, question_id)
+    if len(audio) > MAX_AUDIO_BYTES:
+        raise ServiceError(413, "Inspelningen är för lång")
+    try:
+        heard = providers.transcribe(audio, filename)
+    except Exception as e:
+        print(f"[stt] failed: {e!r}")
+        raise ServiceError(502, "Kunde inte höra svaret. Tryck Ja eller Nej.")
+    job.cost.stt_seconds += max(1.0, min(float(duration_seconds or 0), 30))
+    yes = pipeline.yes_no(heard)
+    if yes is None:
+        return {**_view(store.save(pipeline.recalc(job))), "understood": False, "heard": heard}
+    return {**_view(store.save(pipeline.answer(job, question_id, yes, "voice"))), "understood": True, "heard": heard}
+
+
+def manager_jobs() -> list[dict]:
+    jobs = sorted(store.JOBS.values(), key=lambda j: j.created_at, reverse=True)
+    return [_view(j) for j in jobs]
+
+
+def edit_lines(job_id: str, lines: list[dict]) -> dict:
+    """The manager's edit. Unchanged lines keep their origin; changed or new ones become 'manager'."""
+    job = _job(job_id)
+    if job.status == "approved":
+        raise ServiceError(400, "Redan godkänd")
+    old = {l.code: l for l in job.lines}
+    new = []
+    for l in lines:
+        code, qty = str(l.get("code", "")), float(l.get("qty") or 0)
+        if code not in PRICE or qty <= 0 or qty > 1000:
+            raise ServiceError(400, f"Ogiltig rad: {code}")
+        if code in old and abs(old[code].qty - qty) < 1e-9:
+            new.append(old[code])
+        else:
+            new.append(pipeline.mk_line(code, qty, "manager"))
+    job.lines = new
+    return _view(store.save(pipeline.recalc(job)))
+
+
+def approve(job_id: str) -> dict:
+    job = _job(job_id)
+    for q in job.questions:                       # unanswered questions do not block the manager
+        if q.answer is None:
+            q.answer = False
+    job.status, job.approved_at = "approved", datetime.now().isoformat(timespec="seconds")
+    return _view(store.save(pipeline.recalc(job)))
+
+
+def plant_record(plant_id: str) -> dict:
+    """The plant's service history: past jobs plus everything approved here."""
+    if plant_id not in store.PLANTS:
+        raise ServiceError(404, "Anläggningen finns inte")
+    plant = store.PLANTS[plant_id]
+    entries = [PlantRecordEntry(job_id=j.job_id, date=j.approved_at[:10], technician_id=j.technician_id, job_type=j.job_type,
+                                work_done_sv=j.work_done_sv, next_step_sv=j.next_step_sv, total_sek=j.total_sek)
+               for j in store.JOBS.values() if j.plant_id == plant_id and j.status == "approved"]
+    entries += [PlantRecordEntry(job_id=j.job_id, date=j.date, technician_id=j.technician_id, job_type=j.job_type,
+                                 work_done_sv=j.note_sv, next_step_sv="", total_sek=j.total_sek)
+                for j in store.HISTORY if j.plant_id == plant_id]
+    entries.sort(key=lambda e: e.date, reverse=True)
+    return {"plant": plant.model_dump(), "site_name": store.SITES[plant.site_id].name,
+            "entries": [{**e.model_dump(), "job_type_sv": JOB_TYPE_SV[e.job_type],
+                         "technician_name": store.TECHS[e.technician_id].name} for e in entries]}
+
+
+
+def catchrate() -> dict:
+    f = store.GEN / "catch_rate.json"
+    if not f.exists():
+        raise ServiceError(404, "Kör python -m scripts.catch_rate först")
+    return json.loads(f.read_text(encoding="utf-8"))
+
+
+def demo_reset() -> dict:
+    store.reset()
+    seed_demo_jobs()
+    return {"ok": True, "jobs": len(store.JOBS)}
+
+
+def startup() -> None:
+    store.load_jobs()
+    seed_demo_jobs()

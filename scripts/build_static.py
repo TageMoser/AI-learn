@@ -1,0 +1,103 @@
+"""Builds docs/index.html: the whole demo as one static page, no server.
+
+Why: a static page can be hosted anywhere for free (GitHub Pages, a Claude
+artifact). A static page cannot run Python, so this script runs the real
+pipeline now, for every demo note and every possible yes/no answer path, and
+embeds the results. The page then only looks things up.
+
+Limits of the static build: demo notes only (no free text, no microphone, no
+AI calls), and jobs live in one browser, so phone and manager view must be the
+same device. The real app (uvicorn app.main:app) has none of these limits.
+
+Run:  python -m scripts.build_static
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import tempfile
+
+os.environ["RUNTIME_DIR"] = tempfile.mkdtemp()
+os.environ.pop("AI_API_KEY", None)
+
+from app import pipeline, service, store  # noqa: E402
+
+STATIC = store.ROOT / "static"
+OUT = store.ROOT / "docs" / "index.html"
+
+
+def tree(job) -> dict:
+    """The job now, plus what it becomes after a yes or a no to the open question."""
+    node = {"job": service._view(job)}
+    q = next((q for q in job.questions if q.answer is None), None)
+    if q:
+        for key, yes in (("yes", True), ("no", False)):
+            node[key] = tree(pipeline.answer(job.model_copy(deep=True), q.question_id, yes, "tap"))
+    return node
+
+
+def part(page: str, tag: str) -> str:
+    html = (STATIC / page).read_text(encoding="utf-8")
+    return re.findall(rf"<{tag}[^>]*>(.*?)</{tag}>", html, re.S)[-1]
+
+
+def main() -> None:
+    service.startup()
+    meta = {**service.meta(), "static": True}
+    trees = []
+    for n in store.DEMO_NOTES:
+        job = pipeline.create_job(technician_id=n["technician_id"], site_id=n["site_id"], plant_id=n["plant_id"],
+                                  transcript=n["note_sv"], audio_seconds=round(len(n["note_sv"].split()) / 2.3 + 2, 1),
+                                  use_llm=False, job_id="N-X")
+        trees.append(tree(job))
+    data = {"meta": meta, "trees": trees, "seed": service.manager_jobs(), "catchrate": service.catchrate(),
+            "records": {pid: service.plant_record(pid) for pid in store.PLANTS}}
+
+    common = (STATIC / "common.js").read_text(encoding="utf-8")
+    common = re.sub(r"async function api\(.*?\n}\n", "", common, flags=re.S)       # the shim provides api()
+    screens = [("tech", "index.html", "Tekniker"), ("manager", "manager.html", "Arbetsledare"), ("catchrate", "catchrate.html", "Träffsäkerhet")]
+    sections, scripts = [], []
+    for sid, page, _ in screens:
+        wide = "" if sid == "tech" else " wide"
+        sections.append(f'<main class="screen{wide} hide" id="screen-{sid}"><span id="mode" class="hide"></span>{part(page, "main")}</main>')
+        extra = 'ROOT.addEventListener("show", () => load(true));' if sid == "manager" else ""
+        # each screen's script runs with $ scoped to its own section, so ids may repeat
+        scripts.append(f'(function(ROOT){{ const $ = (s, el = ROOT) => el.querySelector(s);\n{part(page, "script")}\n{extra} }})(document.getElementById("screen-{sid}"));')
+    nav = "".join(f'<a href="#{sid}" data-s="{sid}">{label}</a>' for sid, _, label in screens)
+    html = f"""<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Röstarbetsorder: klickbar demo</title>
+<meta name="claude:search" content="Clickable demo of a voice work-order assistant for refrigeration service engineers, in Swedish, on synthetic data. Pick a demo voice note, answer yes or no check questions, then review and approve the draft invoice as service manager. A third tab shows catch-rate numbers. Three tabs with cards and tables in blue and green.">
+<style>{(STATIC / "app.css").read_text(encoding="utf-8")}</style>
+</head>
+<body>
+<header class="top"><h1>Röstarbetsorder</h1><span class="badge">Klickbar demo, syntetiska data</span><nav>{nav}</nav></header>
+{chr(10).join(sections)}
+<script>const DATA = {json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")};</script>
+<script>{(STATIC / "static_shim.js").read_text(encoding="utf-8")}</script>
+<script>{common}</script>
+<script>{chr(10).join(scripts)}</script>
+<script>
+function route() {{
+  const s = ["tech", "manager", "catchrate"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "tech";
+  document.querySelectorAll(".screen").forEach(el => el.classList.toggle("hide", el.id !== "screen-" + s));
+  document.querySelectorAll("header nav a").forEach(a => a.classList.toggle("on", a.dataset.s === s));
+  document.getElementById("screen-" + s).dispatchEvent(new Event("show"));
+  window.scrollTo(0, 0);
+}}
+window.addEventListener("hashchange", route); route();
+</script>
+</body>
+</html>
+"""
+    OUT.parent.mkdir(exist_ok=True)
+    OUT.write_text(html, encoding="utf-8")
+    print(f"wrote {OUT} ({len(html) / 1024:.0f} KB, {len(trees)} demo notes)")
+
+
+if __name__ == "__main__":
+    main()

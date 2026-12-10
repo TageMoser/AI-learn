@@ -80,6 +80,18 @@ python -m scripts.catch_rate           # catch rate with rules (free)
 python -m scripts.catch_rate --llm     # catch rate with the real model
 ```
 
+### Static click-through demo (no server)
+
+```bash
+python -m scripts.build_static         # writes docs/index.html
+```
+
+One self-contained page that can be hosted anywhere, including GitHub Pages
+(Settings, Pages, branch `main`, folder `/docs`). The real pipeline runs at
+build time for every demo note and every yes/no answer path, and the page only
+looks the results up. It supports demo notes only (no microphone, free text or
+AI calls), and jobs stay in one browser.
+
 ## Synthetic data
 
 `data/generate.py` builds one fictional service company: 34 sites, 75 plants,

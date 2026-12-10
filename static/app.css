@@ -51,3 +51,5 @@ tr.added td{background:var(--add)}tr.mgr td{background:var(--mgr)}
 .kpi .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}.kpi .l{font-size:13px;color:var(--muted)}
 .kpi .s{font-size:12px;color:var(--muted);margin-top:2px}
 .bar{height:8px;background:#e8edf1;border-radius:9px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:#1a7f37}
+.split>*{min-width:0}
+@media(max-width:600px){.hide-s{display:none}main{padding:10px}.card{padding:12px}}
