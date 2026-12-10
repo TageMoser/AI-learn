@@ -101,13 +101,23 @@ function start() {
     <div class="s">${META.static ? "Pick a sample job below to try it." : "Tell it like you would tell a colleague. I write the work order."}</div>
     ${META.mock ? "" : `<button class="talk" id="talk" aria-label="Record a voice note">${ICON.mic}</button><div class="talkcap">Tap to talk</div>`}`, "hero");
   if ($("#talk")) $("#talk").onclick = () => $("#mic").onclick();
+  samples();
+  $("#composer").classList.toggle("hide", !!META.static);
+}
+// A failed call never leaves a dead end: a lost connection or a server fault
+// gets a "Try again" button that repeats the same step.
+const flaky = e => !e.status || e.status >= 500;
+function retry(e, again) {
+  const b = add(esc(e.message), "b a bad");
+  quick(`<button class="chip big fill">Try again</button>`, "one").firstChild.onclick = () => { b.remove(); again(); };
+}
+function samples() {
   // four short samples, one per kind of job, so there is something to tap
   const seen = new Set(), picks = META.demo_notes.map((n, i) => ({ n, i })).filter(({ n }) => !seen.has(n.job_type) && seen.add(n.job_type)).slice(0, 4);
   quick(picks.map(({ n, i }) => `<button class="chip sample" data-i="${i}"><b>${esc(n.job_type_label.split(/ and | \/ /)[0])}</b><span>${esc(plantOf(n.plant_id).s.name)}</span></button>`).join(""), META.static ? "samples" : "samples line");
   quickEl.querySelectorAll(".chip").forEach(b => b.onclick = () => {
     const n = META.demo_notes[b.dataset.i]; $("#plant").value = n.plant_id; send(n.note);
   });
-  $("#composer").classList.toggle("hide", !!META.static);
 }
 
 async function init() {
@@ -147,7 +157,12 @@ async function send(text, blob, secs, ext) {
     wait.remove();
     if (blob) { mine.textContent = JOB.transcript; fold(mine); }
     draft(); strip(true); busy = false; next();
-  } catch (e) { wait.remove(); bot(e.message); busy = false; }
+  } catch (e) {
+    wait.remove(); busy = false;
+    if (flaky(e)) return retry(e, () => { mine.remove(); send(text, blob, secs, ext); });
+    bot(e.message); if (text && !META.static) { $("#text").value = text; swap(); }      // e.g. "I didn't catch the job": let them fix the note
+    samples();
+  }
 }
 
 let BASE = new Set();
@@ -196,7 +211,7 @@ async function answer(q, yes, viaVoice) {
       };
     }
     busy = false; next();
-  } catch (e) { busy = false; bot(e.message); }
+  } catch (e) { busy = false; retry(e, () => { mine.remove(); answer(q, yes, viaVoice); }); }
 }
 
 // Last step: an open question, so the engineer can add what nobody asked about.
@@ -219,7 +234,7 @@ async function more(text, blob, secs, ext) {
     JOB = r; if (blob) mine.textContent = r.heard;
     total();
     await say(r.added_lines.length ? `Okay, I'll add ${listed(r.added_lines)}.` : "Noted. I didn't find anything new to bill in that.");
-  } catch (e) { bot(e.message); }
+  } catch (e) { bot(e.message); if (text) { $("#text").value = text; swap(); } }
   busy = false; anythingElse();
 }
 

@@ -7,9 +7,11 @@ const cost = n => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumF
 
 async function api(path, opts = {}) {
   if (opts.json) { opts.body = JSON.stringify(opts.json); opts.headers = { "Content-Type": "application/json" }; }
-  const r = await fetch(path, opts);
+  let r;
+  try { r = await fetch(path, opts); }
+  catch (e) { const err = new Error("No connection. Check your signal and try again."); err.status = 0; throw err; }
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(data.detail || "Something went wrong (" + r.status + ")");
+  if (!r.ok) { const err = new Error(data.detail || "Something went wrong (" + r.status + ")"); err.status = r.status; throw err; }
   return data;
 }
 
