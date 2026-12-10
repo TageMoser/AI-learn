@@ -12,7 +12,7 @@ Everything runs on **synthetic data**. No real customer data is in this repo.
 | Screen | Path | What it does |
 |---|---|---|
 | Engineer (phone) | `/` | A chat: say or type the note, tap yes or no on the check questions |
-| Manager | `/manager` | Draft invoices, added lines in green, edit, approve |
+| Manager | `/manager` | Draft invoices, added lines marked in orange, edit, approve |
 | Results | `/catchrate` | How many planted misses the chain catches, and what it costs |
 
 ## How it works
