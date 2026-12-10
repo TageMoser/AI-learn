@@ -158,6 +158,45 @@ def tune_on_history(n_val=60, thresholds=(0.15, 0.20, 0.25, 0.30, 0.35, 0.45)):
     return res
 
 
+def fresh_jobs(n=1500, seed=777):
+    """More held-back jobs from the same generator, made in memory with a new
+    seed (same sites and plants). 100 jobs is too few to tell a real change in
+    the false-question rate from noise; 1,500 is enough."""
+    from data import generate as G
+    from app.models import HoldoutJob, Technician
+    from app.store import PLANTS
+    sites = G.build_sites(random.Random(G.SEED))
+    if [p.plant_id for s in sites for p in s.plants] != list(PLANTS):
+        return []                                       # data was regenerated differently; skip
+    techs = [Technician(technician_id=f"T-{i:02d}", name=x) for i, x in enumerate(G.TECH_NAMES, 1)]
+    rng, out = random.Random(seed), []
+    for i in range(n):
+        j = G.one_job(rng, sites, techs)
+        out.append(HoldoutJob(job_id=f"F-{i:04d}", date="2026-12-05", technician_id=j["tech"].technician_id,
+                              site_id=j["site"].site_id, plant_id=j["plant"].plant_id, job_type=j["job_type"],
+                              note=j["note"], note_sv=j["note_sv"], true_lines=j["true_lines"],
+                              omitted_codes=j["omitted"]))
+    return out
+
+
+def yes_rate_by_question(jobs):
+    """How often each (job type, item) question really gets a yes."""
+    from collections import defaultdict
+    st = defaultdict(lambda: [0, 0])
+    for h in jobs:
+        truth = {_group(l.code) for l in h.true_lines}
+        job = pipeline.create_job(technician_id=h.technician_id, site_id=h.site_id, plant_id=h.plant_id,
+                                  transcript=h.note, audio_seconds=90, use_llm=False, job_id=h.job_id)
+        while job.status == "questions":
+            q = next(q for q in job.questions if q.answer is None)
+            pipeline.answer(job, q.question_id, _group(q.code) in truth, "tap")
+        for q in job.questions:
+            s = st[f"{h.job_type}/{_group(q.code)}"]
+            s[0] += 1
+            s[1] += bool(q.answer)
+    return {k: dict(asked=n, yes_rate=round(y / n, 2)) for k, (n, y) in sorted(st.items(), key=lambda t: -t[1][0]) if n >= 15}
+
+
 def main():
     out = {}
     base = run()
@@ -176,6 +215,11 @@ def main():
     out["threshold_sweep"] = {t: {k: v for k, v in summarise(run(threshold=t)).items()
                                   if k in ("catch_rate", "credited_sek", "questions_per_job", "false_rate")}
                               for t in (0.15, 0.20, 0.25, 0.30, 0.35, 0.45)}
+    fresh = fresh_jobs()
+    if fresh:
+        rows = [run_one(h, h.note) for h in fresh]
+        out["fresh_1500"] = summarise(rows)
+        out["fresh_1500_yes_rate_by_question"] = yes_rate_by_question(fresh)
     tuned = tune_on_history()
     out["threshold_tuned_on_history"] = dict(scores=tuned, best=max(tuned, key=lambda t: tuned[t]["score"]),
                                              in_use=config.ASK_THRESHOLD)
