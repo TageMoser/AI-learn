@@ -37,6 +37,7 @@ Prices are plausible Swedish list prices for 2026, not quotes from a supplier.
 from __future__ import annotations
 
 import json
+import os
 import random
 import re
 from dataclasses import asdict, dataclass
@@ -47,6 +48,13 @@ from app.catalog import PRICE, PRICE_ITEMS, REFRIGERANTS, line_amount
 from app.models import HoldoutJob, InvoiceLine, PastJob, Plant, Site, Technician
 
 SEED = 20261210
+# Switch realism features off one at a time to see what each costs, e.g.
+#   REALISM_OFF=speech,nodiff python -m data.generate
+# speech: every technician speaks like the tidy ones, no slang/garbling/clock times
+# contract: no service agreements      nodiff: every past job shows manager edits
+# manager: manager catches a flat 70%  mislabel: no misfiled past jobs   jour: no out-of-hours
+OFF = {x for x in os.getenv("REALISM_OFF", "").split(",") if x}
+TIDY = None   # set below
 OUT = Path(__file__).parent / "generated"
 N_HISTORY = 300
 N_HOLDOUT = 150
@@ -310,6 +318,16 @@ FINDING = {
               ("The condenser was clogged, cleared it and restarted.", "Kondensorn var igensatt, gjorde rent och startade om."),
               ("Tripped on high pressure, reset it and watched it for a while.", "Hade löst på högtryck, återställde och tittade på den en stund.")],
 }
+INTRO_HP = {  # heat pumps heat buildings: no "pull down", no defrost on ground-source, no clogged condenser
+    "leak_search": [("The {plant} at {site} kept tripping on low pressure, did a leak search.", "{plant_sv} hos {site} löste ut på lågtryck hela tiden, gjorde läcksökning.")],
+    "exp_valve": [("Poor heat from the {plant} at {site}, superheat all over the place.", "Dålig värme från {plant_sv} hos {site}, överhettningen hoppade överallt.")],
+    "sensor": [("{site}, {plant} gave the wrong supply temperature, faulty sensor.", "{site}, {plant_sv} gav fel framledningstemperatur, trasig givare.")],
+    "alarm": [("{site}, the {plant} was in alarm, no heat in the building.", "{site}, {plant_sv} stod i larm, ingen värme i huset."),
+              ("Alarm on the {plant} at {site}, high-pressure trip.", "Larm på {plant_sv} hos {site}, högtrycksfel.")],
+    "fan_motor": [("The fan on the outdoor unit of the {plant} at {site} had stopped.", "Fläkten på utedelen till {plant_sv} hos {site} stod still.")],
+}
+FINDING_HP = {"alarm": [("Low brine flow, bled the brine circuit and restarted.", "Lågt köldbärarflöde, luftade köldbärarkretsen och startade om."),
+                        ("Reset the trip and checked the flows.", "Återställde och kontrollerade flödena.")]}
 SAY = {  # code -> {"clean": [...], "jargon": [...]} ; jargon = slang, brand, shorthand that a keyword list may miss
     "LSPR": {"clean": [("Sprayed the joints with leak spray.", "Sprejade skarvarna med läckspray."),
                        ("Used leak-detection spray on the fittings.", "Använde läcksökningsspray på kopplingarna."),
@@ -380,7 +398,8 @@ DISTRACT = [
     ("Store manager wants a call about the price.", "Butikschefen vill bli uppringd om priset."),
     ("Box temperature was minus 18 when I left.", "Det var minus 18 i rummet när jag åkte."),
 ]
-VALVE_NOT_SAID = [("Got the superheat sorted and it holds temperature now.", "Fick ordning på överhettningen och nu håller den temperaturen."),
+VALVE_NOT_SAID = [  # the outcome, which says nothing about what was replaced
+   ("Got the superheat sorted and it holds temperature now.", "Fick ordning på överhettningen och nu håller den temperaturen."),
                   ("After the fix the superheat is back to normal.", "Efter åtgärd ligger överhettningen rätt igen."),
                   ("Sorted it, pulls down fine now.", "Fixat, drar ner fint nu.")]
 VALVE_NOT_USED = [("Adjusted the superheat on the valve and cleaned the strainer, then it ran fine.", "Justerade överhettningen på ventilen och rengjorde silen, sen gick den bra."),
@@ -442,6 +461,8 @@ def say_item(code: str, qty: float, hb: Habits, rng) -> tuple[tuple[str, str], b
     if code in REF_SPOKEN:
         r = rng.choice(REF_SPOKEN[code])
         unit = ("litres", "liter") if rng.random() < hb.units else ("kilos", "kilo")
+        if qty == 1:
+            unit = (unit[0].rstrip("s"), unit[1])
         if jarg:
             q = num_txt(qty, hb.digits, rng)
             return fmt(rng.choice([("Put {q} {u} of gas in.", "Fyllde på {q} {u} gas."), ("Charged {q} {u}.", "Laddade {q} {u}.")]),
@@ -529,7 +550,7 @@ def mk_line(code: str, qty: float, source="history") -> InvoiceLine:
 
 
 def group(code: str) -> str:
-    if code in ("TXV", "EXV", "HPV"):
+    if code in ("TXV", "EXV"):            # same grouping as app/matching.py
         return "VALVE"
     return "REF" if code in REFRIGERANTS else code
 
@@ -563,18 +584,27 @@ def recipe_items(job_type: str, kind: str):
     return [(c, over.get(c, p), q, f, n) for c, p, q, f, n in items]
 
 
-def one_job(rng, sites, techs, regular):
-    """The ground truth for one job: what was done, what is billable, what was said."""
+def one_job(key: str, sites, techs, regular):
+    """The ground truth for one job: what was done, what is billable, what was said.
+
+    Two random streams per job, seeded by the job's key: one for what happened,
+    one for how it was said. Switching a realism feature off (REALISM_OFF) then
+    changes only that feature, not which jobs were drawn."""
+    rng = random.Random(f"{SEED}:{key}:truth")
+    when = random_date(rng)
     site = rng.choice(sites)
     plant = rng.choice(site.plants)
     kind = kind_of(plant)
     tid = regular[site.site_id] if rng.random() < 0.75 else rng.choice(techs).technician_id
-    hb = HABITS[tid]
-    jw = KIND_JOB_WEIGHT.get(kind, {})
+    hb = HABITS[tid]                          # how they speak
+    forget_hb = REAL_HABITS[tid]              # how much they forget (kept when speech is switched off)
+    jw = dict(KIND_JOB_WEIGHT.get(kind, {}))
+    if "ground-source" in plant.name.lower():
+        jw["fan_motor"] = 0                   # no outdoor fan on a ground-source heat pump
     job_type = rng.choices(list(RECIPES), weights=[r["weight"] * jw.get(t, 1) for t, r in RECIPES.items()])[0]
     rec = RECIPES[job_type]
     hours = rng.randrange(int(rec["hours"][0] * 2), int(rec["hours"][1] * 2) + 1) / 2
-    contract = site.customer in CONTRACT_CUSTOMERS
+    contract = site.customer in CONTRACT_CUSTOMERS and "contract" not in OFF
 
     used: list[tuple[str, float]] = []       # everything physically used
     forget: dict[str, bool] = {}
@@ -605,11 +635,11 @@ def one_job(rng, sites, techs, regular):
         if real == "R717":
             qty = rng.choice([10, 15, 20, 30])
         used.append((real, qty))
-        fp = f * (hb.depot_forget if code == "DEPA" else hb.forget)
+        fp = f * (forget_hb.depot_forget if code == "DEPA" else forget_hb.forget)
         forget[real] = rng.random() < min(fp, 0.9)
-    if rng.random() < JOUR_P.get(job_type, 0):
+    if rng.random() < JOUR_P.get(job_type, 0) * ("jour" not in OFF):
         used.append(("JOUR", 1))
-        forget["JOUR"] = rng.random() < min(JOUR_FORGET * hb.forget, 0.9)
+        forget["JOUR"] = rng.random() < min(JOUR_FORGET * forget_hb.forget, 0.9)
     elif job_type == "alarm":
         decoys["JOUR"] = "normal hours"
 
@@ -625,14 +655,24 @@ def one_job(rng, sites, techs, regular):
     omitted = [c for c, _ in billable if forget[c]]
 
     # ---- the note
+    rng = random.Random(f"{SEED}:{key}:words")
     fmtd = dict(plant=(plant.name.lower(), plant.name_sv.lower()), plant_sv=(plant.name_sv.lower(), plant.name_sv.lower()),
                 site=(site.name, site.name))
     segs: list[tuple[str, str]] = []
     loose = hb.style in ("terse", "rambler", "jargon") and rng.random() < 0.6
-    intro = fmt(rng.choice((INTRO_LOOSE if loose else INTRO)[job_type]), **fmtd)
+    if kind == "heatpump" and job_type in INTRO_HP:
+        intro = fmt(rng.choice(INTRO_HP[job_type]), **fmtd)
+    else:
+        intro = fmt(rng.choice((INTRO_LOOSE if loose else INTRO)[job_type]), **fmtd)
+    if site.segment != "livsmedel":
+        intro = (intro[0].replace("store was", "customer was"), intro[1].replace("butiken fick", "kunden fick"))
     segs.append((cap(intro[0]), cap(intro[1])))
-    if job_type in FINDING:
-        segs.append(rng.choice(FINDING[job_type]))
+    findings = (FINDING_HP if kind == "heatpump" else FINDING).get(job_type, [])
+    findings = [f for f in findings if kind == "co2" or "gas cooler" not in f[0]]
+    if kind == "heatpump":
+        findings = [f for f in findings if "condenser" not in f[0]] or findings
+    if findings:
+        segs.append(rng.choice(findings))
     if job_type == "exp_valve" and not any(c in ("TXV", "EXV", "HPV") for c, _ in used):
         segs.append(rng.choice(VALVE_NOT_USED))
         decoys["VALVE"] = "adjusted, not replaced"
@@ -645,14 +685,16 @@ def one_job(rng, sites, techs, regular):
         if c in ("DEPA",):
             continue
         s, jarg = say_item(c, q, hb, rng)
+        if kind == "heatpump" and "defrost" in s[0]:
+            s = ("Replaced the supply temperature sensor.", "Bytte framledningsgivaren.")
         segs.append(s)
         if jarg:
             jargon_codes.append(c)
         if hb.style == "rambler" and rng.random() < 0.25:
             d = rng.choice(DISTRACT)
             segs.append(fmt(d, n=num_txt(rng.choice([2, 3, 4, 5]), hb.digits, rng)))
-    if job_type == "exp_valve" and any(c in ("TXV", "EXV", "HPV") for c, _ in used) and not any(c in ("TXV", "EXV", "HPV") for c, _ in said):
-        segs.append(rng.choice(VALVE_NOT_SAID))
+    if job_type == "exp_valve" and rng.random() < 0.6:
+        segs.append(rng.choice(VALVE_NOT_SAID))           # "sorted it": said whether or not a valve went in
     # said out loud that something typical was not used
     for g in list(decoys):
         if g in NEGATE and decoys[g] in ("not used", "normal hours") and rng.random() < hb.negate:
@@ -675,7 +717,10 @@ def one_job(rng, sites, techs, regular):
             segs.append(fmt(rng.choice(DEPOT), h=hours_txt(depot, hb.digits, rng)))
     if hb.style == "rambler" and rng.random() < 0.5:
         segs.append(fmt(rng.choice(DISTRACT), n=num_txt(rng.choice([2, 3, 4]), hb.digits, rng)))
-    nxt = rng.choice(NEXT[job_type])
+    nexts = NEXT[job_type]
+    if kind == "heatpump":
+        nexts = [n for n in nexts if not re.search(r"condenser|defrost|icing", n[0])] or [NONE]
+    nxt = rng.choice(nexts)
     if hb.style == "terse" and rng.random() < 0.6:
         nxt = NONE
     if nxt[0]:
@@ -688,13 +733,15 @@ def one_job(rng, sites, techs, regular):
         true_lines.append(mk_line("MILJ", 1))
     for g in {group(c) for c, _ in billable}:          # a billed item is never a decoy
         decoys.pop(g, None)
-    return dict(site=site, plant=plant, job_type=job_type, tech=tid, hb=hb, date=random_date(rng),
+    return dict(site=site, plant=plant, job_type=job_type, tech=tid, hb=hb, date=when,
                 note=note, note_sv=note_sv, next=nxt[0], true_lines=true_lines, omitted=omitted,
                 said=[c for c, _ in said if c in {b for b, _ in billable}], jargon=[c for c in jargon_codes if c in {b for b, _ in billable}],
                 decoys=[{"code": g, "reason": r} for g, r in sorted(decoys.items())], hours=billed_hours)
 
 
 HABITS: dict[str, Habits] = {}
+REAL_HABITS: dict[str, Habits] = {}
+TIDY = Habits("tidy", 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.0, 0.0, 1.0)
 
 
 def main() -> None:
@@ -704,14 +751,16 @@ def main() -> None:
     for i, (n, hb) in enumerate(TECHS, 1):
         t = Technician(technician_id=f"T-{i:02d}", name=n)
         techs.append(t)
-        HABITS[t.technician_id] = hb
+        HABITS[t.technician_id] = TIDY if "speech" in OFF else hb
+        REAL_HABITS[t.technician_id] = hb
     regular = {s.site_id: rng.choice(techs).technician_id for s in sites}   # each customer has a regular technician
 
     history: list[PastJob] = []
     for i in range(1, N_HISTORY + 1):
-        j = one_job(rng, sites, techs, regular)
+        j = one_job(f"J{i}", sites, techs, regular)
+        mrng = random.Random(f"{SEED}:J{i}:manager")
         summer = j["date"].month in (6, 7, 8)
-        no_diff = j["site"].city in NO_DIFF_CITIES
+        no_diff = j["site"].city in NO_DIFF_CITIES and "nodiff" not in OFF
         lines = []
         for l in j["true_lines"]:
             forgot = l.code in j["omitted"] or (l.code == "MILJ" and "DEPA" in j["omitted"])
@@ -720,13 +769,15 @@ def main() -> None:
                 # misses are noticed more than a can of spray, and in the
                 # summer rush much less gets patched at all.
                 p = (0.85 if l.amount_sek >= 1000 else 0.55) * (0.6 if summer else 1.0)
-                if rng.random() > p:
+                if "manager" in OFF:
+                    p = 0.70
+                if mrng.random() > p:
                     continue
                 l.source = "history" if no_diff else "manager"
             lines.append(l)
         if any(l.code == "MILJ" for l in lines) and not any(l.code == "DEPA" for l in lines):
             lines = [l for l in lines if l.code != "MILJ"]
-        jt = j["job_type"] if rng.random() > 0.08 else "alarm"   # some jobs are filed as "felsökning"
+        jt = j["job_type"] if mrng.random() > 0.08 or "mislabel" in OFF else "alarm"   # some jobs are filed as "felsökning"
         history.append(PastJob(job_id=f"J-{i:04d}", date=j["date"].isoformat(), technician_id=j["tech"],
                                site_id=j["site"].site_id, plant_id=j["plant"].plant_id, job_type=jt,
                                note=j["note"], lines=lines, total_sek=round(sum(l.amount_sek for l in lines), 2)))
@@ -734,7 +785,7 @@ def main() -> None:
 
     holdout: list[HoldoutJob] = []
     for i in range(1, N_HOLDOUT + 1):
-        j = one_job(rng, sites, techs, regular)
+        j = one_job(f"H{i}", sites, techs, regular)
         holdout.append(HoldoutJob(job_id=f"H-{i:03d}", date=(date(2026, 12, 1) + timedelta(days=i % 9)).isoformat(),
                                   technician_id=j["tech"], site_id=j["site"].site_id,
                                   plant_id=j["plant"].plant_id, job_type=j["job_type"], note=j["note"], note_sv=j["note_sv"],

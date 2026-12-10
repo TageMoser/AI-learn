@@ -1,164 +1,164 @@
 [
  {
-  "job_id": "H-048",
-  "site_id": "S-008",
-  "plant_id": "S-008-P1",
-  "technician_id": "T-10",
-  "job_type": "exp_valve",
-  "note": "Poor cooling on the freezer unit, frozen aisles at Stormarknad Bromma, superheat was far too high. Re-brazed the joint with silver solder. After the fix the superheat is back to normal. Around four and a half hours, give or take. If it doesn't hold temperature we'll look at the evaporator.",
-  "note_sv": "Dålig kyleffekt på frysaggregat frysgondoler hos Stormarknad Bromma, överhettningen var alldeles för hög. Lödde om skarven med silverlod. Efter åtgärd ligger överhettningen rätt igen. Runt fyra och en halv timme, ungefär. Håller den inte temperaturen får vi titta på förångaren."
- },
- {
-  "job_id": "H-108",
-  "site_id": "S-034",
-  "plant_id": "S-034-P2",
+  "job_id": "H-092",
+  "site_id": "S-025",
+  "plant_id": "S-025-P1",
   "technician_id": "T-12",
   "job_type": "compressor",
-  "note": "Läkemedelslagret Strängnäs, process cooling line 1. The compressor had seized. Changed out the comp. Stood it with OFN overnight, no drop. Brazed it in with silver solder. Topped up 8 kilos of 449A. On site for 10.5 hours. Return visit in a week to check the oil level.",
-  "note_sv": "Läkemedelslagret Strängnäs, processkyla linje 1. Kompressorn hade skurit. Bytte kompen. Lät den stå med kväve-gas över natten, inget fall. Lödde in det nya med silverlod. Fyllde på 8 kilo 449A. Var på plats i 10,5 timmar. Återbesök om en vecka för att kontrollera oljenivån."
- },
- {
-  "job_id": "H-050",
-  "site_id": "S-029",
-  "plant_id": "S-029-P1",
-  "technician_id": "T-10",
-  "job_type": "leak_search",
-  "note": "At Bageriet Kungsängen, the cold room, raw materials was losing pressure so I did a leak search. Yeah so pinhole in the evaporator, vibration damage. Brazed it in with silver solder. On site for 4 hours. If it leaks again the whole pipe run needs replacing.",
-  "note_sv": "Var hos Bageriet Kungsängen, kylrum råvaror tappade tryck så jag gjorde en läcksökning. Ja så ett nålstick i förångaren, vibrationsskada. Lödde in det nya med silverlod. Var på plats i 4 timmar. Om det läcker igen behöver hela rörsträckan bytas."
- },
- {
-  "job_id": "H-058",
-  "site_id": "S-034",
-  "plant_id": "S-034-P1",
-  "technician_id": "T-07",
-  "job_type": "exp_valve",
-  "note": "Poor cooling on the co2 freezer tunnel at Läkemedelslagret Strängnäs, superheat was far too high. Eh, re-brazed the joint with silver solder. Pressure-tested with nitrogen. Topped up 3 kilos of CO2. Got the superheat sorted and it holds temperature now. No depot run today. It came to 4 hours on site. Check the superheat again at the next service.",
-  "note_sv": "Dålig kyleffekt på frystunnel co2 hos Läkemedelslagret Strängnäs, överhettningen var alldeles för hög. Öh, lödde om skarven med silverlod. Tryckprovade med kvävgas. Fyllde på 3 kilo koldioxid. Fick ordning på överhettningen och nu håller den temperaturen. Ingen depå idag. Det blev 4 timmar på plats. Kolla överhettningen igen vid nästa service."
- },
- {
-  "job_id": "H-062",
-  "site_id": "S-008",
-  "plant_id": "S-008-P1",
-  "technician_id": "T-10",
-  "job_type": "exp_valve",
-  "note": "The freezer unit, frozen aisles at Stormarknad Bromma was not holding temperature, high superheat on the evaporator. Put N2 on it, held 30 bar. Fitted a new filter drier. It was an out-of-hours call-out. Sorted it, pulls down fine now. It came to 2.5 hours on site.",
-  "note_sv": "Frysaggregat frysgondoler på Stormarknad Bromma höll inte temperaturen, hög överhettning på förångaren. Satte N2 på den, höll 30 bar. Satte i ett nytt torkfilter. Det var en jourutryckning. Fixat, drar ner fint nu. Det blev 2,5 timmar på plats."
- },
- {
-  "job_id": "H-088",
-  "site_id": "S-007",
-  "plant_id": "S-007-P2",
-  "technician_id": "T-12",
-  "job_type": "preventive",
-  "note": "Preventive maintenance on the deli display case at Stormarknad Erikslund. Went through the unit and checked pressures and temperatures. Got there 8:30, left around one. The expansion valve is getting tired, we should replace it next visit.",
-  "note_sv": "Förebyggande underhåll på kylmöbel chark hos Stormarknad Erikslund. Gick igenom anläggningen och kollade tryck och temperaturer. Kom dit 8.30, åkte därifrån runt ett. Expansionsventilen börjar bli trött, vi bör byta den nästa besök."
- },
- {
-  "job_id": "H-007",
-  "site_id": "S-010",
-  "plant_id": "S-010-P3",
-  "technician_id": "T-10",
-  "job_type": "preventive",
-  "note": "Preventive maintenance on the plug-in display cases at Närlivs Enköping. Went through the unit and checked pressures and temperatures. Washed the condenser with cleaning agent. On site for 5 hours. The condenser fan is getting worn, replacement should be planned.",
-  "note_sv": "Förebyggande underhåll på pluginmöbler hos Närlivs Enköping. Gick igenom anläggningen och kollade tryck och temperaturer. Tvättade kondensorn med rengöringsmedel. Var på plats i 5 timmar. Kondensorfläkten börjar bli sliten, byte bör planeras."
- },
- {
-  "job_id": "H-018",
-  "site_id": "S-010",
-  "plant_id": "S-010-P2",
-  "technician_id": "T-03",
-  "job_type": "fan_motor",
-  "note": "Närlivs Enköping, cold room, fruit and veg. The evaporator fan was not running, the bearing had seized. Okay so replaced the fan motor. On site for 1.5 hours. Left the old parts and the waste oil at the depot, half an hour.",
-  "note_sv": "Närlivs Enköping, kylrum frukt och grönt. Förångarfläkten gick inte, lagret hade skurit. Asså bytte fläktmotorn. Var på plats i 1,5 timmar. Lämnade de gamla delarna och spilloljan på depån, en halvtimme."
- },
- {
-  "job_id": "H-027",
-  "site_id": "S-029",
-  "plant_id": "S-029-P1",
-  "technician_id": "T-10",
-  "job_type": "leak_search",
-  "note": "At Bageriet Kungsängen, the cold room, raw materials was losing pressure so I did a leak search. It was leaking at a fitting on the liquid line. Re-brazed the joint with silver solder. Pressure-tested the system with nitrogen. Yeah so charged six kilos. It was an out-of-hours call-out. And eh 3.5 hours of work in total.",
-  "note_sv": "Var hos Bageriet Kungsängen, kylrum råvaror tappade tryck så jag gjorde en läcksökning. Det läckte vid en koppling på vätskeledningen. Lödde om skarven med silverlod. Tryckprovade systemet med kväve. Ja så laddade sex kilo. Det var en jourutryckning. Och öh totalt 3,5 timmar arbete."
- },
- {
-  "job_id": "H-040",
-  "site_id": "S-035",
-  "plant_id": "S-035-P1",
-  "technician_id": "T-01",
-  "job_type": "fan_motor",
-  "note": "Fiskgrossisten Årsta, cold room, raw materials. The evaporator fan was not running, the bearing had seized. Fitted a new fan motor. Three hours of work in total. The other fan motor also sounds bad and should be replaced soon.",
-  "note_sv": "Fiskgrossisten Årsta, kylrum råvaror. Förångarfläkten gick inte, lagret hade skurit. Monterade en ny fläktmotor. Totalt tre timmar arbete. Den andra fläktmotorn låter också illa och bör bytas snart."
- },
- {
-  "job_id": "H-046",
-  "site_id": "S-034",
-  "plant_id": "S-034-P1",
-  "technician_id": "T-06",
-  "job_type": "compressor",
-  "note": "Compressor failure on the co2 freezer tunnel at Läkemedelslagret Strängnäs. Nine hours of work in total. And eh replaced the compressor. Topped up five litres of new POE oil. Fitted a new filter drier. Brazed it in with silver solder. Topped up 24 kilos of CO2. Return visit in a week to check the oil level.",
-  "note_sv": "Kompressorhaveri på frystunnel co2 hos Läkemedelslagret Strängnäs. Totalt nio timmar arbete. Och öh bytte kompressorn. Fyllde på fem liter ny POE-olja. Satte i ett nytt torkfilter. Lödde in det nya med silverlod. Fyllde på 24 kilo CO2. Återbesök om en vecka för att kontrollera oljenivån."
- },
- {
-  "job_id": "H-059",
-  "site_id": "S-028",
-  "plant_id": "S-028-P1",
-  "technician_id": "T-10",
-  "job_type": "preventive",
-  "note": "Preventive maintenance on the co2 freezer tunnel at Mejeriet Hallstahammar. Went through the unit and checked pressures and temperatures. Didn't need leak spray, the detector found it straight away. Was there from 7:00 to ten. The expansion valve is getting tired, we should replace it next visit.",
-  "note_sv": "Förebyggande underhåll på frystunnel co2 hos Mejeriet Hallstahammar. Gick igenom anläggningen och kollade tryck och temperaturer. Behövde ingen läckspray, detektorn hittade det direkt. Var där från 7.00 till tio. Expansionsventilen börjar bli trött, vi bör byta den nästa besök."
- },
- {
-  "job_id": "H-071",
-  "site_id": "S-019",
-  "plant_id": "S-019-P2",
-  "technician_id": "T-06",
-  "job_type": "alarm",
-  "note": "Alarm call-out to Hotell Strandvik, high-pressure alarm on the ground-source heat pump. Reset the alarm and checked operation. Was there from 7:30 to half ten. Replaced the solenoid coil. And eh replaced the circulation pump.",
-  "note_sv": "Larmutryckning till Hotell Strandvik, högtryckslarm på bergvärmepump. Återställde larmet och kontrollerade driften. Var där från 7.30 till halv elva. Bytte spolen på magnetventilen. Och öh bytte cirkulationspumpen."
- },
- {
-  "job_id": "H-079",
-  "site_id": "S-020",
-  "plant_id": "S-020-P1",
-  "technician_id": "T-10",
-  "job_type": "leak_search",
-  "note": "At Vårdcentralen Tunaberg, the cold room, restaurant kitchen was losing pressure so I did a leak search. Leak was on the gas cooler header. Hard-soldered it. Topped up 6 kilos of R449A. Fitted a new filter drier. No nitrogen test needed this time. Took 1.5 hours. If it leaks again the whole pipe run needs replacing.",
-  "note_sv": "Var hos Vårdcentralen Tunaberg, kylrum restaurangkök tappade tryck så jag gjorde en läcksökning. Läckan satt på gaskylarens samlingsrör. Hårdlödde den. Fyllde på 6 kilo R449A. Satte i ett nytt torkfilter. Ingen kvävgasprovning behövdes den här gången. Tog 1,5 timmar. Om det läcker igen behöver hela rörsträckan bytas."
- },
- {
-  "job_id": "H-084",
-  "site_id": "S-026",
-  "plant_id": "S-026-P2",
-  "technician_id": "T-03",
-  "job_type": "fan_motor",
-  "note": "Förskolan Solrosen, ground-source heat pump. The evaporator fan was not running, the bearing had seized. Fitted a new fan motor. Leak spray can is almost empty, need to order more. 1.5 hours of work in total.",
-  "note_sv": "Förskolan Solrosen, bergvärmepump. Förångarfläkten gick inte, lagret hade skurit. Monterade en ny fläktmotor. Läcksprayen är nästan slut, måste beställa mer. Totalt 1,5 timmar arbete."
- },
- {
-  "job_id": "H-142",
-  "site_id": "S-026",
-  "plant_id": "S-026-P2",
-  "technician_id": "T-03",
-  "job_type": "compressor",
-  "note": "Förskolan Solrosen, ground-source heat pump. The compressor had seized. Replaced the compressor. Topped up 4 litres of new POE oil. Pressure-tested the system with nitrogen. Put 10 kilos of gas in. Leak spray can is almost empty, need to order more. It came to 6 hours on site. Left the old parts and the waste oil at the depot, an hour and a half. Return visit in a week to check the oil level.",
-  "note_sv": "Förskolan Solrosen, bergvärmepump. Kompressorn hade skurit. Bytte kompressorn. Fyllde på 4 liter ny POE-olja. Tryckprovade systemet med kväve. Fyllde på 10 kilo gas. Läcksprayen är nästan slut, måste beställa mer. Det blev 6 timmar på plats. Lämnade de gamla delarna och spilloljan på depån, en och en halv timme. Återbesök om en vecka för att kontrollera oljenivån."
+  "note": "Brf Lärkan, ground-source heat pump. The compressor had seized. Replaced the compressor. Topped up 4 cans of oil. Fitted a new filter drier. 8 hours of work in total. Left the old parts and the waste oil at the depot, 0.5 hours. Oil sample should be taken in three months.",
+  "note_sv": "Brf Lärkan, bergvärmepump. Kompressorn hade skurit. Bytte kompressorn. Fyllde på 4 burkar olja. Satte i ett nytt torkfilter. Totalt 8 timmar arbete. Lämnade de gamla delarna och spilloljan på depån, 0,5 timmar. Oljeprov bör tas om tre månader."
  },
  {
   "job_id": "H-003",
-  "site_id": "S-020",
-  "plant_id": "S-020-P1",
+  "site_id": "S-032",
+  "plant_id": "S-032-P1",
+  "technician_id": "T-01",
+  "job_type": "leak_search",
+  "note": "Bryggeriet Arboga, freezer room, warehouse. Low pressure in the system, did a leak search. Found a leak on a Schrader valve. Went over the fittings with leak spray. Pressure-tested with night rogen. Right, on site for three and a half hours.",
+  "note_sv": "Bryggeriet Arboga, frysrum lager. Lågt tryck i systemet, gjorde läcksökning. Hittade en läcka på en schraderventil. Gick över kopplingarna med läckspray. Tryckprovade med kvävgas. Alltså, var på plats i tre och en halv timme."
+ },
+ {
+  "job_id": "H-021",
+  "site_id": "S-029",
+  "plant_id": "S-029-P1",
   "technician_id": "T-10",
+  "job_type": "compressor",
+  "note": "Bageriet Kungsängen, cold room, raw materials. The compressor had seized. Fitted a new compressor. Pressure-tested with nitrogen. Re-brazed the joint with silver solder. Topped up 8 kilos of R404A. It came to 6 hours on site. Dropped the waste oil and scrap at the depot afterwards, that took 1.5 hours. Oil sample should be taken in three months.",
+  "note_sv": "Bageriet Kungsängen, kylrum råvaror. Kompressorn hade skurit. Monterade en ny kompressor. Tryckprovade med kvävgas. Lödde om skarven med silverlod. Fyllde på 8 kilo R404A. Det blev 6 timmar på plats. Åkte förbi depån efteråt och lämnade spilloljan och skrotet, det tog 1,5 timmar. Oljeprov bör tas om tre månader."
+ },
+ {
+  "job_id": "H-025",
+  "site_id": "S-033",
+  "plant_id": "S-033-P1",
+  "technician_id": "T-07",
+  "job_type": "exp_valve",
+  "note": "The process cooling line 1 at Plastindustrin Fagersta was not holding temperature, high superheat on the evaporator. Brazed it in with silver soldier. Topped up nine kilos of C O 2. Didn't change the filter drier, it looked fine. On site for four and a half hours. Check the superheat again at the next service.",
+  "note_sv": "Processkyla linje 1 på Plastindustrin Fagersta höll inte temperaturen, hög överhettning på förångaren. Lödde in det nya med silverlod. Fyllde på nio kilo koldioxid. Bytte inte torkfiltret, det såg bra ut. Var på plats i fyra och en halv timme. Kolla överhettningen igen vid nästa service."
+ },
+ {
+  "job_id": "H-145",
+  "site_id": "S-006",
+  "plant_id": "S-006-P3",
+  "technician_id": "T-01",
+  "job_type": "exp_valve",
+  "note": "The co2 booster rack at Stormarknad Barkarby was not holding temperature, high superheat on the evaporator. Replaced the high-pressure valve on the gas cooler. Pressure-tested with nitrogen. Topped up three kilos of CO2. Got the superheat sorted and it holds temperature now. Didn't have a filter drier in the van anyway. On site for 4 hours.",
+  "note_sv": "Kylcentral co2 transkritisk på Stormarknad Barkarby höll inte temperaturen, hög överhettning på förångaren. Bytte högtrycksventilen vid gaskylaren. Tryckprovade med kvävgas. Fyllde på tre kilo CO2. Fick ordning på överhettningen och nu håller den temperaturen. Hade inget torkfilter i bilen ändå. Var på plats i 4 timmar."
+ },
+ {
+  "job_id": "H-014",
+  "site_id": "S-015",
+  "plant_id": "S-015-P1",
+  "technician_id": "T-03",
+  "job_type": "exp_valve",
+  "note": "Poor cooling on the server room cooling unit at Kontorshus Kungsholmen 12, superheat was far too high. Replaced the thermostatic expansion valve. Pressure-tested the system with nitrogen. Fitted a new filter drier. Sorted it, pulls down fine now. No refrigerant needed, the charge was fine. It came to 4 hours on site. Check the superheat again at the next service.",
+  "note_sv": "Dålig kyleffekt på kylaggregat serverrum hos Kontorshus Kungsholmen 12, överhettningen var alldeles för hög. Bytte den termostatiska expansionsventilen. Tryckprovade systemet med kväve. Satte i ett nytt torkfilter. Fixat, drar ner fint nu. Ingen påfyllning av köldmedium, fyllningen var ok. Det blev 4 timmar på plats. Kolla överhettningen igen vid nästa service."
+ },
+ {
+  "job_id": "H-029",
+  "site_id": "S-008",
+  "plant_id": "S-008-P1",
+  "technician_id": "T-10",
+  "job_type": "leak_search",
+  "note": "Leak search on the freezer unit, frozen aisles at Stormarknad Bromma. Pinhole in the evaporator, vibration damage. Topped up 5 kilos of 404. No nitrogen test needed this time. Got there seven, left around 9:30. If it leaks again the whole pipe run needs replacing.",
+  "note_sv": "Läcksökning på frysaggregat frysgondoler hos Stormarknad Bromma. Ett nålstick i förångaren, vibrationsskada. Fyllde på 5 kilo 404. Ingen kvävgasprovning behövdes den här gången. Kom dit sju, åkte därifrån runt 9.30. Om det läcker igen behöver hela rörsträckan bytas."
+ },
+ {
+  "job_id": "H-037",
+  "site_id": "S-034",
+  "plant_id": "S-034-P2",
+  "technician_id": "T-07",
+  "job_type": "preventive",
+  "note": "Annual service on the process cooling line 1 at Läkemedelslagret Strängnäs. Checked operating pressures, temperatures and electrical connections. Fitted a new filter drier. Got there half twelve, left around five. No remarks, next service in a year.",
+  "note_sv": "Årsservice på processkyla linje 1 hos Läkemedelslagret Strängnäs. Kontrollerade drifttryck, temperaturer och elkopplingar. Satte i ett nytt torkfilter. Kom dit halv ett, åkte därifrån runt fem. Inga anmärkningar, nästa service om ett år."
+ },
+ {
+  "job_id": "H-041",
+  "site_id": "S-027",
+  "plant_id": "S-027-P3",
+  "technician_id": "T-01",
+  "job_type": "leak_search",
+  "note": "The air-to-water heat pump at Datahall Borlänge Syd kept tripping on low pressure, did a leak search. And eh brazed it in with silver solder. Charged one kilo. It came to 2.5 hours on site. If it leaks again the whole pipe run needs replacing.",
+  "note_sv": "Luft/vatten-värmepump hos Datahall Borlänge Syd löste ut på lågtryck hela tiden, gjorde läcksökning. Och öh lödde in det nya med silverlod. Laddade en kilo. Det blev 2,5 timmar på plats. Om det läcker igen behöver hela rörsträckan bytas."
+ },
+ {
+  "job_id": "H-045",
+  "site_id": "S-004",
+  "plant_id": "S-004-P1",
+  "technician_id": "T-06",
+  "job_type": "fan_motor",
+  "note": "The evaporator fan on the cold room, fruit and veg at Matbutiken Västerås City had stopped. Fitted a new fan motor. On site for 2.5 hours. The other fan motor also sounds bad and should be replaced soon.",
+  "note_sv": "Fläkten i förångaren på kylrum frukt och grönt hos Matbutiken Västerås City stod still. Monterade en ny fläktmotor. Var på plats i 2,5 timmar. Den andra fläktmotorn låter också illa och bör bytas snart."
+ },
+ {
+  "job_id": "H-089",
+  "site_id": "S-017",
+  "plant_id": "S-017-P1",
+  "technician_id": "T-12",
+  "job_type": "compressor",
+  "note": "Galleria Västerport, air-to-water heat pump. The compressor had seized. Replaced the compressor. Fitted a new filter drier. And eh pressure-tested the system with nitrogen. Topped up 9 litres of R410A, no sorry, 10. Evening job, came in after seven. The fan motor on the other unit sounds rough, worth a look. Took 8 hours. Oil sample should be taken in three months.",
+  "note_sv": "Galleria Västerport, luft/vatten-värmepump. Kompressorn hade skurit. Bytte kompressorn. Satte i ett nytt torkfilter. Och öh tryckprovade systemet med kväve. Fyllde på 9 liter R410A, nej förlåt, 10. Kvällsjobb, kom efter sju. Fläktmotorn på det andra aggregatet låter illa, värt att titta på. Tog 8 timmar. Oljeprov bör tas om tre månader."
+ },
+ {
+  "job_id": "H-099",
+  "site_id": "S-021",
+  "plant_id": "S-021-P1",
+  "technician_id": "T-10",
+  "job_type": "fan_motor",
+  "note": "The evaporator fan on the cold room, restaurant kitchen at Serverhall Kista Norra had stopped. Fitted a new fan motor. It came to three hours on site. The other fan motor also sounds bad and should be replaced soon.",
+  "note_sv": "Fläkten i förångaren på kylrum restaurangkök hos Serverhall Kista Norra stod still. Monterade en ny fläktmotor. Det blev tre timmar på plats. Den andra fläktmotorn låter också illa och bör bytas snart."
+ },
+ {
+  "job_id": "H-100",
+  "site_id": "S-032",
+  "plant_id": "S-032-P1",
+  "technician_id": "T-07",
+  "job_type": "preventive",
+  "note": "Preventive maintenance on the freezer room, warehouse at Bryggeriet Arboga. Went through the unit and checked pressures and temperatures. And eh it came to 4 hours on site. The expansion valve is getting tired, we should replace it next visit.",
+  "note_sv": "Förebyggande underhåll på frysrum lager hos Bryggeriet Arboga. Gick igenom anläggningen och kollade tryck och temperaturer. Och öh det blev 4 timmar på plats. Expansionsventilen börjar bli trött, vi bör byta den nästa besök."
+ },
+ {
+  "job_id": "H-114",
+  "site_id": "S-027",
+  "plant_id": "S-027-P3",
+  "technician_id": "T-01",
   "job_type": "alarm",
-  "note": "Alarm from the cold room, restaurant kitchen at Vårdcentralen Tunaberg, the unit had tripped. Reset the alarm and checked operation. It was an out-of-hours call-out. Didn't have a filter drier in the van anyway. Took three hours. If the alarm comes back the condenser needs a proper wash.",
-  "note_sv": "Larm från kylrum restaurangkök hos Vårdcentralen Tunaberg, anläggningen hade löst ut. Återställde larmet och kontrollerade driften. Det var en jourutryckning. Hade inget torkfilter i bilen ändå. Tog tre timmar. Kommer larmet tillbaka behöver kondensorn tvättas ordentligt."
+  "note": "Datahall Borlänge Syd, the air-to-water heat pump was in alarm, no heat in the building. Low brine flow, bled the brine circuit and restarted. New Grundfos on the brine side. It was an out-of-hours call-out. Around 1.5 hours, give or take.",
+  "note_sv": "Datahall Borlänge Syd, luft/vatten-värmepump stod i larm, ingen värme i huset. Lågt köldbärarflöde, luftade köldbärarkretsen och startade om. Ny Grundfos på köldbärarsidan. Det var en jourutryckning. Runt 1,5 timmar, ungefär."
+ },
+ {
+  "job_id": "H-122",
+  "site_id": "S-029",
+  "plant_id": "S-029-P1",
+  "technician_id": "T-10",
+  "job_type": "fan_motor",
+  "note": "The evaporator fan on the cold room, raw materials at Bageriet Kungsängen had stopped. Replaced the fan motor. On site for two and a half hours. The other fan motor also sounds bad and should be replaced soon.",
+  "note_sv": "Fläkten i förångaren på kylrum råvaror hos Bageriet Kungsängen stod still. Bytte fläktmotorn. Var på plats i två och en halv timme. Den andra fläktmotorn låter också illa och bör bytas snart."
+ },
+ {
+  "job_id": "H-138",
+  "site_id": "S-007",
+  "plant_id": "S-007-P3",
+  "technician_id": "T-12",
+  "job_type": "alarm",
+  "note": "Call-out on an alarm at Stormarknad Erikslund, the plug-in display cases was down. Tripped on high pressure, reset it and watched it for a while. 3 hours of work in total. If the alarm comes back the condenser needs a proper wash.",
+  "note_sv": "Utryckning på larm till Stormarknad Erikslund, pluginmöbler stod still. Hade löst på högtryck, återställde och tittade på den en stund. Totalt 3 timmar arbete. Kommer larmet tillbaka behöver kondensorn tvättas ordentligt."
+ },
+ {
+  "job_id": "H-005",
+  "site_id": "S-027",
+  "plant_id": "S-027-P2",
+  "technician_id": "T-01",
+  "job_type": "sensor",
+  "note": "Defrost fault on the cold room, restaurant kitchen at Datahall Borlänge Syd. Replaced two sensors. 2.5 hours of work in total. If the icing comes back we'll check the defrost heater.",
+  "note_sv": "Avfrostningsfel på kylrum restaurangkök hos Datahall Borlänge Syd. Bytte två givare. Totalt 2,5 timmar arbete. Om isbildningen kommer tillbaka får vi kolla avfrostningselementet."
  },
  {
   "job_id": "H-009",
-  "site_id": "S-035",
-  "plant_id": "S-035-P1",
+  "site_id": "S-033",
+  "plant_id": "S-033-P1",
   "technician_id": "T-03",
   "job_type": "sensor",
-  "note": "Defrost fault on the cold room, raw materials at Fiskgrossisten Årsta. Swapped both probes. It came to 1.5 hours on site.",
-  "note_sv": "Avfrostningsfel på kylrum råvaror hos Fiskgrossisten Årsta. Bytte båda probarna. Det blev 1,5 timmar på plats."
+  "note": "Defrost fault on the process cooling line 1 at Plastindustrin Fagersta. Swapped both probes. 2.5 hours of work in total. If the icing comes back we'll check the defrost heater.",
+  "note_sv": "Avfrostningsfel på processkyla linje 1 hos Plastindustrin Fagersta. Bytte båda probarna. Totalt 2,5 timmar arbete. Om isbildningen kommer tillbaka får vi kolla avfrostningselementet."
  }
 ]

@@ -1,0 +1,304 @@
+{
+ "by_style": {
+  "all": {
+   "jobs": 150,
+   "job_type_right": 0.933,
+   "hours_right": 0.753,
+   "said_items_parsed": 0.774,
+   "jargon_items_parsed": 0.052,
+   "spurious_lines_per_job": 0.067,
+   "planted": 65,
+   "caught": 14,
+   "catch_rate": 0.215,
+   "questions": 52,
+   "false_questions": 16,
+   "questions_on_decoys": 15,
+   "invoice_total_exact": 0.32,
+   "invoice_sek_off": 0.178
+  },
+  "terse": {
+   "jobs": 9,
+   "job_type_right": 0.889,
+   "hours_right": 0.889,
+   "said_items_parsed": 0.5,
+   "jargon_items_parsed": 0.0,
+   "spurious_lines_per_job": 0.111,
+   "planted": 7,
+   "caught": 2,
+   "catch_rate": 0.286,
+   "questions": 7,
+   "false_questions": 2,
+   "questions_on_decoys": 2,
+   "invoice_total_exact": 0.333,
+   "invoice_sek_off": 0.143
+  },
+  "rambler": {
+   "jobs": 27,
+   "job_type_right": 0.778,
+   "hours_right": 0.667,
+   "said_items_parsed": 0.895,
+   "jargon_items_parsed": 0.25,
+   "spurious_lines_per_job": 0.148,
+   "planted": 13,
+   "caught": 1,
+   "catch_rate": 0.077,
+   "questions": 3,
+   "false_questions": 2,
+   "questions_on_decoys": 2,
+   "invoice_total_exact": 0.296,
+   "invoice_sek_off": 0.352
+  },
+  "tidy": {
+   "jobs": 71,
+   "job_type_right": 1.0,
+   "hours_right": 0.845,
+   "said_items_parsed": 0.869,
+   "jargon_items_parsed": 0.0,
+   "spurious_lines_per_job": 0.056,
+   "planted": 26,
+   "caught": 3,
+   "catch_rate": 0.115,
+   "questions": 18,
+   "false_questions": 6,
+   "questions_on_decoys": 5,
+   "invoice_total_exact": 0.437,
+   "invoice_sek_off": 0.127
+  },
+  "jargon": {
+   "jobs": 15,
+   "job_type_right": 0.8,
+   "hours_right": 0.8,
+   "said_items_parsed": 0.41,
+   "jargon_items_parsed": 0.042,
+   "spurious_lines_per_job": 0.0,
+   "planted": 9,
+   "caught": 5,
+   "catch_rate": 0.556,
+   "questions": 9,
+   "false_questions": 0,
+   "questions_on_decoys": 0,
+   "invoice_total_exact": 0.133,
+   "invoice_sek_off": 0.145
+  },
+  "l2": {
+   "jobs": 15,
+   "job_type_right": 1.0,
+   "hours_right": 0.8,
+   "said_items_parsed": 0.733,
+   "jargon_items_parsed": 0.0,
+   "spurious_lines_per_job": 0.0,
+   "planted": 6,
+   "caught": 3,
+   "catch_rate": 0.5,
+   "questions": 12,
+   "false_questions": 5,
+   "questions_on_decoys": 5,
+   "invoice_total_exact": 0.267,
+   "invoice_sek_off": 0.144
+  },
+  "clock": {
+   "jobs": 13,
+   "job_type_right": 1.0,
+   "hours_right": 0.231,
+   "said_items_parsed": 0.84,
+   "jargon_items_parsed": 0.2,
+   "spurious_lines_per_job": 0.077,
+   "planted": 4,
+   "caught": 0,
+   "catch_rate": 0.0,
+   "questions": 3,
+   "false_questions": 1,
+   "questions_on_decoys": 1,
+   "invoice_total_exact": 0.0,
+   "invoice_sek_off": 0.326
+  }
+ },
+ "decoys": {
+  "not used": {
+   "count": 78,
+   "asked": 9
+  },
+  "mentioned, not used": {
+   "count": 21,
+   "asked": 0
+  },
+  "said not used": {
+   "count": 25,
+   "asked": 3
+  },
+  "normal hours": {
+   "count": 10,
+   "asked": 0
+  },
+  "service agreement": {
+   "count": 14,
+   "asked": 2
+  },
+  "adjusted, not replaced": {
+   "count": 5,
+   "asked": 0
+  },
+  "ammonia plant": {
+   "count": 3,
+   "asked": 1
+  }
+ },
+ "parser_failures": [
+  {
+   "job_id": "H-001",
+   "style": "terse",
+   "note": "Poor heat from the ground-source heat pump at Kontorshus Kista Entré, superheat all over the place, new electronic expansions valve, fixed the joint with the torch, 15 percent rod, pressure-tested the system with nitrogen, on site for 5 hours.",
+   "true_type": "exp_valve",
+   "parsed_type": "exp_valve",
+   "said_not_parsed": [
+    "LOD",
+    "VALVE"
+   ],
+   "spurious": [],
+   "true_hours": 5.0,
+   "parsed_hours": 5.0
+  },
+  {
+   "job_id": "H-004",
+   "style": "rambler",
+   "note": "Yeah, the cold room, fruit and veg, it had lost charge, so I went looking. Eh, leak was on the gas cooler header. Topped up 6 kilos of CO2, and then eh, it was an out-of-hours call-out. And eh no nitrogen test needed this time, and then on site for 3 hours.",
+   "true_type": "leak_search",
+   "parsed_type": "alarm",
+   "said_not_parsed": [],
+   "spurious": [],
+   "true_hours": 3.0,
+   "parsed_hours": 3.0
+  },
+  {
+   "job_id": "H-006",
+   "style": "tidy",
+   "note": "Närlivs Enköping, cold room, fruit and veg. The evaporator fan was not running, the bearing had seized. New EC motor on the fan. Around 1.5 hours, give or take. The other fan motor also sounds bad and should be replaced soon.",
+   "true_type": "fan_motor",
+   "parsed_type": "fan_motor",
+   "said_not_parsed": [
+    "FMOT"
+   ],
+   "spurious": [],
+   "true_hours": 1.5,
+   "parsed_hours": 1.5
+  },
+  {
+   "job_id": "H-009",
+   "style": "tidy",
+   "note": "Defrost fault on the process cooling line 1 at Plastindustrin Fagersta. Swapped both probes. 2.5 hours of work in total. If the icing comes back we'll check the defrost heater.",
+   "true_type": "sensor",
+   "parsed_type": "sensor",
+   "said_not_parsed": [
+    "GIV"
+   ],
+   "spurious": [],
+   "true_hours": 2.5,
+   "parsed_hours": 2.5
+  },
+  {
+   "job_id": "H-023",
+   "style": "tidy",
+   "note": "Preventive maintenance on the freezer unit, frozen aisles at Stormarknad Bromma. Went through the unit and checked pressures and temperatures. Gave the coil a wash with the foam. Went over the fittings with leak spray. Didn't have a filter drier in the van anyway. Took four and a half hours. No remarks, next service in a year.",
+   "true_type": "preventive",
+   "parsed_type": "preventive",
+   "said_not_parsed": [
+    "RENG"
+   ],
+   "spurious": [],
+   "true_hours": 4.5,
+   "parsed_hours": 4.5
+  },
+  {
+   "job_id": "H-025",
+   "style": "tidy",
+   "note": "The process cooling line 1 at Plastindustrin Fagersta was not holding temperature, high superheat on the evaporator. Brazed it in with silver soldier. Topped up nine kilos of C O 2. Didn't change the filter drier, it looked fine. On site for four and a half hours. Check the superheat again at the next service.",
+   "true_type": "exp_valve",
+   "parsed_type": "exp_valve",
+   "said_not_parsed": [
+    "REF"
+   ],
+   "spurious": [],
+   "true_hours": 4.5,
+   "parsed_hours": 4.5
+  },
+  {
+   "job_id": "H-026",
+   "style": "l2",
+   "note": "Preventive maintenance on the deli display case at Saluhallen Uppsala. Went through the unit and checked pressures and temperatures. Cleaned the condenser with cleaning agent. Sprayed the joints with lake spray. Four hours of work in total. The condenser fan is getting worn, replacement should be planned.",
+   "true_type": "preventive",
+   "parsed_type": "preventive",
+   "said_not_parsed": [
+    "LSPR"
+   ],
+   "spurious": [],
+   "true_hours": 4.0,
+   "parsed_hours": 4.0
+  },
+  {
+   "job_id": "H-032",
+   "style": "tidy",
+   "note": "Preventive maintenance on the cold room, fruit and veg at Grossistlagret Årsta. Went through the unit and checked pressures and temperatures. Cleaned the condenser with cleaning agent. Went over it with the soap spray. Took 3 hours.",
+   "true_type": "preventive",
+   "parsed_type": "preventive",
+   "said_not_parsed": [
+    "LSPR"
+   ],
+   "spurious": [],
+   "true_hours": 3.0,
+   "parsed_hours": 3.0
+  },
+  {
+   "job_id": "H-035",
+   "style": "jargon",
+   "note": "Glassfabriken Sala, co2 freezer tunnel. Low pressure in the system, did a leak search. Found a leak at a joint on the suction line. Re-brazed the joint with silver solder. Put six kilos of gas in. No nitrogen test needed this time. It came to four hours on site. Suggest a follow-up leak check in a month.",
+   "true_type": "leak_search",
+   "parsed_type": "leak_search",
+   "said_not_parsed": [
+    "REF"
+   ],
+   "spurious": [],
+   "true_hours": 4.0,
+   "parsed_hours": 4.0
+  },
+  {
+   "job_id": "H-038",
+   "style": "clock",
+   "note": "The evaporator fan on the cold room, fruit and veg at Matbutiken Västerås City had stopped. New EC motor on the fan. Got there 8:00, left around 10:45. Dropped the waste oil and scrap at the depot afterwards, that took half an hour.",
+   "true_type": "fan_motor",
+   "parsed_type": "fan_motor",
+   "said_not_parsed": [
+    "FMOT"
+   ],
+   "spurious": [],
+   "true_hours": 3.0,
+   "parsed_hours": 0.0
+  },
+  {
+   "job_id": "H-039",
+   "style": "jargon",
+   "note": "Leak search on the process cooling line 1 at Charkfabriken Köping. Pinhole in the evaporator, vibration damage. Put N2 on it, held 30 bar. Charged 6 kilos. The fan motor on the other unit sounds rough, worth a look. Took 3 hours. If it leaks again the whole pipe run needs replacing.",
+   "true_type": "leak_search",
+   "parsed_type": "leak_search",
+   "said_not_parsed": [
+    "KVAV",
+    "REF"
+   ],
+   "spurious": [],
+   "true_hours": 3.0,
+   "parsed_hours": 3.0
+  },
+  {
+   "job_id": "H-041",
+   "style": "tidy",
+   "note": "The air-to-water heat pump at Datahall Borlänge Syd kept tripping on low pressure, did a leak search. And eh brazed it in with silver solder. Charged one kilo. It came to 2.5 hours on site. If it leaks again the whole pipe run needs replacing.",
+   "true_type": "leak_search",
+   "parsed_type": "leak_search",
+   "said_not_parsed": [
+    "REF"
+   ],
+   "spurious": [],
+   "true_hours": 2.5,
+   "parsed_hours": 2.5
+  }
+ ]
+}

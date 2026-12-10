@@ -102,28 +102,64 @@ AI calls), and jobs stay in one browser.
 
 ## Synthetic data
 
-`data/generate.py` builds one fictional service company: 34 sites, 75 plants,
-12 technicians, 300 past jobs with invoices, and 100 held-back jobs. The screens
-and notes are in English while we develop; every held-back note also has a
-Swedish twin (`note_sv`) for speech tests, and the rules read both languages. In the
-held-back jobs the engineer's note leaves out things that were really done
-(leak spray, depot time for waste oil and scrap, nitrogen, an expansion valve).
-Because we planted them, we can count how many the chain catches.
+`data/generate.py` builds one fictional service company: 37 sites, 70 plants,
+12 technicians, 300 past jobs with invoices, and 150 held-back jobs. Each
+held-back note has an English version (what the app parses while we develop)
+and a Swedish twin (`note_sv`) side by side. In the held-back jobs the note
+leaves out things that were really done, and we know which, so we can count
+what the chain catches.
 
-Latest run (rules for structuring, 100 held-back jobs):
+The first version wrote tidy textbook notes that the rule parser was written
+against. The current version tries to sound like a phone in a van:
 
-| | |
+| Realism added | What it looks like |
 |---|---|
-| Planted misses caught | 34 of 46 (74%) |
-| SEK recovered | 24,061 of 29,226 (82%) |
-| Questions per job | 0.76 |
-| Questions answered "no" | 42 of 76 (55%) |
+| 12 technicians with habits | tidy, terse, rambling, heavy jargon, clock times, second-language speaker. Each has their own forget rate. Each customer mostly gets the same technician. See `technician_habits.json`. |
+| Spoken noise | filler words, run-on sentences, self-corrections ("took three hours, no wait, three and a half"), slang and brands (Snoop, TEV, CCMT, Emkarate), speech-to-text errors ("contractor", "depo", "lake spray"), stray numbers (pressures, how long the unit was off) |
+| More plants | CO2 booster racks and freezer tunnels, plug-in propane cases, ground-source and air-to-water heat pumps, ammonia engine rooms; new parts (high-pressure valve, pressure transmitter, four-way valve, circulation pump) and refrigerants (R410A, R717) |
+| Invoice patterns | service agreements that include consumables and travel, out-of-hours surcharge, a manager who catches big misses (85%) more than small ones (55%) and fewer in the summer, one subsidiary whose export does not show what the manager added, 8% of past jobs filed as the wrong type |
+| Decoys | items similar jobs bill that were NOT billable here: not used, said not used, mentioned in passing, covered by the agreement, not used on ammonia. A question about one is a false question. |
 
-**Read these with care.** The data is synthetic and the rule-based structuring
-was written against the same phrases the generator uses, so it parses these
-notes perfectly. Real speech will be messier. The numbers show that the chain
-works end to end, not what a real company would recover. That needs 6 to 12
-months of real work orders and invoices.
+Prices are plausible Swedish 2026 list prices, not supplier quotes.
+`test_notes_sv.json` holds 20 Swedish notes across all speaking styles to read
+aloud for speech tests. Demo notes in the app come from the clearer speakers.
+
+Latest run (rules for structuring, 150 held-back jobs):
+
+| | Tidy data (before) | Realistic data |
+|---|---|---|
+| Planted misses caught | 34 of 46 (74%) | 14 of 65 (22%, 95% range 12% to 32%) |
+| SEK recovered | 82% | 17% |
+| Questions per job | 0.76 | 0.35 |
+| Questions answered "no" | 55% | 31% |
+| Invoice total exactly right | | 32% of jobs |
+
+`python -m data.realism_report` breaks this down by speaking style: the parser
+gets the job type right 93% of the time, the hours 75% (23% for clock times),
+77% of the items that were said, and 5% of the items said in slang.
+
+What each realism feature costs (switch it off with `REALISM_OFF=...`; the same
+jobs are drawn each time):
+
+| Switched off | Caught | Questions answered "no" |
+|---|---|---|
+| nothing | 14 of 65 (22%) | 31% |
+| speech noise | 22% | 58% |
+| service agreements | 26% | 29% |
+| hidden manager edits | 26% | 32% |
+| manager catches a flat 70% | 32% | 35% |
+| all four history patterns | 56% | 41% |
+| everything | 59% | 59% |
+
+**The biggest drop is not the messy speech, it is the history.** Matching
+learns what to ask from what the service manager added in the past. Where the
+manager misses small items, or the export does not show the edits, there is
+nothing to learn from, so the system inherits the manager's blind spots. Check
+that the real export keeps both work order and invoice before anything else.
+
+All numbers are still synthetic. They show where the chain breaks, not what a
+real company would recover. That needs 6 to 12 months of real work orders and
+invoices.
 
 ## Data shapes
 

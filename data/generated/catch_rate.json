@@ -1,371 +1,284 @@
 {
  "summary": {
-  "jobs": 100,
+  "jobs": 150,
   "structured_by": "rules",
   "stt_model": "whisper-large-v3",
   "llm_model": "qwen3.6-35b-a3b",
-  "planted_misses": 46,
-  "caught": 34,
-  "catch_rate": 0.739,
-  "planted_sek": 29226,
-  "caught_sek": 23613,
-  "sek_rate": 0.808,
-  "questions": 76,
-  "questions_per_job": 0.76,
-  "false_questions": 42,
-  "false_rate": 0.553,
+  "planted_misses": 65,
+  "caught": 14,
+  "catch_rate": 0.215,
+  "planted_sek": 56666,
+  "caught_sek": 9639,
+  "sek_rate": 0.17,
+  "questions": 52,
+  "questions_per_job": 0.35,
+  "false_questions": 16,
+  "false_rate": 0.308,
   "cost_per_job_sek": 0.054,
-  "recovered_per_job_sek": 236.1,
+  "recovered_per_job_sek": 64.3,
   "jobs_per_engineer_month": 60,
-  "recovered_per_engineer_month_sek": 14168,
-  "cost_per_engineer_month_sek": 3.24,
+  "recovered_per_engineer_month_sek": 3856,
+  "cost_per_engineer_month_sek": 3.27,
   "catch_rate_ci95": [
-   0.61,
-   0.857
+   0.098,
+   0.333
   ],
   "manager_catch_today": 0.7,
-  "new_money_per_engineer_month_sek": 4250,
+  "new_money_per_engineer_month_sek": 1157,
   "note_seconds": 90,
   "threshold": 0.25,
   "k": 25
  },
  "by_code": [
   {
-   "code": "LSPR",
-   "name": "Leak-detection spray",
-   "planted": 16,
-   "caught": 11,
-   "asked": 19,
-   "false": 8,
-   "sek": 2079
-  },
-  {
    "code": "DEPA",
    "name": "Depot time, waste oil and scrap",
-   "planted": 10,
-   "caught": 10,
-   "asked": 23,
-   "false": 13,
-   "sek": 8268
+   "planted": 13,
+   "caught": 3,
+   "asked": 5,
+   "false": 2,
+   "sek": 3420
+  },
+  {
+   "code": "LSPR",
+   "name": "Leak-detection spray",
+   "planted": 12,
+   "caught": 1,
+   "asked": 9,
+   "false": 5,
+   "sek": 189
   },
   {
    "code": "KVAV",
    "name": "Nitrogen for pressure test",
-   "planted": 7,
-   "caught": 4,
-   "asked": 7,
-   "false": 3,
-   "sek": 1400
-  },
-  {
-   "code": "VALVE",
-   "name": "Expansion valve",
-   "planted": 4,
-   "caught": 4,
-   "asked": 5,
-   "false": 1,
-   "sek": 9800
-  },
-  {
-   "code": "FILT",
-   "name": "Filter drier",
-   "planted": 4,
-   "caught": 2,
-   "asked": 2,
+   "planted": 9,
+   "caught": 3,
+   "asked": 3,
    "false": 0,
-   "sek": 1280
+   "sek": 1050
   },
   {
-   "code": "RENG",
-   "name": "Condenser cleaning agent",
-   "planted": 2,
-   "caught": 2,
-   "asked": 12,
-   "false": 10,
-   "sek": 580
+   "code": "JOUR",
+   "name": "Out-of-hours call-out surcharge",
+   "planted": 8,
+   "caught": 0,
+   "asked": 0,
+   "false": 0,
+   "sek": 0
   },
   {
    "code": "LOD",
    "name": "Brazing material, silver solder",
-   "planted": 2,
-   "caught": 1,
-   "asked": 6,
-   "false": 5,
-   "sek": 210
+   "planted": 6,
+   "caught": 3,
+   "asked": 7,
+   "false": 4,
+   "sek": 630
+  },
+  {
+   "code": "RENG",
+   "name": "Condenser cleaning agent",
+   "planted": 3,
+   "caught": 0,
+   "asked": 0,
+   "false": 0,
+   "sek": 0
   },
   {
    "code": "REF",
    "name": "Refrigerant",
+   "planted": 3,
+   "caught": 2,
+   "asked": 14,
+   "false": 2,
+   "sek": 1260
+  },
+  {
+   "code": "FILT",
+   "name": "Filter drier",
+   "planted": 3,
+   "caught": 1,
+   "asked": 5,
+   "false": 2,
+   "sek": 640
+  },
+  {
+   "code": "POE",
+   "name": "Compressor oil POE",
+   "planted": 2,
+   "caught": 0,
+   "asked": 0,
+   "false": 0,
+   "sek": 0
+  },
+  {
+   "code": "VALVE",
+   "name": "Expansion valve",
+   "planted": 2,
+   "caught": 1,
+   "asked": 2,
+   "false": 1,
+   "sek": 2450
+  },
+  {
+   "code": "KONT",
+   "name": "Contactor",
+   "planted": 2,
+   "caught": 0,
+   "asked": 0,
+   "false": 0,
+   "sek": 0
+  },
+  {
+   "code": "PRESS",
+   "name": "Pressure switch",
    "planted": 1,
    "caught": 0,
+   "asked": 0,
+   "false": 0,
+   "sek": 0
+  },
+  {
+   "code": "VXV",
+   "name": "Four-way reversing valve",
+   "planted": 1,
+   "caught": 0,
+   "asked": 0,
+   "false": 0,
+   "sek": 0
+  },
+  {
+   "code": "FMOT",
+   "name": "Evaporator fan motor",
+   "planted": 0,
+   "caught": 0,
+   "asked": 4,
+   "false": 0,
+   "sek": 0
+  },
+  {
+   "code": "GIV",
+   "name": "Temperature sensor",
+   "planted": 0,
+   "caught": 0,
    "asked": 2,
-   "false": 2,
+   "false": 0,
+   "sek": 0
+  },
+  {
+   "code": "KOMP",
+   "name": "Compressor, semi-hermetic",
+   "planted": 0,
+   "caught": 0,
+   "asked": 1,
+   "false": 0,
    "sek": 0
   }
  ],
  "jobs": [
   {
    "job_id": "H-001",
-   "job_type": "fan_motor",
-   "note": "Vårdcentralen Tunaberg, comfort cooling chiller. The evaporator fan was not running, the bearing had seized. Replaced the fan motor. On site for 2.5 hours. Then 0.5 hours at the depot with scrap and waste oil. The other fan motor also sounds bad and should be replaced soon.",
-   "omitted": [],
+   "job_type": "exp_valve",
+   "note": "Poor heat from the ground-source heat pump at Kontorshus Kista Entré, superheat all over the place, new electronic expansions valve, fixed the joint with the torch, 15 percent rod, pressure-tested the system with nitrogen, on site for 5 hours.",
+   "omitted": [
+    "DEPA"
+   ],
    "asked": [],
    "caught": [],
    "false": [],
-   "planted_sek": 0,
+   "planted_sek": 692,
    "caught_sek": 0,
-   "draft_total": 6625,
-   "true_total": 6625,
-   "cost_sek": 0.0541,
+   "draft_total": 5320,
+   "true_total": 10628,
+   "cost_sek": 0.0542,
    "structured_by": "rules"
   },
   {
    "job_id": "H-002",
    "job_type": "preventive",
-   "note": "Annual service on the cold room, fruit and veg at Matbutiken Solna Centrum. Checked operating pressures, temperatures and electrical connections. Cleaned the condenser with cleaning agent. Used leak-detection spray on the fittings. On site for 3 hours.",
-   "omitted": [],
+   "note": "Preventive maintenance on the process cooling line 1 at Plastindustrin Fagersta. Went through the unit and checked pressures and temperatures. Used leak-detection spray on the fittings, and then fitted a new filter drier, and then and eh the fan motor on the other unit sounds rough, worth a look, and then right, got there half eight, left around one. Box temperature was minus 18 when I left, and then eh, the condenser fan is getting worn, replacement should be planned.",
+   "omitted": [
+    "RENG"
+   ],
    "asked": [],
    "caught": [],
    "false": [],
-   "planted_sek": 0,
+   "planted_sek": 290,
    "caught_sek": 0,
-   "draft_total": 3659,
-   "true_total": 3659,
-   "cost_sek": 0.0543,
+   "draft_total": 4524,
+   "true_total": 5642,
+   "cost_sek": 0.0561,
    "structured_by": "rules"
   },
   {
    "job_id": "H-003",
    "job_type": "leak_search",
-   "note": "Matbutiken Hägersten, freezer unit, frozen aisles. Low pressure in the system, did a leak search. It was leaking at a fitting on the liquid line. Went over the fittings with leak spray. Brazed it in with silver solder. Topped up 6 kilos of CO2. Took 1.5 hours. Suggest a follow-up leak check in a month.",
-   "omitted": [],
+   "note": "Bryggeriet Arboga, freezer room, warehouse. Low pressure in the system, did a leak search. Found a leak on a Schrader valve. Went over the fittings with leak spray. Pressure-tested with night rogen. Right, on site for three and a half hours.",
+   "omitted": [
+    "LOD",
+    "REF"
+   ],
    "asked": [],
    "caught": [],
    "false": [],
-   "planted_sek": 0,
+   "planted_sek": 6010,
    "caught_sek": 0,
-   "draft_total": 2806,
-   "true_total": 2806,
-   "cost_sek": 0.0547,
+   "draft_total": 4166,
+   "true_total": 10176,
+   "cost_sek": 0.0545,
    "structured_by": "rules"
   },
   {
    "job_id": "H-004",
-   "job_type": "fan_motor",
-   "note": "Bostadsrättsföreningen Ekbacken, server room cooling unit. The evaporator fan was not running, the bearing had seized. Replaced the fan motor. 1.5 hours of work in total. The other fan motor also sounds bad and should be replaced soon.",
-   "omitted": [],
-   "asked": [
-    "DEPA"
-   ],
-   "caught": [],
-   "false": [
-    "DEPA"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 5038,
-   "true_total": 5038,
-   "cost_sek": 0.0538,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-005",
    "job_type": "leak_search",
-   "note": "At Grossistlagret Årsta, the deli display case was losing pressure so I did a leak search. It was leaking at a fitting on the liquid line. Went over the fittings with leak spray. Topped up three kilos of propane. It came to four hours on site. Suggest a follow-up leak check in a month.",
+   "note": "Yeah, the cold room, fruit and veg, it had lost charge, so I went looking. Eh, leak was on the gas cooler header. Topped up 6 kilos of CO2, and then eh, it was an out-of-hours call-out. And eh no nitrogen test needed this time, and then on site for 3 hours.",
    "omitted": [],
    "asked": [],
    "caught": [],
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 5524,
-   "true_total": 5524,
+   "draft_total": 3750,
+   "true_total": 4905,
    "cost_sek": 0.0543,
    "structured_by": "rules"
   },
   {
-   "job_id": "H-006",
+   "job_id": "H-005",
    "job_type": "sensor",
-   "note": "Tryckeriet Bålsta, freezer room, warehouse. Defrost was not working and there was ice on the evaporator. Replaced two sensors. It came to 2 hours on site.",
+   "note": "Defrost fault on the cold room, restaurant kitchen at Datahall Borlänge Syd. Replaced two sensors. 2.5 hours of work in total. If the icing comes back we'll check the defrost heater.",
    "omitted": [],
    "asked": [],
    "caught": [],
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 3665,
-   "true_total": 3665,
+   "draft_total": 4112,
+   "true_total": 4112,
    "cost_sek": 0.0535,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-006",
+   "job_type": "fan_motor",
+   "note": "Närlivs Enköping, cold room, fruit and veg. The evaporator fan was not running, the bearing had seized. New EC motor on the fan. Around 1.5 hours, give or take. The other fan motor also sounds bad and should be replaced soon.",
+   "omitted": [],
+   "asked": [
+    "FMOT"
+   ],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 5038,
+   "true_total": 5038,
+   "cost_sek": 0.0537,
    "structured_by": "rules"
   },
   {
    "job_id": "H-007",
    "job_type": "sensor",
-   "note": "Defrost fault on the freezer unit, frozen aisles at Matbutiken Solna Centrum. Replaced the temperature sensor. On site for two hours. If the icing comes back we'll check the defrost heater.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 2975,
-   "true_total": 2975,
-   "cost_sek": 0.0534,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-008",
-   "job_type": "preventive",
-   "note": "Annual service on the comfort cooling chiller at Kontorshus Solna Strand. Checked operating pressures, temperatures and electrical connections. Cleaned the condenser with cleaning agent. On site for 4 hours. No remarks, next service in a year.",
-   "omitted": [
-    "LSPR"
-   ],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 189,
-   "caught_sek": 0,
-   "draft_total": 4365,
-   "true_total": 4554,
-   "cost_sek": 0.0538,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-009",
-   "job_type": "fan_motor",
-   "note": "The evaporator fan on the comfort cooling chiller at Vårdcentralen Tunaberg had stopped. Fitted a new fan motor. Took three hours. Dropped the waste oil and scrap at the depot afterwards, that took 0.5 hours. The other fan motor also sounds bad and should be replaced soon.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 7072,
-   "true_total": 7072,
-   "cost_sek": 0.0541,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-010",
-   "job_type": "alarm",
-   "note": "Alarm from the dairy cooler unit at Saluhallen Uppsala, the unit had tripped. Reset the alarm and checked operation. Took 2.5 hours.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 2732,
-   "true_total": 2732,
-   "cost_sek": 0.0531,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-011",
-   "job_type": "preventive",
-   "note": "Preventive maintenance on the dairy cooler unit at Närlivs Strängnäs. Went through the unit and checked pressures and temperatures. Replaced the filter drier. On site for two and a half hours. The condenser fan is getting worn, replacement should be planned.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 3372,
-   "true_total": 3372,
-   "cost_sek": 0.054,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-012",
-   "job_type": "fan_motor",
-   "note": "Stormarknad Bromma, cold room, fruit and veg. The evaporator fan was not running, the bearing had seized. Fitted a new fan motor. It came to three hours on site. The other fan motor also sounds bad and should be replaced soon.",
-   "omitted": [],
-   "asked": [
-    "DEPA"
-   ],
-   "caught": [],
-   "false": [
-    "DEPA"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 6380,
-   "true_total": 6380,
-   "cost_sek": 0.0538,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-013",
-   "job_type": "sensor",
-   "note": "Närlivs Upplands Väsby, freezer unit, frozen aisles. Defrost was not working and there was ice on the evaporator. Replaced the defrost sensor. On site for two and a half hours.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 3422,
-   "true_total": 3422,
-   "cost_sek": 0.0536,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-014",
-   "job_type": "leak_search",
-   "note": "At Kontorshus Solna Strand, the cold room, restaurant kitchen was losing pressure so I did a leak search. Found a leak at a joint on the suction line. Pressure-tested the system with nitrogen. Topped up 3 kilos of 404. On site for four hours. If it leaks again the whole pipe run needs replacing.",
-   "omitted": [],
-   "asked": [
-    "LSPR"
-   ],
-   "caught": [],
-   "false": [
-    "LSPR"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 9375,
-   "true_total": 9375,
-   "cost_sek": 0.0543,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-015",
-   "job_type": "preventive",
-   "note": "Preventive maintenance on the freezer unit, frozen aisles at Närlivs Upplands Väsby. Went through the unit and checked pressures and temperatures. Sprayed the joints with leak spray. Four and a half hours of work in total.",
-   "omitted": [],
-   "asked": [
-    "RENG"
-   ],
-   "caught": [],
-   "false": [
-    "RENG"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 4712,
-   "true_total": 4712,
-   "cost_sek": 0.0539,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-016",
-   "job_type": "leak_search",
-   "note": "At Glassfabriken Sala, the process cooling line 2 was losing pressure so I did a leak search. It was leaking at a fitting on the liquid line. Used leak-detection spray on the fittings. Took two hours. If it leaks again the whole pipe run needs replacing.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 2474,
-   "true_total": 2474,
-   "cost_sek": 0.0538,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-017",
-   "job_type": "sensor",
-   "note": "Kontorshus Kungsholmen 12, cold room, restaurant kitchen. Defrost was not working and there was ice on the evaporator. Replaced the defrost sensor. 1 hour of work in total. If the icing comes back we'll check the defrost heater.",
+   "note": "The process cooling line 1 at Läkemedelslagret Strängnäs, block of ice on the coil, and then and eh replaced the defrost sensor, and then box temperature was minus 18 when I left. So didn't have a filter drier in the van anyway, and then took 1 hour. Box temperature was minus 18 when I left.",
    "omitted": [],
    "asked": [],
    "caught": [],
@@ -374,112 +287,537 @@
    "caught_sek": 0,
    "draft_total": 2080,
    "true_total": 2080,
-   "cost_sek": 0.0536,
+   "cost_sek": 0.0545,
    "structured_by": "rules"
   },
   {
-   "job_id": "H-018",
-   "job_type": "exp_valve",
-   "note": "Poor cooling on the cold room, restaurant kitchen at Galleria Västerport, superheat was far too high. Adjusted the superheat on the valve and cleaned the strainer, then it ran fine. Topped up two kilos of R449A. On site for four and a half hours. If it doesn't hold temperature we'll look at the evaporator.",
-   "omitted": [],
-   "asked": [
-    "VALVE",
-    "LOD"
-   ],
-   "caught": [],
-   "false": [
-    "VALVE",
-    "LOD"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 7422,
-   "true_total": 7422,
-   "cost_sek": 0.0541,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-019",
+   "job_id": "H-008",
    "job_type": "leak_search",
-   "note": "Stormarknad Bromma, dairy cooler unit. Low pressure in the system, did a leak search. Found a leak on a Schrader valve. Brazed it in with silver solder. Topped up 24 kilos of CO2. On site for 2.5 hours. Suggest a follow-up leak check in a month.",
-   "omitted": [],
-   "asked": [
-    "LSPR"
-   ],
-   "caught": [],
-   "false": [
-    "LSPR"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 5222,
-   "true_total": 5222,
-   "cost_sek": 0.054,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-020",
-   "job_type": "leak_search",
-   "note": "Stormarknad Erikslund, dairy cooler unit. Low pressure in the system, did a leak search. Found a leak on a Schrader valve. Used leak-detection spray on the fittings. Pressure-tested with nitrogen. Topped up nine kilos of CO2. 3.5 hours of work in total. If it leaks again the whole pipe run needs replacing.",
+   "note": "The air-to-water heat pump at Datahall Borlänge Syd kept tripping on low pressure, did a leak search. Went over the fittings with leak spray. On site for two and a half hours. If it leaks again the whole pipe run needs replacing.",
    "omitted": [],
    "asked": [],
    "caught": [],
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 5022,
-   "true_total": 5022,
-   "cost_sek": 0.0546,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-021",
-   "job_type": "leak_search",
-   "note": "At Plastindustrin Fagersta, the freezer room, warehouse was losing pressure so I did a leak search. The leak was in a flange connection by the condenser. Sprayed the joints with leak spray. Topped up six kilos of CO2. Replaced the filter drier. Two hours of work in total. If it leaks again the whole pipe run needs replacing.",
-   "omitted": [],
-   "asked": [
-    "LOD"
-   ],
-   "caught": [],
-   "false": [
-    "LOD"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 3684,
-   "true_total": 3684,
-   "cost_sek": 0.0547,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-022",
-   "job_type": "preventive",
-   "note": "Preventive maintenance on the dairy cooler unit at Närlivs Strängnäs. Went through the unit and checked pressures and temperatures. Used leak-detection spray on the fittings. On site for two and a half hours. No remarks, next service in a year.",
-   "omitted": [
-    "RENG"
-   ],
-   "asked": [
-    "RENG"
-   ],
-   "caught": [
-    "RENG"
-   ],
-   "false": [],
-   "planted_sek": 290,
-   "caught_sek": 290,
-   "draft_total": 3212,
-   "true_total": 3212,
+   "draft_total": 2922,
+   "true_total": 2922,
    "cost_sek": 0.0538,
    "structured_by": "rules"
   },
   {
+   "job_id": "H-009",
+   "job_type": "sensor",
+   "note": "Defrost fault on the process cooling line 1 at Plastindustrin Fagersta. Swapped both probes. 2.5 hours of work in total. If the icing comes back we'll check the defrost heater.",
+   "omitted": [],
+   "asked": [
+    "GIV"
+   ],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3422,
+   "true_total": 4112,
+   "cost_sek": 0.0532,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-010",
+   "job_type": "sensor",
+   "note": "Datahall Borlänge Syd, air-to-water heat pump gave the wrong supply temperature, faulty sensor. Replaced two sensors. Didn't have a filter drier in the van anyway. Took one hour.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 2770,
+   "true_total": 2770,
+   "cost_sek": 0.0538,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-011",
+   "job_type": "alarm",
+   "note": "Bostadsrättsföreningen Ekbacken. cold room, restaurant kitchen down, customer was panicking, and then fault-traced in the electrical cabinet and got the unit running again. Sprayed the joints with leak spray, and then okay so it came to one hour on site, and then drove an hour each way.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 1579,
+   "true_total": 1579,
+   "cost_sek": 0.0545,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-012",
+   "job_type": "alarm",
+   "note": "Alarm on the ground-source heat pump at Köpcentrum Tuna Park, high-pressure trip. Reset the trip and checked the flows. Took 2.5 hours. The customer should keep the area around the unit clear.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 2732,
+   "true_total": 2732,
+   "cost_sek": 0.0534,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-013",
+   "job_type": "preventive",
+   "note": "Preventive maintenance on the co2 booster rack at Matbutiken Hägersten. Went through the unit and checked pressures and temperatures. Okay so washed the condenser with cleaning agent, and then didn't need lake spray, the detector found it straight away. So five hours of work in total, and then and eh the unit had been off for about three hours before I got there, and then the expansions valve is getting tired, we should replace it next visit.",
+   "omitted": [],
+   "asked": [
+    "LSPR"
+   ],
+   "caught": [],
+   "false": [
+    "LSPR"
+   ],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 5260,
+   "true_total": 4475,
+   "cost_sek": 0.0554,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-014",
+   "job_type": "exp_valve",
+   "note": "Poor cooling on the server room cooling unit at Kontorshus Kungsholmen 12, superheat was far too high. Replaced the thermostatic expansion valve. Pressure-tested the system with nitrogen. Fitted a new filter drier. Sorted it, pulls down fine now. No refrigerant needed, the charge was fine. It came to 4 hours on site. Check the superheat again at the next service.",
+   "omitted": [
+    "JOUR"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 1650,
+   "caught_sek": 0,
+   "draft_total": 7515,
+   "true_total": 8670,
+   "cost_sek": 0.0553,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-015",
+   "job_type": "sensor",
+   "note": "Mejeriet Hallstahammar, co2 freezer tunnel. Defrost was not working and there was ice on the evaporator. Replaced the temperature sensor. Leak spray can is almost empty, need to order more. Got there half seven, left around quarter to ten. If the icing comes back we'll check the defrost heater.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 1374,
+   "true_total": 3422,
+   "cost_sek": 0.0545,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-016",
+   "job_type": "preventive",
+   "note": "Yeah so annual service on the comfort cooling chiller at Simhallen Enköping. Checked operating pressures, temperatures and electrical connections. Washed the condenser with cleaning agent, and then eh, drove an hour each way. Replaced the filter dryer. It came to three hours on site, and then the condenser fan is getting worn, replacement should be planned.",
+   "omitted": [
+    "LSPR"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 189,
+   "caught_sek": 0,
+   "draft_total": 4110,
+   "true_total": 4299,
+   "cost_sek": 0.0551,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-017",
+   "job_type": "exp_valve",
+   "note": "The plug-in display cases at Stormarknad Barkarby was not holding temperature, high superheat on the evaporator. Replaced the electronic expansion valve. Replaced the filter drier. Topped up one kilo of R290. Got the superheat sorted and it holds temperature now. Five hours of work in total.",
+   "omitted": [
+    "DEPA"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 692,
+   "caught_sek": 0,
+   "draft_total": 10930,
+   "true_total": 11622,
+   "cost_sek": 0.055,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-018",
+   "job_type": "sensor",
+   "note": "Köpcentrum Tuna Park, ground-source heat pump gave the wrong supply temperature, faulty sensor. Replaced the supply temperature sensor. Right, was there from 9:00 to half ten.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 1185,
+   "true_total": 2528,
+   "cost_sek": 0.0538,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-019",
+   "job_type": "preventive",
+   "note": "Annual service on the server room cooling unit at Kontorshus Kungsholmen 12. Checked operating pressures, temperatures and electrical connections. Washed the condenser with cleaning agent. Took three and a half hours. No remarks, next service in a year.",
+   "omitted": [],
+   "asked": [
+    "LSPR"
+   ],
+   "caught": [],
+   "false": [
+    "LSPR"
+   ],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3918,
+   "true_total": 3132,
+   "cost_sek": 0.0541,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-020",
+   "job_type": "alarm",
+   "note": "Alarm on the ground-source heat pump at Kontorshus Kista Entré, high-pressure trip, reset the trip and checked the flows, took 1 hour, the customer should keep the area around the unit clear.",
+   "omitted": [
+    "JOUR"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 1650,
+   "caught_sek": 0,
+   "draft_total": 1390,
+   "true_total": 2545,
+   "cost_sek": 0.0534,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-021",
+   "job_type": "compressor",
+   "note": "Bageriet Kungsängen, cold room, raw materials. The compressor had seized. Fitted a new compressor. Pressure-tested with nitrogen. Re-brazed the joint with silver solder. Topped up 8 kilos of R404A. It came to 6 hours on site. Dropped the waste oil and scrap at the depot afterwards, that took 1.5 hours. Oil sample should be taken in three months.",
+   "omitted": [
+    "FILT",
+    "POE"
+   ],
+   "asked": [
+    "FILT"
+   ],
+   "caught": [
+    "FILT"
+   ],
+   "false": [],
+   "planted_sek": 2080,
+   "caught_sek": 640,
+   "draft_total": 60352,
+   "true_total": 61792,
+   "cost_sek": 0.0555,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-022",
+   "job_type": "fan_motor",
+   "note": "The evaporator fan on the deli display case at Närlivs Enköping had stopped. Replaced the fan motor. Took 2.5 hours. Dropped the waste oil and scrap at the depo afterwards, that took 0.5 hours.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 6625,
+   "true_total": 6625,
+   "cost_sek": 0.0539,
+   "structured_by": "rules"
+  },
+  {
    "job_id": "H-023",
+   "job_type": "preventive",
+   "note": "Preventive maintenance on the freezer unit, frozen aisles at Stormarknad Bromma. Went through the unit and checked pressures and temperatures. Gave the coil a wash with the foam. Went over the fittings with leak spray. Didn't have a filter drier in the van anyway. Took four and a half hours. No remarks, next service in a year.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 4712,
+   "true_total": 5002,
+   "cost_sek": 0.0546,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-024",
+   "job_type": "preventive",
+   "note": "Preventive maintenance on the plug-in display cases at Matbutiken Eskilstuna. Went through the unit and checked pressures and temperatures. Went over it with the soap spray. Eh, two hours of work in total. Right, the unit had been off for about four hours before I got there.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 4075,
+   "true_total": 1790,
+   "cost_sek": 0.0542,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-025",
+   "job_type": "exp_valve",
+   "note": "The process cooling line 1 at Plastindustrin Fagersta was not holding temperature, high superheat on the evaporator. Brazed it in with silver soldier. Topped up nine kilos of C O 2. Didn't change the filter drier, it looked fine. On site for four and a half hours. Check the superheat again at the next service.",
+   "omitted": [
+    "DEPA",
+    "VALVE"
+   ],
+   "asked": [
+    "VALVE"
+   ],
+   "caught": [
+    "VALVE"
+   ],
+   "false": [],
+   "planted_sek": 3142,
+   "caught_sek": 2450,
+   "draft_total": 7182,
+   "true_total": 8730,
+   "cost_sek": 0.0544,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-026",
+   "job_type": "preventive",
+   "note": "Preventive maintenance on the deli display case at Saluhallen Uppsala. Went through the unit and checked pressures and temperatures. Cleaned the condenser with cleaning agent. Sprayed the joints with lake spray. Four hours of work in total. The condenser fan is getting worn, replacement should be planned.",
+   "omitted": [],
+   "asked": [
+    "LSPR"
+   ],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 4554,
+   "true_total": 4554,
+   "cost_sek": 0.0545,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-027",
    "job_type": "leak_search",
-   "note": "Leak search on the freezer unit, frozen aisles at Närlivs Enköping. Found a leak on a Schrader valve. Re-brazed the joint with silver solder. Topped up 8 kilos of R449A. 2.5 hours of work in total. If it leaks again the whole pipe run needs replacing.",
+   "note": "At Matbutiken Solna Centrum, the cold room, fruit and veg was losing pressure so I did a leak search. Found a leak on a Schrader valve. On site for two and a half hours. Used leak-detection spray on the fittings. Brazed it in with silver solder. Pressure-tested the system with nitrogen.",
+   "omitted": [],
+   "asked": [
+    "REF"
+   ],
+   "caught": [],
+   "false": [
+    "REF"
+   ],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3482,
+   "true_total": 2798,
+   "cost_sek": 0.055,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-028",
+   "job_type": "preventive",
+   "note": "Preventive maintenance on the dairy cooler unit at Närlivs Sundbyberg. Went through the unit and checked pressures and temperatures. Cleaned the condenser with cleaning agent. Sprayed the joints with leak spray. Swapped the drier core. Eh, was there from 7:30 to half ten. The condenser fan is getting worn, replacement should be planned.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 1614,
+   "true_total": 4299,
+   "cost_sek": 0.0552,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-029",
+   "job_type": "leak_search",
+   "note": "Leak search on the freezer unit, frozen aisles at Stormarknad Bromma. Pinhole in the evaporator, vibration damage. Topped up 5 kilos of 404. No nitrogen test needed this time. Got there seven, left around 9:30. If it leaks again the whole pipe run needs replacing.",
+   "omitted": [
+    "LSPR"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 189,
+   "caught_sek": 0,
+   "draft_total": 8745,
+   "true_total": 11172,
+   "cost_sek": 0.0541,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-030",
+   "job_type": "alarm",
+   "note": "Call-out on an alarm at Brf Lärkan, the comfort cooling chiller was down, and then the condenser was clogged, cleared it and restarted. Eh, replaced the solenoid coil, and then got there seven, left around half nine, and then and eh customer was happy, good coffee. If the alarm comes back the condenser needs a proper wash.",
+   "omitted": [
+    "LSPR"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 189,
+   "caught_sek": 0,
+   "draft_total": 1645,
+   "true_total": 4072,
+   "cost_sek": 0.0544,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-031",
+   "job_type": "sensor",
+   "note": "Defrost fault on the deli display case at Närlivs Enköping. So replaced the defrost sensor. Took 1.5 hours. And eh if the icing comes back we'll check the defrost heater.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 2528,
+   "true_total": 2528,
+   "cost_sek": 0.0538,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-032",
+   "job_type": "preventive",
+   "note": "Preventive maintenance on the cold room, fruit and veg at Grossistlagret Årsta. Went through the unit and checked pressures and temperatures. Cleaned the condenser with cleaning agent. Went over it with the soap spray. Took 3 hours.",
+   "omitted": [],
+   "asked": [
+    "LSPR"
+   ],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3659,
+   "true_total": 3659,
+   "cost_sek": 0.0542,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-033",
+   "job_type": "exp_valve",
+   "note": "The deli display case at Närlivs Upplands Väsby was not holding temperature, high superheat on the evaporator. Got there seven, left around 9:15. Replaced the thermostatic expansion valve. Brazed it in with silver solder. Fitted a new filter drier. The fan motor on the other unit sounds rough, worth a look.",
+   "omitted": [
+    "KVAV"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 350,
+   "caught_sek": 0,
+   "draft_total": 3795,
+   "true_total": 6382,
+   "cost_sek": 0.0551,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-034",
+   "job_type": "exp_valve",
+   "note": "Poor cooling on the cold room, fruit and veg at Stormarknad Barkarby, superheat was far too high. Adjusted the superheat on the valve and cleaned the strainer, then it ran fine. Took 3 hours. If it doesn't hold temperature we'll look at the evaporator.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3180,
+   "true_total": 3180,
+   "cost_sek": 0.0537,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-035",
+   "job_type": "leak_search",
+   "note": "Glassfabriken Sala, co2 freezer tunnel. Low pressure in the system, did a leak search. Found a leak at a joint on the suction line. Re-brazed the joint with silver solder. Put six kilos of gas in. No nitrogen test needed this time. It came to four hours on site. Suggest a follow-up leak check in a month.",
+   "omitted": [
+    "LSPR"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 189,
+   "caught_sek": 0,
+   "draft_total": 4285,
+   "true_total": 5044,
+   "cost_sek": 0.0544,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-036",
+   "job_type": "exp_valve",
+   "note": "Poor cooling on the cold room, raw materials at Bageriet Kungsängen, superheat was far too high. The valve was just set wrong, adjusted the superheat, and then so topped up 2 kilos of are 404 a, and then customer was happy, good coffee, and then it came to 4.5 hours on site. Box temperature was minus 18 when I left.",
+   "omitted": [
+    "JOUR"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 1650,
+   "caught_sek": 0,
+   "draft_total": 7822,
+   "true_total": 9472,
+   "cost_sek": 0.0547,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-037",
+   "job_type": "preventive",
+   "note": "Annual service on the process cooling line 1 at Läkemedelslagret Strängnäs. Checked operating pressures, temperatures and electrical connections. Fitted a new filter drier. Got there half twelve, left around five. No remarks, next service in a year.",
+   "omitted": [
+    "RENG"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 290,
+   "caught_sek": 0,
+   "draft_total": 1135,
+   "true_total": 5452,
+   "cost_sek": 0.0541,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-038",
+   "job_type": "fan_motor",
+   "note": "The evaporator fan on the cold room, fruit and veg at Matbutiken Västerås City had stopped. New EC motor on the fan. Got there 8:00, left around 10:45. Dropped the waste oil and scrap at the depot afterwards, that took half an hour.",
+   "omitted": [],
+   "asked": [
+    "FMOT"
+   ],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 4388,
+   "true_total": 6578,
+   "cost_sek": 0.0539,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-039",
+   "job_type": "leak_search",
+   "note": "Leak search on the process cooling line 1 at Charkfabriken Köping. Pinhole in the evaporator, vibration damage. Put N2 on it, held 30 bar. Charged 6 kilos. The fan motor on the other unit sounds rough, worth a look. Took 3 hours. If it leaks again the whole pipe run needs replacing.",
    "omitted": [
     "LSPR"
    ],
    "asked": [
+    "REF",
     "LSPR"
    ],
    "caught": [
@@ -488,30 +826,624 @@
    "false": [],
    "planted_sek": 189,
    "caught_sek": 189,
-   "draft_total": 14732,
-   "true_total": 14732,
-   "cost_sek": 0.054,
+   "draft_total": 10619,
+   "true_total": 12419,
+   "cost_sek": 0.0539,
    "structured_by": "rules"
   },
   {
-   "job_id": "H-024",
-   "job_type": "compressor",
-   "note": "Närlivs Upplands Väsby, dairy cooler unit. The compressor had seized. Fitted a new compressor. Topped up 5 litres of new POE oil. Replaced the filter drier. Pressure-tested with nitrogen. Re-brazed the joint with silver solder. Topped up 24 kilos of CO2. It came to seven and a half hours on site. Then one hour at the depot with scrap and waste oil. Oil sample should be taken in three months.",
+   "job_id": "H-040",
+   "job_type": "alarm",
+   "note": "Call-out on an alarm at Plastindustrin Fagersta, the process cooling line 1 was down. Tripped on high pressure, reset it and watched it for a while. It was an out-of-hours call-out. Took one and a half hours. If the alarm comes back the condenser needs a proper wash.",
    "omitted": [],
    "asked": [],
    "caught": [],
    "false": [],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 52728,
-   "true_total": 52728,
-   "cost_sek": 0.056,
+   "draft_total": 1838,
+   "true_total": 3488,
+   "cost_sek": 0.0538,
    "structured_by": "rules"
   },
   {
-   "job_id": "H-025",
+   "job_id": "H-041",
+   "job_type": "leak_search",
+   "note": "The air-to-water heat pump at Datahall Borlänge Syd kept tripping on low pressure, did a leak search. And eh brazed it in with silver solder. Charged one kilo. It came to 2.5 hours on site. If it leaks again the whole pipe run needs replacing.",
+   "omitted": [
+    "LSPR"
+   ],
+   "asked": [
+    "REF"
+   ],
+   "caught": [],
+   "false": [],
+   "planted_sek": 189,
+   "caught_sek": 0,
+   "draft_total": 3782,
+   "true_total": 3552,
+   "cost_sek": 0.0539,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-042",
+   "job_type": "alarm",
+   "note": "Hotell Strandvik, the ground-source heat pump was in alarm, no heat in the building. Okay so reset the trip and checked the flows. The contactor was burnt so I replaced it, and then so replaced the circulation pump. Didn't have a filter drier in the van anyway. Was there from 13:00 to half two, and then box temperature was minus 18 when I left.",
+   "omitted": [
+    "LSPR"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 189,
+   "caught_sek": 0,
+   "draft_total": 5875,
+   "true_total": 7406,
+   "cost_sek": 0.0551,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-043",
+   "job_type": "alarm",
+   "note": "Alarm on the air-to-water heat pump at Datahall Borlänge Syd, high-pressure trip. Reset the trip and checked the flows. Replaced the circulation pump. It came to three hours on site.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 7580,
+   "true_total": 7580,
+   "cost_sek": 0.0538,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-044",
+   "job_type": "leak_search",
+   "note": "Läkemedelslagret Strängnäs, process cooling line 1. Low pressure in the system, did a leak search. Found a leak on a Schrader valve. Used leak-detection spray on the fittings. Topped up eight kilos of 449A. Evening job, came in after seven. No night rogen test needed this time. It came to 2 hours on site. If it leaks again the whole pipe run needs replacing.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 14074,
+   "true_total": 15724,
+   "cost_sek": 0.0549,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-045",
+   "job_type": "fan_motor",
+   "note": "The evaporator fan on the cold room, fruit and veg at Matbutiken Västerås City had stopped. Fitted a new fan motor. On site for 2.5 hours. The other fan motor also sounds bad and should be replaced soon.",
+   "omitted": [
+    "DEPA"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 692,
+   "caught_sek": 0,
+   "draft_total": 5932,
+   "true_total": 6130,
+   "cost_sek": 0.0538,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-046",
+   "job_type": "compressor",
+   "note": "Vårdcentralen Tunaberg, cold room, restaurant kitchen. The compressor had seized. Replaced the compressor. Topped up three litres of new POE oil. New dryer in. Pressure-tested with nitrogen. Topped up six kilos of 449. It was an out-of-hours call-out. No brazing needed, it was a flare fitting. Around ten and a half hours, give or take. Left the old parts and the waste oil at the depo, one hour. Oil sample should be taken in three months.",
+   "omitted": [],
+   "asked": [
+    "FILT",
+    "LOD"
+   ],
+   "caught": [],
+   "false": [
+    "LOD"
+   ],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 60662,
+   "true_total": 62312,
+   "cost_sek": 0.0561,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-047",
+   "job_type": "compressor",
+   "note": "The cold room, restaurant kitchen, compressor had burnt out, motor winding. Okay so replaced the compressor. Topped up three litres of new POE oil, and then swapped the drier core, and then parking was a nightmare as usual. Brazed it in with silver solder. Topped up 12 kilos of 449, and then took eight hours, no wait, nine hours. Then half an hour at the depot with scrap and waste oil, and then oil sample should be taken in three months.",
+   "omitted": [
+    "KVAV"
+   ],
+   "asked": [
+    "KVAV"
+   ],
+   "caught": [
+    "KVAV"
+   ],
+   "false": [],
+   "planted_sek": 350,
+   "caught_sek": 350,
+   "draft_total": 66888,
+   "true_total": 67782,
+   "cost_sek": 0.0563,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-048",
+   "job_type": "exp_valve",
+   "note": "Poor heat from the air-to-water heat pump at Datahall Borlänge Syd, superheat all over the place. Replaced the electronic expansion valve. Re-brazed the joint with silver solder. Topped up two kilos of propane. Didn't change the filter drier, it looked fine. No depot run today. Around three and a half hours, give or take. If it doesn't hold temperature we'll look at the evaporator.",
+   "omitted": [
+    "KVAV"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 350,
+   "caught_sek": 0,
+   "draft_total": 10270,
+   "true_total": 9928,
+   "cost_sek": 0.0553,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-049",
+   "job_type": "leak_search",
+   "note": "At Kontorshus Kungsholmen 12, the server room cooling unit was losing pressure so I did a leak search. Pinhole in the evaporator, vibration damage. Brazed it in with silver solder. Topped up 2 kilos of propane. It was an out-of-hours call-out. Didn't need leak spray, the detector found it straight away. No nitrogen test needed this time. Took 1.5 hours.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 2888,
+   "true_total": 4042,
+   "cost_sek": 0.0552,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-050",
+   "job_type": "leak_search",
+   "note": "Leak search on the deli display case at Närlivs Upplands Väsby. Found a leak on a Schrader valve. Got there nine, left around one. Snooped all the joints. Topped up 4 kilos of 449A. Eh, didn't have a filter drier in the van anyway. If it leaks again the whole pipe run needs replacing.",
+   "omitted": [
+    "KVAV"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 350,
+   "caught_sek": 0,
+   "draft_total": 6295,
+   "true_total": 10414,
+   "cost_sek": 0.0542,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-051",
+   "job_type": "exp_valve",
+   "note": "Poor cooling on the comfort cooling chiller at Bostadsrättsföreningen Ekbacken, superheat was far too high. Adjusted the superheat on the valve and cleaned the strainer, then it ran fine. Fitted a new filter drier. Topped up 1 kilo of R290. Sorted it, pulls down fine now. Leak spray can is almost empty, need to order more. It came to four hours on site. Yeah so if it doesn't hold temperature we'll look at the evaporator.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 5324,
+   "true_total": 5135,
+   "cost_sek": 0.0559,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-052",
+   "job_type": "leak_search",
+   "note": "Leak search on the freezer unit, frozen aisles at Närlivs Sundbyberg. Found a leak at a joint on the suction line. Was there from 10:00 to quarter to one. Um, re-brazed the joint with silver solder. Right, topped up 5 kilos of 449. If it leaks again the whole pipe run needs replacing.",
+   "omitted": [
+    "LSPR"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 189,
+   "caught_sek": 0,
+   "draft_total": 7955,
+   "true_total": 10829,
+   "cost_sek": 0.0545,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-053",
+   "job_type": "leak_search",
+   "note": "Mejeriet Hallstahammar, cold room, raw materials. Low pressure in the system, did a leak search. Found a leak at a joint on the suction line. Re-brazed the joint with silver solder. Topped up 6 kilos of 449. The fan motor on the other unit sounds rough, worth a look. Got there ten, left around 13:45. Suggest a follow-up leak check in a month.",
+   "omitted": [
+    "LSPR"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 189,
+   "caught_sek": 0,
+   "draft_total": 9405,
+   "true_total": 13174,
+   "cost_sek": 0.0549,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-054",
+   "job_type": "exp_valve",
+   "note": "The cold room, restaurant kitchen at Vårdcentralen Tunaberg was not holding temperature, high superheat on the evaporator. Replaced the electronic expansion valve. Brazed it in with silver solder. Fitted a new filter drier. Topped up 3 kilos of 449A. After the fix the superheat is back to normal. Leak spray can is almost empty, need to order more. Was there from 7:00 to half eleven. Left the old parts and the waste oil at the depot, 0.5 hours. Check the superheat again at the next service.",
+   "omitted": [
+    "KVAV"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 350,
+   "caught_sek": 0,
+   "draft_total": 11476,
+   "true_total": 15665,
+   "cost_sek": 0.0566,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-055",
    "job_type": "preventive",
-   "note": "Annual service on the freezer room, warehouse at Charkfabriken Köping. Checked operating pressures, temperatures and electrical connections. Cleaned the condenser with cleaning agent. Two and a half hours of work in total.",
+   "note": "Preventive maintenance on the cold room, restaurant kitchen at Serverhall Kista Norra. Went through the unit and checked pressures and temperatures. Used leak-detection spray on the fittings. 2 hours of work in total. The expansion valve is getting tired, we should replace it next visit.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 2474,
+   "true_total": 2474,
+   "cost_sek": 0.0544,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-056",
+   "job_type": "leak_search",
+   "note": "Leak search on the cold room, fruit and veg at Matbutiken Solna Centrum. Found a leak on a Schrader valve. Bubble-tested the fittings. Topped up 5 kilos of 449. Was there from 8:30 to 10:45. If it leaks again the whole pipe run needs replacing.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 7745,
+   "true_total": 9488,
+   "cost_sek": 0.0539,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-057",
+   "job_type": "preventive",
+   "note": "Annual service on the cold room, restaurant kitchen at Datahall Borlänge Syd. Checked operating pressures, temperatures and electrical connections. The fan motor on the other unit sounds rough, worth a look. 2.5 hours of work in total. No remarks, next service in a year.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 2732,
+   "true_total": 2732,
+   "cost_sek": 0.054,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-058",
+   "job_type": "fan_motor",
+   "note": "The evaporator fan on the freezer unit, frozen aisles at Närlivs Sundbyberg had stopped. Replaced the fan motor. Got there 12:30, left around three.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3695,
+   "true_total": 5932,
+   "cost_sek": 0.0536,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-059",
+   "job_type": "alarm",
+   "note": "Call-out on an alarm at Charkfabriken Köping, the process cooling line 1 was down. Okay so tripped on high pressure, reset it and watched it for a while. Was there from 8:00 to eleven.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 495,
+   "true_total": 3180,
+   "cost_sek": 0.0536,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-060",
+   "job_type": "preventive",
+   "note": "Um, annual service on the cold room, raw materials at Fiskgrossisten Årsta. Checked operating pressures, temperatures and electrical connections. And eh got there quarter past seven, left around 11:15, and then box temperature was minus 18 when I left.",
+   "omitted": [
+    "LSPR"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 189,
+   "caught_sek": 0,
+   "draft_total": 495,
+   "true_total": 4264,
+   "cost_sek": 0.054,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-061",
+   "job_type": "compressor",
+   "note": "And eh the dairy cooler unit, compressor had burnt out, motor winding. Swapped the Bitzer, and then topped up three litres of new POE oil, and then um, parking was a nightmare as usual, and then um, new dryer in, and then um, the unit had been off for about 4 hours before I got there, and then pressure-tested the system with nitrogen, and then so re-brazed the joint with silver solder, and then topped up eight kilos of for 49, and then eh, the unit had been off for about two hours before I got there. Right, leak spray can is almost empty, need to order more, and then so got there quarter past eight, left around 16:15, and then box temperature was minus 18 when I left, and then return visit in a week to check the oil level.",
+   "omitted": [
+    "DEPA"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 1588,
+   "caught_sek": 0,
+   "draft_total": 6264,
+   "true_total": 61488,
+   "cost_sek": 0.0579,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-062",
+   "job_type": "preventive",
+   "note": "Service visit, Brf Lärkan, cold room, restaurant kitchen, and then condenser was clean so no cleaning agent. Okay so around four and a half hours, give or take. Yeah so no remarks, next service in a year.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 4522,
+   "true_total": 4522,
+   "cost_sek": 0.0537,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-063",
+   "job_type": "alarm",
+   "note": "Alarm on the ground-source heat pump at Kontorshus Solna Strand, high-pressure trip. Low brine flow, bled the brine circuit and restarted. Replaced the four-way valve. Normal working hours. And eh took 0.5 hours, no wait, one and a half hours. The customer should keep the area around the unit clear.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 4542,
+   "true_total": 5438,
+   "cost_sek": 0.0544,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-064",
+   "job_type": "sensor",
+   "note": "Galleria Västerport, air-to-water heat pump gave the wrong supply temperature, faulty sensor. Replaced two sensors. Was there from 12:30 to 14:30.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 1875,
+   "true_total": 3170,
+   "cost_sek": 0.0536,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-065",
+   "job_type": "preventive",
+   "note": "Um, preventive maintenance on the ground-source heat pump at Hotell Strandvik. Went through the unit and checked pressures and temperatures. Fitted a new filter drier, and then drove an hour each way. Right, condenser was clean so no cleaning agent, and then um, on site for three hours. The unit had been off for about two hours before I got there, and then no remarks, next service in a year.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3820,
+   "true_total": 3820,
+   "cost_sek": 0.0552,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-066",
+   "job_type": "alarm",
+   "note": "Alarm on the air-to-water heat pump at Galleria Västerport, high-pressure trip. Reset the trip and checked the flows. It was an out-of-hours call-out. 1 hour of work in total.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 1390,
+   "true_total": 2545,
+   "cost_sek": 0.0535,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-067",
+   "job_type": "alarm",
+   "note": "Call-out on an alarm at Vårdcentralen Tunaberg, the cold room, restaurant kitchen was down. Tripped on high pressure, reset it and watched it for a while. Replaced the contactor for the compressor. Replaced the solenoid coil. Three hours of work in total.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 5310,
+   "true_total": 5310,
+   "cost_sek": 0.0546,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-068",
+   "job_type": "leak_search",
+   "note": "At Läkemedelslagret Strängnäs, the co2 freezer tunnel was losing pressure so I did a leak search. Found a leak on a Schrader valve. Sprayed the joints with leak spray. Topped up 15 kilos of CO2. No nitrogen test needed this time. Got there quarter past eight, left around 12:00. Suggest a follow-up leak check in a month.",
+   "omitted": [
+    "JOUR"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 1650,
+   "caught_sek": 0,
+   "draft_total": 2109,
+   "true_total": 7339,
+   "cost_sek": 0.0547,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-069",
+   "job_type": "leak_search",
+   "note": "Leak search on the plug-in display cases at Närlivs Enköping. It was leaking at a fitting on the liquid line. Topped up 2 kilos of propane. It came to 2 hours on site.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3125,
+   "true_total": 3125,
+   "cost_sek": 0.0537,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-070",
+   "job_type": "leak_search",
+   "note": "At Matbutiken Eskilstuna, the plug-in display cases was losing pressure so I did a leak search. The leak was in a flange connection by the condenser. Brazed it in with silver solder. Topped up 1 kilo of propane. Got there 8:00, left around 9:30. If it leaks again the whole pipe run needs replacing.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 1125,
+   "true_total": 1972,
+   "cost_sek": 0.0545,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-071",
+   "job_type": "leak_search",
+   "note": "At Serverhall Kista Norra, the cold room, restaurant kitchen was losing pressure so I did a leak search. Found a leak on a Schrader valve. Used leak-detection spray on the fittings. Brazed it in with silver solder. Topped up 6 kilos of R449A. The fan motor on the other unit sounds rough, worth a look. Took 3.5 hours. If it leaks again the whole pipe run needs replacing.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 12726,
+   "true_total": 12726,
+   "cost_sek": 0.0553,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-072",
+   "job_type": "exp_valve",
+   "note": "Poor cooling on the freezer room, warehouse at Bryggeriet Arboga, superheat was far too high. Swapped the AKV. Okay so hard-soldered it. Stood it with OFN overnight, no drop. Fitted a new filter drier. Topped up 2 kilos of 449. Took 4.5 hours. Then 0.5 hours at the depot with scrap and waste oil. If it doesn't hold temperature we'll look at the evaporator.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 8755,
+   "true_total": 14215,
+   "cost_sek": 0.0549,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-073",
+   "job_type": "fan_motor",
+   "note": "The evaporator fan on the plug-in display cases at Matbutiken Solna Centrum had stopped, new EC motor on the fan, took 1.5 hours.",
+   "omitted": [
+    "DEPA"
+   ],
+   "asked": [
+    "FMOT"
+   ],
+   "caught": [],
+   "false": [],
+   "planted_sek": 692,
+   "caught_sek": 0,
+   "draft_total": 5038,
+   "true_total": 5235,
+   "cost_sek": 0.0533,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-074",
+   "job_type": "fan_motor",
+   "note": "The evaporator fan on the cold room, raw materials at Fiskgrossisten Årsta had stopped. Right, fitted a new fan motor. On site for two hours. The other fan motor also sounds bad and should be replaced soon.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 5485,
+   "true_total": 5485,
+   "cost_sek": 0.0539,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-075",
+   "job_type": "exp_valve",
+   "note": "The server room cooling unit at Kontorshus Kungsholmen 12 was not holding temperature, high superheat on the evaporator. Replaced the thermostatic expansion valve. Re-brazed the joint with silver solder. Pressure-tested with nitrogen. Replaced the filter drier. Topped up 1 kilo of R290. Got the superheat sorted and it holds temperature now. On site for three and a half hours. Check the superheat again at the next service.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 7698,
+   "true_total": 7202,
+   "cost_sek": 0.0561,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-076",
+   "job_type": "alarm",
+   "note": "Okay so alarm from the ammonia plant, engine room at Tryckeriet Bålsta, the unit had tripped. Fault-traced in the electrical cabinet and got the unit running again. Was there from 10:00 to half twelve. Replaced the pressure switch. Replaced the solenoid coil. It was an out-of-hours call-out. The customer should keep the area around the unit clear.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3495,
+   "true_total": 7382,
+   "cost_sek": 0.0549,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-077",
+   "job_type": "sensor",
+   "note": "Kontorshus Solna Strand, ground-source heat pump gave the wrong supply temperature, faulty sensor. Replaced the supply temperature sensor. Took one hour.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 2080,
+   "true_total": 2080,
+   "cost_sek": 0.0537,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-078",
+   "job_type": "preventive",
+   "note": "Annual service on the ammonia plant, engine room at Tryckeriet Bålsta. Checked operating pressures, temperatures and electrical connections, around 2 hours, give or take, the condenser fan is getting worn, replacement should be planned.",
    "omitted": [],
    "asked": [
     "LSPR"
@@ -522,18 +1454,876 @@
    ],
    "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 3022,
-   "true_total": 3022,
+   "draft_total": 2285,
+   "true_total": 2285,
+   "cost_sek": 0.0538,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-079",
+   "job_type": "sensor",
+   "note": "Defrost fault on the server room cooling unit at Förskolan Solrosen. Replaced two sensors. Took 2 hours. If the icing comes back we'll check the defrost heater.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3665,
+   "true_total": 3665,
+   "cost_sek": 0.0534,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-080",
+   "job_type": "preventive",
+   "note": "Annual service on the plug-in display cases at Stormarknad Barkarby. Checked operating pressures, temperatures and electrical connections. Washed the condenser with cleaning agent. Bubble-tested the fittings. Was there from one to five.",
+   "omitted": [],
+   "asked": [
+    "LSPR"
+   ],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 974,
+   "true_total": 4554,
+   "cost_sek": 0.0542,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-081",
+   "job_type": "exp_valve",
+   "note": "The cold room, raw materials at Bageriet Kungsängen was not holding temperature, high superheat on the evaporator. Um, replaced the electronic expansion valve. So brazed it in with silver solder. Stood it with OFN overnight, no drop. After the fix the superheat is back to normal. Took four and a half hours. If it doesn't hold temperature we'll look at the evaporator.",
+   "omitted": [
+    "DEPA"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 692,
+   "caught_sek": 0,
+   "draft_total": 9632,
+   "true_total": 10675,
+   "cost_sek": 0.0549,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-082",
+   "job_type": "leak_search",
+   "note": "At Förskolan Solrosen, the server room cooling unit was losing pressure so I did a leak search. Pinhole in the evaporator, vibration damage. Put two kilos of gas in. Two and a half hours of work in total.",
+   "omitted": [
+    "LSPR"
+   ],
+   "asked": [
+    "REF"
+   ],
+   "caught": [],
+   "false": [],
+   "planted_sek": 189,
+   "caught_sek": 0,
+   "draft_total": 3362,
+   "true_total": 3762,
+   "cost_sek": 0.0537,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-083",
+   "job_type": "sensor",
+   "note": "Defrost fault on the cold room, raw materials at Bageriet Kungsängen. Replaced two sensors. Was there from half eight to eleven.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 1875,
+   "true_total": 4112,
+   "cost_sek": 0.0535,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-084",
+   "job_type": "preventive",
+   "note": "Routine round on the ground-source heat pump at Brf Lärkan, all the usual checks. Took 4 hours.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 4075,
+   "true_total": 4075,
+   "cost_sek": 0.053,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-085",
+   "job_type": "leak_search",
+   "note": "Eh, process cooling line 1, bubbles in the sight glass. Pinhole in the evaporator, vibration damage. Bubble-tested the fittings. Fixed the joint with the torch, 15 percent rod. Put four kilos of gas in. So two hours of work in total.",
+   "omitted": [
+    "KVAV"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 350,
+   "caught_sek": 0,
+   "draft_total": 2285,
+   "true_total": 8834,
    "cost_sek": 0.0539,
    "structured_by": "rules"
   },
   {
-   "job_id": "H-026",
+   "job_id": "H-086",
+   "job_type": "exp_valve",
+   "note": "Poor cooling on the process cooling line 2 at Charkfabriken Köping, superheat was far too high. Replaced the thermostatic expansions valve. Pressure-tested the system with nitrogen. Topped up 2 kilos of 449. Right, sorted it, pulls down fine now. On site for 3 hours.",
+   "omitted": [],
+   "asked": [
+    "LOD"
+   ],
+   "caught": [],
+   "false": [
+    "LOD"
+   ],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 6430,
+   "true_total": 8880,
+   "cost_sek": 0.0546,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-087",
+   "job_type": "exp_valve",
+   "note": "Poor cooling on the dairy cooler unit at Stormarknad Erikslund, super heat was far too high. Swapped the CCMT. Re-brazed the joint with silver solder. Pressure-tested with night rogen. Fitted a new filter drier. No depot run today. It came to 2.5 hours on site. If it doesn't hold temperature we'll look at the evaporator.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 4625,
+   "true_total": 13732,
+   "cost_sek": 0.0549,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-088",
    "job_type": "leak_search",
-   "note": "Matbutiken Eskilstuna, deli display case. Low pressure in the system, did a leak search. It was leaking at a fitting on the liquid line. Three hours of work in total. Suggest a follow-up leak check in a month.",
+   "note": "Leak search on the cold room, raw materials at Fiskgrossisten Årsta. Pinhole in the evaporator, vibration damage. Sprayed the joints with leak spray. Topped up 5 kilos of 449. On site for 3 hours. Suggest a follow-up leak check in a month.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 10619,
+   "true_total": 10619,
+   "cost_sek": 0.0542,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-089",
+   "job_type": "compressor",
+   "note": "Galleria Västerport, air-to-water heat pump. The compressor had seized. Replaced the compressor. Fitted a new filter drier. And eh pressure-tested the system with nitrogen. Topped up 9 litres of R410A, no sorry, 10. Evening job, came in after seven. The fan motor on the other unit sounds rough, worth a look. Took 8 hours. Oil sample should be taken in three months.",
    "omitted": [
+    "POE"
+   ],
+   "asked": [
+    "REF",
+    "DEPA",
+    "LOD"
+   ],
+   "caught": [],
+   "false": [
+    "DEPA",
+    "LOD"
+   ],
+   "planted_sek": 2400,
+   "caught_sek": 0,
+   "draft_total": 59645,
+   "true_total": 63200,
+   "cost_sek": 0.0553,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-090",
+   "job_type": "sensor",
+   "note": "Hotell Strandvik, ground-source heat pump gave the wrong supply temperature, faulty sensor. Replaced the supply temperature sensor, and then took one hour, and then customer was happy, good coffee.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 2080,
+   "true_total": 2080,
+   "cost_sek": 0.0539,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-091",
+   "job_type": "leak_search",
+   "note": "Leak search on the cold room, fruit and veg at Matbutiken Solna Centrum. It was leaking at a fitting on the liquid line. Brazed it in with silver solder. Pressure-tested with nitrogen. It came to three hours on site. If it leaks again the whole pipe run needs replacing.",
+   "omitted": [
+    "FILT"
+   ],
+   "asked": [
     "REF"
    ],
+   "caught": [],
+   "false": [
+    "REF"
+   ],
+   "planted_sek": 640,
+   "caught_sek": 0,
+   "draft_total": 3740,
+   "true_total": 3885,
+   "cost_sek": 0.0544,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-092",
+   "job_type": "compressor",
+   "note": "Brf Lärkan, ground-source heat pump. The compressor had seized. Replaced the compressor. Topped up 4 cans of oil. Fitted a new filter drier. 8 hours of work in total. Left the old parts and the waste oil at the depot, 0.5 hours. Oil sample should be taken in three months.",
+   "omitted": [
+    "KVAV",
+    "LOD",
+    "REF"
+   ],
+   "asked": [
+    "REF",
+    "KVAV",
+    "LOD"
+   ],
+   "caught": [
+    "REF",
+    "KVAV",
+    "LOD"
+   ],
+   "false": [],
+   "planted_sek": 1400,
+   "caught_sek": 980,
+   "draft_total": 48468,
+   "true_total": 50808,
+   "cost_sek": 0.0545,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-093",
+   "job_type": "sensor",
+   "note": "Kontorshus Kungsholmen 12, server room cooling unit. Defrost was not working and there was ice on the evaporator. Replaced two sensors. Around 2 hours, give or take.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3665,
+   "true_total": 3170,
+   "cost_sek": 0.0537,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-094",
+   "job_type": "fan_motor",
+   "note": "Serverhall Kista Norra, cold room, restaurant kitchen. The evaporator fan was not running, the bearing had seized. Replaced the fan motor. Took 1.5 hours. Dropped the waste oil and scrap at the depot afterwards, that took 0.5 hours.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 5730,
+   "true_total": 5730,
+   "cost_sek": 0.0542,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-095",
+   "job_type": "preventive",
+   "note": "Um, routine round on the comfort cooling chiller at Brf Lärkan, all the usual checks, and then cleaned the condenser with cleaning agent. Right, drove an hour each way, and then didn't have a filter drier in the van anyway, and then yeah so around three hours, give or take, and then drove an hour each way, and then yeah so the condenser fan is getting worn, replacement should be planned.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3470,
+   "true_total": 3470,
+   "cost_sek": 0.0551,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-096",
+   "job_type": "leak_search",
+   "note": "The air-to-water heat pump at Kontorshus Kista Entré kept tripping on low pressure, did a leak search, topped up 2 kilos of propane, on site for 3 hours.",
+   "omitted": [
+    "JOUR"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 1650,
+   "caught_sek": 0,
+   "draft_total": 4020,
+   "true_total": 5175,
+   "cost_sek": 0.0536,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-097",
+   "job_type": "leak_search",
+   "note": "Yeah, the co2 freezer tunnel, it had lost charge, so I went looking. Found a leak on a Schrader valve. Sprayed the joints with leak spray. Charged 12 kilos. Took three and a half hours.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3816,
+   "true_total": 4956,
+   "cost_sek": 0.0539,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-098",
+   "job_type": "leak_search",
+   "note": "At Plastindustrin Fagersta, the process cooling line 1 was losing pressure so I did a leak search. Found a leak at a joint on the suction line. Used leak-detection spray on the fittings. Pressure-tested the system with nitrogen. Topped up 12 kilos of CO2. No brazing needed, it was a flare fitting. It came to 3 hours on site. Suggest a follow-up leak check in a month.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 4859,
+   "true_total": 4859,
+   "cost_sek": 0.0553,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-099",
+   "job_type": "fan_motor",
+   "note": "The evaporator fan on the cold room, restaurant kitchen at Serverhall Kista Norra had stopped. Fitted a new fan motor. It came to three hours on site. The other fan motor also sounds bad and should be replaced soon.",
+   "omitted": [
+    "DEPA"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 692,
+   "caught_sek": 0,
+   "draft_total": 6380,
+   "true_total": 7072,
+   "cost_sek": 0.0539,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-100",
+   "job_type": "preventive",
+   "note": "Preventive maintenance on the freezer room, warehouse at Bryggeriet Arboga. Went through the unit and checked pressures and temperatures. And eh it came to 4 hours on site. The expansion valve is getting tired, we should replace it next visit.",
+   "omitted": [
+    "RENG"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 290,
+   "caught_sek": 0,
+   "draft_total": 4075,
+   "true_total": 4365,
+   "cost_sek": 0.0538,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-101",
+   "job_type": "sensor",
+   "note": "Grossistlagret Årsta, cold room, fruit and veg. Defrost was not working and there was ice on the evaporator. Replaced two sensors. Took one and a half hours.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3218,
+   "true_total": 3218,
+   "cost_sek": 0.0537,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-102",
+   "job_type": "preventive",
+   "note": "Annual service on the server room cooling unit at Förskolan Solrosen. Checked operating pressures, temperatures and electrical connections, and then eh, cleaned the condenser with cleaning agent. Leak spray can is almost empty, need to order more. Took four hours, and then store manager wants a call about the price, and then and eh the expansions valve is getting tired, we should replace it next visit.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 4554,
+   "true_total": 4365,
+   "cost_sek": 0.0554,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-103",
+   "job_type": "compressor",
+   "note": "Fiskgrossisten Årsta, cold room, raw materials. The compressor had seized. Fitted a new compressor. Topped up 3 litres of new POE oil. Replaced the filter drier. Pressure-tested with nitrogen. Topped up 12 kilos of R449A. Around 6.5 hours, give or take. Dropped the waste oil and scrap at the depot afterwards, that took 1 hour. Oil sample should be taken in three months.",
+   "omitted": [
+    "LOD"
+   ],
+   "asked": [
+    "LOD"
+   ],
+   "caught": [
+    "LOD"
+   ],
+   "false": [],
+   "planted_sek": 210,
+   "caught_sek": 210,
+   "draft_total": 65992,
+   "true_total": 65992,
+   "cost_sek": 0.0559,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-104",
+   "job_type": "sensor",
+   "note": "Defrost fault on the cold room, raw materials at Fiskgrossisten Årsta. So replaced the defrost sensor. 1.5 hours of work in total.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 2528,
+   "true_total": 2528,
+   "cost_sek": 0.0535,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-105",
+   "job_type": "leak_search",
+   "note": "Närlivs Sundbyberg, dairy cooler unit. Low pressure in the system, did a leak search. It was leaking at a fitting on the liquid line. Around 2.5 hours, give or take. Bubble-tested the fittings. Re-brazed the joint with silver solder. Charged 6 kilos. And eh replaced the filter drier. And eh if it leaks again the whole pipe run needs replacing.",
+   "omitted": [],
+   "asked": [
+    "REF"
+   ],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 5008,
+   "true_total": 4342,
+   "cost_sek": 0.0551,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-106",
+   "job_type": "sensor",
+   "note": "Hotell Strandvik, ground-source heat pump gave the wrong supply temperature, faulty sensor, and then replaced the temperature sensor. Two and a half hours of work in total.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3422,
+   "true_total": 3422,
+   "cost_sek": 0.0538,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-107",
+   "job_type": "preventive",
+   "note": "Annual service on the cold room, raw materials at Bageriet Kungsängen. Checked operating pressures, temperatures and electrical connections. Cleaned the condenser with cleaning agent. Went over the fittings with leak spray. Got there half eight, left around half twelve. The condenser fan is getting worn, replacement should be planned.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 974,
+   "true_total": 4554,
+   "cost_sek": 0.055,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-108",
+   "job_type": "preventive",
+   "note": "Right, routine round on the freezer room, warehouse at Bryggeriet Arboga, all the usual checks. Gave the coil a wash with the foam. Eh, bubble-tested the fittings. Took 5 hours. And eh the condenser fan is getting worn, replacement should be planned.",
+   "omitted": [
+    "FILT"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 640,
+   "caught_sek": 0,
+   "draft_total": 4970,
+   "true_total": 6089,
+   "cost_sek": 0.0539,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-109",
+   "job_type": "sensor",
+   "note": "Defrost fault on the cold room, raw materials at Mejeriet Hallstahammar. Replaced two censuss. Was there from 9:00 to eleven. If the icing comes back we'll check the defrost heater.",
+   "omitted": [],
+   "asked": [
+    "GIV"
+   ],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 1185,
+   "true_total": 3665,
+   "cost_sek": 0.0533,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-110",
+   "job_type": "fan_motor",
+   "note": "Eh, stormarknad Erikslund, plug-in display cases, the fan was screaming, then it stopped, and then yeah so replaced the fan motor. Around one and a half hours, give or take, and then and eh store manager wants a call about the price.",
+   "omitted": [
+    "JOUR"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 1650,
+   "caught_sek": 0,
+   "draft_total": 5038,
+   "true_total": 6688,
+   "cost_sek": 0.0542,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-111",
+   "job_type": "alarm",
+   "note": "Fryslagret Jordbro. co2 freezer tunnel down, customer was panicking. The condenser was clogged, cleared it and restarted, and then replaced the pressure transmitter, and then suction was at 2.1 bar, discharge around 18. One hour of work in total. So store manager wants a call about the price.",
+   "omitted": [
+    "JOUR"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 1650,
+   "caught_sek": 0,
+   "draft_total": 3740,
+   "true_total": 4895,
+   "cost_sek": 0.0545,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-112",
+   "job_type": "leak_search",
+   "note": "Läkemedelslagret Strängnäs, co2 freezer tunnel. Low pressure in the system, did a leak search. It was leaking at a fitting on the liquid line. Sprayed the joints with leak spray. Re-brazed the joint with silver solder. Topped up 15 kilos of CO2. No nitrogen test needed this time. On site for three hours. Suggest a follow-up leak check in a month.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 5004,
+   "true_total": 5004,
+   "cost_sek": 0.0552,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-113",
+   "job_type": "leak_search",
+   "note": "At Plastindustrin Fagersta, the process cooling line 1 was losing pressure so I did a leak search. Found a leak at a joint on the suction line. Sprayed the joints with leak spray. Pressure-tested with nitrogen. Topped up 24 kilos of CO2. Fitted a new filter dryer. No brazing needed, it was a flare fitting. On site for 2 hours. Suggest a follow-up leak check in a month.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 5744,
+   "true_total": 5744,
+   "cost_sek": 0.0556,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-114",
+   "job_type": "alarm",
+   "note": "Datahall Borlänge Syd, the air-to-water heat pump was in alarm, no heat in the building. Low brine flow, bled the brine circuit and restarted. New Grundfos on the brine side. It was an out-of-hours call-out. Around 1.5 hours, give or take.",
+   "omitted": [
+    "KONT"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 980,
+   "caught_sek": 0,
+   "draft_total": 1838,
+   "true_total": 8868,
+   "cost_sek": 0.0539,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-115",
+   "job_type": "compressor",
+   "note": "Förskolan Solrosen, ground-source heat pump. The compressor had seized. Replaced the compressor. Right, topped up 5 litres of new POE oil. Fitted a new filter drier. Pressure-tested the system with nitrogen. Brazed it in with silver solder. Charged twelve kilos. Took 8 hours. Return visit in a week to check the oil level.",
+   "omitted": [],
+   "asked": [
+    "REF",
+    "DEPA"
+   ],
+   "caught": [],
+   "false": [
+    "DEPA"
+   ],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 62255,
+   "true_total": 64755,
+   "cost_sek": 0.0555,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-116",
+   "job_type": "compressor",
+   "note": "The air-to-water heat pump, compressor had burnt out, motor winding, new compressor, put in 4 litres of Emkarate, new filter drier, pressure-tested the system with nitrogen, charged 1 kilo, on site for 8.5 hours.",
+   "omitted": [
+    "DEPA",
+    "JOUR",
+    "LOD"
+   ],
+   "asked": [
+    "DEPA",
+    "REF",
+    "LOD"
+   ],
+   "caught": [
+    "DEPA",
+    "LOD"
+   ],
+   "false": [],
+   "planted_sek": 2552,
+   "caught_sek": 1350,
+   "draft_total": 49362,
+   "true_total": 51990,
+   "cost_sek": 0.0545,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-117",
+   "job_type": "preventive",
+   "note": "Routine round on the ammonia plant, engine room at Tryckeriet Bålsta, all the usual checks, washed the condenser with cleaning agent, it came to 5 hours on site.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 5260,
+   "true_total": 5260,
+   "cost_sek": 0.0537,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-118",
+   "job_type": "fan_motor",
+   "note": "Charkfabriken Köping, process cooling line 1, the fan was screaming, then it stopped. Eh, replaced the fan motor. Around 1.5 hours, give or take. Then half an hour at the depot with scrap and waste oil.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 5730,
+   "true_total": 5730,
+   "cost_sek": 0.054,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-119",
+   "job_type": "compressor",
+   "note": "Matbutiken Hägersten, co2 booster rack. The compressor had seized. Swapped the Bitzer. Topped up four litres of new POE oil. Pressure-tested the system with nitrogen. Charged 36 kilos. Didn't change the filter drier, it looked fine. 8.5 hours of work in total. Left the old parts and the waste oil at the depot, an hour and a half. Return visit in a week to check the oil level.",
+   "omitted": [],
+   "asked": [
+    "KOMP",
+    "REF",
+    "FILT"
+   ],
+   "caught": [],
+   "false": [
+    "FILT"
+   ],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 53880,
+   "true_total": 53385,
+   "cost_sek": 0.0551,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-120",
+   "job_type": "leak_search",
+   "note": "Dairy cooler unit, bubbles in the sight glass, and then okay so leak was on the gas cooler header. Sprayed the joints with leak spray, and then eh, pressure-tested with nitrogen, and then topped up 6 kilos of CO2. It was an out-of-hours call-out, and then right, it came to 1.5 hours on site, and then drove an hour each way, and then suggest a follow-up leak check in a month.",
+   "omitted": [
+    "LOD"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 210,
+   "caught_sek": 0,
+   "draft_total": 2946,
+   "true_total": 4806,
+   "cost_sek": 0.0553,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-121",
+   "job_type": "alarm",
+   "note": "Call-out on an alarm at Stormarknad Erikslund, the plug-in display cases was down. Tripped on high pressure, reset it and watched it for a while. The contactor was burnt so I replaced it. Evening job, came in after seven. It came to two hours on site.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3265,
+   "true_total": 4915,
+   "cost_sek": 0.0543,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-122",
+   "job_type": "fan_motor",
+   "note": "The evaporator fan on the cold room, raw materials at Bageriet Kungsängen had stopped. Replaced the fan motor. On site for two and a half hours. The other fan motor also sounds bad and should be replaced soon.",
+   "omitted": [
+    "DEPA"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 692,
+   "caught_sek": 0,
+   "draft_total": 5932,
+   "true_total": 6625,
+   "cost_sek": 0.0539,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-123",
+   "job_type": "preventive",
+   "note": "Preventive maintenance on the co2 freezer tunnel at Läkemedelslagret Strängnäs. Went through the unit and checked pressures and temperatures. Washed the condenser with cleaning agent. Sprayed the joints with leak spray. Took 5 hours. The expansion valve is getting tired, we should replace it next visit.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 5449,
+   "true_total": 5449,
+   "cost_sek": 0.0547,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-124",
+   "job_type": "leak_search",
+   "note": "The ground-source heat pump at Köpcentrum Tuna Park kept tripping on low pressure, did a leak search. Used leak-detection spray on the fittings. Fixed the joint with the torch, 15 percent rod. Stood it with OFN overnight, no drop. And eh put two kilos of gas in. Replaced the filter dryer. Got there 7:00, left around half eight. If it leaks again the whole pipe run needs replacing.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 1324,
+   "true_total": 4066,
+   "cost_sek": 0.0551,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-125",
+   "job_type": "alarm",
+   "note": "Förskolan Solrosen, the ground-source heat pump was in alarm, no heat in the building. Reset the trip and checked the flows. Changed the K1, contacts were pitted. Changed the 4-way, it was stuck in heating. It was an out-of-hours call-out. Took 1 hour.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 1390,
+   "true_total": 7620,
+   "cost_sek": 0.054,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-126",
+   "job_type": "fan_motor",
+   "note": "Närlivs Enköping, cold room, fruit and veg. The evaporator fan was not running, the bearing had seized, new EC motor on the fan, on site for 1.5 hours, left the old parts and the waste oil at the depo, 0.5 hours.",
+   "omitted": [],
+   "asked": [
+    "FMOT"
+   ],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 5730,
+   "true_total": 5730,
+   "cost_sek": 0.0538,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-127",
+   "job_type": "exp_valve",
+   "note": "Poor cooling on the plug-in display cases at Stormarknad Bromma, superheat was far too high. Fitted a new filter dryer. Topped up 1 kilo of R290. Was there from seven to quarter to twelve. Dropped the waste oil and scrap at the depot afterwards, that took 0.5 hours. If it doesn't hold temperature we'll look at the evaporator.",
+   "omitted": [
+    "VALVE"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 2450,
+   "caught_sek": 0,
+   "draft_total": 2248,
+   "true_total": 9172,
+   "cost_sek": 0.0547,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-128",
+   "job_type": "leak_search",
+   "note": "The ground-source heat pump at Kontorshus Solna Strand kept tripping on low pressure, did a leak search. Used leak-detection spray on the fittings. Topped up 6 litres of R410A. Took 2 hours. Suggest a follow-up leak check in a month.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 2474,
+   "true_total": 9974,
+   "cost_sek": 0.0539,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-129",
+   "job_type": "exp_valve",
+   "note": "The cold room, restaurant kitchen at Bostadsrättsföreningen Ekbacken was not holding temperature, high superheat on the evaporator. Adjusted the superheat on the valve and cleaned the strainer, then it ran fine. Topped up three kilos of R404A. Sorted it, pulls down fine now. Took five hours. Okay so if it doesn't hold temperature we'll look at the evaporator.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 9920,
+   "true_total": 9920,
+   "cost_sek": 0.055,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-130",
+   "job_type": "leak_search",
+   "note": "And eh at Läkemedelslagret Strängnäs, the process cooling line 1 was losing pressure so I did a leak search, and then the leak was in a flange connection by the condenser, and then topped up four kilos of 449A, no sorry, five, and then the fan motor on the other unit sounds rough, worth a look. One hour, sorry, two hours it was. Drove an hour each way, and then if it leaks again the whole pipe run needs replacing.",
+   "omitted": [],
    "asked": [
     "LSPR"
    ],
@@ -541,43 +2331,311 @@
    "false": [
     "LSPR"
    ],
-   "planted_sek": 1680,
+   "planted_sek": 0,
    "caught_sek": 0,
-   "draft_total": 3180,
-   "true_total": 4860,
-   "cost_sek": 0.0533,
+   "draft_total": 7190,
+   "true_total": 9535,
+   "cost_sek": 0.0551,
    "structured_by": "rules"
   },
   {
-   "job_id": "H-027",
+   "job_id": "H-131",
+   "job_type": "leak_search",
+   "note": "Yeah so matbutiken Hägersten. The co2 booster rack was low on gas again, and then found a leak at a joint on the suction line, and then re-brazed the joint with silver solder. Topped up 24 kilos of CO2. No night rogen test needed this time. Two hours of work in total. Suggest a follow-up leak check in a month.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 4775,
+   "true_total": 4280,
+   "cost_sek": 0.0547,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-132",
+   "job_type": "fan_motor",
+   "note": "Stormarknad Erikslund, deli display case. The evaporator fan was not running, the bearing had seized. Replaced the fan motor. Got there quarter past seven, left around 9:00.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3695,
+   "true_total": 5485,
+   "cost_sek": 0.0538,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-133",
    "job_type": "exp_valve",
-   "note": "The deli display case at Stormarknad Bromma was not holding temperature, high superheat on the evaporator. Replaced the electronic expansion valve. Took four hours. Check the superheat again at the next service.",
+   "note": "The plug-in display cases at Närlivs Enköping was not holding temperature, high superheat on the evaporator. Adjusted the superheat on the valve and cleaned the strainer, then it ran fine. Topped up 1 kilo of R290. After the fix the superheat is back to normal. 2.5 hours of work in total.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3152,
+   "true_total": 3152,
+   "cost_sek": 0.0545,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-134",
+   "job_type": "leak_search",
+   "note": "Kontorshus Solna Strand, server room cooling unit. Low pressure in the system, did a leak search. The leak was in a flange connection by the condenser. Charged 2 kilos. Took three hours. If it leaks again the whole pipe run needs replacing.",
    "omitted": [
-    "LOD"
+    "LSPR"
    ],
    "asked": [
-    "DEPA",
-    "KVAV",
-    "LOD"
+    "REF"
+   ],
+   "caught": [],
+   "false": [],
+   "planted_sek": 189,
+   "caught_sek": 0,
+   "draft_total": 8980,
+   "true_total": 6269,
+   "cost_sek": 0.0537,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-135",
+   "job_type": "leak_search",
+   "note": "The ground-source heat pump at Köpcentrum Tuna Park kept tripping on low pressure, did a leak search. Snooped all the joints. Re-brazed the joint with silver solder. And eh stood it with OFN overnight, no drop. Fitted a new filter drier. On site for four hours. If it leaks again the whole pipe run needs replacing.",
+   "omitted": [
+    "REF"
+   ],
+   "asked": [
+    "REF"
    ],
    "caught": [
-    "LOD"
+    "REF"
    ],
+   "false": [],
+   "planted_sek": 420,
+   "caught_sek": 840,
+   "draft_total": 5765,
+   "true_total": 5884,
+   "cost_sek": 0.0546,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-136",
+   "job_type": "preventive",
+   "note": "Annual service on the ground-source heat pump at Kontorshus Kista Entré. Checked operating pressures, temperatures and electrical connections, cleaned the condenser with cleaning agent, got there one, left around 17:00, the expansion valve is getting tired, we should replace it next visit.",
+   "omitted": [],
+   "asked": [
+    "LSPR"
+   ],
+   "caught": [],
    "false": [
-    "DEPA",
-    "KVAV"
+    "LSPR"
    ],
-   "planted_sek": 210,
-   "caught_sek": 210,
-   "draft_total": 9185,
-   "true_total": 9185,
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 785,
+   "true_total": 3580,
+   "cost_sek": 0.0544,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-137",
+   "job_type": "sensor",
+   "note": "Right, the comfort cooling chiller at Brf Lärkan, block of ice on the coil. Replaced two sensors. Took one hour, no wait, an hour and a half, and then if the icing comes back we'll check the defrost heater.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3218,
+   "true_total": 3218,
+   "cost_sek": 0.054,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-138",
+   "job_type": "alarm",
+   "note": "Call-out on an alarm at Stormarknad Erikslund, the plug-in display cases was down. Tripped on high pressure, reset it and watched it for a while. 3 hours of work in total. If the alarm comes back the condenser needs a proper wash.",
+   "omitted": [
+    "PRESS"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 1850,
+   "caught_sek": 0,
+   "draft_total": 3180,
+   "true_total": 5030,
    "cost_sek": 0.0536,
    "structured_by": "rules"
   },
   {
-   "job_id": "H-028",
+   "job_id": "H-139",
    "job_type": "alarm",
-   "note": "Alarm from the freezer unit, frozen aisles at Närlivs Upplands Väsby, the unit had tripped. The condenser was clogged, cleared it and restarted. It came to three hours on site. The customer should keep the area around the unit clear.",
+   "note": "Right, alarm call-out to Bostadsrättsföreningen Ekbacken, high-pressure alarm on the comfort cooling chiller. The condenser was clogged, cleared it and restarted. The contactor was burnt so I replaced it. On site for 2 hours. If the alarm comes back the condenser needs a proper wash.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3265,
+   "true_total": 3265,
+   "cost_sek": 0.0542,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-140",
+   "job_type": "leak_search",
+   "note": "Leak search on the server room cooling unit at Datahall Borlänge Syd. Pinhole in the evaporator, vibration damage. Sprayed the joints with leak spray. Pressure-tested the system with nitrogen. Topped up one kilo of R290. No brazing needed, it was a flare fitting. Took two and a half hours.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3692,
+   "true_total": 3692,
+   "cost_sek": 0.055,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-141",
+   "job_type": "exp_valve",
+   "note": "Poor cooling on the dairy cooler unit at Grossistlagret Årsta, superheat was far too high. New HP valve in. Re-brazed the joint with silver soldier. Charged six kilos. 3 hours of work in total. Check the superheat again at the next service.",
+   "omitted": [],
+   "asked": [
+    "VALVE"
+   ],
+   "caught": [],
+   "false": [
+    "VALVE"
+   ],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 3390,
+   "true_total": 13760,
+   "cost_sek": 0.054,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-142",
+   "job_type": "compressor",
+   "note": "Compressor failure on the freezer room, warehouse at Glassfabriken Sala. Fitted a new compressor. Topped up 3 cans of oil. Fitted a new filter drier. Pressure-tested the system with nitrogen. Brazed it in with silver solder. Put 30 kilos of gas in. It came to 7.5 hours on site. Oil sample should be taken in three months.",
+   "omitted": [
+    "DEPA"
+   ],
+   "asked": [
+    "REF",
+    "DEPA"
+   ],
+   "caught": [
+    "DEPA"
+   ],
+   "false": [],
+   "planted_sek": 1140,
+   "caught_sek": 1140,
+   "draft_total": 51468,
+   "true_total": 52338,
+   "cost_sek": 0.0553,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-143",
+   "job_type": "leak_search",
+   "note": "Yeah, the deli display case, it had lost charge, so I went looking. Pinhole in the evaporator, vibration damage. And eh charged two kilos. No brazing needed, it was a flare fitting. Got there 12:30, left around 14:00. Suggest a follow-up leak check in a month.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 495,
+   "true_total": 4242,
+   "cost_sek": 0.0539,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-144",
+   "job_type": "compressor",
+   "note": "Brf Lärkan, cold room, restaurant kitchen. The compressor had seized. Replaced the compressor. Topped up three litres of new POE oil. Pressure-tested the system with night rogen. Topped up 12 kilos of R449A. The fan motor on the other unit sounds rough, worth a look. On site for 6 hours. Dropped the waste oil and scrap at the depot afterwards, that took 1.5 hours. Return visit in a week to check the oil level.",
+   "omitted": [],
+   "asked": [
+    "FILT",
+    "LOD"
+   ],
+   "caught": [],
+   "false": [
+    "FILT",
+    "LOD"
+   ],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 65142,
+   "true_total": 65142,
+   "cost_sek": 0.0558,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-145",
+   "job_type": "exp_valve",
+   "note": "The co2 booster rack at Stormarknad Barkarby was not holding temperature, high superheat on the evaporator. Replaced the high-pressure valve on the gas cooler. Pressure-tested with nitrogen. Topped up three kilos of CO2. Got the superheat sorted and it holds temperature now. Didn't have a filter drier in the van anyway. On site for 4 hours.",
+   "omitted": [
+    "DEPA",
+    "LOD"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 902,
+   "caught_sek": 0,
+   "draft_total": 14510,
+   "true_total": 15412,
+   "cost_sek": 0.0554,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-146",
+   "job_type": "alarm",
+   "note": "Yeah so alarm on the ground-source heat pump at Brf Lärkan, high-pressure trip. Right, reset the trip and checked the flows. Replaced the circulation pump, and then got the call at two in the night. Suction was at 2.1 bar, discharge around 18. Around two and a half hours, give or take, and then store manager wants a call about the price.",
+   "omitted": [
+    "KONT",
+    "VXV"
+   ],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 4580,
+   "caught_sek": 0,
+   "draft_total": 7132,
+   "true_total": 13362,
+   "cost_sek": 0.0549,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-147",
+   "job_type": "sensor",
+   "note": "Kontorshus Solna Strand, server room cooling unit. Defrost was not working and there was ice on the evaporator. Replaced the temperature sensor. It came to an hour and a half on site. If the icing comes back we'll check the defrost heater.",
+   "omitted": [],
+   "asked": [],
+   "caught": [],
+   "false": [],
+   "planted_sek": 0,
+   "caught_sek": 0,
+   "draft_total": 2528,
+   "true_total": 2528,
+   "cost_sek": 0.0539,
+   "structured_by": "rules"
+  },
+  {
+   "job_id": "H-148",
+   "job_type": "alarm",
+   "note": "Alarm from the deli display case at Närlivs Upplands Väsby, the unit had tripped. The condenser was clogged, cleared it and restarted. It came to 3 hours on site.",
    "omitted": [],
    "asked": [],
    "caught": [],
@@ -590,223 +2648,9 @@
    "structured_by": "rules"
   },
   {
-   "job_id": "H-029",
-   "job_type": "sensor",
-   "note": "Defrost fault on the server room cooling unit at Hotell Strandvik. Replaced two sensors. Took 2 hours. If the icing comes back we'll check the defrost heater.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 3665,
-   "true_total": 3665,
-   "cost_sek": 0.0532,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-030",
-   "job_type": "preventive",
-   "note": "Preventive maintenance on the server room cooling unit at Bostadsrättsföreningen Ekbacken. Went through the unit and checked pressures and temperatures. Cleaned the condenser with cleaning agent. Went over the fittings with leak spray. Took four hours. No remarks, next service in a year.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 4554,
-   "true_total": 4554,
-   "cost_sek": 0.0544,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-031",
+   "job_id": "H-149",
    "job_type": "exp_valve",
-   "note": "Poor cooling on the comfort cooling chiller at Serverhall Kista Norra, superheat was far too high. Replaced the expansion valve. Brazed it in with silver solder. Topped up 1 kilos of 449. It came to four hours on site. If it doesn't hold temperature we'll look at the evaporator.",
-   "omitted": [
-    "DEPA"
-   ],
-   "asked": [
-    "DEPA",
-    "KVAV"
-   ],
-   "caught": [
-    "DEPA"
-   ],
-   "false": [
-    "KVAV"
-   ],
-   "planted_sek": 692,
-   "caught_sek": 692,
-   "draft_total": 8878,
-   "true_total": 8878,
-   "cost_sek": 0.0544,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-032",
-   "job_type": "leak_search",
-   "note": "Leak search on the process cooling line 2 at Läkemedelslagret Strängnäs. Found a leak on a Schrader valve. Topped up eight kilos of R449A. On site for three and a half hours.",
-   "omitted": [
-    "LSPR"
-   ],
-   "asked": [
-    "LSPR",
-    "LOD"
-   ],
-   "caught": [
-    "LSPR"
-   ],
-   "false": [
-    "LOD"
-   ],
-   "planted_sek": 189,
-   "caught_sek": 189,
-   "draft_total": 15416,
-   "true_total": 15416,
-   "cost_sek": 0.0536,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-033",
-   "job_type": "alarm",
-   "note": "Call-out on an alarm at Matbutiken Hägersten, the deli display case was down. The condenser was clogged, cleared it and restarted. Replaced the pressure switch. Went over the fittings with leak spray. On site for two hours. If the alarm comes back the condenser needs a proper wash.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 4324,
-   "true_total": 4324,
-   "cost_sek": 0.0542,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-034",
-   "job_type": "sensor",
-   "note": "Hotell Strandvik, cold room, restaurant kitchen. Defrost was not working and there was ice on the evaporator. Replaced the defrost sensor. Took 1 hour. If the icing comes back we'll check the defrost heater.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 2080,
-   "true_total": 2080,
-   "cost_sek": 0.0535,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-035",
-   "job_type": "leak_search",
-   "note": "At Matbutiken Västerås City, the cold room, fruit and veg was losing pressure so I did a leak search. It was leaking at a fitting on the liquid line. Sprayed the joints with leak spray. Brazed it in with silver solder. Topped up nine kilos of CO2. Took four hours.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 5329,
-   "true_total": 5329,
-   "cost_sek": 0.0547,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-036",
-   "job_type": "preventive",
-   "note": "Preventive maintenance on the dairy cooler unit at Matbutiken Täby. Went through the unit and checked pressures and temperatures. Cleaned the condenser with cleaning agent. 2 hours of work in total. The condenser fan is getting worn, replacement should be planned.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 2575,
-   "true_total": 2575,
-   "cost_sek": 0.054,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-037",
-   "job_type": "leak_search",
-   "note": "Mejeriet Hallstahammar, process cooling line 1. Low pressure in the system, did a leak search. Found a leak at a joint on the suction line. Re-brazed the joint with silver solder. Topped up three kilos of 449. On site for four hours. If it leaks again the whole pipe run needs replacing.",
-   "omitted": [
-    "KVAV"
-   ],
-   "asked": [
-    "LSPR"
-   ],
-   "caught": [],
-   "false": [
-    "LSPR"
-   ],
-   "planted_sek": 350,
-   "caught_sek": 0,
-   "draft_total": 8635,
-   "true_total": 8985,
-   "cost_sek": 0.0542,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-038",
-   "job_type": "alarm",
-   "note": "Call-out on an alarm at Stormarknad Barkarby, the freezer unit, frozen aisles was down. Fault-traced in the electrical cabinet and got the unit running again. Took one hour. The customer should keep the area around the unit clear.",
-   "omitted": [
-    "LSPR"
-   ],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 189,
-   "caught_sek": 0,
-   "draft_total": 1390,
-   "true_total": 1579,
-   "cost_sek": 0.0535,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-039",
-   "job_type": "preventive",
-   "note": "Annual service on the cold room, restaurant kitchen at Serverhall Kista Norra. Checked operating pressures, temperatures and electrical connections. On site for two and a half hours. No remarks, next service in a year.",
-   "omitted": [],
-   "asked": [
-    "RENG"
-   ],
-   "caught": [],
-   "false": [
-    "RENG"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 2732,
-   "true_total": 2732,
-   "cost_sek": 0.0534,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-040",
-   "job_type": "alarm",
-   "note": "Call-out on an alarm at Fryslagret Jordbro, the freezer room, warehouse was down. The condenser was clogged, cleared it and restarted. Replaced the solenoid coil. 3 hours of work in total.",
-   "omitted": [],
-   "asked": [
-    "LSPR"
-   ],
-   "caught": [],
-   "false": [
-    "LSPR"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 4330,
-   "true_total": 4330,
-   "cost_sek": 0.0537,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-041",
-   "job_type": "leak_search",
-   "note": "Leak search on the freezer unit, frozen aisles at Matbutiken Täby. Found a leak on a Schrader valve. Used leak-detection spray on the fittings. Topped up 18 kilos of CO2. It came to 4 hours on site. Suggest a follow-up leak check in a month.",
+   "note": "The cold room, restaurant kitchen at Serverhall Kista Norra was not holding temperature, high superheat on the evaporator. Replaced the electronic expansion valve. Re-brazed the joint with silver solder. Didn't change the filter drier, it looked fine. Took two hours, no wait, 3 hours. Left the old parts and the waste oil at the depot, half an hour. Check the superheat again at the next service.",
    "omitted": [
     "KVAV"
    ],
@@ -815,585 +2659,22 @@
    "false": [],
    "planted_sek": 350,
    "caught_sek": 0,
-   "draft_total": 5974,
-   "true_total": 6324,
-   "cost_sek": 0.054,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-042",
-   "job_type": "preventive",
-   "note": "Annual service on the cold room, raw materials at Glassfabriken Sala. Checked operating pressures, temperatures and electrical connections. Washed the condenser with cleaning agent. Went over the fittings with leak spray. It came to three hours on site. The condenser fan is getting worn, replacement should be planned.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 3659,
-   "true_total": 3659,
-   "cost_sek": 0.0547,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-043",
-   "job_type": "leak_search",
-   "note": "Kontorshus Solna Strand, comfort cooling chiller. Low pressure in the system, did a leak search. It was leaking at a fitting on the liquid line. Went over the fittings with leak spray. Brazed it in with silver solder. Topped up four kilos of 449. On site for 3.5 hours.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 9826,
-   "true_total": 9826,
-   "cost_sek": 0.0547,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-044",
-   "job_type": "compressor",
-   "note": "Compressor failure on the process cooling line 2 at Fiskgrossisten Årsta. Fitted a new compressor. Topped up five litres of new POE oil. Pressure-tested with nitrogen. Re-brazed the joint with silver solder. Topped up 24 kilos of CO2. Eight hours of work in total. Left the old parts and the waste oil at the depot, 1 hour. Oil sample should be taken in three months.",
-   "omitted": [
-    "FILT"
-   ],
-   "asked": [
-    "FILT"
-   ],
-   "caught": [
-    "FILT"
-   ],
-   "false": [],
-   "planted_sek": 640,
-   "caught_sek": 640,
-   "draft_total": 53175,
-   "true_total": 53175,
-   "cost_sek": 0.0556,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-045",
-   "job_type": "compressor",
-   "note": "Närlivs Upplands Väsby, deli display case. The compressor had seized. Fitted a new compressor. Topped up five litres of new POE oil. Fitted a new filter drier. Pressure-tested with nitrogen. Re-brazed the joint with silver solder. Seven hours of work in total. Return visit in a week to check the oil level.",
-   "omitted": [],
-   "asked": [
-    "REF",
-    "DEPA"
-   ],
-   "caught": [],
-   "false": [
-    "REF",
-    "DEPA"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 48860,
-   "true_total": 48860,
+   "draft_total": 8088,
+   "true_total": 9332,
    "cost_sek": 0.0552,
    "structured_by": "rules"
   },
   {
-   "job_id": "H-046",
-   "job_type": "leak_search",
-   "note": "Bageriet Kungsängen, freezer room, warehouse. Low pressure in the system, did a leak search. Found a leak at a joint on the suction line. Used leak-detection spray on the fittings. Brazed it in with silver solder. Topped up 24 kilos of CO2. On site for 3 hours. Suggest a follow-up leak check in a month.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 5859,
-   "true_total": 5859,
-   "cost_sek": 0.0547,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-047",
-   "job_type": "preventive",
-   "note": "Annual service on the cold room, raw materials at Glassfabriken Sala. Checked operating pressures, temperatures and electrical connections. Used leak-detection spray on the fittings. It came to five hours on site. The condenser fan is getting worn, replacement should be planned.",
-   "omitted": [],
-   "asked": [
-    "RENG"
-   ],
-   "caught": [],
-   "false": [
-    "RENG"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 5159,
-   "true_total": 5159,
-   "cost_sek": 0.0541,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-048",
-   "job_type": "exp_valve",
-   "note": "The process cooling line 1 at Plastindustrin Fagersta was not holding temperature, high superheat on the evaporator. Replaced the expansion valve. Re-brazed the joint with silver solder. Replaced the filter drier. It came to 3 hours on site.",
-   "omitted": [
-    "KVAV"
-   ],
-   "asked": [
-    "DEPA",
-    "KVAV"
-   ],
-   "caught": [
-    "KVAV"
-   ],
-   "false": [
-    "DEPA"
-   ],
-   "planted_sek": 350,
-   "caught_sek": 350,
-   "draft_total": 6830,
-   "true_total": 6830,
-   "cost_sek": 0.0545,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-049",
-   "job_type": "preventive",
-   "note": "Preventive maintenance on the process cooling line 1 at Charkfabriken Köping. Went through the unit and checked pressures and temperatures. Cleaned the condenser with cleaning agent. Used leak-detection spray on the fittings. Fitted a new filter drier. 2.5 hours of work in total. No remarks, next service in a year.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 3852,
-   "true_total": 3852,
-   "cost_sek": 0.0548,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-050",
-   "job_type": "fan_motor",
-   "note": "The evaporator fan on the freezer unit, frozen aisles at Närlivs Sundbyberg had stopped. Fitted a new fan motor. 2 hours of work in total. The other fan motor also sounds bad and should be replaced soon.",
-   "omitted": [
-    "DEPA"
-   ],
-   "asked": [
-    "DEPA"
-   ],
-   "caught": [
-    "DEPA"
-   ],
-   "false": [],
-   "planted_sek": 692,
-   "caught_sek": 692,
-   "draft_total": 6178,
-   "true_total": 6178,
-   "cost_sek": 0.0536,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-051",
-   "job_type": "exp_valve",
-   "note": "Poor cooling on the process cooling line 2 at Fiskgrossisten Årsta, superheat was far too high. Replaced the expansion valve. Brazed it in with silver solder. Pressure-tested the system with nitrogen. Replaced the filter drier. Topped up nine kilos of CO2. It came to four and a half hours on site. If it doesn't hold temperature we'll look at the evaporator.",
-   "omitted": [
-    "DEPA"
-   ],
-   "asked": [
-    "DEPA"
-   ],
-   "caught": [
-    "DEPA"
-   ],
-   "false": [],
-   "planted_sek": 692,
-   "caught_sek": 692,
-   "draft_total": 9720,
-   "true_total": 9720,
-   "cost_sek": 0.0554,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-052",
-   "job_type": "leak_search",
-   "note": "At Närlivs Strängnäs, the freezer unit, frozen aisles was losing pressure so I did a leak search. It was leaking at a fitting on the liquid line. On site for 4 hours. If it leaks again the whole pipe run needs replacing.",
-   "omitted": [
-    "LSPR"
-   ],
-   "asked": [
-    "LSPR"
-   ],
-   "caught": [
-    "LSPR"
-   ],
-   "false": [],
-   "planted_sek": 189,
-   "caught_sek": 189,
-   "draft_total": 4264,
-   "true_total": 4264,
-   "cost_sek": 0.0533,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-053",
-   "job_type": "leak_search",
-   "note": "Plastindustrin Fagersta, process cooling line 1. Low pressure in the system, did a leak search. Found a leak on a Schrader valve. Topped up 2 kilos of 449. One and a half hours of work in total. If it leaks again the whole pipe run needs replacing.",
-   "omitted": [
-    "FILT",
-    "LSPR"
-   ],
-   "asked": [
-    "LSPR",
-    "LOD"
-   ],
-   "caught": [
-    "LSPR"
-   ],
-   "false": [
-    "LOD"
-   ],
-   "planted_sek": 829,
-   "caught_sek": 189,
-   "draft_total": 4926,
-   "true_total": 5566,
-   "cost_sek": 0.0538,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-054",
-   "job_type": "leak_search",
-   "note": "Leak search on the freezer unit, frozen aisles at Stormarknad Erikslund. Found a leak on a Schrader valve. Went over the fittings with leak spray. Pressure-tested with nitrogen. Topped up twelve kilos of CO2. Three hours of work in total. Suggest a follow-up leak check in a month.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 4859,
-   "true_total": 4859,
-   "cost_sek": 0.0545,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-055",
-   "job_type": "preventive",
-   "note": "Annual service on the dairy cooler unit at Stormarknad Bromma. Checked operating pressures, temperatures and electrical connections. Washed the condenser with cleaning agent. Went over the fittings with leak spray. On site for three and a half hours. The condenser fan is getting worn, replacement should be planned.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 4106,
-   "true_total": 4106,
-   "cost_sek": 0.0546,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-056",
-   "job_type": "fan_motor",
-   "note": "Bostadsrättsföreningen Ekbacken, server room cooling unit. The evaporator fan was not running, the bearing had seized. Fitted a new fan motor. On site for 2.5 hours.",
-   "omitted": [],
-   "asked": [
-    "DEPA"
-   ],
-   "caught": [],
-   "false": [
-    "DEPA"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 5932,
-   "true_total": 5932,
-   "cost_sek": 0.0535,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-057",
-   "job_type": "sensor",
-   "note": "Galleria Västerport, cold room, restaurant kitchen. Defrost was not working and there was ice on the evaporator. Replaced two sensors. 2.5 hours of work in total. If the icing comes back we'll check the defrost heater.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 4112,
-   "true_total": 4112,
-   "cost_sek": 0.0536,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-058",
-   "job_type": "fan_motor",
-   "note": "The evaporator fan on the comfort cooling chiller at Hotell Strandvik had stopped. Fitted a new fan motor. On site for three hours. Left the old parts and the waste oil at the depot, 0.5 hours.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 7072,
-   "true_total": 7072,
-   "cost_sek": 0.0537,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-059",
+   "job_id": "H-150",
    "job_type": "compressor",
-   "note": "Saluhallen Uppsala, dairy cooler unit. The compressor had seized. Replaced the compressor. Topped up five litres of new POE oil. Replaced the filter drier. Pressure-tested the system with nitrogen. Re-brazed the joint with silver solder. Topped up 36 kilos of CO2. Seven hours of work in total. Return visit in a week to check the oil level.",
-   "omitted": [
-    "DEPA"
-   ],
-   "asked": [
-    "DEPA"
-   ],
-   "caught": [
-    "DEPA"
-   ],
-   "false": [],
-   "planted_sek": 692,
-   "caught_sek": 1140,
-   "draft_total": 53420,
-   "true_total": 52972,
-   "cost_sek": 0.0556,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-060",
-   "job_type": "sensor",
-   "note": "Grossistlagret Årsta, deli display case. Defrost was not working and there was ice on the evaporator. Replaced two sensors. Took two and a half hours.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 4112,
-   "true_total": 4112,
-   "cost_sek": 0.0534,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-061",
-   "job_type": "fan_motor",
-   "note": "The evaporator fan on the dairy cooler unit at Matbutiken Eskilstuna had stopped. Fitted a new fan motor. It came to two and a half hours on site. Left the old parts and the waste oil at the depot, 0.5 hours. The other fan motor also sounds bad and should be replaced soon.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 6625,
-   "true_total": 6625,
-   "cost_sek": 0.0541,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-062",
-   "job_type": "preventive",
-   "note": "Annual service on the cold room, raw materials at Fryslagret Jordbro. Checked operating pressures, temperatures and electrical connections. Sprayed the joints with leak spray. On site for three hours. The condenser fan is getting worn, replacement should be planned.",
-   "omitted": [],
-   "asked": [
-    "RENG"
-   ],
-   "caught": [],
-   "false": [
-    "RENG"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 3369,
-   "true_total": 3369,
-   "cost_sek": 0.0541,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-063",
-   "job_type": "sensor",
-   "note": "Defrost fault on the freezer room, warehouse at Tryckeriet Bålsta. Replaced the defrost sensor. It came to 1.5 hours on site.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 2528,
-   "true_total": 2528,
-   "cost_sek": 0.0533,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-064",
-   "job_type": "preventive",
-   "note": "Preventive maintenance on the cold room, restaurant kitchen at Kontorshus Kungsholmen 12. Went through the unit and checked pressures and temperatures. 3 hours of work in total. No remarks, next service in a year.",
-   "omitted": [
-    "LSPR"
-   ],
-   "asked": [
-    "RENG"
-   ],
-   "caught": [],
-   "false": [
-    "RENG"
-   ],
-   "planted_sek": 189,
-   "caught_sek": 0,
-   "draft_total": 3180,
-   "true_total": 3369,
-   "cost_sek": 0.0534,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-065",
-   "job_type": "alarm",
-   "note": "Alarm from the comfort cooling chiller at Galleria Västerport, the unit had tripped. Reset the alarm and checked operation. Replaced the contactor for the compressor. It came to 2.5 hours on site.",
-   "omitted": [],
-   "asked": [
-    "LSPR"
-   ],
-   "caught": [],
-   "false": [
-    "LSPR"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 3712,
-   "true_total": 3712,
-   "cost_sek": 0.0537,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-066",
-   "job_type": "fan_motor",
-   "note": "The evaporator fan on the server room cooling unit at Bostadsrättsföreningen Ekbacken had stopped. Replaced the fan motor. It came to two and a half hours on site. Then 0.5 hours at the depot with scrap and waste oil.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 6625,
-   "true_total": 6625,
-   "cost_sek": 0.0539,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-067",
-   "job_type": "compressor",
-   "note": "Compressor failure on the server room cooling unit at Hotell Strandvik. Fitted a new compressor. Topped up five litres of new POE oil. Re-brazed the joint with silver solder. Topped up twelve kilos of propane. On site for 7 hours. Then one hour at the depot with scrap and waste oil. Oil sample should be taken in three months.",
-   "omitted": [
-    "FILT",
-    "KVAV"
-   ],
-   "asked": [
-    "FILT",
-    "KVAV"
-   ],
-   "caught": [
-    "FILT",
-    "KVAV"
-   ],
-   "false": [],
-   "planted_sek": 990,
-   "caught_sek": 990,
-   "draft_total": 55040,
-   "true_total": 55040,
-   "cost_sek": 0.0551,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-068",
-   "job_type": "leak_search",
-   "note": "Leak search on the freezer room, warehouse at Bryggeriet Arboga. Found a leak at a joint on the suction line. Brazed it in with silver solder. Pressure-tested with nitrogen. Topped up 8 kilos of R404A. Took two and a half hours.",
-   "omitted": [
-    "LSPR"
-   ],
-   "asked": [
-    "LSPR"
-   ],
-   "caught": [
-    "LSPR"
-   ],
-   "false": [],
-   "planted_sek": 189,
-   "caught_sek": 189,
-   "draft_total": 16682,
-   "true_total": 16682,
-   "cost_sek": 0.0544,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-069",
-   "job_type": "alarm",
-   "note": "Alarm from the process cooling line 2 at Läkemedelslagret Strängnäs, the unit had tripped. The condenser was clogged, cleared it and restarted. Replaced the pressure switch. Replaced the solenoid coil. It came to 2 hours on site. The customer should keep the area around the unit clear.",
-   "omitted": [],
-   "asked": [
-    "LSPR"
-   ],
-   "caught": [],
-   "false": [
-    "LSPR"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 5285,
-   "true_total": 5285,
-   "cost_sek": 0.0543,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-070",
-   "job_type": "preventive",
-   "note": "Preventive maintenance on the freezer unit, frozen aisles at Närlivs Sundbyberg. Went through the unit and checked pressures and temperatures. On site for four and a half hours.",
-   "omitted": [
-    "LSPR"
-   ],
-   "asked": [
-    "RENG",
-    "LSPR"
-   ],
-   "caught": [
-    "LSPR"
-   ],
-   "false": [
-    "RENG"
-   ],
-   "planted_sek": 189,
-   "caught_sek": 189,
-   "draft_total": 4712,
-   "true_total": 4712,
-   "cost_sek": 0.0534,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-071",
-   "job_type": "leak_search",
-   "note": "Galleria Västerport, comfort cooling chiller. Low pressure in the system, did a leak search. The leak was in a flange connection by the condenser. Re-brazed the joint with silver solder. 2.5 hours of work in total. Suggest a follow-up leak check in a month.",
-   "omitted": [
-    "LSPR"
-   ],
-   "asked": [
-    "REF",
-    "LSPR"
-   ],
-   "caught": [
-    "LSPR"
-   ],
-   "false": [
-    "REF"
-   ],
-   "planted_sek": 189,
-   "caught_sek": 189,
-   "draft_total": 3132,
-   "true_total": 3132,
-   "cost_sek": 0.0539,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-072",
-   "job_type": "compressor",
-   "note": "Kontorshus Kista Entré, server room cooling unit. The compressor had seized. Fitted a new compressor. Topped up four litres of new POE oil. Replaced the filter drier. Brazed it in with silver solder. Topped up six kilos of 449. 6 hours of work in total. Oil sample should be taken in three months.",
+   "note": "The co2 freezer tunnel, compressor had burnt out, motor winding. Replaced the compressor. Put in 3 litres of Emkarate. New dryer in. Hard-soldered it. Topped up 30 kilos of CO2. Around six hours, give or take. Eh, oil sample should be taken in three months.",
    "omitted": [
     "DEPA",
     "KVAV"
    ],
    "asked": [
     "DEPA",
+    "FILT",
     "KVAV"
    ],
    "caught": [
@@ -1401,562 +2682,11 @@
     "KVAV"
    ],
    "false": [],
-   "planted_sek": 1938,
+   "planted_sek": 1490,
    "caught_sek": 1490,
-   "draft_total": 57325,
-   "true_total": 57772,
-   "cost_sek": 0.0552,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-073",
-   "job_type": "leak_search",
-   "note": "At Stormarknad Bromma, the dairy cooler unit was losing pressure so I did a leak search. It was leaking at a fitting on the liquid line. Topped up 15 kilos of CO2. It came to 3 hours on site. If it leaks again the whole pipe run needs replacing.",
-   "omitted": [
-    "LSPR"
-   ],
-   "asked": [
-    "LSPR"
-   ],
-   "caught": [
-    "LSPR"
-   ],
-   "false": [],
-   "planted_sek": 189,
-   "caught_sek": 189,
-   "draft_total": 4794,
-   "true_total": 4794,
-   "cost_sek": 0.0537,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-074",
-   "job_type": "exp_valve",
-   "note": "Poor cooling on the comfort cooling chiller at Kontorshus Solna Strand, superheat was far too high. Brazed it in with silver solder. Fitted a new filter drier. Topped up 1 kilos of R449A. Got the superheat sorted and it holds temperature now. It came to three and a half hours on site. Check the superheat again at the next service.",
-   "omitted": [
-    "DEPA",
-    "VALVE"
-   ],
-   "asked": [
-    "VALVE",
-    "DEPA",
-    "KVAV"
-   ],
-   "caught": [
-    "VALVE",
-    "DEPA"
-   ],
-   "false": [
-    "KVAV"
-   ],
-   "planted_sek": 3142,
-   "caught_sek": 3142,
-   "draft_total": 9070,
-   "true_total": 9070,
-   "cost_sek": 0.0548,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-075",
-   "job_type": "preventive",
-   "note": "Annual service on the deli display case at Matbutiken Täby. Checked operating pressures, temperatures and electrical connections. Used leak-detection spray on the fittings. Three and a half hours of work in total.",
-   "omitted": [],
-   "asked": [
-    "RENG"
-   ],
-   "caught": [],
-   "false": [
-    "RENG"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 3816,
-   "true_total": 3816,
-   "cost_sek": 0.0538,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-076",
-   "job_type": "preventive",
-   "note": "Preventive maintenance on the freezer unit, frozen aisles at Matbutiken Hägersten. Went through the unit and checked pressures and temperatures. Washed the condenser with cleaning agent. It came to 2.5 hours on site. No remarks, next service in a year.",
-   "omitted": [
-    "LSPR"
-   ],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 189,
-   "caught_sek": 0,
-   "draft_total": 3022,
-   "true_total": 3212,
-   "cost_sek": 0.0539,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-077",
-   "job_type": "exp_valve",
-   "note": "The dairy cooler unit at Stormarknad Erikslund was not holding temperature, high superheat on the evaporator. Replaced the expansion valve. Re-brazed the joint with silver solder. Pressure-tested with nitrogen. Topped up six kilos of CO2. On site for four and a half hours.",
-   "omitted": [],
-   "asked": [
-    "DEPA"
-   ],
-   "caught": [],
-   "false": [
-    "DEPA"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 8102,
-   "true_total": 8102,
-   "cost_sek": 0.055,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-078",
-   "job_type": "alarm",
-   "note": "Call-out on an alarm at Serverhall Kista Norra, the comfort cooling chiller was down. The condenser was clogged, cleared it and restarted. Went over the fittings with leak spray. It came to two hours on site. The customer should keep the area around the unit clear.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 2474,
-   "true_total": 2474,
-   "cost_sek": 0.0539,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-079",
-   "job_type": "exp_valve",
-   "note": "The server room cooling unit at Bostadsrättsföreningen Ekbacken was not holding temperature, high superheat on the evaporator. Re-brazed the joint with silver solder. Pressure-tested with nitrogen. Fitted a new filter drier. Topped up 2 kilos of propane. After the fix the superheat is back to normal. On site for four and a half hours. Check the superheat again at the next service.",
-   "omitted": [
-    "DEPA",
-    "VALVE"
-   ],
-   "asked": [
-    "VALVE",
-    "DEPA"
-   ],
-   "caught": [
-    "VALVE",
-    "DEPA"
-   ],
-   "false": [],
-   "planted_sek": 3142,
-   "caught_sek": 3142,
-   "draft_total": 9705,
-   "true_total": 9705,
-   "cost_sek": 0.0554,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-080",
-   "job_type": "leak_search",
-   "note": "Leak search on the freezer room, warehouse at Läkemedelslagret Strängnäs. Found a leak on a Schrader valve. Sprayed the joints with leak spray. Topped up three kilos of 404. It came to two and a half hours on site. If it leaks again the whole pipe run needs replacing.",
-   "omitted": [
-    "KVAV"
-   ],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 350,
-   "caught_sek": 0,
-   "draft_total": 7872,
-   "true_total": 8222,
-   "cost_sek": 0.0541,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-081",
-   "job_type": "preventive",
-   "note": "Annual service on the dairy cooler unit at Närlivs Strängnäs. Checked operating pressures, temperatures and electrical connections. On site for 3 hours.",
-   "omitted": [
-    "LSPR"
-   ],
-   "asked": [
-    "RENG"
-   ],
-   "caught": [],
-   "false": [
-    "RENG"
-   ],
-   "planted_sek": 189,
-   "caught_sek": 0,
-   "draft_total": 3180,
-   "true_total": 3369,
-   "cost_sek": 0.0532,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-082",
-   "job_type": "compressor",
-   "note": "Fiskgrossisten Årsta, process cooling line 2. The compressor had seized. Fitted a new compressor. Topped up three litres of new POE oil. Replaced the filter drier. Pressure-tested with nitrogen. Topped up 30 kilos of CO2. Took 11 hours. Return visit in a week to check the oil level.",
-   "omitted": [
-    "DEPA",
-    "LOD"
-   ],
-   "asked": [
-    "DEPA"
-   ],
-   "caught": [
-    "DEPA"
-   ],
-   "false": [],
-   "planted_sek": 1798,
-   "caught_sek": 1140,
-   "draft_total": 55260,
-   "true_total": 55918,
-   "cost_sek": 0.055,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-083",
-   "job_type": "preventive",
-   "note": "Preventive maintenance on the freezer room, warehouse at Bageriet Kungsängen. Went through the unit and checked pressures and temperatures. Two and a half hours of work in total. No remarks, next service in a year.",
-   "omitted": [
-    "LSPR",
-    "RENG"
-   ],
-   "asked": [
-    "RENG",
-    "LSPR"
-   ],
-   "caught": [
-    "RENG",
-    "LSPR"
-   ],
-   "false": [],
-   "planted_sek": 479,
-   "caught_sek": 479,
-   "draft_total": 3212,
-   "true_total": 3212,
-   "cost_sek": 0.0534,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-084",
-   "job_type": "sensor",
-   "note": "Hotell Strandvik, cold room, restaurant kitchen. Defrost was not working and there was ice on the evaporator. Replaced the temperature sensor. Took two and a half hours. If the icing comes back we'll check the defrost heater.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 3422,
-   "true_total": 3422,
-   "cost_sek": 0.0536,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-085",
-   "job_type": "preventive",
-   "note": "Annual service on the freezer room, warehouse at Bageriet Kungsängen. Checked operating pressures, temperatures and electrical connections. Went over the fittings with leak spray. On site for two and a half hours.",
-   "omitted": [],
-   "asked": [
-    "RENG"
-   ],
-   "caught": [],
-   "false": [
-    "RENG"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 2922,
-   "true_total": 2922,
-   "cost_sek": 0.0538,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-086",
-   "job_type": "fan_motor",
-   "note": "Närlivs Sundbyberg, freezer unit, frozen aisles. The evaporator fan was not running, the bearing had seized. Fitted a new fan motor. On site for two and a half hours. The other fan motor also sounds bad and should be replaced soon.",
-   "omitted": [],
-   "asked": [
-    "DEPA"
-   ],
-   "caught": [],
-   "false": [
-    "DEPA"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 5932,
-   "true_total": 5932,
-   "cost_sek": 0.0538,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-087",
-   "job_type": "preventive",
-   "note": "Annual service on the comfort cooling chiller at Kontorshus Solna Strand. Checked operating pressures, temperatures and electrical connections. Cleaned the condenser with cleaning agent. It came to 3 hours on site. No remarks, next service in a year.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 3470,
-   "true_total": 3470,
-   "cost_sek": 0.0539,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-088",
-   "job_type": "fan_motor",
-   "note": "The evaporator fan on the freezer unit, frozen aisles at Närlivs Sundbyberg had stopped. Replaced the fan motor. It came to 2 hours on site.",
-   "omitted": [],
-   "asked": [
-    "DEPA"
-   ],
-   "caught": [],
-   "false": [
-    "DEPA"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 5485,
-   "true_total": 5485,
-   "cost_sek": 0.0534,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-089",
-   "job_type": "leak_search",
-   "note": "At Kontorshus Kungsholmen 12, the cold room, restaurant kitchen was losing pressure so I did a leak search. It was leaking at a fitting on the liquid line. Topped up 3 kilos of R449A. On site for four hours.",
-   "omitted": [
-    "FILT",
-    "LSPR"
-   ],
-   "asked": [
-    "LSPR",
-    "LOD"
-   ],
-   "caught": [
-    "LSPR"
-   ],
-   "false": [
-    "LOD"
-   ],
-   "planted_sek": 829,
-   "caught_sek": 189,
-   "draft_total": 8614,
-   "true_total": 9254,
-   "cost_sek": 0.0538,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-090",
-   "job_type": "alarm",
-   "note": "Alarm from the freezer room, warehouse at Charkfabriken Köping, the unit had tripped. Reset the alarm and checked operation. One hour of work in total. The customer should keep the area around the unit clear.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 1390,
-   "true_total": 1390,
-   "cost_sek": 0.0533,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-091",
-   "job_type": "exp_valve",
-   "note": "Poor cooling on the dairy cooler unit at Närlivs Upplands Väsby, superheat was far too high. Brazed it in with silver solder. Pressure-tested the system with nitrogen. Fitted a new filter drier. Got the superheat sorted and it holds temperature now. Took five hours. If it doesn't hold temperature we'll look at the evaporator.",
-   "omitted": [
-    "DEPA",
-    "VALVE"
-   ],
-   "asked": [
-    "VALVE",
-    "DEPA"
-   ],
-   "caught": [
-    "VALVE",
-    "DEPA"
-   ],
-   "false": [],
-   "planted_sek": 3142,
-   "caught_sek": 3142,
-   "draft_total": 9312,
-   "true_total": 9312,
-   "cost_sek": 0.0547,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-092",
-   "job_type": "compressor",
-   "note": "Compressor failure on the deli display case at Matbutiken Eskilstuna. Replaced the compressor. Topped up three litres of new POE oil. Fitted a new filter drier. Topped up twelve kilos of R290. Took 6.5 hours. Oil sample should be taken in three months.",
-   "omitted": [
-    "KVAV"
-   ],
-   "asked": [
-    "DEPA",
-    "KVAV"
-   ],
-   "caught": [
-    "KVAV"
-   ],
-   "false": [
-    "DEPA"
-   ],
-   "planted_sek": 350,
-   "caught_sek": 350,
-   "draft_total": 52282,
-   "true_total": 52282,
-   "cost_sek": 0.0546,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-093",
-   "job_type": "fan_motor",
-   "note": "The evaporator fan on the cold room, restaurant kitchen at Simhallen Enköping had stopped. Fitted a new fan motor. Three hours of work in total. Dropped the waste oil and scrap at the depot afterwards, that took 0.5 hours.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 7072,
-   "true_total": 7072,
-   "cost_sek": 0.0539,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-094",
-   "job_type": "exp_valve",
-   "note": "The dairy cooler unit at Närlivs Upplands Väsby was not holding temperature, high superheat on the evaporator. Replaced the expansion valve. Brazed it in with silver solder. Pressure-tested the system with nitrogen. Fitted a new filter drier. It came to 3.5 hours on site. Check the superheat again at the next service.",
-   "omitted": [],
-   "asked": [
-    "DEPA"
-   ],
-   "caught": [],
-   "false": [
-    "DEPA"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 7278,
-   "true_total": 7278,
-   "cost_sek": 0.055,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-095",
-   "job_type": "alarm",
-   "note": "Call-out on an alarm at Matbutiken Västerås City, the dairy cooler unit was down. Fault-traced in the electrical cabinet and got the unit running again. Took one and a half hours.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 1838,
-   "true_total": 1838,
-   "cost_sek": 0.0534,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-096",
-   "job_type": "fan_motor",
-   "note": "The evaporator fan on the cold room, raw materials at Mejeriet Hallstahammar had stopped. Replaced the fan motor. It came to two and a half hours on site. The other fan motor also sounds bad and should be replaced soon.",
-   "omitted": [],
-   "asked": [
-    "DEPA"
-   ],
-   "caught": [],
-   "false": [
-    "DEPA"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 5932,
-   "true_total": 5932,
-   "cost_sek": 0.0537,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-097",
-   "job_type": "preventive",
-   "note": "Preventive maintenance on the process cooling line 1 at Fryslagret Jordbro. Went through the unit and checked pressures and temperatures. On site for two hours. The condenser fan is getting worn, replacement should be planned.",
-   "omitted": [
-    "LSPR"
-   ],
-   "asked": [
-    "RENG",
-    "LSPR"
-   ],
-   "caught": [
-    "LSPR"
-   ],
-   "false": [
-    "RENG"
-   ],
-   "planted_sek": 189,
-   "caught_sek": 189,
-   "draft_total": 2474,
-   "true_total": 2474,
-   "cost_sek": 0.0536,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-098",
-   "job_type": "fan_motor",
-   "note": "Vårdcentralen Tunaberg, server room cooling unit. The evaporator fan was not running, the bearing had seized. Fitted a new fan motor. It came to two hours on site. The other fan motor also sounds bad and should be replaced soon.",
-   "omitted": [],
-   "asked": [
-    "DEPA"
-   ],
-   "caught": [],
-   "false": [
-    "DEPA"
-   ],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 5485,
-   "true_total": 5485,
-   "cost_sek": 0.0538,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-099",
-   "job_type": "sensor",
-   "note": "Kontorshus Kungsholmen 12, cold room, restaurant kitchen. Defrost was not working and there was ice on the evaporator. Replaced the temperature sensor. On site for 2 hours.",
-   "omitted": [],
-   "asked": [],
-   "caught": [],
-   "false": [],
-   "planted_sek": 0,
-   "caught_sek": 0,
-   "draft_total": 2975,
-   "true_total": 2975,
-   "cost_sek": 0.0536,
-   "structured_by": "rules"
-  },
-  {
-   "job_id": "H-100",
-   "job_type": "exp_valve",
-   "note": "The freezer unit, frozen aisles at Närlivs Strängnäs was not holding temperature, high superheat on the evaporator. Re-brazed the joint with silver solder. Pressure-tested with nitrogen. Replaced the filter drier. Topped up 6 kilos of CO2. After the fix the superheat is back to normal. On site for four and a half hours. If it doesn't hold temperature we'll look at the evaporator.",
-   "omitted": [
-    "DEPA",
-    "VALVE"
-   ],
-   "asked": [
-    "VALVE",
-    "DEPA"
-   ],
-   "caught": [
-    "VALVE",
-    "DEPA"
-   ],
-   "false": [],
-   "planted_sek": 3142,
-   "caught_sek": 3142,
-   "draft_total": 9435,
-   "true_total": 9435,
-   "cost_sek": 0.0553,
+   "draft_total": 49345,
+   "true_total": 50995,
+   "cost_sek": 0.0544,
    "structured_by": "rules"
   }
  ]

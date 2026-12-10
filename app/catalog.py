@@ -82,7 +82,6 @@ QUESTION: dict[str, str] = {
     "FMOT": "Did you replace the fan motor?",
     "KOMP": "Did you replace the compressor?",
     "GIV": "Did you replace a sensor?",
-    "KOMP": "Did you replace the compressor?",
     "KONT": "Did you replace the contactor?",
     "PRESS": "Did you replace the pressure switch?",
     "MAGV": "Did you replace the solenoid coil?",
