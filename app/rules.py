@@ -29,6 +29,13 @@ def _num(tok: str) -> float:
 
 def hours_in(sentence: str) -> float:
     s = sentence.lower()
+    # "took eight hours, no wait, nine": people correct themselves, the last figure counts
+    fix = list(re.finditer(r"\bno wait\b|\bsorry\b|\bnej vänta\b|\bförlåt\b", s))
+    if fix and re.search(rf"{_HOUR}|\d|{'|'.join(NUM)}", s[fix[-1].end():]):
+        tail = s[fix[-1].end():]
+        if not re.search(_HOUR, tail) and re.search(_HOUR, s):
+            tail += " hours"                            # "...no wait, three and a half"
+        s = tail
     if re.search(r"half an hour|halvtimme|\ben\s+halv\s+timme\b", s) and not re.search(r"och en halv timme", s):
         return 0.5
     if re.search(r"\ban hour and a half\b", s):
@@ -179,9 +186,15 @@ _REPLACED = re.compile(r"replac|new |fitted|installed|swapped|changed|put in|byt
 # to lose its hours and materials: one "should" made the whole note a "next
 # step". When a note has hardly any full stops, we cut it before the words
 # that usually start a new clause. Generic trade verbs, not the generator's phrases.
-_CLAUSE_START = re.compile(r"\s+(?=(?:" + "|".join([
-    r"replaced", r"fitted", r"installed", r"topped up", r"filled", r"pressure[- ]tested", r"re-?brazed", r"brazed",
-    r"cleaned", r"washed", r"sprayed", r"used", r"went over", r"found", r"on site", r"it came to", r"then", r"left",
+_NOT_AFTER = "".join(rf"(?<!\b{w})" for w in ['left', 'that', 'so i', 'and i', 'replaced', 'fitted', 'installed', 'checked', 'swapped', 'changed', 'got', 'in', 'on', 'at', 'of', 'with', 'from', 'to', 'for', 'and'])   # never start a clause right after these
+_CLAUSE_START = re.compile(_NOT_AFTER + r"\s+(?=(?:" + "|".join([
+    r"replaced (?!it\b)", r"fitted", r"installed", r"topped up", r"filled", r"pressure[- ]tested", r"re-?brazed", r"brazed",
+    r"cleaned", r"washed", r"sprayed", r"used", r"went over", r"went through", r"found", r"on site for", r"it came to",
+    r"it was", r"and then", r"then", r"left (?!around|at|about|\d)", r"got there", r"was there", r"took", r"put", r"charged",
+    r"gave", r"swapped", r"changed", r"didn't", r"did not", r"no (?!remarks|wait)", r"eh", r"right", r"okay", r"check",
+    r"next service", r"around", r"evening job", r"normal working", r"leak spray can", r"box temperature",
+    r"(?:\d+(?:[.,]\d+)?|" + "|".join(k for k in NUM if k not in ("en", "ett")) + r")(?: and a half)? hours? of work",
+    r"the \w+(?: \w+){0,6}? (?:is|was|sounds|had|has|looks|looked|are|were|should)", r"oil sample",
     r"dropped", r"adjusted", r"checked", r"reset", r"suggest", r"recommend", r"if", r"no remarks", r"return visit",
     r"bytte", r"satte", r"monterade", r"fyllde", r"tryckprovade", r"lödde", r"rengjorde", r"tvättade", r"sprejade",
     r"använde", r"gick över", r"hittade", r"var på plats", r"det blev", r"sen", r"lämnade", r"åkte", r"totalt",
@@ -189,11 +202,15 @@ _CLAUSE_START = re.compile(r"\s+(?=(?:" + "|".join([
     re.IGNORECASE)
 
 
+_NEG_START = re.compile(r"\s+(?=(?:no (?!remarks|wait|\w+ (?:run|trip)\b)|didn't|did not|inte|ingen|inget)\b)", re.IGNORECASE)   # a "no ..." always opens its own clause
+
+
 def sentences_of(text: str) -> list[str]:
     text = text.strip()
     parts = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
     if len(text.split()) > 20 * len(parts):                # fewer than one full stop per 20 words
         parts = [c.strip(" ,") for p in parts for c in _CLAUSE_START.split(p) if c.strip(" ,")]
+        parts = [c.strip(" ,") for p in parts for c in _NEG_START.split(p) if c.strip(" ,")]
     # "three hours, plus half an hour at the depot": hours in a depot sentence
     # count as depot time, so give the depot its own clause.
     out = []

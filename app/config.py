@@ -27,7 +27,7 @@ MOCK = not AI_API_KEY
 
 # Matching knobs (see app/matching.py).
 SIMILAR_K = int(os.getenv("SIMILAR_K", "25"))
-ASK_THRESHOLD = float(os.getenv("ASK_THRESHOLD", "0.10"))   # chosen by Verdan, 10 Dec: about 1.8 questions per job
+ASK_THRESHOLD = float(os.getenv("ASK_THRESHOLD", "0.10"))   # chosen by Verdan, 10 Dec: one to two questions per job, depending on the test set
 MAX_QUESTIONS = int(os.getenv("MAX_QUESTIONS", "3"))
 
 # Improvements from the realistic-data round. Each can be switched off to
