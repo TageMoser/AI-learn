@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arbetsledare: granska fakturautkast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
 <header class="top">
-  <h1>Fakturautkast att granska</h1>
+  <h1>Röstarbetsorder</h1>
   <span class="badge" id="mode"></span>
   <nav><a href="/">Tekniker</a><a class="on" href="/manager">Arbetsledare</a><a href="/catchrate">Träffsäkerhet</a></nav>
 </header>
 <main class="wide">
+  <h2 style="font-size:19px;margin:2px 0 14px">Fakturautkast att granska</h2>
   <div class="split">
     <div class="card list" style="padding:0" id="list"></div>
     <div id="detail"><div class="card muted">Välj ett jobb i listan.</div></div>
@@ -97,7 +99,7 @@ function draw() {
 }
 
 $("#reset").onclick = async () => { await api("/api/demo/reset", { method: "POST" }); load(); };
-(async () => { META = await api("/api/meta"); $("#mode").textContent = META.mock ? "Demoläge utan AI-nyckel" : "Live"; await load(); })();
+(async () => { META = await api("/api/meta"); $("#mode").textContent = META.mock ? "Demoläge" : "Live"; await load(); })();
 setInterval(() => { if (!EDIT) load(true); }, 8000);     // new drafts from the phones appear by themselves
 </script>
 </body>

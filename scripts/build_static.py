@@ -71,11 +71,12 @@ def main() -> None:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Röstarbetsorder: klickbar demo</title>
-<meta name="claude:search" content="Clickable demo of a voice work-order assistant for refrigeration service engineers, in Swedish, on synthetic data. Pick a demo voice note, answer yes or no check questions, then review and approve the draft invoice as service manager. A third tab shows catch-rate numbers. Three tabs with cards and tables in blue and green.">
+<meta name="claude:search" content="Clickable demo of a voice work-order assistant for refrigeration service engineers, in Swedish, on synthetic data. Pick a demo voice note, answer yes or no check questions, then review and approve the draft invoice as service manager. A third tab shows catch-rate numbers. Three tabs with white cards and tables on a grey page with a green accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>{(STATIC / "app.css").read_text(encoding="utf-8")}</style>
 </head>
 <body>
-<header class="top"><h1>Röstarbetsorder</h1><span class="badge">Klickbar demo, syntetiska data</span><nav>{nav}</nav></header>
+<header class="top"><h1>Röstarbetsorder</h1><span class="badge">Klickbar demo</span><nav>{nav}</nav></header>
 {chr(10).join(sections)}
 <script>const DATA = {json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")};</script>
 <script>{(STATIC / "static_shim.js").read_text(encoding="utf-8")}</script>

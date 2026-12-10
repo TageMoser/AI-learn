@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Arbetsorder med rösten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
 <header class="top">
-  <h1>Arbetsorder</h1>
+  <h1>Röstarbetsorder</h1>
   <span class="badge" id="mode"></span>
   <nav><a class="on" href="/">Tekniker</a><a href="/manager">Arbetsledare</a><a href="/catchrate">Träffsäkerhet</a></nav>
 </header>
@@ -77,7 +78,7 @@ function fillPlants() {
 
 async function init() {
   META = await api("/api/meta");
-  $("#mode").textContent = META.mock ? "Demoläge utan AI-nyckel" : "Live";
+  $("#mode").textContent = META.mock ? "Demoläge" : "Live";
   $("#tech").innerHTML = META.technicians.map(t => `<option value="${esc(t.technician_id)}">${esc(t.name)}</option>`).join("");
   $("#site").innerHTML = META.sites.map(s => `<option value="${esc(s.site_id)}">${esc(s.name)}</option>`).join("");
   $("#demo").innerHTML += META.demo_notes.map((n, i) => `<option value="${i}">${esc(n.job_type_sv)}: ${esc(n.site_name)}</option>`).join("");
