@@ -26,7 +26,7 @@
 <script>
 // The whole screen is one conversation: your note, a short draft, a few
 // yes/no questions, done. Everything else lives on the manager screen.
-let META, JOB, recorder, chunks = [], startedAt = 0, busy = false;
+let META, JOB, MODE = "note", recorder, chunks = [], startedAt = 0, busy = false;
 const thread = $("#thread");
 
 function add(html, cls) {
@@ -37,7 +37,7 @@ const bot = t => add(esc(t), "b a"), me = t => add(esc(t), "b u"), cap = (t, r) 
 const plantOf = id => { for (const s of META.sites) for (const p of s.plants) if (p.plant_id === id) return { s, p }; };
 
 function start() {
-  thread.innerHTML = ""; JOB = null;
+  thread.innerHTML = ""; JOB = null; MODE = "note";
   const first = $("#tech").selectedOptions[0].textContent.split(" ")[0];
   bot(`Hi ${first}. What did you do on the job?`);
   // four short samples, one per kind of job, so there is something to tap
@@ -86,26 +86,65 @@ function draft() {
 
 function next() {
   const q = JOB.questions.find(q => q.answer === null);
-  if (!q) return done();
+  if (!q) return anythingElse();
   bot(q.text); cap(why(q));
   const chips = add(`<button class="chip big fill" data-a="1">Yes</button><button class="chip big" data-a="0">No</button>` +
     (JOB.mock ? "" : `<button class="chip big" data-a="v" aria-label="Answer by voice">●</button>`), "chips r");
   chips.querySelectorAll(".chip").forEach(b => b.onclick = () => b.dataset.a === "v" ? voice(q, chips) : answer(q, b.dataset.a === "1", chips));
 }
 
+const linesFor = q => JOB.lines.filter(l => l.question_id === q.question_id);
+const listed = lines => lines.map(l => l.description.toLowerCase()).join(" and ") + ", " + kr(lines.reduce((s, l) => s + l.amount_sek, 0));
+
 async function answer(q, yes, chips, viaVoice) {
   if (busy) return; busy = true;
-  chips.remove(); thread.querySelectorAll(".cap").forEach(el => el.remove());
-  me(yes ? "Yes" : "No");
+  chips.remove(); thread.querySelectorAll(".cap, .undo").forEach(el => el.remove());
+  const mine = me(yes ? "Yes" : "No");
   try {
     if (!viaVoice) JOB = await api(`/api/jobs/${JOB.job_id}/questions/${q.question_id}/answer`, { method: "POST", json: { yes } });
-    if (yes) bot("Added.");
+    if (yes) {
+      const ok = bot(`Okay, great. I'll add ${listed(linesFor(q))}.`);
+      const undo = add(`<button class="link">Not right? Undo</button>`, "undo");
+      undo.firstChild.onclick = async () => {                    // take the line off again
+        if (busy) return; busy = true;
+        try {
+          JOB = await api(`/api/jobs/${JOB.job_id}/questions/${q.question_id}/answer`, { method: "POST", json: { yes: false } });
+          while (ok.nextSibling) ok.nextSibling.remove();
+          ok.textContent = "No problem, I took it off."; mine.textContent = "No";
+          busy = false; next();
+        } catch (e) { busy = false; bot(e.message); }
+      };
+    }
     busy = false; next();
   } catch (e) { busy = false; bot(e.message); }
 }
 
+// Last step: an open question, so the engineer can add what nobody asked about.
+function anythingElse() {
+  MODE = "more";
+  bot("Anything else I might have missed?");
+  if (!META.static) cap("Type or say it, or tap below");
+  add(`<button class="chip big fill">No, that's all</button>`, "chips r").firstChild.onclick = () => { me("No, that's all"); done(); };
+}
+
+async function more(text, blob, secs, ext) {
+  if (busy) return; busy = true;
+  thread.querySelectorAll(".chips, .cap").forEach(el => el.remove());
+  const mine = me(blob ? "Voice note" : text);
+  const fd = new FormData(); fd.append("duration_seconds", (secs || 0).toFixed(1));
+  if (blob) fd.append("audio", blob, "more." + ext); else fd.append("text", text);
+  try {
+    const r = await api(`/api/jobs/${JOB.job_id}/more`, { method: "POST", body: fd });
+    JOB = r; if (blob) mine.textContent = r.heard;
+    bot(r.added_lines.length ? `Okay, I'll add ${listed(r.added_lines)}.` : "Noted. I didn't find anything new to bill in that.");
+  } catch (e) { bot(e.message); }
+  busy = false; anythingElse();
+}
+
 function done() {
-  bot(`Sent to your manager. Total ${kr(JOB.total_sek)}.`);     // never tell the engineer what they "missed"
+  MODE = "done";
+  thread.querySelectorAll(".chips, .cap, .undo").forEach(el => el.remove());
+  bot(`Sent to your manager. Total ${kr(JOB.total_sek)}.`);       // never tell the engineer what they "missed"
   cap(`AI cost for this job: ${cost(JOB.cost.total_sek)}`);
   add(`<button class="chip fill">New job</button>`, "chips").firstChild.onclick = start;
 }
@@ -128,7 +167,10 @@ async function record(maxSeconds, onDone) {
 $("#mic").onclick = async () => {
   if (recorder && recorder.state === "recording") return recorder.stop();
   try {
-    await record(150, (blob, secs, ext) => { $("#mic").classList.remove("live"); $("#mic").textContent = "●"; send("", blob, secs, ext); });
+    await record(150, (blob, secs, ext) => {
+      $("#mic").classList.remove("live"); $("#mic").textContent = "●";
+      if (MODE === "more") more("", blob, secs, ext); else { if (JOB) start(); send("", blob, secs, ext); }
+    });
     $("#mic").classList.add("live"); $("#mic").textContent = "■";
   } catch (e) { bot("I can't use the microphone. Allow it in the browser, or type instead."); }
 };
@@ -147,7 +189,13 @@ async function voice(q, chips) {
   } catch (e) { cap("I can't use the microphone. Tap Yes or No.", true); }
 }
 
-$("#send").onclick = () => { const t = $("#text").value.trim(); if (t) { $("#text").value = ""; if (JOB) start(); send(t); } };
+$("#send").onclick = () => {
+  const t = $("#text").value.trim(); if (!t) return;
+  $("#text").value = "";
+  if (MODE === "more") return more(t);
+  if (JOB) start();
+  send(t);
+};
 $("#text").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#send").onclick(); } };
 init().catch(e => bot(e.message));
 </script>

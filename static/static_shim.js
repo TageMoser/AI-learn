@@ -45,8 +45,10 @@ async function api(path, opts = {}) {
   if ((m = path.match(/^\/api\/jobs\/([\w-]+)\/questions\/([\w-]+)\/answer$/))) {
     const old = find(m[1]);
     const open = old.questions.find(q => q.answer === null);
-    if (old._tree === undefined || !open || open.question_id !== m[2]) fail(400, "This question can't be answered");
-    const p = old._path + (body.yes ? "y" : "n");
+    const answered = old.questions.filter(q => q.answer !== null);
+    const redo = answered.length && answered[answered.length - 1].question_id === m[2];     // undo of the last answer
+    if (old._tree === undefined || old.status === "approved" || !(redo || (open && open.question_id === m[2]))) fail(400, "This question can't be answered");
+    const p = (redo ? old._path.slice(0, -1) : old._path) + (body.yes ? "y" : "n");
     let node = DATA.trees[old._tree];
     for (const c of p) node = c === "y" ? node.yes : node.no;
     const j = fromNode(node, old.job_id, old.created_at, old._tree, p);

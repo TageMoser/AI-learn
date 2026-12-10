@@ -93,6 +93,30 @@ def answer(job: DraftWorkOrder, question_id: str, yes: bool, via: str, history: 
     return recalc(job)
 
 
+def add_more(job: DraftWorkOrder, text: str, audio_seconds: float, use_llm: bool) -> list[InvoiceLine]:
+    """The engineer's answer to "anything else?": structure the extra sentence
+    and add what is new. Returns the lines that were added."""
+    fields = None
+    if use_llm:
+        try:
+            fields, tin, tout = providers.structure(text)
+            job.cost.llm_input_tokens += tin
+            job.cost.llm_output_tokens += tout
+        except Exception as e:
+            print(f"[structure] LLM failed, using rules: {e!r}")
+    if fields is None:
+        fields = rules.extract(text)
+        job.cost.llm_input_tokens += len(providers.SYSTEM) // 3 + len(text) // 3
+        job.cost.llm_output_tokens += 60 + 15 * len(fields.materials)
+    have = {l.code for l in job.lines}
+    new = [l for l in lines_from(fields) if l.code not in have and l.code not in ("ARB", "RESA")]
+    job.lines += new
+    job.transcript = f"{job.transcript} {text}".strip()
+    job.cost.stt_seconds += audio_seconds
+    recalc(job)
+    return new
+
+
 _YES = re.compile(r"\b(yes|yeah|yep|yup|sure|correct|i did|ja|jo|japp|absolut|precis|stämmer)\b")
 _NO = re.compile(r"\b(no|nope|not|never|didn't|nej|nä|nää|nix|inte|aldrig)\b")
 

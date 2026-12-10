@@ -128,6 +128,27 @@ def answer_voice(job_id: str, question_id: str, duration_seconds: float, audio: 
     return {**_view(store.save(pipeline.answer(job, question_id, yes, "voice"))), "understood": True, "heard": heard}
 
 
+def add_more(job_id: str, text: str = "", duration_seconds: float = 0, audio: bytes | None = None,
+             filename: str = "more.webm") -> dict:
+    """Something the engineer adds after the questions ("I also replaced the filter drier")."""
+    job = _job(job_id)
+    if job.status == "approved":
+        raise ServiceError(400, "Already approved")
+    text, seconds = text.strip(), max(0.0, min(float(duration_seconds or 0), 600))
+    if audio is not None and not config.MOCK:
+        if len(audio) > MAX_AUDIO_BYTES:
+            raise ServiceError(413, "The recording is too long")
+        try:
+            text = providers.transcribe(audio, filename)
+        except Exception as e:
+            print(f"[stt] failed: {e!r}")
+            raise ServiceError(502, "Could not transcribe. Try again or type it.")
+    if not text:
+        raise ServiceError(400, "Nothing to add")
+    added = pipeline.add_more(job, text, seconds or round(len(text.split()) / 2.3 + 1, 1), use_llm=not config.MOCK)
+    return {**_view(store.save(job)), "heard": text, "added_lines": [l.model_dump() for l in added]}
+
+
 def manager_jobs() -> list[dict]:
     jobs = sorted(store.JOBS.values(), key=lambda j: j.created_at, reverse=True)
     return [_view(j) for j in jobs]

@@ -78,14 +78,12 @@ def extract(text: str) -> WorkOrderExtraction:
     for s in sentences:
         low = s.lower()
         h = hours_in(s)
-        if any(w in low for w in _DEPOT):
-            depot = max(depot, h or 0.5)
-            done.append(s)
-            continue
         if low.startswith(_NEXT_START) or any(c in low for c in _NEXT_ANY):
             nxt.append(s)
             continue                                    # a suggestion is not something that was done
-        if h:
+        if any(w in low for w in _DEPOT):
+            depot = max(depot, h or 0.5)                # hours in a depot sentence are depot time
+        elif h:
             labour = max(labour, h)
         done.append(s)
         for item in PRICE_ITEMS:
