@@ -22,6 +22,8 @@ ROUTES = [
     ("PUT", r"/api/jobs/([\w-]+)/lines", lambda m, b: service.edit_lines(m[1], b["lines"])),
     ("POST", r"/api/jobs/([\w-]+)/approve", lambda m, b: service.approve(m[1])),
     ("GET", r"/api/plants/([\w-]+)/record", lambda m, b: service.plant_record(m[1])),
+    ("GET", r"/api/sites/([\w-]+)/memory", lambda m, b: service.site_memory(m[1])),
+    ("PUT", r"/api/sites/([\w-]+)/photo-policy", lambda m, b: service.set_photo_policy(m[1], b["allowed"], b.get("note", ""))),
     ("GET", r"/api/catchrate", lambda m, b: service.catchrate()),
     ("POST", r"/api/demo/reset", lambda m, b: service.demo_reset()),
 ]

@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from datetime import datetime
 
-from . import config, matching, providers, rules, store
+from . import config, matching, photos, providers, rules, store
 from .catalog import PRICE, line_amount
 from .models import (CheckQuestion, CostBreakdown, DraftWorkOrder, InvoiceLine, PastJob,
                      WorkOrderExtraction)
@@ -43,7 +43,8 @@ def recalc(job: DraftWorkOrder) -> DraftWorkOrder:
     job.cost.stt_sek = round(job.cost.stt_seconds / 60 * config.STT_EUR_PER_MIN * config.SEK_PER_EUR, 4)
     job.cost.llm_sek = round((job.cost.llm_input_tokens * config.LLM_EUR_PER_M_IN +
                               job.cost.llm_output_tokens * config.LLM_EUR_PER_M_OUT) / 1e6 * config.SEK_PER_EUR, 4)
-    job.cost.total_sek = round(job.cost.stt_sek + job.cost.llm_sek, 4)
+    job.cost.vision_sek = round(photos.vision_sek(job.cost.vision_input_tokens, job.cost.vision_output_tokens), 4)
+    job.cost.total_sek = round(job.cost.stt_sek + job.cost.llm_sek + job.cost.vision_sek, 4)
     return job
 
 
@@ -76,7 +77,8 @@ def create_job(*, technician_id: str, site_id: str, plant_id: str, transcript: s
         job_id=job_id or store.next_job_id(), created_at=datetime.now().isoformat(timespec="seconds"),
         status="questions", technician_id=technician_id, site_id=site_id, plant_id=plant_id,
         transcript=transcript, job_type=fields.job_type, work_done=fields.work_done or transcript,
-        next_step=fields.next_step, lines=lines_from(fields, store.PLANTS[plant_id].refrigerant if plant_id in store.PLANTS else None), questions=[], cost=cost, structured_by=by)
+        next_step=fields.next_step, lines=lines_from(fields, store.PLANTS[plant_id].refrigerant if plant_id in store.PLANTS else None), questions=[], cost=cost, structured_by=by,
+        location_said=fields.location or photos.location_in(transcript))
     add_questions(job, history)
     if not job.questions:
         job.status = "review"
@@ -117,6 +119,7 @@ def add_more(job: DraftWorkOrder, text: str, audio_seconds: float, use_llm: bool
     new = [l for l in lines_from(fields, store.PLANTS[job.plant_id].refrigerant if job.plant_id in store.PLANTS else None) if l.code not in have and l.code not in ("ARB", "RESA")]
     job.lines += new
     job.transcript = f"{job.transcript} {text}".strip()
+    job.location_said = fields.location or photos.location_in(text) or job.location_said
     job.cost.stt_seconds += audio_seconds
     recalc(job)
     return new

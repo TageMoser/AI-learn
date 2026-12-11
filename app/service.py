@@ -10,7 +10,7 @@ import json
 import re
 from datetime import datetime
 
-from . import config, matching, pipeline, providers, rules, store
+from . import config, matching, photos, pipeline, providers, rules, store
 from .catalog import PRICE, PRICE_ITEMS
 from .matching import _group
 from .models import JOB_TYPE_LABEL, DraftWorkOrder, PlantRecordEntry
@@ -109,7 +109,7 @@ def _view(job: DraftWorkOrder) -> dict:
     site, plant = store.SITES[job.site_id], store.PLANTS[job.plant_id]
     return {**job.model_dump(), "site_name": site.name, "customer": site.customer, "plant_name": plant.name,
             "technician_name": store.TECHS[job.technician_id].name, "job_type_label": JOB_TYPE_LABEL[job.job_type],
-            "mock": config.MOCK}
+            "mock": config.MOCK, "photos_allowed": photos.photos_allowed(job.site_id)}
 
 
 
@@ -117,7 +117,8 @@ def meta() -> dict:
     return {
         "mock": config.MOCK, "stt_model": config.STT_MODEL, "llm_model": config.LLM_MODEL,
         "technicians": [t.model_dump() for t in store.TECHS.values()],
-        "sites": [s.model_dump() for s in store.SITES.values()],
+        "sites": [{**s.model_dump(), "photos_allowed": photos.photos_allowed(s.site_id)} for s in store.SITES.values()],
+        "vision_model": config.VISION_MODEL, "max_photos_per_job": config.MAX_PHOTOS_PER_JOB,
         "price_list": [p.model_dump(exclude={"spoken"}) for p in PRICE_ITEMS],
         "demo_notes": [{**n, "site_name": store.SITES[n["site_id"]].name, "plant_name": store.PLANTS[n["plant_id"]].name,
                         "job_type_label": JOB_TYPE_LABEL[n["job_type"]]} for n in store.DEMO_NOTES],
@@ -291,9 +292,103 @@ def plant_record(plant_id: str) -> dict:
                 for j in store.HISTORY if j.plant_id == plant_id]
     entries.sort(key=lambda e: e.date, reverse=True)
     return {"plant": plant.model_dump(), "site_name": store.SITES[plant.site_id].name,
+            "memory": photos.plant_memory(plant_id),
             "entries": [{**e.model_dump(), "job_type_label": JOB_TYPE_LABEL[e.job_type],
                          "technician_name": store.TECHS[e.technician_id].name} for e in entries]}
 
+
+
+# ------------------------------------------------------------ photos and site memory
+def add_photo(job_id: str, image: bytes, hint: str = "", plant_id: str = "") -> dict:
+    """A photo taken with the job report. The vision model reads what and where
+    the unit is; the result goes on the job and into the site's memory.
+    plant_id: another unit on the same site, when the photo shows that one."""
+    job = _job(job_id)
+    if job.status == "approved":
+        raise ServiceError(400, "Already approved")
+    if not photos.photos_allowed(job.site_id):
+        raise ServiceError(403, "This customer doesn't allow photos. Say where the unit is in the note instead.")
+    if len(job.photos) >= config.MAX_PHOTOS_PER_JOB:
+        raise ServiceError(400, f"At most {config.MAX_PHOTOS_PER_JOB} photos per job")
+    plant_id = plant_id or job.plant_id
+    if plant_id not in store.PLANTS or store.PLANTS[plant_id].site_id != job.site_id:
+        raise ServiceError(400, "Unknown unit on this site")
+    if not image:
+        raise ServiceError(400, "No photo")
+    if len(image) > photos.MAX_PHOTO_BYTES:
+        raise ServiceError(413, "The photo is too large")
+    kind = photos.image_type(image)
+    if kind is None:
+        if photos.is_heic(image):
+            raise ServiceError(415, "HEIC photos aren't supported yet. Take the photo from the app, or set the camera to JPEG.")
+        raise ServiceError(415, "Send a JPEG, PNG or WebP photo")
+    hint = (hint or "").strip()[:500]
+    plant = store.PLANTS[plant_id]
+    # Where the unit was before this job; for a second photo in the same job,
+    # where the first photo put it.
+    same_job = [p.analysis.location for p in job.photos if p.plant_id == plant_id and p.analysis.location]
+    before = same_job[-1] if same_job else photos.last_location(plant_id, before=job)
+    analysis, by = None, "demo"
+    if _ai_ok():
+        try:
+            analysis, tin, tout = photos.analyse(image, kind, hint)
+            job.cost.vision_input_tokens += tin
+            job.cost.vision_output_tokens += tout
+            job.cost.vision_model = config.VISION_MODEL
+            _charge(photos.vision_sek(tin, tout))
+            by = "vision"
+        except Exception as e:
+            print(f"[vision] failed: {e!r}")
+            if not config.MOCK:
+                raise ServiceError(502, "Couldn't read the photo. Try again, or say where the unit is.")
+    if analysis is None:
+        if not config.MOCK:                      # a key but no budget: don't pretend
+            _need_ai_budget()
+        analysis = photos.demo_analysis(plant, hint, before)
+    photo_id = photos.new_photo_id(job)
+    kept = config.KEEP_PHOTOS and store.save_photo(photo_id, image, kind)
+    moved = before if before and photos.same_place(before, analysis.location) is False else ""
+    photo = photos.JobPhoto(photo_id=photo_id, taken_at=datetime.now().isoformat(timespec="seconds"), plant_id=plant_id,
+                            hint=hint, analysis=analysis, analysed_by=by, checks=photos.register_checks(analysis, plant),
+                            moved_from=moved, image_kept=bool(kept))
+    job.photos.append(photo)
+    return {**_view(store.save(pipeline.recalc(job))), "photo": photo.model_dump(),
+            "last_location": before, "moved": bool(moved)}
+
+
+def delete_photo(job_id: str, photo_id: str) -> dict:
+    """The technician takes a photo back (wrong photo, or the customer objected)."""
+    job = _job(job_id)
+    if job.status == "approved":
+        raise ServiceError(400, "Already approved")
+    if not any(p.photo_id == photo_id for p in job.photos):
+        raise ServiceError(404, "Photo not found")
+    job.photos = [p for p in job.photos if p.photo_id != photo_id]
+    store.delete_photo(photo_id)
+    return _view(store.save(job))
+
+
+def get_photo(photo_id: str) -> tuple[bytes, str]:
+    if not re.fullmatch(r"[\w-]+", photo_id or ""):
+        raise ServiceError(404, "Photo not found")
+    got = store.load_photo(photo_id)
+    if got is None:
+        raise ServiceError(404, "Photo not found")
+    return got
+
+
+def site_memory(site_id: str) -> dict:
+    if site_id not in store.SITES:
+        raise ServiceError(404, "Site not found")
+    store.refresh()
+    return photos.site_memory(site_id)
+
+
+def set_photo_policy(site_id: str, allowed: bool, note: str = "") -> dict:
+    if site_id not in store.SITES:
+        raise ServiceError(404, "Site not found")
+    store.save_site_settings(site_id, {"photos_allowed": bool(allowed), "note": (note or "").strip()[:200]})
+    return {"site_id": site_id, "photos_allowed": photos.photos_allowed(site_id), "note": store.site_settings(site_id).get("note", "")}
 
 
 def catchrate() -> dict:
