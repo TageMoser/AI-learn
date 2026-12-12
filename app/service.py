@@ -166,12 +166,19 @@ def create_job(technician_id: str, site_id: str, plant_id: str, text: str = "", 
     return _view(store.save(job))
 
 
+# A note with no hours that opens like a question or ends in a question mark. Same test in static/engine.js.
+_ONLY_A_QUESTION = re.compile(r"^(why|what|how come|who|which|are you|do you|did you|should i|varför|vad|vem|vilken|ska jag)\b|\?$", re.I)
+
+
 def _check_is_a_note(text: str) -> None:
     """A note with no time, no materials and no known job words is not a work
     order ("hello", a pocket recording, Whisper's "Tack för att du tittade").
     Sending a 0-hour draft to the manager looks broken in a demo and wastes the
     manager's time in real use, so ask again instead."""
     fields = rules.extract(text)
+    if not (fields.labour_hours or fields.depot_hours) and _ONLY_A_QUESTION.search(text.strip()):
+        # "Why the hell would I use leak detection spray?" names a material, but it is not a job
+        raise ServiceError(400, "That sounds like a question, not a job. Say what you did, what you used and how long it took.")
     if fields.labour_hours or fields.depot_hours or fields.materials:
         return
     words = re.findall(r"[a-zåäö]+", text.lower())
@@ -212,10 +219,35 @@ def answer_voice(job_id: str, question_id: str, duration_seconds: float, audio: 
         print(f"[stt] failed: {e!r}")
         raise ServiceError(502, "Couldn't hear that. Tap Yes or No.")
     job.cost.stt_seconds += max(1.0, min(secs, 30))
-    yes = pipeline.yes_no(heard)
+    return _read_reply(job, question_id, heard, "voice")
+
+
+def answer_text(job_id: str, question_id: str, text: str) -> dict:
+    """A typed reply to a check question, in the engineer's own words."""
+    job = _open_question(job_id, question_id)
+    text = text.strip()[:400]
+    if not text:
+        raise ServiceError(400, "Tap Yes or No.")
+    return _read_reply(job, question_id, text, "text")
+
+
+def _read_reply(job: DraftWorkOrder, question_id: str, heard: str, via: str) -> dict:
+    """Shared by typed and spoken replies. Unclear never adds a line: the app asks again."""
+    q = next(q for q in job.questions if q.question_id == question_id)
+    use_llm = _ai_ok()
+    yes, tin, tout = pipeline.read_answer(q.text, heard, use_llm)
+    before = job.cost.llm_sek
+    job.cost.llm_input_tokens += tin
+    job.cost.llm_output_tokens += tout
     if yes is None:
-        return {**_view(store.save(pipeline.recalc(job))), "understood": False, "heard": heard}
-    return {**_view(store.save(pipeline.answer(job, question_id, yes, "voice"))), "understood": True, "heard": heard}
+        out = _view(store.save(pipeline.recalc(job)))
+        _charge(job.cost.llm_sek - before)
+        ev = q.evidence
+        return {**out, "understood": False, "heard": heard,
+                "note": f"I ask because it was on the invoice on {ev.with_item_count} of {ev.similar_count} similar jobs. Tap Yes or No."}
+    out = _view(store.save(pipeline.answer(job, question_id, yes, via)))
+    _charge(job.cost.llm_sek - before)
+    return {**out, "understood": True, "heard": heard}
 
 
 def add_more(job_id: str, text: str = "", duration_seconds: float = 0, audio: bytes | None = None,

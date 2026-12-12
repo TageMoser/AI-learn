@@ -93,12 +93,60 @@ def test_spoken_answer_to_a_check_question(live):
             pytest.skip("no check question on this job")
         q = job["questions"][0]
         live.transcripts = ["Ja, det gjorde jag."]
+        live.chat_reply = '{"answer": "yes"}'
         r = c.post(f"/api/jobs/{job['job_id']}/questions/{q['question_id']}/voice",
                    data={"duration_seconds": "2"}, files={"audio": ("a.webm", b"0" * 8000, "audio/webm")}).json()
         assert r["understood"] and r["questions"][0]["answer"] is True
         live.transcripts = ["öh, vet inte"]
+        live.chat_reply = '{"answer": "unclear"}'
         if len(r["questions"]) > 1:
             q2 = r["questions"][1]
             r2 = c.post(f"/api/jobs/{job['job_id']}/questions/{q2['question_id']}/voice",
                         data={"duration_seconds": "2"}, files={"audio": ("a.webm", b"0" * 8000, "audio/webm")}).json()
             assert r2["understood"] is False                     # unsure: ask for a tap
+
+
+def _job_with_question(c, live):
+    live.transcripts = [NOTE_SV]
+    live.chat_reply = GOOD
+    job = _post_note(c).json()
+    if not job["questions"]:
+        pytest.skip("no check question on this job")
+    return job, job["questions"][0]
+
+
+def test_typed_sarcastic_reply_is_a_no_and_adds_nothing(live):
+    with TestClient(main.app) as c:
+        job, q = _job_with_question(c, live)
+        live.chat_reply = '<think>annoyed, means no</think>{"answer": "no"}'
+        r = c.post(f"/api/jobs/{job['job_id']}/questions/{q['question_id']}/reply",
+                   json={"text": "Why the hell would I use it?"}).json()
+    assert r["understood"] and r["questions"][0]["answer"] is False and r["questions"][0]["answered_via"] == "text"
+    assert [l["code"] for l in r["lines"]] == [l["code"] for l in job["lines"]]      # nothing added
+    sent = live.requests[-1]["json"]["messages"][1]["content"]
+    assert q["text"] in sent and "Why the hell" in sent          # the model sees the question and the reply
+
+
+def test_reply_the_model_and_the_rules_read_differently_is_asked_again(live):
+    with TestClient(main.app) as c:
+        job, q = _job_with_question(c, live)
+        url = f"/api/jobs/{job['job_id']}/questions/{q['question_id']}/reply"
+        live.chat_reply = '{"answer": "yes"}'                    # model says yes, rules say no: do not bill
+        r = c.post(url, json={"text": "Why the hell would I use it?"}).json()
+        assert r["understood"] is False and "Tap Yes or No" in r["note"]
+        assert r["questions"][0]["answer"] is None and len(r["lines"]) == len(job["lines"])
+        live.chat_reply = '{"answer": "unclear"}'                # a question back
+        r = c.post(url, json={"text": "which one do you mean exactly?"}).json()
+        assert r["understood"] is False and r["questions"][0]["answer"] is None
+        live.chat_status = 500                                   # model down: the rules still read it
+        r = c.post(url, json={"text": "Why the hell would I use it?"}).json()
+        assert r["understood"] and r["questions"][0]["answer"] is False
+        assert c.post(url, json={"text": "  "}).status_code == 400
+
+
+def test_short_plain_reply_does_not_call_the_model(live):
+    with TestClient(main.app) as c:
+        job, q = _job_with_question(c, live)
+        before = len(live.requests)
+        r = c.post(f"/api/jobs/{job['job_id']}/questions/{q['question_id']}/reply", json={"text": "yes I did"}).json()
+    assert r["understood"] and r["questions"][0]["answer"] is True and len(live.requests) == before

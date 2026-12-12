@@ -217,8 +217,20 @@ function draft() {
     <div class="sum"><span>Total excl. VAT</span><span>${kr(JOB.total_sek)}</span></div>`, "b a card");
 }
 
+// A note with no time in it: ask once, before the check questions, so a 0-hour job
+// is never sent unasked. The reply goes the same way as "anything else" (more()).
+let HOURS = false, HOURS_FOR = null;
+const noHours = () => !JOB.lines.some(l => (l.code === "ARB" || l.code === "DEPA") && l.qty > 0);
+async function askHours(g) {
+  HOURS_FOR = JOB.job_id;
+  await say("How long did it take?"); if (g !== GEN) return;
+  HOURS = true; ASK = null; mode("more"); $("#text").placeholder = "For example 2.5 hours";
+  quick(`<button class="chip" id="skip-h">Skip</button>`, "one");
+  $("#skip-h").onclick = () => { if (busy) return; HOURS = false; quick(""); me("Skip"); next(); };
+}
 async function next() {
   const g = ++GEN, q = JOB.questions.find(q => q.answer === null);
+  if (HOURS_FOR !== JOB.job_id && noHours()) return askHours(g);
   if (!q) return anythingElse(g);
   await say(q.text); if (g !== GEN) return;
   cap(why(q)); ASK = q; mode("q");
@@ -231,9 +243,10 @@ const linesFor = q => JOB.lines.filter(l => l.question_id === q.question_id);
 // What was just added, as invoice rows: item names have commas in them, so a sentence can't list them clearly.
 const rows = lines => `<span class="got-l">${lines.map(l => `<span><i>${num(l.qty)} ${esc(l.unit)}</i>${esc(l.description)}<b>${kr(l.amount_sek)}</b></span>`).join("")}</span>`;
 
-async function answer(q, yes, viaVoice, from) {
+async function answer(q, yes, viaVoice, from, words) {
   if (busy) return; busy = true;
-  const mine = await morph(from, () => { quick(""); tidy(".cap, .undo"); return me(yes ? "Yes" : "No"); });
+  const mine = await morph(from, () => { quick(""); tidy(".cap, .undo"); return me(words || (yes ? "Yes" : "No")); });
+  if (words && !yes && !/^\s*(no|nej|nope|nah)\W*$/i.test(words)) cap("Taken as no, nothing added.");
   try {
     if (!viaVoice) JOB = await api(`/api/jobs/${JOB.job_id}/questions/${q.question_id}/answer`, { method: "POST", json: { yes } });
     total();
@@ -277,6 +290,8 @@ async function more(text, blob, secs, ext) {
   if (busy) return; busy = true;
   quick(""); tidy(".cap");
   const mine = me(blob ? "Voice note" : text);
+  const hours = HOURS; HOURS = false;
+  if (hours && /^\s*\d+([.,]\d+)?\s*$/.test(text || "")) text = text.trim() + " hours";     // a bare "2.5" is hours here
   const fd = new FormData(); fd.append("duration_seconds", (secs || 0).toFixed(1));
   if (blob) fd.append("audio", blob, "more." + ext); else fd.append("text", text);
   try {
@@ -284,9 +299,9 @@ async function more(text, blob, secs, ext) {
     JOB = r; if (blob) mine.textContent = r.heard;
     total();
     if (r.added_lines.length) await say("Added to the invoice:", rows(r.added_lines));
-    else await say("Noted. Nothing new to bill in that.");
-  } catch (e) { bot(e.message); if (text) { $("#text").value = text; swap(); } }
-  busy = false; anythingElse();
+    else await say(hours ? "I didn't get a time from that. Your manager will fill it in." : "Noted. Nothing new to bill in that.");
+  } catch (e) { bot(e.message); if (text && !hours) { $("#text").value = text; swap(); } }
+  busy = false; hours ? next() : anythingElse();
 }
 
 async function done() {
@@ -358,24 +373,71 @@ async function read(p) {
 // guess would bill or drop a line on a coin toss.
 const W = w => new RegExp(`(?<![\\p{L}'])(${w})(?![\\p{L}])`, "iu");
 const UNSURE = W("not sure|don'?t know|do not know|maybe|can'?t remember|don'?t remember|vet inte|kanske|osäker|minns inte|kommer inte ihåg");
-const NO = W("no|nope|not|never|didn't|nej|nä|nää|nix|inte|aldrig");
-const YES = W("yes|yeah|yep|yup|sure|correct|i did|ja|jo|japp|absolut|precis|stämmer");
+const NO = W("no|nope|nah|not|never|didn't|negative|nej|nä|nää|nix|inte|aldrig");
+const YES = W("yes|yeah|yep|yup|sure|correct|i did|we did|of course|absolutely|definitely|ja|jo|japp|absolut|precis|stämmer|självklart");
+// A rhetorical or sarcastic reply ("Why the hell would I use that?", "yeah right") is a no. Same list as app/pipeline.py.
+const SCOFF = new RegExp("\\bwhy\\b.{0,25}\\b(would|should|do|did)\\b.{0,12}\\b(i|we|anyone|you)\\b|\\bwhy (the|on|in)\\b|\\bwhat for\\b|" +
+  "\\bof course not\\b|\\bobviously not\\b|\\bhell no\\b|\\bno way\\b|\\bas if\\b|\\byeah,? right\\b|\\bsure,? right\\b|" +
+  "\\bare you (kidding|serious|joking)\\b|\\b(didn'?t|don'?t|no) need\\b|\\bwasn'?t needed\\b|\\bnot needed\\b|" +
+  "\\bvarför\\b.{0,25}\\b(skulle|ska|gör|gjorde)\\b|\\bvarför i\\b|\\bvad skulle jag\\b|\\bsjälvklart inte\\b|" +
+  "\\bklart (att )?(jag )?inte\\b|\\bskojar du\\b|\\bskämtar du\\b|\\bbehövdes inte\\b|\\bbehövde inte\\b|\\bknappast\\b", "i");
 function yesNo(t) {
   if (UNSURE.test(t)) return null;
+  if (SCOFF.test(t)) return false;
   const no = NO.test(t), yes = YES.test(t);
   return no === yes ? null : yes;
 }
-function typed(t) {
-  const yes = yesNo(t), q = ASK;
-  if (!q) return;
-  if (yes !== null) return answer(q, yes);
-  me(t); cap("Tap Yes or No so I get it right.");
+// A typed reply to a check question, in the engineer's own words. The server
+// reads it (with the language model when there is one); the one-file demo has
+// no server and uses the word lists above. Unclear never adds a line.
+async function typed(t) {
+  const q = ASK;
+  if (!q || busy) return;
+  if (STATIC_BUILD) {
+    const yes = yesNo(t);
+    if (yes !== null) return answer(q, yes, false, null, t);
+    me(t); cap("Tap Yes or No so I get it right."); return;
+  }
+  busy = true; tidy(".cap");
+  const mine = me(t);
+  try {
+    const r = await api(`/api/jobs/${JOB.job_id}/questions/${q.question_id}/reply`, { method: "POST", json: { text: t } });
+    busy = false; JOB = r;
+    if (!r.understood) return cap(r.note || "Tap Yes or No so I get it right.");
+    mine.remove();
+    answer(q, JOB.questions.find(x => x.question_id === q.question_id).answer, true, null, t);
+  } catch (e) { busy = false; cap(e.message); }
 }
 
 // ---- voice: MediaRecorder gives webm/opus on Android and Chrome, mp4/aac on iPhone
 function mime() { return ["audio/webm;codecs=opus", "audio/mp4", "audio/webm"].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || ""; }
+// Why the microphone did not start, and what to tap on this device to fix it.
+function micHelp(e) {
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua), android = /Android/.test(ua);
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder)   // a browser inside another app
+    return `This browser can't record. Open this page in ${ios ? "Safari" : "Chrome"}, or type instead.`;
+  if (e && e.name === "NotFoundError") return "No microphone found. Type instead.";
+  if (e && e.name === "NotReadableError") return "Another app is using the microphone. Close it and tap the mic again.";
+  const fix = ios ? (/CriOS/.test(ua) ? "Open iPhone Settings, Chrome, and turn on Microphone."
+    : "Open iPhone Settings, Apps, Safari, Microphone, and choose Allow.")
+    : android ? "Tap the icon left of the address, Permissions, Microphone, Allow."
+      : "Click the icon left of the address and allow the microphone.";
+  return `The microphone is switched off for this page. ${fix} Then tap the mic again.`;
+}
+// Before the phone asks, say that it will: the system question is easy to dismiss by mistake.
+async function micAsk() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) throw new Error("no recorder");
+  let state = "";
+  try { state = (await navigator.permissions.query({ name: "microphone" })).state; } catch (e) { }
+  if (state === "denied") throw Object.assign(new Error("denied"), { name: "NotAllowedError" });
+  return state === "prompt" ? cap("Your phone will ask to use the microphone. Tap Allow.", true) : null;
+}
 async function record(maxSeconds, onDone) {
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  const asked = await micAsk();
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+  catch (e) { if (asked) asked.remove(); throw e; }
+  if (asked) asked.remove();
   const type = mime();
   recorder = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 32000 } : undefined);
   chunks = []; startedAt = Date.now();
@@ -424,7 +486,7 @@ $("#mic").onclick = async () => {
       if (MODE === "more") more("", blob, secs, ext); else { if (JOB) start(); send("", blob, secs, ext); }
     });
     recUI(true, stream); tidy(".talk, .talkcap");
-  } catch (e) { recUI(false); bot("Microphone blocked. Allow it in the browser, or type instead."); }
+  } catch (e) { recUI(false); tidy(".cap"); bot(micHelp(e)); }
 };
 async function voice(q) {
   try {
@@ -435,10 +497,10 @@ async function voice(q) {
         const r = await api(`/api/jobs/${JOB.job_id}/questions/${q.question_id}/voice`, { method: "POST", body: fd });
         JOB = r;
         if (r.understood) answer(q, JOB.questions.find(x => x.question_id === q.question_id).answer, true);
-        else cap(`I heard "${r.heard}". Tap Yes or No.`, true);
+        else cap(`I heard "${r.heard}". ${r.note || "Tap Yes or No."}`, true);
       } catch (e) { cap(e.message, true); }
     });
-  } catch (e) { cap("Microphone blocked. Tap Yes or No.", true); }
+  } catch (e) { cap(micHelp(e) + " Or tap Yes or No.", true); }
 }
 
 // ---- voice without an AI key: the browser turns speech into text as you talk.

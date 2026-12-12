@@ -90,6 +90,15 @@ async def answer_voice(job_id: str, question_id: str, duration_seconds: float = 
     return service.answer_voice(job_id, question_id, duration_seconds, data, audio.filename or "answer.webm")
 
 
+class ReplyIn(BaseModel):
+    text: str
+
+
+@app.post("/api/jobs/{job_id}/questions/{question_id}/reply")
+def answer_text(job_id: str, question_id: str, body: ReplyIn) -> dict:
+    return service.answer_text(job_id, question_id, body.text)
+
+
 @app.post("/api/jobs/{job_id}/more")
 async def add_more(job_id: str, text: str = Form(""), duration_seconds: float = Form(0),
                    audio: Optional[UploadFile] = File(None)) -> dict:

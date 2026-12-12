@@ -117,7 +117,12 @@ def add_more(job: DraftWorkOrder, text: str, audio_seconds: float, use_llm: bool
         job.cost.llm_output_tokens += 60 + 15 * len(fields.materials)
     have = {l.code for l in job.lines}
     new = [l for l in lines_from(fields, store.PLANTS[job.plant_id].refrigerant if job.plant_id in store.PLANTS else None) if l.code not in have and l.code not in ("ARB", "RESA")]
+    # The note gave no time and this one does ("it took two hours"): fill in the labour line.
     job.lines += new
+    at = next((i for i, l in enumerate(job.lines) if l.code == "ARB"), None)
+    if at is not None and job.lines[at].qty == 0 and fields.labour_hours > 0:
+        job.lines[at] = mk_line("ARB", fields.labour_hours, "note")
+        new = [job.lines[at]] + new
     job.transcript = f"{job.transcript} {text}".strip()
     job.location_said = fields.location or photos.location_in(text) or job.location_said
     job.cost.stt_seconds += audio_seconds
@@ -125,11 +130,42 @@ def add_more(job: DraftWorkOrder, text: str, audio_seconds: float, use_llm: bool
     return new
 
 
-_YES = re.compile(r"\b(yes|yeah|yep|yup|sure|correct|i did|ja|jo|japp|absolut|precis|stämmer)\b")
+_YES = re.compile(r"\b(yes|yeah|yep|yup|sure|correct|i did|we did|of course|absolutely|definitely|ja|jo|japp|absolut|precis|stämmer|självklart)\b")
 # "Not sure" must not count as "no", and "sure" in it must not count as "yes".
 _UNSURE = re.compile(r"\b(not sure|don'?t know|do not know|maybe|can'?t remember|don'?t remember|"
                      r"vet inte|kanske|osäker|minns inte|kommer inte ihåg)\b")
-_NO = re.compile(r"\b(no|nope|not|never|didn't|nej|nä|nää|nix|inte|aldrig)\b")
+_NO = re.compile(r"\b(no|nope|nah|not|never|didn't|negative|nej|nä|nää|nix|inte|aldrig)\b")
+# A rhetorical or sarcastic reply is a no: "Why the hell would I use that?",
+# "yeah right", "what for?". Nobody who used the item answers like this, and
+# reading it as anything else puts a line on the invoice that was never used.
+_SCOFF = re.compile(
+    r"\bwhy\b.{0,25}\b(would|should|do|did)\b.{0,12}\b(i|we|anyone|you)\b|\bwhy (the|on|in)\b|\bwhat for\b|"
+    r"\bof course not\b|\bobviously not\b|\bhell no\b|\bno way\b|\bas if\b|\byeah,? right\b|\bsure,? right\b|"
+    r"\bare you (kidding|serious|joking)\b|\b(didn'?t|don'?t|no) need\b|\bwasn'?t needed\b|\bnot needed\b|"
+    r"\bvarför\b.{0,25}\b(skulle|ska|gör|gjorde)\b|\bvarför i\b|\bvad skulle jag\b|\bsjälvklart inte\b|"
+    r"\bklart (att )?(jag )?inte\b|\bskojar du\b|\bskämtar du\b|\bbehövdes inte\b|\bbehövde inte\b|\bknappast\b")
+
+
+def read_answer(question: str, text: str, use_llm: bool) -> tuple[bool | None, int, int]:
+    """A typed or spoken reply to a check question: True, False, or None for
+    "ask again". Returns (answer, input tokens, output tokens).
+
+    Short plain replies ("yes", "nej") are read by the rules alone. Anything
+    longer also goes to the language model when there is one, because the rules
+    only see words, not meaning. A yes costs the customer money, so the two
+    must agree on it: if the model is not sure, or disagrees with the rules,
+    the engineer is asked to tap instead."""
+    by_rules = yes_no(text)
+    if not use_llm or (len(text.split()) <= 4 and by_rules is not None):
+        return by_rules, 0, 0
+    try:
+        by_llm, tin, tout = providers.read_answer(question, text)
+    except Exception as e:
+        print(f"[answer] LLM failed, using rules: {e!r}")
+        return by_rules, 0, 0
+    if by_rules is None:
+        return by_llm, tin, tout
+    return (by_rules if by_llm is by_rules else None), tin, tout
 
 
 def yes_no(text: str) -> bool | None:
@@ -137,6 +173,8 @@ def yes_no(text: str) -> bool | None:
     t = text.lower()
     if _UNSURE.search(t):
         return None
+    if _SCOFF.search(t):
+        return False
     no, yes = _NO.search(t), _YES.search(t)
     if no and not yes:
         return False
