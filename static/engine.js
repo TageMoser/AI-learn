@@ -392,8 +392,34 @@ const Engine = (() => {
       questions: [], cost, total_sek: 0, added_sek: 0, approved_at: null, exported_at: null, structured_by: "rules",
       location_said: f.location || location_in(transcript), photos: [] };
     add_questions(job);
+    suggest(job, f);
     if (!job.questions.length) job.status = "review";
     return recalc(job);
+  }
+  // Follow-ups for a note that fits no known job type: rules of thumb (rules.py, suggest; pipeline.py, add_suggested)
+  const HINTS = [[/\bvent\b|ventilation|\bfans?\b|fläkt/, ["FMOT", "KONT"]], [/leak|läck/, ["LSPR", "KVAV"]],
+    [/valve|ventil(?![\p{L}\d_])|ventilen/u, ["LOD", "KVAV", "FILT"]], [/compressor|kompressor/, ["POE", "FILT", "KONT"]],
+    [/clean|wash|rengj|tvätt/, ["RENG"]], [/sensor|givare|probe/, ["GIV"]]];
+  function suggest(job, f) {
+    job.clarify = "";
+    if (f.job_type !== "other") return;
+    const low = job.transcript.toLowerCase(), codes = [];
+    for (const [pat, cs] of HINTS) if (pat.test(low)) for (const c of cs) if (!codes.includes(c)) codes.push(c);
+    const have = _groups(job.lines.map(l => l.code)), asked = new Set(job.questions.map(q => _group(q.code)));
+    let room = C.MAX_QUESTIONS - job.questions.filter(q => q.answer === null).length;
+    for (const code of codes.slice(0, 4)) {
+      const g = _group(code);
+      if (room <= 0) break;
+      if (have.has(g) || asked.has(g)) continue;
+      const qty = median(E.qtys[code] || [1.0]);
+      job.questions.push({ question_id: `${job.job_id}-Q${job.questions.length + 1}`, code,
+        text: E.question[code] || `Did you use: ${PRICE[code].name.toLowerCase()}?`,
+        evidence: { similar_count: 0, with_item_count: 0, manager_added_count: 0, example_job_ids: [],
+          example_text: "Usually needed for this kind of work", typical_qty: qty, typical_amount_sek: line_amount(code, qty) },
+        answer: null, answered_via: null });
+      asked.add(g); room--;
+    }
+    if (!f.materials.length) job.clarify = "Which parts or materials did you use? Name them and I'll add them.";
   }
   function answer(job, question_id, yes, via) {
     const q = job.questions.find(q => q.question_id === question_id);

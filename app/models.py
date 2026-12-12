@@ -157,6 +157,9 @@ class WorkOrderExtraction(BaseModel):
     next_step: str = ""
     location: str = ""                   # where the unit is, if the note says it ("roof of building B")
     unpriced: list[str] = []             # parts or work the note names that are not on the price list
+    likely: list[dict] = []              # [{"code", "question", "why"}]: items this work usually needs, not mentioned
+    clarify: str = ""                    # one open question when the note is vague about what was done
+    place_said: str = ""                 # the customer or site named in the note, as said
 
 
 class PhotoAnalysis(BaseModel):
@@ -214,6 +217,9 @@ class DraftWorkOrder(BaseModel):
     unpriced: list[str] = []             # named in the note, not on the price list: the manager prices it
     chat: list[dict] = []                # the conversation after the draft: [{"who": "engineer"|"app", "text": ...}]
     ask_less: list[str] = []             # items this engineer said they rarely use (matching.py asks them less)
+    clarify: str = ""                    # an open question to the engineer when the note was vague
+    place_said: str = ""                 # the note names a place that does not match the chosen unit: confirm it
+    place_options: list[str] = []        # plant ids that do match what was said
 
 
 class PlantRecordEntry(BaseModel):

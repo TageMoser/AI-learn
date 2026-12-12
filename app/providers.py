@@ -42,7 +42,8 @@ SYSTEM = f"""You turn a refrigeration engineer's spoken note about a finished se
 The note is transcribed speech, in English or Swedish, and may contain mishearings.
 Reply with ONLY a JSON object with exactly these fields:
 {{"job_type": str, "work_done": str, "labour_hours": number, "depot_hours": number,
-  "materials": [{{"code": str, "qty": number}}], "next_step": str, "location": str, "unpriced": [str]}}
+  "materials": [{{"code": str, "qty": number}}], "next_step": str, "location": str, "unpriced": [str],
+  "likely": [{{"code": str, "question": str, "why": str}}], "clarify": str, "place_said": str}}
 
 Rules:
 - Include only what the engineer says they did or used. Never guess materials.
@@ -52,6 +53,17 @@ Rules:
 - If no time is said, labour_hours is 0. Never estimate it.
 - Use job_type "other" when the note does not clearly fit one of the others. Do not guess "alarm": that is only
   for a fault or alarm someone called in.
+- likely: up to 4 items from the materials list that this work normally needs and the engineer did NOT mention,
+  most likely first, each as {{"code": str, "question": str, "why": str}}. Think like an experienced colleague
+  reading the note: what would you expect on the invoice that is missing? A fan or ventilation job: fan motor,
+  contactor, sensor. Opening the refrigerant circuit: nitrogen, brazing material, filter drier, refrigerant.
+  A leak: leak-detection spray, nitrogen, refrigerant. Dirty coils: cleaning agent. "question" is a short,
+  specific yes/no question in the note's language that refers to what they said ("You changed the vent system:
+  did you fit a new fan motor?"). "why" is a few words ("usual for a fan replacement"). Empty list if nothing fits.
+- clarify: if the note is vague about what was replaced or done ("vent system thing", "fixed a couple of things"),
+  one short, specific question that asks exactly that, in the note's language. Otherwise an empty string.
+- place_said: the customer, site or building the engineer names ("ICA", "Hotell Strandvik"), as said. Not a spot
+  inside a site ("the roof"). Empty string if none.
 - unpriced: parts or work the engineer names that are not in the materials list (for example "cooling vent
   system"), as short English names. They are never billed from here; the service manager prices them.
 - job_type is one of:
@@ -114,7 +126,8 @@ specific to what they just said. One or two sentences. Reply in the engineer's l
 Each turn you get the job so far, the question that is open (if any), the recent conversation and the engineer's
 new message. Reply with ONLY a JSON object:
 {{"reply": str, "answer": "yes" | "no" | "unclear" | "none", "add": [{{"code": str, "qty": number}}],
-  "remove": [str], "labour_hours": number | null, "ask_less": [str], "done": boolean}}
+  "remove": [str], "labour_hours": number | null, "ask_less": [str], "done": boolean,
+  "ask": [{{"code": str, "question": str, "why": str}}], "job_type": str}}
 
 - reply: what you say back. Answer what they actually asked. If they ask why you ask about something, explain
   with the numbers in "why" (how many similar jobs had it on the invoice) and that it is easy to forget small
@@ -130,6 +143,15 @@ new message. Reply with ONLY a JSON object:
 - labour_hours: set only if they state or correct the time on site, otherwise null.
 - ask_less: codes they say they rarely or never use, or ask not to be asked about. Tell them you will ask about it
   less often, only when it is very likely on a job like this.
+- ask: be proactive. Whenever they tell you more about the work, or ask you for follow-ups or suggestions, think
+  like an experienced colleague: which items from the list does this work normally need that are not on the job
+  and have not been asked yet? Give up to 3, most likely first, each with a short specific yes/no "question" that
+  refers to what they said, and a few words of "why". The app asks them one at a time with Yes and No buttons,
+  so do not also ask them inside "reply". Empty if nothing fits. Never ask about something in "earlier_questions".
+- If it is still unclear what they actually replaced or did, "reply" should ask exactly that, one specific question.
+  Never answer with an empty promise like "I'll keep an eye out".
+- job_type: if the job type is "Service visit" and what they say now makes the real type clear, one of
+  {", ".join(JOB_TYPE_LABEL)}. Otherwise an empty string.
 - done: true if they say that is everything.
 - If they mention a part or work that is not in the list, say it is not on the price list and that their manager
   will price it. Do not pick a different item instead.
@@ -165,6 +187,12 @@ def _number(v) -> float:
     return float(m.group(0).replace(",", ".")) if m else 0.0
 
 
+def _asks(v) -> list[dict]:
+    """The model's follow-up suggestions, cleaned: [{"code", "question", "why"}]."""
+    return [{"code": str(a.get("code", "")).upper().strip(), "question": str(a.get("question") or "").strip()[:160],
+             "why": str(a.get("why") or "").strip()[:120]} for a in (v if isinstance(v, list) else []) if isinstance(a, dict)][:6]
+
+
 def parse_reply(text: str, transcript: str) -> dict:
     """The model's reply as clean fields. Open-weight models do not always obey
     "ONLY a JSON object": reasoning models (Qwen 3) can prefix <think> blocks,
@@ -187,6 +215,9 @@ def parse_reply(text: str, transcript: str) -> dict:
     data["work_done"] = str(data.get("work_done") or "")
     data["next_step"] = str(data.get("next_step") or "")
     data["location"] = str(data.get("location") or "")[:160]
+    data["likely"] = _asks(data.get("likely"))
+    data["clarify"] = str(data.get("clarify") or "").strip()[:200]
+    data["place_said"] = str(data.get("place_said") or "").strip()[:80]
     un = data.get("unpriced")
     data["unpriced"] = [str(u)[:60] for u in un if isinstance(u, str) and u.strip()][:5] if isinstance(un, list) else []
     return data

@@ -117,11 +117,21 @@ async def add_more(job_id: str, text: str = Form(""), duration_seconds: float = 
     return service.add_more(job_id, text, duration_seconds, data, (audio.filename if audio else None) or "more.webm")
 
 
+class PlaceIn(BaseModel):
+    plant_id: str = ""
+    ok: bool = True
+
+
+@app.post("/api/jobs/{job_id}/place")
+def place(job_id: str, body: PlaceIn) -> dict:
+    return service.place(job_id, body.plant_id, body.ok)
+
+
 @app.post("/api/jobs/{job_id}/chat")
-async def chat(job_id: str, text: str = Form(""), duration_seconds: float = Form(0),
+async def chat(job_id: str, text: str = Form(""), duration_seconds: float = Form(0), question_id: str = Form(""),
                audio: Optional[UploadFile] = File(None)) -> dict:
     data = await audio.read(service.MAX_AUDIO_BYTES + 1) if audio is not None else None
-    return service.chat(job_id, text, duration_seconds, data, (audio.filename if audio else None) or "say.webm")
+    return service.chat(job_id, text, duration_seconds, data, (audio.filename if audio else None) or "say.webm", question_id)
 
 
 @app.get("/api/manager/jobs")

@@ -11,7 +11,7 @@ from datetime import datetime
 
 from . import config, matching, photos, providers, rules, store
 from .catalog import PRICE, line_amount
-from .models import (CheckQuestion, CostBreakdown, DraftWorkOrder, InvoiceLine, PastJob,
+from .models import (JOB_TYPE_LABEL, CheckQuestion, CostBreakdown, DraftWorkOrder, InvoiceLine, PastJob,
                      WorkOrderExtraction)
 
 
@@ -48,14 +48,55 @@ def recalc(job: DraftWorkOrder) -> DraftWorkOrder:
     return job
 
 
+def _next_qid(job: DraftWorkOrder) -> str:
+    """One past the highest number in use (questions can be dropped when the unit changes)."""
+    used = [int(q.question_id.rsplit("-Q", 1)[1]) for q in job.questions if "-Q" in q.question_id]
+    return f"{job.job_id}-Q{max(used, default=0) + 1}"
+
+
 def add_questions(job: DraftWorkOrder, history: list[PastJob] | None = None) -> None:
     """Top up to MAX_QUESTIONS. Called at creation and again after each 'yes',
     because an answer can make a new question relevant (a replaced valve makes
     brazing material and nitrogen likely)."""
     room = config.MAX_QUESTIONS - len(job.questions)
     for q in matching.candidate_questions(job, history)[: max(room, 0)]:
-        q.question_id = f"{job.job_id}-Q{len(job.questions) + 1}"
+        q.question_id = _next_qid(job)
         job.questions.append(q)
+
+
+def add_suggested(job: DraftWorkOrder, likely: list[dict], room: int | None = None) -> int:
+    """Follow-up questions from the language model (or the rules of thumb), after
+    the ones the invoice history gives. The model only picks the item and words
+    the question; the item must be on the price list, and a yes adds it at the
+    usual quantity and the price-list price like any other check question."""
+    room = config.MAX_QUESTIONS - sum(q.answer is None for q in job.questions) if room is None else room
+    have = matching._groups(l.code for l in job.lines)
+    asked = {matching._group(q.code) for q in job.questions}
+    _, less = matching.personal(job.technician_id, job.job_id)
+    less |= {matching._group(c) for c in job.ask_less}
+    plant, n = store.PLANTS.get(job.plant_id), 0
+    for a in likely:
+        code = str(a.get("code", "")).upper()
+        if code in matching.REFRIGERANTS or code == "REF":
+            code = plant.refrigerant if plant else code
+        g = matching._group(code) if code in PRICE else ""
+        if n >= room or len(job.questions) >= 2 * config.MAX_QUESTIONS:
+            break
+        if not g or PRICE[code].category not in _BILLABLE or g in have or g in asked or g in less:
+            continue
+        qty = float(matching.median(matching.QTYS.get(code) or [1.0]))
+        text = str(a.get("question") or "").strip()
+        if not text.endswith("?") or len(text) > 160 or _PRICE_TALK.search(text):
+            text = matching.QUESTION.get("REF" if g == "REF" else code) or f"Did you use: {PRICE[code].name.lower()}?"
+        ev = matching.Evidence(similar_count=0, with_item_count=0, example_job_ids=[], typical_qty=qty,
+                               example_text=(str(a.get("why") or "").strip()[:120] or rules._HINT_WHY),
+                               typical_amount_sek=line_amount(code, qty))
+        job.questions.append(CheckQuestion(question_id=_next_qid(job), code=code, text=text, evidence=ev))
+        asked.add(g)
+        n += 1
+    if n and job.status == "review":
+        job.status = "questions"
+    return n
 
 
 def create_job(*, technician_id: str, site_id: str, plant_id: str, transcript: str, audio_seconds: float,
@@ -82,6 +123,10 @@ def create_job(*, technician_id: str, site_id: str, plant_id: str, transcript: s
     if job.unpriced:                                 # the manager reads work_done: say what still needs a price
         job.work_done = f"{job.work_done.rstrip()} Not on the price list: {', '.join(job.unpriced)}."
     add_questions(job, history)
+    likely, clarify = (fields.likely, fields.clarify) if by == "llm" else rules.suggest(transcript, fields.job_type, fields.materials)
+    add_suggested(job, likely)
+    job.clarify = clarify
+    job.place_said = fields.place_said
     if not job.questions:
         job.status = "review"
     return recalc(job)
@@ -209,9 +254,11 @@ _BILLABLE = ("material", "refrigerant", "part")
 
 
 def _why(q: CheckQuestion) -> str:
+    """Why the app asks, as the end of "I ask because ..."."""
     ev = q.evidence
-    return (f"on the invoice on {ev.with_item_count} of {ev.similar_count} similar jobs" if ev.with_item_count
-            else ev.example_text)
+    if ev.with_item_count:
+        return f"it was on the invoice on {ev.with_item_count} of {ev.similar_count} similar jobs"
+    return f"it usually goes with this kind of work ({ev.example_text[:1].lower() + ev.example_text[1:]})"
 
 
 def _context(job: DraftWorkOrder, q: CheckQuestion | None) -> dict:
@@ -228,7 +275,6 @@ def _context(job: DraftWorkOrder, q: CheckQuestion | None) -> dict:
 
 
 def store_label(job_type: str) -> str:
-    from .models import JOB_TYPE_LABEL
     return JOB_TYPE_LABEL[job_type]
 
 
@@ -255,7 +301,7 @@ def _chat_by_rules(job: DraftWorkOrder, q: CheckQuestion | None, text: str, said
     about, code = _named(job, q, text)
     if _WHY_ASK.search(text):
         what = PRICE[code].name.lower() if code else "an item"
-        out["reply"] = (f"Fair question. I ask because {what} was {_why(about)}, and small items are easy to forget." if about else
+        out["reply"] = (f"Fair question. I ask about {what} because {_why(about)}, and small items are easy to forget." if about else
                         f"Fair question. I ask about {what} when similar past jobs usually had it on the invoice, because small items are easy to forget.")
         if code and _RARELY.search(text):
             out["ask_less"] = [code]
@@ -269,7 +315,7 @@ def _chat_by_rules(job: DraftWorkOrder, q: CheckQuestion | None, text: str, said
         return out
     if q and not said.materials and not said.labour_hours:
         out["answer"] = "unclear"
-        out["reply"] = f"I ask because it was {_why(q)}. Tap Yes or No so I get it right."
+        out["reply"] = f"I ask because {_why(q)}. Tap Yes or No so I get it right."
         return out
     if not q and _DONE.search(text):
         out["done"] = True
@@ -277,14 +323,17 @@ def _chat_by_rules(job: DraftWorkOrder, q: CheckQuestion | None, text: str, said
     if not questioning:
         out["add"] = said.materials
         out["labour_hours"] = said.labour_hours or None
+        if not out["add"] and job.clarify and code:              # "which part?" "the evaporator fan motor"
+            out["add"] = [{"code": code, "qty": 1}]
     out["reply"] = "" if out["add"] or out["labour_hours"] else "Got it. Nothing new to bill in that."
     return out
 
 
-def chat(job: DraftWorkOrder, text: str, use_llm: bool, via: str = "text") -> dict:
+def chat(job: DraftWorkOrder, text: str, use_llm: bool, via: str = "text", question_id: str = "") -> dict:
     """One message from the engineer. Changes the job and returns
     {"reply", "added": [lines], "removed": [codes], "answered": {"question_id", "yes"} | None, "done"}."""
-    q = next((x for x in job.questions if x.answer is None), None)
+    # the question on the engineer's screen, if any: a reply to "which part did you change?" answers no yes/no question
+    q = next((x for x in job.questions if x.answer is None and x.question_id == question_id), None)
     low = text.lower()
     questioning = bool(_QUESTIONING.search(text.strip()) or _SCOFF.search(low))
     by_rules = yes_no(text) if q else None
@@ -354,12 +403,27 @@ def chat(job: DraftWorkOrder, text: str, use_llm: bool, via: str = "text") -> di
         if code in PRICE and code not in job.ask_less:
             job.ask_less.append(code)
 
+    # an item that is now on the job needs no question any more
+    have = matching._groups(l.code for l in job.lines)
+    job.questions = [x for x in job.questions if x.answer is not None or matching._group(x.code) not in have]
+
+    # 6. the job turns out to be a known kind, or the model has follow-ups: more questions
+    job.clarify = ""
+    kind = str(out.get("job_type") or "").strip()
+    if job.job_type == "other" and kind in JOB_TYPE_LABEL and kind != "other" and not questioning:
+        job.job_type = kind
+        add_questions(job)
+    if not refused:
+        add_suggested(job, providers._asks(out.get("ask")))
+
     if refused or _PRICE_TALK.search(reply):
         reply = refused or ""
     if added or removed:
         job.transcript = f"{job.transcript} {text}".strip()       # the manager sees what the lines are based on
         job.location_said = said.location or photos.location_in(text) or job.location_said
     done = bool(out.get("done")) and not added and not any(x.answer is None for x in job.questions)
+    if any(x.answer is None for x in job.questions):
+        job.status = "questions"
     job.chat = (job.chat + [{"who": "engineer", "text": text[:400]}] + ([{"who": "app", "text": reply}] if reply else []))[-12:]
     recalc(job)
     return {"reply": reply, "added": added, "removed": removed, "answered": answered, "done": done, "by": "llm" if by_model else "rules"}

@@ -24,6 +24,8 @@ TYPED = [
     "Why the hell would I use leak detection spray?",
     "Changed the door gasket on the freezer and cleaned the whole condenser coil properly",
     "Did you want me to top up 2 kg of gas",
+    "Today I went to the store and changed their vent system thing and it took me around two hours",
+    "Cleaned the whole thing and swapped a valve on the other line, 3 hours",
 ]
 MORE = ["Also replaced the filter drier", "used leak spray and 2 kg of R449A", "nothing else", "it took two hours"]
 
@@ -91,6 +93,7 @@ def cases():
 
 def test_engine_matches_python(tmp_path):
     matching.load_answer_log()                     # other tests learn from answers: start from the same counts
+    store.JOBS.clear()                             # and with no engineer's own answers (the one-file demo has none)
     cs = cases()
     py = [python_side(c) for c in cs]
     (tmp_path / "data.json").write_text(json.dumps(engine_data()), encoding="utf-8")
@@ -103,7 +106,8 @@ def test_engine_matches_python(tmp_path):
     bad = []
     for c, p, j in zip(cs, py, js):
         p["fields"].pop("location", None), j["fields"].pop("location", None)
-        p["fields"].pop("unpriced", None)                       # only the language model fills this in
+        for k in ("unpriced", "likely", "clarify", "place_said"):  # only the language model fills these in
+            p["fields"].pop(k, None)
         if json.dumps(p, sort_keys=True) != json.dumps(j, sort_keys=True):
             diff = {k: (p[k], j[k]) for k in p if json.dumps(p[k], sort_keys=True) != json.dumps(j[k], sort_keys=True)}
             bad.append((c["note"][:80], diff))

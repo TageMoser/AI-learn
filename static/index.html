@@ -230,9 +230,38 @@ async function askHours(g) {
   quick(`<button class="chip" id="skip-h">Skip</button>`, "one");
   $("#skip-h").onclick = () => { if (busy) return; HOURS = false; quick(""); me("Skip"); next(); };
 }
+// The note names a place that does not match the chosen unit ("went to ICA" on a preschool's heat pump): confirm it.
+async function askPlace(g) {
+  await say(`You said "${JOB.place_said}", but this job is on ${JOB.site_name} · ${JOB.plant_name}. Is that the right unit?`); if (g !== GEN) return;
+  ASK = null; mode("pick");
+  const opts = JOB.place_choices || [];
+  quick(`<button class="chip big fill" data-ok="1">Yes, right unit</button>` + opts.map(o => `<button class="chip big" data-p="${esc(o.plant_id)}">${esc(o.label)}</button>`).join("") +
+    (opts.length ? "" : `<button class="chip big" data-ok="0">No, wrong unit</button>`), opts.length ? "col" : "two");
+  quickEl.querySelectorAll(".chip").forEach(b => b.onclick = async () => {
+    if (busy) return; busy = true;
+    const p = b.dataset.p, ok = b.dataset.ok !== "0";
+    quick(""); me(b.textContent);
+    try {
+      JOB = await api(`/api/jobs/${JOB.job_id}/place`, { method: "POST", json: p ? { plant_id: p } : { ok } });
+      if (p) { PLANT = p; $("#unit-t").textContent = `${JOB.site_name} · ${JOB.plant_name}`; if (CARD) CARD.querySelector(".sub").textContent = `${JOB.site_name} · ${JOB.plant_name}`; bot("Moved."); }
+      else if (!ok) bot("OK. I've flagged it so your manager can move it to the right unit.");
+    } catch (e) { bot(e.message); JOB.place_said = ""; }
+    busy = false; next();
+  });
+}
+let CLAR_FOR = null;
 async function next() {
   const g = ++GEN, q = JOB.questions.find(q => q.answer === null);
+  if (JOB.place_said) return askPlace(g);
   if (HOURS_FOR !== JOB.job_id && noHours()) return askHours(g);
+  if (CLAR_FOR !== JOB.job_id && JOB.clarify) {                  // the note was vague: one open question first
+    CLAR_FOR = JOB.job_id;
+    await say(JOB.clarify); if (g !== GEN) return;
+    ASK = null; mode("more");
+    quick(`<button class="chip" id="skip-c">Skip</button>`, "one");
+    $("#skip-c").onclick = () => { if (busy) return; quick(""); me("Skip"); JOB.clarify = ""; next(); };
+    return;
+  }
   if (!q) return anythingElse(g);
   await say(q.text); if (g !== GEN) return;
   cap(why(q)); ASK = q; mode("q");
@@ -413,6 +442,7 @@ async function talk(text, blob, secs, ext, hours) {
   const mine = me(blob ? "Voice note" : text), wait = add(DOTS, "b a");
   const fd = new FormData(); fd.append("duration_seconds", (secs || 0).toFixed(1));
   if (blob) fd.append("audio", blob, "say." + ext); else fd.append("text", text);
+  if (inQ && q) fd.append("question_id", q.question_id);          // which question is on screen
   let r;
   try { r = await api(`/api/jobs/${JOB.job_id}/chat`, { method: "POST", body: fd }); }
   catch (e) { wait.remove(); busy = false; if (blob) mine.remove(); else { $("#text").value = text; swap(); mine.remove(); } return inQ ? cap(e.message, true) : bot(e.message); }
@@ -423,7 +453,7 @@ async function talk(text, blob, secs, ext, hours) {
   busy = false;
   if (r.answered) { quick(""); tidy(".undo"); return next(); }
   if (inQ) return;                                              // still open: the buttons are still there
-  if (hours) return next();
+  if (hours || JOB.questions.some(x => x.answer === null)) return next();   // follow-up questions from what was just said
   if (r.done) return done();
   mode("more");
   quick(`<button class="chip fill" id="more-done">That's all, send it</button>`, "one");
