@@ -74,10 +74,23 @@ function drawList(fresh = []) {
   }
   $("#list").querySelectorAll(".item[data-id]").forEach(el => el.onclick = () => {
     if (CUR === el.dataset.id) return;
-    if (EDIT && !confirm("Discard your changes to this invoice?")) return;
-    CUR = el.dataset.id; EDIT = null; OPEN = false; HIST = null;
-    morph(null, () => { drawList(); drawDetail(); });
+    if (EDIT) return askLeave(el.dataset.id);
+    openJob(el.dataset.id);
   });
+}
+
+function openJob(id) {
+  CUR = id; EDIT = null; OPEN = false; HIST = null;
+  morph(null, () => { drawList(); drawDetail(); });
+}
+
+// Leaving an invoice with unsaved edits asks first, in place (browser dialogs are not allowed everywhere).
+function askLeave(id) {
+  $("#leave")?.remove();
+  $("#detail .card").insertAdjacentHTML("afterbegin", `<div class="hint leave" id="leave" role="alert">Discard your changes to this invoice? <button class="link danger" id="leave-yes">Discard</button> · <button class="link" id="leave-no">Keep editing</button></div>`);
+  $("#leave-no").onclick = () => $("#leave").remove();
+  $("#leave-yes").onclick = () => openJob(id);
+  $("#leave-no").focus();
 }
 
 function drawDetail() {

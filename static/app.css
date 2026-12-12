@@ -326,5 +326,6 @@ td.date{white-space:nowrap}
 .got-l i{font-style:normal;color:var(--muted);white-space:nowrap}
 .got-l b{font-weight:500;white-space:nowrap}
 .hint{margin:12px 0 0;padding:9px 12px;border-radius:8px;background:var(--soft);color:var(--muted);font-size:13.5px}
+.hint.leave{margin:0 0 12px;color:var(--ink)}
 .ln .qy .u{min-width:2.2em}
 .ln.ro .qy{gap:4px}.ln.ro .qy .u{min-width:0}
