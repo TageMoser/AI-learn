@@ -17,7 +17,6 @@ def client(monkeypatch, tmp_path):
         monkeypatch.setattr(config, k, v)
     monkeypatch.setattr(store, "SHARED", False)
     monkeypatch.setattr(store, "RUNTIME", tmp_path)
-    monkeypatch.setattr(store, "_file", tmp_path / "jobs.json")
     store.JOBS.clear()
     with TestClient(main.app) as c:
         yield c
