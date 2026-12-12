@@ -120,7 +120,8 @@ export function HeroStage({ children, narrow = false }: { children: React.ReactN
     // Panels behind the card: [x, y] travel in px and rotation as the hero scrolls away.
     const panelMove = [
       [-90, 260, -8],
-      [120, -300, 10],
+      // on phones this panel must not ride up over the headline
+      [120, narrow ? 0 : -300, 10],
       [60, 340, 6],
     ]
 
@@ -198,7 +199,7 @@ export function HeroStage({ children, narrow = false }: { children: React.ReactN
 
   const panels = [
     'left-[-11%] bottom-[-16%] h-[46%] w-[60%] bg-ink',
-    'right-[-15%] top-[-12%] h-[80%] w-[68%] bg-ink',
+    'right-[-15%] top-[-6%] h-[72%] w-[68%] bg-ink lg:top-[-12%] lg:h-[80%]',
     'right-[-7%] bottom-[-10%] h-[34%] w-[40%] bg-brand',
   ]
   // field photos on two of the panels (their colours show while the photos load);
