@@ -35,7 +35,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-7xl px-6 py-6 text-xs lg:px-10">© {new Date().getFullYear()} {site.name}</p>
+        <p className="mx-auto max-w-7xl px-6 py-6 text-xs lg:px-10">© {new Date().getFullYear()} {site.name} · Photos from Unsplash</p>
       </div>
     </footer>
   )

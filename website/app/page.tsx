@@ -7,6 +7,7 @@ import { DemoForm } from '@/components/demo-form'
 import { Motion } from '@/components/motion'
 import { HeroStage } from '@/components/hero-stage'
 import { site } from '@/lib/site'
+import { photos } from '@/lib/photos'
 
 const steps = [
   {
@@ -244,7 +245,7 @@ export default function Page() {
             </div>
 
             <div className="hidden lg:block">
-              <div className="sticky top-24 pb-16 pt-14">
+              <div className="sticky top-24 pb-28 pt-14">
                 <div className="intro intro-scale w-full" style={{ '--d': '400ms' } as React.CSSProperties}>
                   <HeroStage>
                     <WorkOrderDemo />
@@ -362,6 +363,8 @@ export default function Page() {
 
         {/* Data */}
         <section id="data" className="relative overflow-hidden bg-ink text-white">
+          <div aria-hidden="true" style={{ backgroundImage: `url(${photos.rooftopUnitsWide})` }} className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25" />
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,var(--ink)_15%,transparent)]" />
           <div className="sensor-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
           <div className="relative mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
             <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
@@ -377,7 +380,7 @@ export default function Page() {
               </div>
               <div data-stagger className="grid gap-5 sm:grid-cols-2">
                 {privacy.map(({ icon: Icon, title, text }) => (
-                  <article key={title} className="lift rounded-3xl bg-white/[0.04] p-7 ring-1 ring-white/10">
+                  <article key={title} className="lift rounded-3xl bg-ink/70 p-7 ring-1 ring-white/10 backdrop-blur">
                     <Icon className="size-6 text-brand" />
                     <h3 className="mt-5 text-lg font-medium">{title}</h3>
                     <p className="mt-2 leading-7 text-white/65">{text}</p>
