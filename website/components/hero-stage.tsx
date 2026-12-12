@@ -197,12 +197,13 @@ export function HeroStage({ children, narrow = false }: { children: React.ReactN
   }, [narrow])
 
   const panels = [
-    'left-[-10%] top-[12%] h-[80%] w-[50%] bg-brand',
-    'right-[-12%] top-[-11%] h-[86%] w-[68%] bg-ink',
-    'right-[-8%] bottom-[-16%] h-[44%] w-[64%] bg-brand-soft',
+    'left-[-9%] top-[14%] h-[78%] w-[46%] bg-brand',
+    'right-[-17%] top-[-13%] h-[88%] w-[74%] bg-ink',
+    'right-[-11%] bottom-[-20%] h-[50%] w-[70%] bg-brand-soft',
   ]
-  // field photos on the panels; the colours above show while they load
-  const panelPhotos = [photos.toolBelt, photos.rooftopUnits, photos.tabletOnSite]
+  // field photos on two of the panels (their colours show while the photos load);
+  // the first panel stays plain orange
+  const panelPhotos = [null, photos.rooftopUnits, photos.tabletOnSite]
 
   return (
     <div ref={stageRef} className="relative">
@@ -213,7 +214,7 @@ export function HeroStage({ children, narrow = false }: { children: React.ReactN
             panelRefs.current[i] = el
           }}
           aria-hidden="true"
-          style={photoPanel(panelPhotos[i])}
+          style={panelPhotos[i] ? photoPanel(panelPhotos[i]!) : undefined}
           className={`pointer-events-none absolute overflow-hidden rounded-[1.75rem] will-change-transform ${cls}`}
         />
       ))}
