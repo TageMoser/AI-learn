@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { Camera, Check, Keyboard, Mic, PenLine } from 'lucide-react'
 
 // Illustrative, simulated job. Demo data, no customer data.
-// One loop: the technician describes the job, Sagt drafts the work order line by
+// One loop: the technician describes the job, Verk drafts the work order line by
 // line, asks one check question, the technician answers yes and the line is added.
 
 const TRANSCRIPT = 'Poor cooling on line 1. Found a leak at the expansion valve, brazed it, pressure tested and topped up nine kilos of CO2.'

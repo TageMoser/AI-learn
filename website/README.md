@@ -1,10 +1,10 @@
-# Sagt marketing website
+# Verk marketing website
 
-The public website for Sagt. It is separate from the app in the rest of this
+The public website for Verk. It is separate from the app in the rest of this
 repository and shares no code with it.
 
 Built on the same code as the Verdan Medical website (Next.js, Tailwind, the same
-scroll scene and motion), with Sagt content and branding.
+scroll scene and motion), with Verk content and branding.
 
 ```bash
 cd website
