@@ -11,7 +11,10 @@ Two ways to keep jobs:
   the manager's laptop. Free tier is plenty for a demo. No extra package: the
   REST API is plain HTTPS.
 
-A pilot would swap both for Postgres.
+- Postgres (Supabase, EU region) for the pilot: used when DATABASE_URL or
+  POSTGRES_URL is set, and wins over the other two. Photos then go to a private
+  Supabase Storage bucket in the same project (app/filestore.py). See
+  docs/eu-hosting.md.
 """
 from __future__ import annotations
 
@@ -22,6 +25,7 @@ import threading
 import urllib.request
 from pathlib import Path
 
+from . import db, filestore
 from .models import DraftWorkOrder, HoldoutJob, PastJob, Plant, Site, Technician
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,6 +55,7 @@ _KV_TOKEN = os.getenv("KV_REST_API_TOKEN") or os.getenv("UPSTASH_REDIS_REST_TOKE
 SHARED = bool(_KV_URL and _KV_TOKEN)
 _HASH = os.getenv("KV_JOBS_KEY", "wo-demo:jobs")
 ON_VERCEL = bool(os.getenv("VERCEL"))
+PG = db.ENABLED
 
 
 def _kv(*cmd):
@@ -65,12 +70,20 @@ def _kv(*cmd):
 
 
 def storage() -> str:
+    if PG:
+        return "postgres"
     return "shared" if SHARED else ("memory-per-instance" if ON_VERCEL else "file")
 
 
 def refresh() -> None:
     """Pull every job from shared storage, so this instance sees what others saved.
     A no-op for the local file, where this process is the only writer."""
+    if PG:
+        fresh = {j["job_id"]: DraftWorkOrder(**j) for j in db.all_jobs()}
+        with _lock:
+            JOBS.clear()
+            JOBS.update(fresh)
+        return
     if not SHARED:
         return
     flat = _kv("HGETALL", _HASH) or []
@@ -82,7 +95,13 @@ def refresh() -> None:
 
 def get(job_id: str) -> DraftWorkOrder | None:
     """The latest copy of one job (another instance may have changed it)."""
-    if SHARED:
+    if PG:
+        raw = db.get_job(job_id)
+        if raw is None:
+            return None
+        with _lock:
+            JOBS[job_id] = DraftWorkOrder(**raw)
+    elif SHARED:
         raw = _kv("HGET", _HASH, job_id)
         if raw is None:
             return None
@@ -92,7 +111,7 @@ def get(job_id: str) -> DraftWorkOrder | None:
 
 
 def load_jobs() -> None:
-    if SHARED:
+    if PG or SHARED:
         refresh()
     elif _file.exists():
         for j in json.loads(_file.read_text(encoding="utf-8")):
@@ -102,6 +121,9 @@ def load_jobs() -> None:
 def save(job: DraftWorkOrder) -> DraftWorkOrder:
     with _lock:
         JOBS[job.job_id] = job
+        if PG:
+            db.save_job(job.model_dump())
+            return job
         if SHARED:
             _kv("HSET", _HASH, job.job_id, json.dumps(job.model_dump(), ensure_ascii=False))
             return job
@@ -117,7 +139,12 @@ def reset() -> None:
     with _lock:
         JOBS.clear()
         SITE_SETTINGS.clear()
-        if SHARED:
+        if PG:
+            paths = db.all_photo_paths()
+            db.reset()
+            if filestore.ENABLED:
+                filestore.delete(paths)
+        elif SHARED:
             _kv("DEL", _HASH)
             _kv("DEL", _PHOTOS)
             _kv("DEL", _SETTINGS)
@@ -141,7 +168,11 @@ def _settings_file() -> Path:
 
 
 def site_settings(site_id: str) -> dict:
-    if SHARED:
+    if PG:
+        raw = db.get_site_settings(site_id)
+        if raw is not None:
+            SITE_SETTINGS[site_id] = raw
+    elif SHARED:
         raw = _kv("HGET", _SETTINGS, site_id)
         if raw is not None:
             SITE_SETTINGS[site_id] = json.loads(raw)
@@ -153,6 +184,9 @@ def site_settings(site_id: str) -> dict:
 def save_site_settings(site_id: str, settings: dict) -> dict:
     with _lock:
         SITE_SETTINGS[site_id] = settings
+        if PG:
+            db.save_site_settings(site_id, settings)
+            return settings
         if SHARED:
             _kv("HSET", _SETTINGS, site_id, json.dumps(settings, ensure_ascii=False))
             return settings
@@ -172,7 +206,16 @@ _PHOTOS = _HASH + ":photos"
 MAX_SHARED_PHOTO_BYTES = 700_000
 
 
-def save_photo(photo_id: str, data: bytes, content_type: str) -> bool:
+def save_photo(photo_id: str, data: bytes, content_type: str, job_id: str = "") -> bool:
+    if PG:
+        if not filestore.ENABLED:                # never fall back to a database blob or /tmp
+            print("[store] Postgres is on but Supabase Storage is not configured: photo not kept")
+            return False
+        job_id = job_id or photo_id.split("-P")[0]
+        path = f"{job_id}/{photo_id}"            # one folder per job
+        filestore.put(path, data, content_type)
+        db.save_photo(photo_id, job_id, content_type, len(data), path)
+        return True
     if SHARED:
         if len(data) > MAX_SHARED_PHOTO_BYTES:
             return False
@@ -190,6 +233,12 @@ def save_photo(photo_id: str, data: bytes, content_type: str) -> bool:
 
 
 def load_photo(photo_id: str) -> tuple[bytes, str] | None:
+    if PG:
+        rec = db.get_photo(photo_id)
+        if rec is None or not filestore.ENABLED:
+            return None
+        data = filestore.get(rec[0])
+        return (data, rec[1]) if data is not None else None
     if SHARED:
         raw = _kv("HGET", _PHOTOS, photo_id)
         if raw is None:
@@ -203,6 +252,11 @@ def load_photo(photo_id: str) -> tuple[bytes, str] | None:
 
 
 def delete_photo(photo_id: str) -> None:
+    if PG:
+        path = db.delete_photo(photo_id)
+        if path and filestore.ENABLED:
+            filestore.delete([path])
+        return
     if SHARED:
         _kv("HDEL", _PHOTOS, photo_id)
         return
@@ -212,6 +266,8 @@ def delete_photo(photo_id: str) -> None:
 
 
 def next_job_id() -> str:
+    if PG:
+        return f"N-{db.next_job_number()}"
     if SHARED:                                    # two instances must never hand out the same number
         return f"N-{2000 + int(_kv('INCR', _HASH + ':seq'))}"
     with _lock:

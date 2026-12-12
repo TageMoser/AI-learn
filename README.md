@@ -81,14 +81,15 @@ python -m scripts.catch_rate --llm     # catch rate with the real model
 
 ### Deploy
 
-- **Vercel:** import the repo and deploy with the default settings. Vercel finds
-  the FastAPI app through `main.py`. Add `AI_API_KEY` under Environment
-  Variables to leave demo mode. **For a demo on two devices** (phone and
-  laptop), connect shared storage: in the Vercel project, Storage, add
-  Upstash Redis (free tier). That sets `KV_REST_API_URL` and
-  `KV_REST_API_TOKEN`, and jobs are then shared by every instance. Without it,
-  each Vercel instance has its own memory, so a job made on the phone can be
-  missing on the laptop. `/healthz` shows `"storage": "shared"` when it works.
+- **Pilot on Vercel (EU):** follow [EU-HOSTING.md](EU-HOSTING.md): Vercel Pro
+  with functions in Stockholm (`vercel.json`), Supabase Postgres and a private
+  Storage bucket in Stockholm, Scaleway for the AI. `/healthz` shows
+  `"storage": "postgres"` when it works.
+- **Quick demo on Vercel:** import the repo and deploy with the default settings.
+  Add `AI_API_KEY` to leave demo mode. For two devices without Postgres, connect
+  Upstash Redis (Storage tab), which sets `KV_REST_API_URL`/`KV_REST_API_TOKEN`;
+  `/healthz` then shows `"storage": "shared"`. Demo data only: Upstash's region
+  is not pinned to the EU.
 - **Render:** New, Blueprint, pick the repo (`render.yaml`).
 
 ### Before you share the link
