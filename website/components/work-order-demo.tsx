@@ -31,11 +31,13 @@ const kr = (n: number) => `${Math.round(n).toLocaleString('en-US')} kr`
 export function WorkOrderDemo({ compact = false }: { compact?: boolean }) {
   const [ms, setMs] = useState(0)
   const [shown, setShown] = useState(0) // total on screen, eased toward the real total
+  const [still, setStill] = useState(false) // "reduce motion": one finished frame, no easing
 
   useEffect(() => {
     // With "reduce motion" on, show the finished job instead of the loop.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setMs(T_ADD + 1000)
+      setStill(true)
       return
     }
     const id = setInterval(() => setMs((v) => (v + TICK_MS >= T_LOOP ? 0 : v + TICK_MS)), TICK_MS)
@@ -133,7 +135,7 @@ export function WorkOrderDemo({ compact = false }: { compact?: boolean }) {
           <div data-focus="2" className={`rounded-2xl bg-background ${compact ? 'p-3 sm:p-4' : 'p-4'}`}>
             <div className="flex items-baseline justify-between gap-3">
               <p className="text-xs text-muted-foreground">Total{compact ? <span className="hidden sm:inline"> excl. VAT</span> : ' excl. VAT'}</p>
-              <p className={`whitespace-nowrap font-semibold tabular-nums tracking-tight ${compact ? 'text-lg sm:text-2xl' : 'text-2xl'}`}>{kr(shown)}</p>
+              <p className={`whitespace-nowrap font-semibold tabular-nums tracking-tight ${compact ? 'text-lg sm:text-2xl' : 'text-2xl'}`}>{kr(still ? total : shown)}</p>
             </div>
             <p className={`mt-1 text-right text-[11px] font-semibold text-brand-strong transition-opacity duration-500 ${added ? '' : 'opacity-0'}`}>+{kr(ADDED.price)} from a check question</p>
           </div>
