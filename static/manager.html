@@ -3,107 +3,219 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#212121">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23212121'/%3E%3Cpath d='M8 13v6M12 9v14M16 12v8M20 8v16M24 13v6' stroke='%23fc5e0d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="manifest" href="/static/manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Review draft invoices</title>
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
-<header class="top">
-  <h1>Work orders</h1>
-  <span class="badge" id="mode"></span>
-  <nav><a href="/">Engineer</a><a class="on" href="/manager">Manager</a><a href="/catchrate">Results</a></nav>
-</header>
+<header class="top"><h1>Work orders</h1><span class="badge" id="mode"></span><nav></nav><div class="me"></div></header>
 <main class="wide">
-  <div class="h1">To review<span class="count" id="count"></span></div>
+  <div class="h1">Review<span class="count" id="count"></span></div>
   <div class="split">
     <div class="card list" style="padding:0" id="list"></div>
     <div id="detail"></div>
   </div>
-  <p class="center"><button class="link" id="reset">Reset demo data</button></p>
+  <dialog id="photo" aria-label="Photo from the engineer"></dialog>
 </main>
 <script src="/static/common.js"></script>
 <script>
 let META, JOBS = [], CUR = null, EDIT = null;   // EDIT = working copy of the lines while the manager edits
+let PRESS = null;                                 // the button under the pointer while a quantity edit is committed
+document.addEventListener("pointerup", () => setTimeout(() => { PRESS = null; }));
+let OPEN = false, SEEN = null, SIG = "", HIST = null;   // Details open, job ids already shown, last data, unit history shown
 
-async function load(keep) {
-  JOBS = await api("/api/manager/jobs");
-  if (!keep || !JOBS.find(j => j.job_id === CUR)) CUR = (JOBS.find(j => j.status === "review") || JOBS[0] || {}).job_id;
-  EDIT = null; draw();
+// The list refreshes by itself so a job sent from a phone shows up here.
+// A refresh never redraws the job the manager is working on while they edit
+// it or type in it, and nothing is redrawn when nothing changed.
+// back = the manager just came back to this screen: then the newest job that
+// arrived while they were away opens by itself. While they watch, a new job
+// is only highlighted, so the invoice they are reading never switches.
+let LOADING = null;
+function load(keep, back) {
+  if (keep && LOADING) return LOADING;            // a refresh never overlaps another load
+  return LOADING = fetchJobs(keep, back).finally(() => { LOADING = null; });
 }
+async function fetchJobs(keep, back) {
+  const jobs = await api("/api/manager/jobs"), sig = JSON.stringify(jobs);
+  const fresh = SEEN ? jobs.filter(j => !SEEN.has(j.job_id)).map(j => j.job_id) : [];
+  SEEN = new Set(jobs.map(j => j.job_id));
+  if (keep && sig === SIG) return;
+  const before = JOBS.find(j => j.job_id === CUR);
+  JOBS = jobs; SIG = sig;
+  if (back && fresh.length && !busy()) { CUR = fresh[0]; EDIT = null; OPEN = false; HIST = null; }
+  if (!keep || !JOBS.find(j => j.job_id === CUR)) { CUR = (JOBS.find(j => j.status === "review") || JOBS[0] || {}).job_id; EDIT = null; OPEN = false; HIST = null; }
+  drawList(fresh);
+  const now = JOBS.find(j => j.job_id === CUR);
+  if (!keep) { EDIT = null; drawDetail(); }
+  else if (!busy() && JSON.stringify(before) !== JSON.stringify(now)) drawDetail();
+}
+const busy = () => EDIT || ($("#detail").contains(document.activeElement) && document.activeElement.matches("input, select"));
 
-function draw() {
-  $("#list").innerHTML = JOBS.map(j => `<div class="item ${j.job_id === CUR ? "on" : ""}" data-id="${esc(j.job_id)}">
+function drawList(fresh = []) {
+  const waiting = JOBS.filter(j => j.status === "review").length;
+  $("#count").textContent = waiting ? `${waiting} waiting` : JOBS.length ? "all done" : "";
+  $("#list").innerHTML = JOBS.map(j => `<button class="item${j.job_id === CUR ? " on" : ""}${fresh.includes(j.job_id) ? " fresh" : ""}" data-id="${esc(j.job_id)}" aria-current="${j.job_id === CUR}">
       <div class="t"><span>${esc(j.job_type_label)}</span><span class="amt">${kr(j.total_sek)}</span></div>
       <div class="m"><span>${esc(j.site_name)} · ${esc(j.technician_name.split(" ")[0])}</span>${j.status !== "review" ? `<span class="st">${STATUS[j.status]}</span>` : j.added_sek > 0 ? `<span class="plus">+${kr(j.added_sek)}</span>` : ""}</div>
-    </div>`).join("") || '<div class="item muted">No jobs yet.</div>';
-  const open = JOBS.filter(j => j.status === "review").length;
-  $("#count").textContent = open ? `${open} waiting` : "all done";
-  $("#list").querySelectorAll(".item[data-id]").forEach(el => el.onclick = () => { if (CUR === el.dataset.id) return; CUR = el.dataset.id; EDIT = null; morph(null, draw); });
+    </button>`).join("") || '<div class="item empty">No jobs yet. Send one from the Engineer screen.</div>';
+  // on a phone the list is a strip of cards: keep the open one in view, sideways only
+  const list = $("#list"), on = $("#list .item.on");
+  if (on && list.scrollWidth > list.clientWidth) {
+    const a = on.getBoundingClientRect(), b = list.getBoundingClientRect();
+    list.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2);      // centred, as the strip snaps
+  }
+  $("#list").querySelectorAll(".item[data-id]").forEach(el => el.onclick = () => {
+    if (CUR === el.dataset.id) return;
+    if (EDIT) return askLeave(el.dataset.id);
+    openJob(el.dataset.id);
+  });
+}
+
+function openJob(id) {
+  CUR = id; EDIT = null; OPEN = false; HIST = null;
+  morph(null, () => { drawList(); drawDetail(); });
+}
+
+// Leaving an invoice with unsaved edits asks first, in place (browser dialogs are not allowed everywhere).
+function askLeave(id) {
+  $("#leave")?.remove();
+  $("#detail .card").insertAdjacentHTML("afterbegin", `<div class="hint leave" id="leave" role="alert">Discard your changes to this invoice? <button class="link danger" id="leave-yes">Discard</button> · <button class="link" id="leave-no">Keep editing</button></div>`);
+  $("#leave-no").onclick = () => $("#leave").remove();
+  $("#leave-yes").onclick = () => openJob(id);
+  $("#leave-no").focus();
+}
+
+// Photos from the engineer: small in the header, full size on tap.
+const src = p => p._src || (p.image_kept ? `/api/photos/${encodeURIComponent(p.photo_id)}` : "");
+const label = a => a.equipment_type ? a.equipment_type[0].toUpperCase() + a.equipment_type.slice(1) : "Photo";
+const thumbBtn = (p, i) => src(p) ? `<button class="thumb" data-ph="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(src(p))}" alt=""></button>` : "";
+function viewPhoto(p) {
+  const a = p.analysis, d = $("#photo");
+  d.innerHTML = `<img src="${esc(src(p))}" alt="${esc(label(a))}"><div class="pc"><div><b>${esc(label(a))}</b>
+    ${a.location ? esc(a.location) : "Location not visible"}${p.moved_from ? `<div class="mv">Moved. Was: ${esc(p.moved_from)}</div>` : ""}
+    ${a.condition.length ? `<div>Seen: ${esc(a.condition.join(", "))}</div>` : ""}</div><button class="ghost" id="ph-x">Close</button></div>`;
+  $("#ph-x").onclick = () => d.close();
+  d.onclick = e => e.target === d && d.close();
+  d.showModal();
+}
+// What the site memory knows about this unit, above its job history.
+function memory(m) {
+  const id = m.identity || {}, how = m.location_source === "photo" ? "photo" : "said in a note";
+  const rows = [
+    m.location && ["Where it is", `${esc(m.location)} <span class="muted">(${how}, ${esc(shortDay(m.location_date))})</span>`],
+    ...m.moves.map(x => ["Moved " + esc(shortDay(x.date)), "from " + esc(x.from)]),
+    id.equipment_type && ["Unit", esc(id.equipment_type)],
+    (id.manufacturer || id.model) && ["Make", esc([id.manufacturer, id.model, id.serial_number].filter(Boolean).join(" · "))],
+    id.refrigerant && ["Refrigerant", esc(id.refrigerant)],
+    m.last_condition.length && ["Last seen", esc(m.last_condition.join(", "))]].filter(Boolean);
+  return rows.length ? `<div class="mem"><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>` : "";
+}
+
+function drawDetail() {
   const j = JOBS.find(j => j.job_id === CUR);
   if (!j) { $("#detail").innerHTML = ""; return; }
   const done = j.status === "approved", lines = EDIT || j.lines;
   const total = lines.reduce((s, l) => s + l.unit_price_sek * l.qty, 0);
+  const added = lines.filter(l => l.source === "check_question").reduce((s, l) => s + l.unit_price_sek * l.qty, 0);
   const rows = lines.map((l, i) => `<div class="ln ${done ? "ro " : ""}${l.source === "check_question" ? "added" : l.source === "manager" ? "mgr" : ""}">
-      <div class="d">${l.source === "check_question" ? '<span class="dot"></span>' : l.source === "manager" ? '<span class="dot m"></span>' : ""}${esc(l.description)}</div>
-      <div class="qy">${done ? num(l.qty) : `<input type="number" inputmode="decimal" min="0.5" step="0.5" value="${l.qty}" data-i="${i}" aria-label="Quantity">`} ${esc(l.unit)}</div>
+      <div class="d">${l.source === "check_question" ? '<span class="dot" title="Added by a check question"></span>' : l.source === "manager" ? '<span class="dot m" title="Changed by you"></span>' : ""}${esc(l.description)}</div>
+      <div class="qy">${done ? num(l.qty) : `<input type="number" inputmode="decimal" min="0.5" step="0.5" value="${l.qty}" data-i="${i}" aria-label="Quantity, ${esc(l.description)}">`}<span class="u">${esc(l.unit)}</span></div>
       <div class="am">${kr(l.unit_price_sek * l.qty)}</div>
-      ${done ? "" : `<button class="x" data-del="${i}" aria-label="Remove line">✕</button>`}</div>`).join("");
-  const qs = j.questions.map(q => `<tr><td>${esc(q.text)}<div class="muted">${esc(why(q))}</div></td><td><b>${q.answer === null ? "–" : q.answer ? "Yes" : "No"}</b></td></tr>`).join("");
+      ${done ? "" : `<button class="x" data-del="${i}" aria-label="Remove ${esc(l.description)}">✕</button>`}</div>`).join("");
+  const qs = j.questions.map(q => `<tr><td>${esc(q.text)}<div class="muted">${esc(why(q))}</div></td><td class="n"><b>${q.answer === null ? "–" : q.answer ? "Yes" : "No"}</b></td></tr>`).join("");
   const opts = META.price_list.filter(p => !lines.find(l => l.code === p.code)).map(p => `<option value="${esc(p.code)}">${esc(p.name)}</option>`).join("");
+  const next = JOBS.find(x => x.status === "review" && x.job_id !== j.job_id);
+  const pics = j.photos || [], seen = [...pics].reverse().find(p => p.analysis.location);
+  const where = seen ? seen.analysis.location : j.location_said;
+  const checks = [...new Set(pics.flatMap(p => p.checks))];
   $("#detail").innerHTML = `<div class="card">
       <div class="head"><div><div class="ttl">${esc(j.job_type_label)}</div>
-        <div class="meta">${esc(j.site_name)} · ${esc(j.plant_name)} · ${esc(j.technician_name)}</div></div>
+        <div class="meta">${esc(j.site_name)} · ${esc(j.plant_name)} · ${esc(j.technician_name)}</div>
+        ${where || pics.length ? `<div class="where">${pics.map(thumbBtn).join("")}<span>${where ? `Unit is at: ${esc(where)}` : "Location not visible in the photo"}${pics.some(p => p.moved_from) ? ' <b class="mv">Moved</b>' : ""}</span></div>` : ""}</div>
         <span class="tag st-${j.status}">${STATUS[j.status]}</span></div>
+      ${j.status === "questions" ? `<p class="hint">${esc(j.technician_name.split(" ")[0])} is still answering check questions. If you approve now, open questions count as no.</p>` : ""}
+      ${checks.map(c => `<p class="hint warn">${esc(c)} Check the unit register, or whether the photo shows another unit.</p>`).join("")}
       <div class="lns">${rows}</div>
+
       <div class="stick"><div class="foot"><div><div class="lab">Total excl. VAT</div>
-        ${j.added_sek > 0 ? `<div class="plus"><span class="dot"></span>${kr(j.added_sek)} from check questions</div>` : ""}</div>
+        ${added > 0 ? `<div class="plus"><span class="dot"></span>${kr(added)} from check questions</div>` : ""}</div>
         <div class="amt">${kr(total)}</div></div>
-      <div id="err" class="err hide"></div>
-      <div class="acts">${done ? `<span class="okd">✓ Approved</span>` :
-        `${EDIT ? '<button class="ghost" id="save">Save</button>' : ""}<button id="approve">${EDIT ? "Save and approve" : "Approve"}</button>`}</div></div>
-      <details class="more"><summary>Details</summary>
-        ${done ? "" : `<label>Add a line</label><select id="add-code"><option value="">Choose…</option>${opts}</select>`}
+      <div id="err" class="err hide" role="alert"></div>
+      <div class="acts">${done ? `<span class="okd">${CHECK}Approved</span>${next ? `<button class="ghost" id="next">Next job</button>` : ""}` :
+        `${EDIT ? '<button class="ghost" id="discard">Discard</button><button class="ghost" id="save">Save</button>' : ""}<button id="approve">${EDIT ? "Save and approve" : "Approve"}</button>`}</div></div>
+      <details class="more"${OPEN ? " open" : ""}><summary>Details</summary>
+        ${done ? "" : `<label for="add-code">Add a line</label><select id="add-code"><option value="">Choose an item…</option>${opts}</select>`}
         <label>Engineer's note</label><div class="quote">${esc(j.transcript)}</div>
         ${j.next_step ? `<label>Next step</label><div>${esc(j.next_step)}</div>` : ""}
         ${qs ? `<label>Check questions</label><table><tbody>${qs}</tbody></table>` : ""}
-        <p class="muted">AI cost for this job: ${cost(j.cost.total_sek)} · <a href="#" id="rec-link">Unit history</a></p>
-        <div id="record" class="hide"></div>
+        <p class="muted">AI cost for this job: ${cost(j.cost.total_sek)} · <button class="link" id="rec-link" aria-expanded="${!!HIST}">${HIST ? "Hide unit history" : "Unit history"}</button></p>
+        <div id="record">${HIST || ""}</div>
       </details>
     </div>`;
 
+  $("#detail").querySelectorAll("[data-ph]").forEach(b => b.onclick = () => viewPhoto(pics[b.dataset.ph]));
+  $("#detail details").ontoggle = e => { OPEN = e.target.open; };
   const startEdit = () => { if (!EDIT) EDIT = j.lines.map(l => ({ ...l })); };
-  $("#detail").querySelectorAll("input[data-i]").forEach(inp => inp.onchange = () => {
-    const v = parseFloat(inp.value);
-    if (!(v > 0) || v === (EDIT || j.lines)[inp.dataset.i].qty) return;      // nothing changed: do not redraw
-    startEdit(); const l = EDIT[inp.dataset.i]; l.qty = v; l.source = "manager"; draw();
+  const redraw = focus => { drawDetail(); if (focus) { const el = $(focus); el && el.focus(); } };
+  $("#detail").querySelectorAll("input[data-i]").forEach(inp => {
+    inp.onkeydown = e => { if (e.key === "Enter") inp.blur(); };
+    inp.onchange = () => {
+      const v = parseFloat(String(inp.value).replace(",", "."));
+      const cur = (EDIT || j.lines)[inp.dataset.i].qty;
+      if (!(v > 0) || v > 1000) { inp.value = cur; return; }        // a typo puts the old value back
+      if (v === cur) return;
+      startEdit(); const l = EDIT[inp.dataset.i]; l.qty = v; l.source = "manager"; redraw();
+      // the change fires as the manager presses a button (the input loses focus). The redraw
+      // replaces that button, so its click would be lost: press the new one instead.
+      if (PRESS) { const id = PRESS; PRESS = null; const btn = $("#" + id); btn && btn.click(); }
+    };
   });
-  $("#detail").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { startEdit(); EDIT.splice(b.dataset.del, 1); draw(); });
+  $("#detail").onpointerdown = e => { const b = e.target.closest("button[id]"); PRESS = b ? b.id : null; };
+  $("#detail").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { startEdit(); EDIT.splice(b.dataset.del, 1); redraw("#approve"); });
   if ($("#add-code")) $("#add-code").onchange = e => {
     const p = META.price_list.find(p => p.code === e.target.value); if (!p) return;
-    startEdit(); EDIT.push({ code: p.code, description: p.name, qty: 1, unit: p.unit, unit_price_sek: p.unit_price_sek, source: "manager" }); draw();
+    startEdit(); EDIT.push({ code: p.code, description: p.name, qty: 1, unit: p.unit, unit_price_sek: p.unit_price_sek, source: "manager" });
+    redraw(`input[data-i="${EDIT.length - 1}"]`);
   };
   const save = async () => { if (EDIT) await api(`/api/jobs/${j.job_id}/lines`, { method: "PUT", json: { lines: EDIT.map(l => ({ code: l.code, qty: l.qty })) } }); };
-  const guard = fn => async () => { try { await fn(); await load(true); } catch (e) { const el = $("#err"); el.textContent = e.message; el.classList.remove("hide"); } };
-  if ($("#save")) $("#save").onclick = guard(save);
-  if ($("#approve")) $("#approve").onclick = guard(async () => { await save(); await api(`/api/jobs/${j.job_id}/approve`, { method: "POST" }); });
-  $("#rec-link").onclick = async e => {
-    e.preventDefault();
-    const r = await api(`/api/plants/${j.plant_id}/record`), box = $("#record");
-    box.classList.remove("hide");
-    box.innerHTML = `<table><thead><tr><th>Date</th><th>Job</th><th class="n">Amount</th></tr></thead><tbody>${r.entries.map(x =>
-      `<tr><td style="white-space:nowrap">${esc(x.date)}</td><td>${esc(x.job_type_label)}<div class="muted">${esc(x.work_done)}</div></td><td class="n">${kr(x.total_sek)}</td></tr>`).join("")}</tbody></table>`;
+  const guard = (btn, fn) => async () => {
+    const b = $(btn); b.disabled = true;
+    try { await fn(); EDIT = null; if (LOADING) await LOADING.catch(() => { }); await load(true); drawDetail(); }
+    catch (e) { b.disabled = false; const el = $("#err"); el.textContent = e.message; el.classList.remove("hide"); }
+  };
+  if ($("#save")) $("#save").onclick = guard("#save", save);
+  if ($("#discard")) $("#discard").onclick = () => { EDIT = null; redraw(); };
+  if ($("#approve")) $("#approve").onclick = guard("#approve", async () => { await save(); await api(`/api/jobs/${j.job_id}/approve`, { method: "POST" }); });
+  if ($("#next")) $("#next").onclick = () => { CUR = next.job_id; OPEN = false; HIST = null; morph(null, () => { drawList(); drawDetail(); }); };
+  $("#rec-link").onclick = async () => {
+    if (HIST) { HIST = null; return redraw("#rec-link"); }
+    const box = $("#record"); box.innerHTML = '<p class="muted">Loading…</p>';
+    try {
+      const r = await api(`/api/plants/${j.plant_id}/record`);
+      HIST = (r.memory ? memory(r.memory) : "") + (r.entries.length ? `<table><thead><tr><th>Date</th><th>Job</th><th class="n">Amount</th></tr></thead><tbody>${r.entries.map(x =>
+        `<tr><td class="date">${esc(shortDay(x.date))}</td><td>${esc(x.job_type_label)}<div class="muted">${esc(x.work_done)}</div></td><td class="n">${kr(x.total_sek)}</td></tr>`).join("")}</tbody></table>`
+        : '<p class="muted">No earlier jobs on this unit.</p>');
+      redraw("#rec-link");
+    } catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
   };
 }
 
-$("#reset").onclick = async () => { await api("/api/demo/reset", { method: "POST" }); load(); };
-(async () => { META = await api("/api/meta"); $("#mode").textContent = META.static ? "" : META.mock ? "Demo" : "Live"; await load(); })();
-setInterval(() => { if (!EDIT && !$("#detail details[open]")) load(true); }, 8000);     // new drafts from the phones appear by themselves
+if (STATIC_BUILD || shell("manager")) (async () => {
+  META = await api("/api/meta"); $("#mode").textContent = META.static ? "" : META.mock ? "Demo" : "Live";
+  await load();
+})().catch(e => { $("#detail").innerHTML = `<div class="err">${esc(e.message)}</div>`; });
+// Check every 3 s while this screen is in view, and at once when the manager comes back to it.
+const shown = () => document.visibilityState === "visible" && $("#detail").offsetParent !== null;
+setInterval(() => { if (shown()) load(true).catch(() => { }); }, 3000);
+const back = () => { if (shown()) load(true, true).catch(() => { }); };
+document.addEventListener("visibilitychange", back);
+window.addEventListener("focus", back);
 </script>
 </body>
 </html>

@@ -111,6 +111,20 @@ class LinesIn(BaseModel):
     lines: list[LineIn]
 
 
+@app.get("/api/technicians/{technician_id}/recent")
+def recent_units(technician_id: str) -> list[dict]:
+    return service.recent_units(technician_id)
+
+
+class ExportIn(BaseModel):
+    job_ids: list[str]
+
+
+@app.post("/api/billing/export")
+def export_invoices(body: ExportIn) -> dict:
+    return service.export_invoices(body.job_ids)
+
+
 @app.put("/api/jobs/{job_id}/lines")
 def edit_lines(job_id: str, body: LinesIn) -> dict:
     return service.edit_lines(job_id, [l.model_dump() for l in body.lines])
@@ -190,6 +204,16 @@ def manager_page() -> FileResponse:
 @app.get("/catchrate")
 def catchrate_page() -> FileResponse:
     return FileResponse(STATIC / "catchrate.html")
+
+
+PAGES = {"signin": "signin.html", "my": "my.html", "sites": "sites.html", "billing": "billing.html", "settings": "settings.html"}
+
+
+@app.get("/{page}")
+def other_page(page: str) -> FileResponse:
+    if page not in PAGES:
+        raise service.ServiceError(404, "Page not found")
+    return FileResponse(STATIC / PAGES[page])
 
 
 app.mount("/static", StaticFiles(directory=STATIC), name="static")

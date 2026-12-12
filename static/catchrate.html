@@ -3,23 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#212121">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23212121'/%3E%3Cpath d='M8 13v6M12 9v14M16 12v8M20 8v16M24 13v6' stroke='%23fc5e0d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="manifest" href="/static/manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Catch rate on held-back jobs</title>
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
-<header class="top">
-  <h1>Work orders</h1>
-  <nav><a href="/">Engineer</a><a href="/manager">Manager</a><a class="on" href="/catchrate">Results</a></nav>
-</header>
+<header class="top"><h1>Work orders</h1><span class="badge" id="mode"></span><nav></nav><div class="me"></div></header>
 <main class="wide">
-  <div class="h1" id="title">What the check questions catch</div>
+  <div class="h1" id="title">Results</div>
   <div class="money hide" id="money"></div>
   <div class="kpis" id="kpis"></div>
   <p class="muted" id="intro"></p>
@@ -28,6 +25,7 @@
 </main>
 <script src="/static/common.js"></script>
 <script>
+if (!STATIC_BUILD) shell("catchrate");
 const pct = x => Math.round(x * 100) + "%";
 (async () => {
   const d = await api("/api/catchrate"), s = d.summary;
@@ -37,7 +35,6 @@ const pct = x => Math.round(x * 100) + "%";
   const month = s.recovered_per_engineer_month_sek, fresh = s.new_money_per_engineer_month_sek, has = fresh != null && month > 0;
   if (has) {
     const share = Math.round(100 * fresh / month), mgr = month - fresh;
-    $("#title").textContent = "What it is worth";
     $("#money").classList.remove("hide");
     $("#money").innerHTML = `<div class="l">New money per engineer, per month</div>
       <div class="v">${kr(fresh)}</div>
@@ -54,7 +51,7 @@ const pct = x => Math.round(x * 100) + "%";
     k(cost(s.cost_per_job_sek), "AI cost per job", s.note_seconds ? `for a ${s.note_seconds} second voice note` : `${kr(s.recovered_per_job_sek)} recovered per job`);
   $("#kpis").classList.toggle("plain", has);
   $("#intro").textContent = `${s.jobs} synthetic jobs the system has never seen, where we know what the engineer left out. Not real customer data${has ? `, and ${s.jobs_per_engineer_month} jobs per engineer a month is an assumption` : ""}.`;
-  $("#codes").innerHTML = `<table><thead><tr><th>Item</th><th class="n">Missed</th><th class="n">Caught</th><th class="hide-s"></th><th class="n hide-s">Asked</th><th class="n hide-s">No</th><th class="n">Recovered</th></tr></thead><tbody>` +
+  $("#codes").innerHTML = `<table><thead><tr><th>Item</th><th class="n">Missed</th><th class="n">Caught</th><th class="hide-s"><span class="sr">Share caught</span></th><th class="n hide-s">Asked</th><th class="n hide-s">No</th><th class="n">Recovered</th></tr></thead><tbody>` +
     d.by_code.filter(c => c.planted || c.asked).map(c => `<tr><td>${esc(c.name)}</td><td class="n">${c.planted}</td><td class="n">${c.caught}</td>
       <td class="hide-s"><div class="bar"><i style="width:${c.planted ? 100 * c.caught / c.planted : 0}%"></i></div></td>
       <td class="n hide-s">${c.asked}</td><td class="n hide-s">${c.false}</td><td class="n">${kr(c.sek)}</td></tr>`).join("") + "</tbody></table>";

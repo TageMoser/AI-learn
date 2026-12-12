@@ -3,8 +3,8 @@
  "short_name": "Work orders",
  "start_url": "/",
  "display": "standalone",
- "background_color": "#fbfaf7",
- "theme_color": "#212121",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "icons": [
   {
    "src": "/static/icon-192.png",

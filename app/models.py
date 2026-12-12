@@ -204,6 +204,7 @@ class DraftWorkOrder(BaseModel):
     total_sek: float = 0.0
     added_sek: float = 0.0               # SEK from check questions
     approved_at: Optional[str] = None
+    exported_at: Optional[str] = None    # when the invoice went to the billing system (CSV export)
     structured_by: str = ""              # "llm" or "rules"
     location_said: str = ""              # where the unit is, from the note (site memory without photos)
     photos: list[JobPhoto] = []
