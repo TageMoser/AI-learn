@@ -107,10 +107,12 @@ python -m scripts.build_static         # writes docs/index.html
 ```
 
 One self-contained page that can be hosted anywhere, including GitHub Pages
-(Settings, Pages, branch `main`, folder `/docs`). The real pipeline runs at
-build time for every demo note and every yes/no answer path, and the page only
-looks the results up. It supports demo notes only (no microphone, free text or
-AI calls), and jobs stay in one browser.
+(Settings, Pages, branch `main`, folder `/docs`). It carries `static/engine.js`,
+a JavaScript port of the backend's free path (rules, matching, pipeline), so any
+typed or dictated note works, not only the samples. `tests/test_engine_parity.py`
+runs the port and the Python on every held-out note and fails if they differ.
+No AI calls; voice uses the browser's speech recognition (or Claude dictation
+inside a Claude artifact); jobs stay in one browser.
 
 ## Synthetic data
 

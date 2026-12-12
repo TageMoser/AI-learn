@@ -35,6 +35,8 @@
 // The whole screen is one conversation: your note, a short draft, a few
 // yes/no questions, done. Everything else lives on the manager screen.
 // Replies you can tap sit in a dock at the bottom, where the thumb is.
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let SERVER_STT = false, VOICE = false, HEARING = null;
 let META, JOB, MODE = "note", ASK = null, recorder, chunks = [], startedAt = 0, busy = false, GEN = 0;
 const thread = $("#thread"), quickEl = $("#quick");
 const svg = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -96,8 +98,8 @@ function strip(on) {
 function mode(m) {
   MODE = m; if (!META) return;
   $("#text").placeholder = m === "q" ? "Or type yes or no" : m === "more" ? "Type anything else you did"
-    : META.mock ? "Type what you did" : "Say or type what you did";
-  $("#composer").classList.toggle("hide", m === "pick" || m === "done" || !!META.static);
+    : VOICE ? "Say or type what you did" : "Type what you did";
+  $("#composer").classList.toggle("hide", m === "pick" || m === "done");
 }
 // A job starts at a unit: the engineer's recent units first, any unit by search.
 let PLANT = null, RECENT = null, ME_ = null;
@@ -108,8 +110,8 @@ function start() {
   const { s, p } = plantOf(PLANT);
   $("#unit-t").textContent = `${s.name} · ${p.name}`;
   add(`<div class="t">Describe the job</div>
-    <div class="s">${META.static ? "Start from a sample job below." : META.mock ? "Type the work, parts and time, or start from a sample job below." : "Say or type the work, parts and time. You get a draft work order to check."}</div>
-    ${META.mock ? "" : `<button class="talk" id="talk" aria-label="Record a voice note">${ICON.mic}</button><div class="talkcap">Tap to record</div>`}`, "hero");
+    <div class="s">${VOICE ? "Say or type the work, parts and time. You get a draft work order to check." : "Type the work, parts and time. You get a draft work order to check."}${META.mock ? " Or start from a sample job below." : ""}</div>
+    ${VOICE ? `<button class="talk" id="talk" aria-label="Record a voice note">${ICON.mic}</button><div class="talkcap">Tap to talk</div>` : ""}`, "hero");
   if ($("#talk")) $("#talk").onclick = () => $("#mic").onclick();
   samples();
 }
@@ -147,7 +149,7 @@ function retry(e, again) {
 function samples() {
   // four short samples, one per kind of job, so there is something to tap
   const seen = new Set(), picks = META.demo_notes.map((n, i) => ({ n, i })).filter(({ n }) => !seen.has(n.job_type) && seen.add(n.job_type)).slice(0, 4);
-  quick(picks.map(({ n, i }) => `<button class="chip sample" data-i="${i}"><b>${esc(n.job_type_label.split(/ and | \/ /)[0])}</b><span>${esc(plantOf(n.plant_id).s.name)}</span></button>`).join(""), META.static && MODE !== "pick" ? "samples" : "samples line");
+  quick(picks.map(({ n, i }) => `<button class="chip sample" data-i="${i}"><b>${esc(n.job_type_label.split(/ and | \/ /)[0])}</b><span>${esc(plantOf(n.plant_id).s.name)}</span></button>`).join(""), "samples line");
   quickEl.querySelectorAll(".chip").forEach(b => b.onclick = () => {
     const n = META.demo_notes[b.dataset.i]; PLANT = n.plant_id; $("#unit-t").textContent = `${plantOf(PLANT).s.name} · ${plantOf(PLANT).p.name}`; send(n.note, null, 0, "", b);
   });
@@ -156,7 +158,11 @@ function samples() {
 async function init() {
   META = await api("/api/meta");
   $("#mode").textContent = META.static ? "" : META.mock ? "Demo" : "Live";
-  $("#mic").classList.toggle("hide", META.mock);        // no microphone without an AI key
+  // Voice: the server transcribes when it has an AI key; without one the browser's own
+  // speech recognition fills in the words (Chrome, Edge, Safari). No voice where neither exists.
+  SERVER_STT = !META.mock && !META.static; VOICE = SERVER_STT || (!!SR && !window.claude);
+  $("#mic").classList.toggle("hide", !VOICE);
+  if (!SERVER_STT && window.claude && window.claude.use) window.claude.use("dictation").then(d => d && claudeDictation(d)).catch(() => { });
   swap();
 }
 // Runs when this screen opens. A different engineer on the same device starts fresh.
@@ -196,7 +202,7 @@ async function send(text, blob, secs, ext, from) {
   } catch (e) {
     wait.remove(); busy = false;
     if (flaky(e)) return retry(e, () => { mine.remove(); send(text, blob, secs, ext); });
-    bot(e.message); if (text && !META.static) { $("#text").value = text; swap(); }      // e.g. no job found in the note: let them fix it
+    bot(e.message); if (text) { $("#text").value = text; swap(); }      // e.g. no job found in the note: let them fix it
     samples();
   }
 }
@@ -217,8 +223,8 @@ async function next() {
   await say(q.text); if (g !== GEN) return;
   cap(why(q)); ASK = q; mode("q");
   const chips = quick(`<button class="chip big" data-a="0">No</button><button class="chip big fill" data-a="1">Yes</button>` +
-    (JOB.mock ? "" : `<button class="chip big voice" data-a="v" aria-label="Answer by voice">${ICON.mic}</button>`), "yn");
-  chips.querySelectorAll(".chip").forEach(b => b.onclick = () => b.dataset.a === "v" ? voice(q) : answer(q, b.dataset.a === "1", false, b));
+    "", "yn");                                         // to answer by voice, the mic in the text box
+  chips.querySelectorAll(".chip").forEach(b => b.onclick = () => answer(q, b.dataset.a === "1", false, b));
 }
 
 const linesFor = q => JOB.lines.filter(l => l.question_id === q.question_id);
@@ -255,8 +261,16 @@ async function anythingElse(g) {
   g = g || ++GEN;
   await say("Anything else to add?"); if (g !== GEN) return;
   mode("more"); ASK = null;
-  if (!META.static) cap(META.mock ? "Type it, or tap below" : "Type or say it, or tap below");
-  quick(`<button class="chip big fill">No, that's all</button>`, "one").firstChild.onclick = async e => { if (busy) return; await morph(e.currentTarget, () => { quick(""); tidy(".cap, .undo"); return me("No, that's all"); }); done(); };
+  const chips = quick(`<button class="chip big" id="more-yes">Yes, add more</button><button class="chip big fill" id="more-no">No, that's all</button>`, "two");
+  $("#more-no").onclick = async e => { if (busy) return; await morph(e.currentTarget, () => { quick(""); tidy(".cap, .undo"); return me("No, that's all"); }); done(); };
+  $("#more-yes").onclick = async e => {
+    if (busy) return;
+    await morph(e.currentTarget, () => { quick(""); tidy(".cap, .undo"); return me("Yes"); });
+    cap(VOICE ? "Say or type what else you did, then send" : "Type what else you did, then send");
+    quick(`<button class="chip" id="more-done">No, that's all</button>`, "one");
+    $("#more-done").onclick = () => { if (!busy) { quick(""); tidy(".cap"); me("No, that's all"); done(); } };
+    const box = $("#text"); box.focus(); bottom();
+  };
 }
 
 async function more(text, blob, secs, ext) {
@@ -399,6 +413,7 @@ function recUI(on, stream) {
 }
 $("#cancel").onclick = () => { dropped = true; recorder && recorder.state === "recording" && recorder.stop(); };
 $("#mic").onclick = async () => {
+  if (!SERVER_STT) return dictate();
   if (recorder && recorder.state === "recording") return recorder.stop();
   if (MODE === "q" && ASK) return voice(ASK);           // during a question the mic answers it
   try {
@@ -426,6 +441,59 @@ async function voice(q) {
   } catch (e) { cap("Microphone blocked. Tap Yes or No.", true); }
 }
 
+// ---- voice without an AI key: the browser turns speech into text as you talk.
+// The words appear in the text box; tap the mic again (or stop talking) and they are sent.
+// Inside a Claude artifact the browser's own recognition is blocked, so the
+// one-file demo uses the viewer's Claude dictation instead, when it is offered.
+let DICT = null, LISTEN = null;
+function micUI(on) {
+  $("#mic").classList.toggle("live", on); $("#mic").innerHTML = on ? ICON.stop : ICON.mic;
+  $("#mic").setAttribute("aria-label", on ? "Stop and send" : "Talk");
+}
+function heard() {                                      // dictation finished: send what is in the box
+  HEARING = null; micUI(false); tidy(".talk, .talkcap");
+  if ($("#text").value.trim()) $("#send").onclick();
+}
+function claudeDictation(d) {
+  DICT = d; VOICE = true; $("#mic").classList.remove("hide"); swap(); mode(MODE);
+  const show = () => { const box = $("#text"); box.value = [LISTEN.before, ...LISTEN.done, LISTEN.part].filter(Boolean).join(" "); box.oninput(); };
+  d.onPartial(({ text }) => { if (LISTEN) { LISTEN.part = text; show(); } });
+  d.onFinal(({ text }) => { if (LISTEN) { LISTEN.done.push(text); LISTEN.part = ""; show(); } });
+  d.onState(({ state }) => { if (state === "idle" && LISTEN) { LISTEN = null; heard(); } });
+}
+function dictate() {
+  if (DICT) {
+    if (HEARING) return HEARING.stop();
+    LISTEN = { before: $("#text").value.trim(), done: [], part: "" };
+    DICT.start().catch(e => {
+      LISTEN = null; HEARING = null; micUI(false);
+      const msg = String(e && (e.code || e.message || e)).includes("not_granted") ? "Microphone not allowed. Type instead." : "Voice isn't available right now. Type instead.";
+      MODE === "q" ? cap(msg, true) : bot(msg);
+    });
+    HEARING = { stop: () => DICT.stop().catch(() => { }) }; micUI(true);
+    if (MODE === "q") cap("Listening, say yes or no", true);
+    return;
+  }
+  if (HEARING) return HEARING.stop();
+  const r = new SR(), box = $("#text"), before = box.value.trim();
+  r.lang = "en-US"; r.interimResults = true; r.continuous = true;
+  let said = "", failed = false;
+  r.onresult = e => {
+    said = [...e.results].map(x => x[0].transcript).join(" ").replace(/\s+/g, " ").trim();
+    box.value = (before ? before + " " : "") + said; box.oninput();
+  };
+  r.onerror = e => {
+    failed = true;
+    const msg = e.error === "not-allowed" || e.error === "service-not-allowed" ? "Microphone blocked. Allow it in the browser, or type instead."
+      : e.error === "no-speech" ? "Didn't hear anything. Try again, or type instead." : "Voice isn't available right now. Type instead.";
+    MODE === "q" ? cap(msg, true) : bot(msg);
+  };
+  r.onend = () => { if (failed) { HEARING = null; micUI(false); } else heard(); };
+  try { r.start(); } catch (e) { return bot("Voice isn't available right now. Type instead."); }
+  HEARING = r; micUI(true);
+  if (MODE === "q") cap("Listening, say yes or no", true);
+}
+
 $("#send").onclick = () => {
   const t = $("#text").value.trim(); if (!t) return;
   if (MODE === "q" && busy) return;
@@ -436,7 +504,7 @@ $("#send").onclick = () => {
   send(t);
 };
 // With a microphone, the mic is the main button and Send appears once you type.
-function swap() { const typed = !!$("#text").value.trim(); $("#send").classList.toggle("hide", !META.mock && !typed); if (!META.mock) $("#mic").classList.toggle("hide", typed); }
+function swap() { const typed = !!$("#text").value.trim(); $("#send").classList.toggle("hide", VOICE && !typed); if (VOICE) $("#mic").classList.toggle("hide", typed); }
 $("#text").oninput = () => { swap(); const t = $("#text"); t.style.height = "38px"; t.style.height = Math.min(120, t.scrollHeight) + "px"; };
 $("#text").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#send").onclick(); } };
 if (!STATIC_BUILD && shell("tech")) back().catch(e => bot(e.message));

@@ -1,13 +1,16 @@
 """Builds docs/index.html: the whole demo as one static page, no server.
 
 Why: a static page can be hosted anywhere for free (GitHub Pages, a Claude
-artifact). A static page cannot run Python, so this script runs the real
-pipeline now, for every demo note and every possible yes/no answer path, and
-embeds the results. The page then only looks things up.
+artifact). A static page cannot run Python, so it carries static/engine.js, a
+port of the backend's free path (rules, matching, pipeline), plus the data that
+path reads: price list, job history, units, learned answers. Any typed or
+dictated note works. tests/test_engine_parity.py keeps the port equal to the
+Python.
 
-Limits of the static build: demo notes only (no free text, no microphone, no
-AI calls), and jobs live in one browser, so phone and manager view must be the
-same device. The real app (uvicorn app.main:app) has none of these limits.
+Limits of the static build: no AI calls (voice uses the browser's own speech
+recognition where it has one), and jobs live in one browser, so phone and
+manager view must be the same device. The real app (uvicorn app.main:app) has
+none of these limits.
 
 Run:  python -m scripts.build_static
 """
@@ -22,20 +25,28 @@ import tempfile
 os.environ["RUNTIME_DIR"] = tempfile.mkdtemp()
 os.environ.pop("AI_API_KEY", None)
 
-from app import photos, pipeline, service, store  # noqa: E402
+from app import catalog, config, matching, models, photos, providers, service, store  # noqa: E402
 
 STATIC = store.ROOT / "static"
 OUT = store.ROOT / "docs" / "index.html"
 
 
-def tree(job) -> dict:
-    """The job now, plus what it becomes after a yes or a no to the open question."""
-    node = {"job": service._view(job)}
-    q = next((q for q in job.questions if q.answer is None), None)
-    if q:
-        for key, yes in (("yes", True), ("no", False)):
-            node[key] = tree(pipeline.answer(job.model_copy(deep=True), q.question_id, yes, "tap"))
-    return node
+def engine_data() -> dict:
+    """What static/engine.js reads: the same inputs the Python pipeline reads."""
+    return {
+        "items": [{**p.model_dump(), "spoken": p.spoken} for p in catalog.PRICE_ITEMS],
+        "question": catalog.QUESTION, "refrigerants": catalog.REFRIGERANTS,
+        "history": [{"job_id": j.job_id, "date": j.date, "site_id": j.site_id, "plant_id": j.plant_id, "job_type": j.job_type,
+                     "lines": [[l.code, l.qty, l.source] for l in j.lines]} for j in store.HISTORY],
+        "plants": {pid: {"refrigerant": p.refrigerant} for pid, p in store.PLANTS.items()},
+        "sites": {sid: {"segment": s.segment, "name": s.name} for sid, s in store.SITES.items()},
+        "answers": {f"{jt}|{g}": v for (jt, g), v in matching.ANSWERS.items()},
+        "has_corrections": matching.HAS_CORRECTIONS, "qtys": matching.QTYS,
+        "labels": models.JOB_TYPE_LABEL, "system_len": len(providers.SYSTEM), "place_words": photos._PLACE_WORDS,
+        "cfg": {k: getattr(config, k) for k in ("PARSE_CLOCK", "PARSE_SLANG", "PARSE_ASIDES", "LEARN_FROM_ANSWERS", "ANSWER_PRIOR",
+                                                "SIMILAR_K", "ASK_THRESHOLD", "MAX_QUESTIONS", "STT_EUR_PER_MIN", "SEK_PER_EUR",
+                                                "LLM_EUR_PER_M_IN", "LLM_EUR_PER_M_OUT", "STT_MODEL", "LLM_MODEL")},
+    }
 
 
 def part(page: str, tag: str) -> str:
@@ -56,13 +67,7 @@ SCREENS = [("signin", "signin.html"), ("tech", "index.html"), ("my", "my.html"),
 def main(out=OUT) -> None:
     service.startup()
     meta = {**service.meta(), "static": True}
-    trees = []
-    for n in store.DEMO_NOTES:
-        job = pipeline.create_job(technician_id=n["technician_id"], site_id=n["site_id"], plant_id=n["plant_id"],
-                                  transcript=n["note"], audio_seconds=round(len(n["note"].split()) / 2.3 + 2, 1),
-                                  use_llm=False, job_id="N-X")
-        trees.append(tree(job))
-    data = {"meta": meta, "trees": trees, "seed": service.manager_jobs(), "catchrate": service.catchrate(),
+    data = {"meta": meta, "seed": service.manager_jobs(), "catchrate": service.catchrate(),
             "records": {pid: service.plant_record(pid) for pid in store.PLANTS},
             # what a photo of each unit reads as without an AI key (app/photos.py, demo_analysis)
             "plants": {pid: photos.demo_analysis(p, "", "").model_dump() for pid, p in store.PLANTS.items()},
@@ -94,13 +99,15 @@ def main(out=OUT) -> None:
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Work orders by voice: click-through demo</title>
-<meta name="claude:search" content="Click-through demo of a voice work-order assistant for refrigeration service engineers, on synthetic data. The engineer screen is a chat: tap a sample job, answer yes or no check questions, and the draft invoice goes to the manager screen to edit and approve. A results tab shows catch-rate numbers. Warm off-white page, dark top bar, orange accent, bottom tabs on a phone.">
+<meta name="claude:search" content="Click-through demo of a voice work-order assistant for refrigeration service engineers, on synthetic data. Engineers type or say what they did, answer yes or no check questions, and the draft invoice goes to the manager to edit, approve and export. Sites, billing and results screens. White, neutral design with a sidebar on desktop and bottom tabs on a phone.">
 <style>{css}</style>
 </head>
 <body>
 <header class="top"><h1>Work orders</h1><span class="badge">Demo</span><nav></nav><div class="me"></div></header>
 {chr(10).join(sections)}
 <script>const DATA = {json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")};</script>
+<script>const ENGINE = {json.dumps(engine_data(), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")};</script>
+<script>{(STATIC / "engine.js").read_text(encoding="utf-8")}</script>
 <script>{(STATIC / "static_shim.js").read_text(encoding="utf-8")}</script>
 <script>{common}</script>
 <script>{chr(10).join(scripts)}</script>
@@ -126,7 +133,7 @@ window.addEventListener("hashchange", route); route();
 """
     out.parent.mkdir(exist_ok=True)
     out.write_text(html, encoding="utf-8")
-    print(f"wrote {out} ({len(html) / 1024:.0f} KB, {len(trees)} demo notes)")
+    print(f"wrote {out} ({len(html) / 1024:.0f} KB)")
 
 
 if __name__ == "__main__":

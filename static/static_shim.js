@@ -1,6 +1,6 @@
 // Replaces api() in the static, server-less build (see scripts/build_static.py).
-// Every draft and every answer path was computed in advance by the real Python
-// pipeline and embedded as DATA, so nothing here re-implements the matching.
+// Jobs are made by Engine (static/engine.js), the port of the backend's free
+// path, and kept in this browser. Everything else is data the build embedded.
 const KEY = "wo-demo-jobs-v1";
 let JOBSTORE = null;
 function jobs() {
@@ -20,9 +20,12 @@ function totals(j) {
 }
 function fail(status, detail) { const e = new Error(detail); e.status = status; throw e; }
 function find(id) { return jobs().find(j => j.job_id === id) || fail(404, "Job not found"); }
-function fromNode(node, id, createdAt, tree, path) {
-  const j = JSON.parse(JSON.stringify(node.job).split("N-X").join(id));
-  return Object.assign(j, { created_at: createdAt, _tree: tree, _path: path });
+// what service._view adds: the names a screen needs
+function view(j) {
+  const site = DATA.meta.sites.find(s => s.site_id === j.site_id), plant = site.plants.find(p => p.plant_id === j.plant_id);
+  return Object.assign(j, { site_name: site.name, customer: site.customer, plant_name: plant.name,
+    technician_name: DATA.meta.technicians.find(t => t.technician_id === j.technician_id).name,
+    job_type_label: ENGINE.labels[j.job_type], mock: true, photos_allowed: site.photos_allowed !== false });
 }
 
 // Photos: like the server without an AI key, the "analysis" comes from the unit
@@ -104,26 +107,27 @@ async function api(path, opts = {}) {
     return { csv: rows.map(r => r.map(csvCell).join(",")).join("\r\n") + "\r\n", jobs: js };
   }
   if (path === "/api/jobs" && method === "POST") {
-    const tree = DATA.meta.demo_notes.findIndex(n => n.note === String(body.text || "").trim());
-    if (tree < 0) fail(400, "This click-through demo only runs the sample jobs. Tap one above.");
+    const text = String(body.text || "").trim();
+    if (!text) fail(400, "No note yet: say, type or pick a sample");
+    if (!DATA.meta.technicians.some(t => t.technician_id === body.technician_id) || !DATA.plants[body.plant_id]) fail(400, "Unknown technician, site or unit");
+    if (!Engine.is_note(text)) fail(400, "No job found in that note. Say what you did, what you used and how long it took.");
     const id = "N-" + (1 + Math.max(1000, ...jobs().map(j => +j.job_id.split("-")[1] || 0)));
-    const j = fromNode(DATA.trees[tree], id, now(), tree, "");
-    const tech = DATA.meta.technicians.find(t => t.technician_id === body.technician_id);
-    if (tech) { j.technician_id = tech.technician_id; j.technician_name = tech.name; }
+    const secs = +body.duration_seconds || Math.round((text.split(/\s+/).length / 2.3 + 2) * 10) / 10;
+    const j = view(Engine.create_job({ technician_id: body.technician_id, site_id: body.site_id, plant_id: body.plant_id,
+      transcript: text, audio_seconds: secs, job_id: id, created_at: now() }));
     jobs().push(j); persist(); return j;
   }
   if ((m = path.match(/^\/api\/jobs\/([\w-]+)\/questions\/([\w-]+)\/answer$/))) {
-    const old = find(m[1]);
-    const open = old.questions.find(q => q.answer === null);
-    const answered = old.questions.filter(q => q.answer !== null);
-    const redo = answered.length && answered[answered.length - 1].question_id === m[2];     // undo of the last answer
-    if (old._tree === undefined || old.status === "approved" || !(redo || (open && open.question_id === m[2]))) fail(400, "This question can't be answered");
-    const p = (redo ? old._path.slice(0, -1) : old._path) + (body.yes ? "y" : "n");
-    let node = DATA.trees[old._tree];
-    for (const c of p) node = c === "y" ? node.yes : node.no;
-    const j = fromNode(node, old.job_id, old.created_at, old._tree, p);
-    j.technician_id = old.technician_id; j.technician_name = old.technician_name;
-    JOBSTORE[JOBSTORE.indexOf(old)] = j; persist(); return j;
+    const j = find(m[1]);
+    if (j.status === "approved" || !j.questions.some(q => q.question_id === m[2])) fail(400, "This question can't be answered");
+    Engine.answer(j, m[2], !!body.yes, "tap"); persist(); return view(j);
+  }
+  if ((m = path.match(/^\/api\/jobs\/([\w-]+)\/more$/))) {
+    const j = find(m[1]), text = String(body.text || "").trim();
+    if (j.status === "approved") fail(400, "Already approved");
+    if (!text) fail(400, "Nothing to add");
+    const added = Engine.add_more(j, text, Math.round((text.split(/\s+/).length / 2.3 + 1) * 10) / 10);
+    persist(); return { ...view(j), heard: text, added_lines: added };
   }
   if ((m = path.match(/^\/api\/jobs\/([\w-]+)\/lines$/))) {
     const j = find(m[1]);
