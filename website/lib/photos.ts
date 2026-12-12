@@ -4,6 +4,7 @@ const u = (id: string, w = 1200) => `https://images.unsplash.com/${id}?auto=form
 
 export const photos = {
   rooftopUnits: u('photo-1642749776312-aa42ce20c9f5'), // technicians at rooftop cooling units
+  rooftopUnitsWide: u('photo-1642749776312-aa42ce20c9f5', 2000),
   toolBelt: u('photo-1625148230889-8195e85aae6b', 900), // tradesperson with a tool belt
   tabletOnSite: u('photo-1778074762022-c33cc42f79ae', 900), // two workers checking a tablet on site
   rooftopWalk: u('photo-1705579605238-24a90c8799c5'), // technician on a roof with cooling units
