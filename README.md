@@ -29,7 +29,7 @@ voice note ──► speech-to-text ──► transcript ──► structuring �
 |---|---|---|---|
 | Speech to text | `app/providers.py` | Yes, per audio minute | A recorded note, not a live call. Live voice was what made this too expensive for the buyer. |
 | Structuring | `app/providers.py`, fallback `app/rules.py` | Yes, a few hundred tokens | Free speech is messy, so this is the one place a language model earns its cost. |
-| Pricing | `app/pipeline.py` | No | A lookup in the price list. Never let a model invent prices. |
+| Pricing | `app/pricebook.py`, `app/pipeline.py` | No | A lookup in the company's own price list and past invoices, with each customer's agreement price. Items it can't match are flagged for the manager, never guessed. See [PRICES.md](PRICES.md). |
 | Matching and questions | `app/matching.py` | No | "What do similar jobs bill that this one lacks?" is counting. Code does it free, instantly, and every question can show its evidence. |
 | Yes/no answers | `app/pipeline.py` | Tap is free, voice is a 3 second clip | |
 

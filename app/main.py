@@ -37,7 +37,8 @@ async def guard(request: Request, call_next):
     given = request.query_params.get("key")
     # Photos of a customer's site are more private than a job's text, so with a
     # key set they need it to be viewed too.
-    private = request.method != "GET" or request.url.path.startswith("/api/photos/")
+    # Customer prices are private too.
+    private = request.method != "GET" or request.url.path.startswith(("/api/photos/", "/api/prices"))
     if key and request.url.path.startswith("/api/") and private:
         sent = request.cookies.get("demo_key") or request.headers.get("x-demo-key") or given or ""
         if not hmac.compare_digest(sent.encode(), key.encode()):
@@ -105,10 +106,27 @@ def manager_jobs() -> list[dict]:
 class LineIn(BaseModel):
     code: str
     qty: float
+    unit_price_sek: float | None = None     # the manager's own price; checked against the usual one
+    description: str = ""                   # identifies a flagged line with no code yet (code "")
 
 
 class LinesIn(BaseModel):
     lines: list[LineIn]
+
+
+@app.get("/api/prices")
+def prices(q: str = "", customer: str = "", limit: int = 20) -> dict:
+    """The price book: a summary, or articles matching q with the price this customer pays."""
+    return service.prices(q, customer, limit)
+
+
+@app.post("/api/prices/import")
+async def import_prices(prices: list[UploadFile] = File([]), invoices: list[UploadFile] = File([]),
+                        dry_run: bool = Form(False)) -> dict:
+    """Upload the price list and past invoice lines (Excel or CSV). dry_run: report only."""
+    files = {"prices": [(f.filename or "prices.csv", await f.read(service.MAX_IMPORT_BYTES + 1)) for f in prices],
+             "invoices": [(f.filename or "invoices.csv", await f.read(service.MAX_IMPORT_BYTES + 1)) for f in invoices]}
+    return service.import_prices(files, dry_run)
 
 
 @app.put("/api/jobs/{job_id}/lines")

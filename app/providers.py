@@ -42,14 +42,17 @@ SYSTEM = f"""You turn a refrigeration engineer's spoken note about a finished se
 The note is transcribed speech, in English or Swedish, and may contain mishearings.
 Reply with ONLY a JSON object with exactly these fields:
 {{"job_type": str, "work_done": str, "labour_hours": number, "depot_hours": number,
-  "materials": [{{"code": str, "qty": number}}], "next_step": str, "location": str}}
+  "materials": [{{"code": str, "name": str, "qty": number}}], "next_step": str, "location": str}}
 
 Rules:
 - Include only what the engineer says they did or used. Never guess materials.
 - job_type is one of:
 {_TYPES}
-- materials.code is one of (skip materials that are not in the list):
+- materials.code is one of:
 {_CODES}
+- If the engineer used a part or material that is not in that list, still include it, with "code": "" and
+  "name": the item as the engineer said it, with make and model if given (for example "Danfoss TE2 valve").
+  It is matched against the company's price book later. Never invent a code or a price.
 - labour_hours is time on site in hours. depot_hours is time at the depot handling waste oil or scrap, otherwise 0.
 - Refrigerant is in kg, oil in litres, everything else in pieces.
 - work_done: one or two short, factual sentences in English.
@@ -99,8 +102,9 @@ def parse_reply(text: str, transcript: str) -> dict:
     data["labour_hours"] = max(0.0, _number(data.get("labour_hours")))
     data["depot_hours"] = max(0.0, _number(data.get("depot_hours")))
     mats = data.get("materials") or []
-    data["materials"] = [{"code": str(m.get("code", "")).upper().strip(), "qty": _number(m.get("qty", 1)) or 1.0}
-                         for m in mats if isinstance(m, dict)]
+    data["materials"] = [{"code": str(m.get("code", "") or "").upper().strip(), "name": str(m.get("name", "") or "")[:120],
+                          "qty": _number(m.get("qty", 1)) or 1.0}
+                         for m in mats if isinstance(m, dict) and (m.get("code") or m.get("name"))]
     data["work_done"] = str(data.get("work_done") or "")
     data["next_step"] = str(data.get("next_step") or "")
     data["location"] = str(data.get("location") or "")[:160]
