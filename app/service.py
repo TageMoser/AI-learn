@@ -120,7 +120,13 @@ def _view(job: DraftWorkOrder) -> dict:
     site, plant = store.SITES[job.site_id], store.PLANTS[job.plant_id]
     return {**job.model_dump(), "site_name": site.name, "customer": site.customer, "plant_name": plant.name,
             "technician_name": store.TECHS[job.technician_id].name, "job_type_label": JOB_TYPE_LABEL[job.job_type],
-            "mock": config.MOCK, "photos_allowed": photos.photos_allowed(job.site_id)}
+            "mock": config.MOCK, "photos_allowed": photos.photos_allowed(job.site_id),
+            "place_choices": [{"plant_id": p, "label": f"{_site_of(p).name} · {store.PLANTS[p].name}"}
+                              for p in job.place_options if p in store.PLANTS]}
+
+
+def _site_of(plant_id: str):
+    return next(s for s in store.SITES.values() if any(p.plant_id == plant_id for p in s.plants))
 
 
 
@@ -163,7 +169,60 @@ def create_job(technician_id: str, site_id: str, plant_id: str, text: str = "", 
     job = pipeline.create_job(technician_id=technician_id, site_id=site_id, plant_id=plant_id,
                               transcript=transcript, audio_seconds=seconds, use_llm=_ai_ok())
     _charge(paid + (job.cost.llm_sek if job.structured_by == "llm" else 0))
+    _place_check(job)
     return _view(store.save(job))
+
+
+# ---- "I went to ICA's cold store" on a job filed under a preschool's heat pump.
+# The engineer picks the unit before talking, and picks wrong sometimes. If the
+# note names a place that shares no word with the chosen site, ask, and offer
+# the units that do match. Words that say nothing about which site it is are ignored.
+_PLACE_NOISE = {"the", "and", "store", "shop", "site", "unit", "room", "their", "our", "butik", "butiken", "hos", "på", "cold", "ab"}
+
+
+def _place_words(*texts: str) -> set[str]:
+    return {w for t in texts for w in re.findall(r"[a-zåäö0-9]{3,}", re.sub(r"['’]s\b", "", t.lower()))} - _PLACE_NOISE
+
+
+def _place_check(job: DraftWorkOrder) -> None:
+    site, plant = store.SITES[job.site_id], store.PLANTS[job.plant_id]
+    said = job.place_said
+    if not said:                                    # no model: a site's full name in the note is enough to go on
+        low = job.transcript.lower()
+        named = [s for s in store.SITES.values() if s.name.lower() in low]
+        said = named[0].name if named and site not in named else ""
+    words = _place_words(said)
+    if not words or words & _place_words(site.name, site.customer, site.city, plant.name):
+        job.place_said, job.place_options = "", []
+        return
+    scored = []
+    for s in store.SITES.values():
+        hit = len(words & _place_words(s.name, s.customer, s.city))
+        for p in s.plants:
+            if hit:
+                scored.append((hit * 2 + len(words & _place_words(p.name)) + 0.5 * (p.name == plant.name), p.plant_id))
+    scored.sort(reverse=True)
+    job.place_said, job.place_options = said, [pid for _, pid in scored[:3]]
+
+
+def place(job_id: str, plant_id: str = "", ok: bool = True) -> dict:
+    """The engineer's answer to "right unit?": yes, another unit, or no (flag it for the manager)."""
+    job = _job(job_id)
+    if job.status == "approved":
+        raise ServiceError(400, "Already approved")
+    if plant_id:
+        if plant_id not in job.place_options or plant_id not in store.PLANTS:
+            raise ServiceError(400, "Pick one of the units offered")
+        job.plant_id = plant_id
+        job.site_id = next(s.site_id for s in store.SITES.values() if any(p.plant_id == plant_id for p in s.plants))
+        # questions from the old unit's history no longer apply; the model's own follow-ups still do
+        job.questions = [q for q in job.questions if q.answer is not None or not q.evidence.similar_count]
+        pipeline.add_questions(job)
+        job.status = "questions" if any(q.answer is None for q in job.questions) else "review"
+    elif not ok:
+        job.work_done = f"{job.work_done.rstrip()} Engineer says this is the wrong unit: the note says \"{job.place_said}\"."
+    job.place_said, job.place_options = "", []
+    return _view(store.save(pipeline.recalc(job)))
 
 
 # A note with no hours that opens like a question or ends in a question mark. Same test in static/engine.js.
@@ -244,7 +303,7 @@ def _read_reply(job: DraftWorkOrder, question_id: str, heard: str, via: str) -> 
         _charge(job.cost.llm_sek - before)
         ev = q.evidence
         return {**out, "understood": False, "heard": heard,
-                "note": f"I ask because it was on the invoice on {ev.with_item_count} of {ev.similar_count} similar jobs. Tap Yes or No."}
+                "note": f"I ask because {pipeline._why(q)}. Tap Yes or No."}
     out = _view(store.save(pipeline.answer(job, question_id, yes, via)))
     _charge(job.cost.llm_sek - before)
     return {**out, "understood": True, "heard": heard}
@@ -279,7 +338,7 @@ def add_more(job_id: str, text: str = "", duration_seconds: float = 0, audio: by
 
 
 def chat(job_id: str, text: str = "", duration_seconds: float = 0, audio: bytes | None = None,
-         filename: str = "say.webm") -> dict:
+         filename: str = "say.webm", question_id: str = "") -> dict:
     """Anything the engineer says or types after the draft: an answer in their own
     words, something to add, a correction, a question back. See pipeline.chat."""
     job = _job(job_id)
@@ -303,7 +362,7 @@ def chat(job_id: str, text: str = "", duration_seconds: float = 0, audio: bytes 
     if not text:
         raise ServiceError(400, "I didn't catch anything. Try again or type it.")
     before = job.cost.llm_sek
-    r = pipeline.chat(job, text, _ai_ok(), "voice" if audio is not None else "text")
+    r = pipeline.chat(job, text, _ai_ok(), "voice" if audio is not None else "text", question_id)
     _charge(job.cost.llm_sek - before)
     return {**_view(store.save(job)), "heard": text, "reply": r["reply"], "added_lines": [l.model_dump() for l in r["added"]],
             "removed": r["removed"], "answered": r["answered"], "done": r["done"], "replied_by": r["by"]}

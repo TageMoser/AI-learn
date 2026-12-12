@@ -320,3 +320,29 @@ def extract(text: str) -> WorkOrderExtraction:
     return WorkOrderExtraction(
         job_type=classify(text), work_done=" ".join(done), labour_hours=labour, depot_hours=depot,
         materials=[{"code": c, "qty": q} for c, q in materials.items() if c in PRICE or c == "REF"], next_step=" ".join(nxt))
+
+
+# ---- follow-ups without a language model (demo mode, budget used up, model down).
+# Only for notes that fit no known job type: there the similar-jobs check has
+# nothing to go on, so a few trade rules of thumb stand in. Same table in static/engine.js.
+_HINTS = [
+    (r"\bvent\b|ventilation|\bfans?\b|fläkt", ["FMOT", "KONT"]),
+    (r"leak|läck", ["LSPR", "KVAV"]),
+    (r"valve|ventil\b|ventilen", ["LOD", "KVAV", "FILT"]),
+    (r"compressor|kompressor", ["POE", "FILT", "KONT"]),
+    (r"clean|wash|rengj|tvätt", ["RENG"]),
+    (r"sensor|givare|probe", ["GIV"]),
+]
+_HINT_WHY = "Usually needed for this kind of work"
+_CLARIFY = "Which parts or materials did you use? Name them and I'll add them."
+
+
+def suggest(text: str, job_type: str, materials: list[dict]) -> tuple[list[dict], str]:
+    """(likely items to ask about, an open question), for a note the rules could not place."""
+    if job_type != "other":
+        return [], ""
+    low, out = text.lower(), []
+    for pat, codes in _HINTS:
+        if re.search(pat, low):
+            out += [{"code": c, "question": "", "why": _HINT_WHY} for c in codes if c not in [o["code"] for o in out]]
+    return out[:4], ("" if materials else _CLARIFY)
