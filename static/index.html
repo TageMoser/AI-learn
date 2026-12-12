@@ -406,15 +406,17 @@ async function read(p) {
 const W = w => new RegExp(`(?<![\\p{L}'])(${w})(?![\\p{L}])`, "iu");
 const UNSURE = W("not sure|don'?t know|do not know|maybe|can'?t remember|don'?t remember|vet inte|kanske|osäker|minns inte|kommer inte ihåg");
 const NO = W("no|nope|nah|not|never|didn't|negative|nej|nä|nää|nix|inte|aldrig");
-const YES = W("yes|yeah|yep|yup|sure|correct|i did|we did|of course|absolutely|definitely|ja|jo|japp|absolut|precis|stämmer|självklart");
+const YES = W("yes|yeah|yep|yup|sure|correct|i did(?! not)|we did(?! not)|of course|absolutely|definitely|ja|jo|japp|absolut|precis|stämmer|självklart");
 // A rhetorical or sarcastic reply ("Why the hell would I use that?", "yeah right") is a no. Same list as app/pipeline.py.
 const SCOFF = new RegExp("\\bwhy\\b.{0,25}\\b(would|should|do|did)\\b.{0,12}\\b(i|we|anyone|you)\\b|\\bwhy (the|on|in)\\b|\\bwhat for\\b|" +
   "\\bof course not\\b|\\bobviously not\\b|\\bhell no\\b|\\bno way\\b|\\bas if\\b|\\byeah,? right\\b|\\bsure,? right\\b|" +
   "\\bare you (kidding|serious|joking)\\b|\\b(didn'?t|don'?t|no) need\\b|\\bwasn'?t needed\\b|\\bnot needed\\b|" +
   "\\bvarför\\b.{0,25}\\b(skulle|ska|gör|gjorde)\\b|\\bvarför i\\b|\\bvad skulle jag\\b|\\bsjälvklart inte\\b|" +
   "\\bklart (att )?(jag )?inte\\b|\\bskojar du\\b|\\bskämtar du\\b|\\bbehövdes inte\\b|\\bbehövde inte\\b|\\bknappast\\b", "i");
+// "what do you think, would I typically use it or not?" asks for our view: not an answer (pipeline.py, _ASKS_APP)
+const ASKS = /\bwhat do you (think|reckon|suggest)\b|\bdo you think\b|\bwhat would you\b|\b(would|should|do) (i|we|you|people) (typically|normally|usually|need)\b|\bis (it|that) (usual|normal|common|typical)\b|\bor not\b/i;
 function yesNo(t) {
-  if (UNSURE.test(t)) return null;
+  if (UNSURE.test(t) || (ASKS.test(t) && !SCOFF.test(t))) return null;
   if (SCOFF.test(t)) return false;
   const no = NO.test(t), yes = YES.test(t);
   return no === yes ? null : yes;

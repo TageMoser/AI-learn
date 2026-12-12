@@ -164,3 +164,31 @@ def test_note_naming_another_of_our_sites_offers_its_units(live):
         r = c.post(f"/api/jobs/{job['job_id']}/place", json={"plant_id": job["place_choices"][0]["plant_id"]}).json()
         assert r["site_name"] == "Hotell Strandvik" and r["place_said"] == ""
         assert c.post(f"/api/jobs/{job['job_id']}/place", json={"plant_id": "nope"}).status_code == 400
+
+
+ASK_BACK = "I mean, what do you think would I typically use this early just extra spray or not"
+
+
+def test_asking_for_the_apps_view_is_not_a_no(live):
+    """Verdan, 13 Dec: the question back was read as "no" ("OK, left off.")."""
+    from app import pipeline
+    assert pipeline.yes_no("no I did not") is False
+    with TestClient(main.app) as c:
+        job, q = _job(c, live)
+        _model(live, reply="OK, left off.", answer="no")                           # the model gets it wrong
+        r = _say(c, job, ASK_BACK, q)
+        assert r["answered"] is None and r["questions"][0]["answer"] is None and "Did you use it this time?" in r["reply"]
+        _model(live, reply="On a leak search, usually yes. Did you use it this time?", answer="none")
+        r = _say(c, job, ASK_BACK, q)
+        assert r["answered"] is None and r["reply"].startswith("On a leak search")  # a good reply is kept
+        live.chat_status = 500                                                     # and with no model at all
+        r = _say(c, job, ASK_BACK, q)
+        assert r["answered"] is None and "Did you use it this time?" in r["reply"]
+        # said no, then changes their mind in their own words: the answer flips, one line, our price
+        live.chat_status = 200
+        c.post(f"/api/jobs/{job['job_id']}/questions/{q['question_id']}/answer", json={"yes": False})
+        _model(live, reply="Got it, added.", add=[{"code": q["code"], "qty": 1}])
+        r = _say(c, job, "No, I would typically use it. Come on now.")
+        mine = [l for l in r["lines"] if l["code"] == q["code"]]
+        assert len(mine) == 1 and mine[0]["question_id"] == q["question_id"] and r["questions"][0]["answer"] is True
+        assert [l["code"] for l in r["added_lines"]] == [q["code"]]

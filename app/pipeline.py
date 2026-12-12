@@ -177,7 +177,7 @@ def add_more(job: DraftWorkOrder, text: str, audio_seconds: float, use_llm: bool
     return new
 
 
-_YES = re.compile(r"\b(yes|yeah|yep|yup|sure|correct|i did|we did|of course|absolutely|definitely|ja|jo|japp|absolut|precis|stämmer|självklart)\b")
+_YES = re.compile(r"\b(yes|yeah|yep|yup|sure|correct|i did(?! not)|we did(?! not)|of course|absolutely|definitely|ja|jo|japp|absolut|precis|stämmer|självklart)\b")
 # "Not sure" must not count as "no", and "sure" in it must not count as "yes".
 _UNSURE = re.compile(r"\b(not sure|don'?t know|do not know|maybe|can'?t remember|don'?t remember|"
                      r"vet inte|kanske|osäker|minns inte|kommer inte ihåg)\b")
@@ -245,6 +245,12 @@ def yes_no(text: str) -> bool | None:
 #   - if a proposal is refused, the model's reply is dropped too, so the app
 #     never says "added" about something that was not
 _QUESTIONING = re.compile(r"^(why|what|how come|who|which|are you|do you|did you|should i|varför|vad|vem|vilken|ska jag)\b|\?\s*$", re.I)
+# The engineer asks the app for its view instead of answering: "what do you think, would I typically
+# use it or not?". Never a yes or a no; the app says what similar jobs show and asks again.
+_ASKS_APP = re.compile(r"\bwhat do you (think|reckon|suggest)\b|\bdo you think\b|\bwhat would you\b|"
+                       r"\b(would|should|do) (i|we|you|people) (typically|normally|usually|need)\b|"
+                       r"\bis (it|that) (usual|normal|common|typical)\b|\bor not\b|"
+                       r"\bvad tycker du\b|\btror du\b|\bbrukar (jag|man)\b|\beller inte\b", re.I)
 _WHY_ASK = re.compile(r"\bwhy\b.*\bask|\bstop asking\b|\bvarför\b.*\bfråga|\bsluta fråga\b", re.I)
 _RARELY = re.compile(r"\b(never|rarely|hardly ever|seldom|don'?t (usually|normally|ever)|stop asking|aldrig|sällan|sluta fråga)\b", re.I)
 _DONE = re.compile(r"^\W*(no|nope|nah|nej|nothing( else)?|that'?s (all|it)|that is all|all done|done|inget( mer)?|det var allt|klart)"
@@ -261,6 +267,15 @@ def _why(q: CheckQuestion) -> str:
     return f"it usually goes with this kind of work ({ev.example_text[:1].lower() + ev.example_text[1:]})"
 
 
+def _opinion(q: CheckQuestion) -> str:
+    ev, name = q.evidence, PRICE[q.code].name
+    if ev.with_item_count:
+        often = "most" if ev.with_item_count * 2 >= ev.similar_count else "some"
+        return (f"On {often} jobs like this, yes: {name.lower()} was on the invoice on {ev.with_item_count} of "
+                f"{ev.similar_count} similar ones. Did you use it this time?")
+    return f"{name} usually goes with this kind of work. Did you use it this time?"
+
+
 def _context(job: DraftWorkOrder, q: CheckQuestion | None) -> dict:
     site, plant = store.SITES[job.site_id], store.PLANTS[job.plant_id]
     return {
@@ -271,6 +286,26 @@ def _context(job: DraftWorkOrder, q: CheckQuestion | None) -> dict:
         "earlier_questions": [{"text": x.text, "code": x.code, "answer": "yes" if x.answer else "no", "why": _why(x)}
                               for x in job.questions if x.answer is not None],
         "conversation": job.chat[-8:],
+        **_past(job),
+    }
+
+
+def _past(job: DraftWorkOrder) -> dict:
+    """What the invoice history says, for the model to reason from: how often each item was billed on
+    similar jobs, and the last jobs on this unit. Counts only, so the judgment is grounded in data."""
+    similar = matching.similar_jobs(job)
+    counts: dict[str, int] = {}
+    for p in similar:
+        for g in {l.code for l in p.lines if l.code not in matching.SKIP}:
+            counts[g] = counts.get(g, 0) + 1
+    here = sorted((p for p in store.HISTORY if p.plant_id == job.plant_id), key=lambda p: p.date, reverse=True)[:4]
+    return {
+        "similar_jobs": {"count": len(similar),
+                         "billed_on": [{"code": c, "item": PRICE[c].name, "jobs": n}
+                                       for c, n in sorted(counts.items(), key=lambda kv: -kv[1])[:10] if c in PRICE]},
+        "this_unit_before": [{"date": p.date, "type": store_label(p.job_type),
+                              "items": [PRICE[l.code].name for l in p.lines if l.code in PRICE and l.code not in matching.SKIP][:6]}
+                             for p in here],
     }
 
 
@@ -295,10 +330,13 @@ def _named(job: DraftWorkOrder, q: CheckQuestion | None, text: str) -> tuple[Che
 
 
 def _chat_by_rules(job: DraftWorkOrder, q: CheckQuestion | None, text: str, said: WorkOrderExtraction,
-                   questioning: bool, by_rules: bool | None) -> dict:
+                   questioning: bool, by_rules: bool | None, asks: bool = False) -> dict:
     """The same turn with no language model (demo mode, budget used up, model down)."""
     out: dict = {"reply": "", "answer": "none", "add": [], "remove": [], "labour_hours": None, "ask_less": [], "done": False}
     about, code = _named(job, q, text)
+    if q and asks:
+        out["answer"], out["reply"] = "unclear", _opinion(q)
+        return out
     if _WHY_ASK.search(text):
         what = PRICE[code].name.lower() if code else "an item"
         out["reply"] = (f"Fair question. I ask about {what} because {_why(about)}, and small items are easy to forget." if about else
@@ -335,8 +373,9 @@ def chat(job: DraftWorkOrder, text: str, use_llm: bool, via: str = "text", quest
     # the question on the engineer's screen, if any: a reply to "which part did you change?" answers no yes/no question
     q = next((x for x in job.questions if x.answer is None and x.question_id == question_id), None)
     low = text.lower()
-    questioning = bool(_QUESTIONING.search(text.strip()) or _SCOFF.search(low))
-    by_rules = yes_no(text) if q else None
+    asks = bool(_ASKS_APP.search(low)) and not _SCOFF.search(low)
+    questioning = bool(asks or _QUESTIONING.search(text.strip()) or _SCOFF.search(low))
+    by_rules = yes_no(text) if q and not asks else None
     said = rules.extract(text)
     out, by_model = None, False
     if use_llm:
@@ -348,14 +387,17 @@ def chat(job: DraftWorkOrder, text: str, use_llm: bool, via: str = "text", quest
         except Exception as e:
             print(f"[chat] LLM failed, using rules: {e!r}")
     if not by_model:
-        out = _chat_by_rules(job, q, text, said, questioning, by_rules)
+        out = _chat_by_rules(job, q, text, said, questioning, by_rules, asks)
     reply, refused = str(out.get("reply") or "").strip()[:400], ""
 
     # 1. the open question
     answered = None
     word = str(out.get("answer") or "").lower()
     ans = {"yes": True, "no": False}.get(word)
-    if q and ans is not None:
+    if q and asks:
+        if ans is not None or not reply:              # asked for our view: whatever the model made of it, it is not an answer
+            reply = _opinion(q)
+    elif q and ans is not None:
         if (ans and (by_rules is False or questioning)) or (not ans and by_rules is True):
             refused = "I'm not sure I got that right. Tap Yes or No."          # model and words disagree: never guess
         else:
@@ -374,7 +416,13 @@ def chat(job: DraftWorkOrder, text: str, use_llm: bool, via: str = "text", quest
     plant = store.PLANTS.get(job.plant_id)
     fields = WorkOrderExtraction(job_type=job.job_type, work_done="", labour_hours=0, materials=mats)
     added = [l for l in lines_from(fields, plant.refrigerant if plant else None) if l.code not in have and l.code not in ("ARB", "RESA")]
-    job.lines += added
+    for l in list(added):                             # said no to the question earlier, says yes now: flip the answer
+        old = next((x for x in job.questions if x.answer is False and matching._group(x.code) == matching._group(l.code)), None)
+        if old:
+            added.remove(l)
+            answer(job, old.question_id, True, via)
+            added += [x for x in job.lines if x.question_id == old.question_id]
+    job.lines += [l for l in added if l not in job.lines]
     if wanted and not added and not refused and answered is None:
         refused = "I couldn't match that to the price list, so I've left it for your manager to price."
 
