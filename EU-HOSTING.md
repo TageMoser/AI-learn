@@ -49,7 +49,9 @@ on the synthetic demo data only.
    pip install -r requirements.txt
    DATABASE_URL='<Session pooler string, port 5432>' python -m scripts.migrate
    ```
-   It prints `001_init.sql applied`. Running it again is harmless.
+   It prints `001_init.sql applied` and `002_companies.sql applied`. Running it
+   again is harmless. To give a customer company its own key and data, see
+   [COMPANIES.md](COMPANIES.md).
 6. Copy for step 4: the **Transaction pooler** connection string (Connect
    button, port 6543), the **Project URL**, and a **secret key**
    (Project Settings, API Keys, `sb_secret_...`).

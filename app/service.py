@@ -10,7 +10,7 @@ import json
 import re
 from datetime import datetime
 
-from . import config, matching, photos, pipeline, providers, rules, store
+from . import config, matching, photos, pipeline, providers, rules, store, tenant
 from .catalog import PRICE, PRICE_ITEMS
 from .matching import _group
 from .models import JOB_TYPE_LABEL, DraftWorkOrder, PlantRecordEntry
@@ -20,9 +20,9 @@ MAX_AUDIO_BYTES = 8 * 1024 * 1024          # a 2 minute phone recording is well 
 
 # ---------------------------------------------------------------- AI budget
 # A ceiling on paid calls, so a public link can't run up a bill. Counted per
-# instance (shared storage would make it global, but per instance is already a
-# hard cap times the few instances a demo ever gets).
-_spent: dict[str, float] = {}
+# company, so one company can't use up another's budget. Without Postgres it is
+# per instance too (a hard cap times the few instances a demo ever gets).
+_spent: dict[tuple[str, str], float] = {}
 _BYTES_PER_AUDIO_SECOND = 4000       # ~32 kbit/s Opus; the client's own duration is not trusted for billing
 
 
@@ -33,7 +33,7 @@ def _today() -> str:
 def spent_today() -> float:
     if store.PG:                         # one budget for all instances, not one each
         return store.db.spent(_today())
-    return _spent.get(_today(), 0.0)
+    return _spent.get((tenant.current(), _today()), 0.0)
 
 
 def _charge(sek: float) -> None:
@@ -41,7 +41,7 @@ def _charge(sek: float) -> None:
         if sek > 0:
             store.db.charge(_today(), sek)
         return
-    _spent[_today()] = spent_today() + max(0.0, sek)
+    _spent[(tenant.current(), _today())] = spent_today() + max(0.0, sek)
 
 
 def _ai_ok() -> bool:
@@ -126,7 +126,7 @@ def _view(job: DraftWorkOrder) -> dict:
 
 def meta() -> dict:
     return {
-        "mock": config.MOCK, "stt_model": config.STT_MODEL, "llm_model": config.LLM_MODEL,
+        "company": tenant.current(), "mock": config.MOCK, "stt_model": config.STT_MODEL, "llm_model": config.LLM_MODEL,
         "technicians": [t.model_dump() for t in store.TECHS.values()],
         "sites": [{**s.model_dump(), "photos_allowed": photos.photos_allowed(s.site_id)} for s in store.SITES.values()],
         "vision_model": config.VISION_MODEL, "max_photos_per_job": config.MAX_PHOTOS_PER_JOB,
@@ -487,11 +487,14 @@ def catchrate() -> dict:
 
 
 def demo_reset() -> dict:
+    if not tenant.is_demo():                     # a real company's jobs are never wiped from a button
+        raise ServiceError(403, "Reset only works on the demo. A company's own jobs are never wiped from the app.")
     store.reset()
     seed_demo_jobs()
     return {"ok": True, "jobs": len(store.JOBS)}
 
 
 def startup() -> None:
-    store.load_jobs()
-    seed_demo_jobs()
+    with tenant.use(tenant.DEMO):                # other companies load on their first request
+        store.load_jobs()
+        seed_demo_jobs()

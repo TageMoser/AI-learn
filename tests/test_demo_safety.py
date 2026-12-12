@@ -78,7 +78,7 @@ def test_demo_key_blocks_changes_but_not_viewing(monkeypatch, tmp_path):
 def test_ai_budget_stops_paid_calls(monkeypatch):
     monkeypatch.setattr(config, "MOCK", False)
     monkeypatch.setattr(config, "AI_BUDGET_SEK_PER_DAY", 1.0)
-    monkeypatch.setattr(service, "_spent", {service._today(): 1.0})
+    monkeypatch.setattr(service, "_spent", {("demo", service._today()): 1.0})
     n = store.DEMO_NOTES[0]
     with pytest.raises(service.ServiceError) as e:
         service.create_job(n["technician_id"], n["site_id"], n["plant_id"], audio=b"x" * 1000)

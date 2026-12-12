@@ -11,13 +11,11 @@ from contextlib import asynccontextmanager
 from typing import Optional
 
 from fastapi import FastAPI, File, Form, Request, UploadFile
-import hmac
-
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import config, service, store
+from . import config, service, store, tenant
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
@@ -31,21 +29,34 @@ STATIC = store.ROOT / "static"
 
 @app.middleware("http")
 async def guard(request: Request, call_next):
-    """With DEMO_KEY set, only devices that know the key can change anything,
-    so a link shared in an email can't wipe the demo or spend AI money."""
-    key = config.DEMO_KEY
+    """Which company this device belongs to, and whether it may change anything.
+
+    The key (?key=..., then a cookie) says the company (app/tenant.py): a
+    company's own key opens that company's data, DEMO_KEY opens the demo. With
+    no valid key a device sees the demo company only, and with any key
+    configured it can't change it, so a link shared in an email can't wipe the
+    demo or spend AI money. A company's data is never shown without its key."""
+    path = request.url.path
     given = request.query_params.get("key")
+    if not (given or path.startswith("/api/") or path == "/healthz"):
+        return await call_next(request)                 # a page or a static file: nothing to decide
+    # A key in the link wins over the cookie, so a device can move to another company.
+    sent = given or request.headers.get("x-demo-key") or request.cookies.get("demo_key") or ""
+    company = tenant.company_for_key(sent, config.DEMO_KEY)
+    can_write = company is not None or not tenant.any_keys(config.DEMO_KEY)
     # Photos of a customer's site are more private than a job's text, so with a
     # key set they need it to be viewed too.
-    private = request.method != "GET" or request.url.path.startswith("/api/photos/")
-    if key and request.url.path.startswith("/api/") and private:
-        sent = request.cookies.get("demo_key") or request.headers.get("x-demo-key") or given or ""
-        if not hmac.compare_digest(sent.encode(), key.encode()):
-            return JSONResponse({"detail": "This demo is read-only on this device. Open the link with its key."},
-                                status_code=403)
-    response = await call_next(request)
-    if key and given and hmac.compare_digest(given.encode(), key.encode()):
-        response.set_cookie("demo_key", key, max_age=30 * 86400, httponly=True, samesite="lax",
+    private = request.method != "GET" or path.startswith("/api/photos/")
+    if path.startswith("/api/") and private and not can_write:
+        return JSONResponse({"detail": "This demo is read-only on this device. Open the link with its key."},
+                            status_code=403)
+    token = tenant.set_for_request(company or tenant.DEMO)
+    try:
+        response = await call_next(request)
+    finally:
+        tenant.reset(token)
+    if given and company is not None:
+        response.set_cookie("demo_key", given, max_age=30 * 86400, httponly=True, samesite="lax",
                             secure=request.url.scheme == "https")
     return response
 
@@ -196,6 +207,7 @@ def demo_reset() -> dict:
 @app.get("/healthz")
 def healthz() -> dict:
     return {"ok": True, "mock": config.MOCK, "storage": store.storage(), "demo_key": bool(config.DEMO_KEY),
+            "company": tenant.current(),
             "ai_spent_today_sek": round(service.spent_today(), 3), "ai_budget_sek": config.AI_BUDGET_SEK_PER_DAY,
             "warnings": service.deploy_warnings()}
 

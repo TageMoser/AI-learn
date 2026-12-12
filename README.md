@@ -100,6 +100,7 @@ python -m scripts.catch_rate --llm     # catch rate with the real model
 - `AI_BUDGET_SEK_PER_DAY` (default 20 SEK) caps paid speech and language-model
   calls per server instance. After that, typed notes still work on the free rules.
 - `/healthz` lists anything still unsafe under `warnings`.
+- Each customer company gets its own key and its own data: see [COMPANIES.md](COMPANIES.md).
 
 ### Static click-through demo (no server)
 
@@ -277,9 +278,8 @@ All in `app/models.py`: `PriceItem`, `Site`, `Plant`, `Technician`, `PastJob`,
 ## Not done yet
 
 - Real speech has only been wired, not tested: it needs an API key.
-- No login, only the shared `DEMO_KEY`. Fine for a demo on synthetic data,
-  not for a pilot.
-- Jobs are kept in a JSON file or Upstash Redis. A pilot needs a database.
+- No login yet. Each company has its own key and sees only its own data
+  ([COMPANIES.md](COMPANIES.md)), but a key says which company, not which person.
 - See `REDTEAM.md` for the review findings and `python -m scripts.eval_audit`
   for the stress tests.
 

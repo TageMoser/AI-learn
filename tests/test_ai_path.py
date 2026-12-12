@@ -25,7 +25,6 @@ def live(monkeypatch, tmp_path):
     monkeypatch.setattr(providers, "_clients", {})
     monkeypatch.setattr(service, "_spent", {})
     monkeypatch.setattr(store, "RUNTIME", tmp_path)
-    monkeypatch.setattr(store, "_file", tmp_path / "jobs.json")
     yield fake
     fake.close()
 
