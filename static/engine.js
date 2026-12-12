@@ -414,6 +414,9 @@ const Engine = (() => {
     const have = new Set(job.lines.map(l => l.code));
     const fresh = lines_from(f, E.plants[job.plant_id] ? E.plants[job.plant_id].refrigerant : null).filter(l => !have.has(l.code) && l.code !== "ARB" && l.code !== "RESA");
     job.lines.push(...fresh);
+    // the note gave no time and this one does: fill in the labour line (pipeline.py, add_more)
+    const at = job.lines.findIndex(l => l.code === "ARB");
+    if (at >= 0 && job.lines[at].qty === 0 && f.labour_hours > 0) { job.lines[at] = mk_line("ARB", f.labour_hours, "note"); fresh.unshift(job.lines[at]); }
     job.transcript = `${job.transcript} ${text}`.trim();
     job.location_said = f.location || location_in(text) || job.location_said;
     job.cost.stt_seconds += audio_seconds;
@@ -423,6 +426,7 @@ const Engine = (() => {
   // service.py, _check_is_a_note: "hello" is not a work order
   function is_note(text) {
     const f = extract(text);
+    if (!(f.labour_hours || f.depot_hours) && /^(why|what|how come|who|which|are you|do you|did you|should i|varför|vad|vem|vilken|ska jag)(?![\p{L}])|\?$/iu.test(text.trim())) return false;
     return !!(f.labour_hours || f.depot_hours || f.materials.length) || (text.toLowerCase().match(/[a-zåäö]+/g) || []).length >= 8;
   }
   return { extract, classify, hours_in, location_in, create_job, answer, add_more, is_note, similar_jobs, candidate_questions };

@@ -49,6 +49,18 @@ def test_unsure_or_mixed_answer_asks_for_a_tap():
         assert pipeline.yes_no(t) is want, t
 
 
+def test_sarcastic_or_rhetorical_answer_is_a_no():
+    """Asked "did you use leak-detection spray?", "why the hell would I use it?" is a no,
+    never a yes and never a new line on the invoice."""
+    for t in ("Why the hell would I use leak detection spray?", "Why the hell would I use it?", "yeah right",
+              "what for?", "varför skulle jag det", "no need", "didn't need it", "of course not", "no way", "nah"):
+        assert pipeline.yes_no(t) is False, t
+    for t in ("which spray do you mean?", "what spray?", "the one in the van"):
+        assert pipeline.yes_no(t) is None, t                     # a real question back: ask again
+    for t in ("of course", "I did yeah", "Why? yes I did"):
+        assert pipeline.yes_no(t) is True, t
+
+
 def test_messy_notes_score():
     """Not a pass/fail on every note: the rules are a fallback, and two of
     these need a language model. This pins the floor so it can't silently drop."""

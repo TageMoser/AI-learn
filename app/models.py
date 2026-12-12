@@ -126,7 +126,7 @@ class CheckQuestion(BaseModel):
     text: str
     evidence: Evidence
     answer: Optional[bool] = None
-    answered_via: Optional[Literal["voice", "tap"]] = None
+    answered_via: Optional[Literal["voice", "tap", "text"]] = None
 
 
 class CostBreakdown(BaseModel):

@@ -21,8 +21,11 @@ TYPED = [
     "Annual service, checked pressures and temperatures, from quarter past eight to half eleven",
     "Topped up 3 kilos of gas and brazed a joint, 2 hours, then half an hour at the depot with the scrap",
     "hello",
+    "Why the hell would I use leak detection spray?",
+    "Changed the door gasket on the freezer and cleaned the whole condenser coil properly",
+    "Did you want me to top up 2 kg of gas",
 ]
-MORE = ["Also replaced the filter drier", "used leak spray and 2 kg of R449A", "nothing else"]
+MORE = ["Also replaced the filter drier", "used leak spray and 2 kg of R449A", "nothing else", "it took two hours"]
 
 RUN = r"""
 const fs = require("fs"); const [data, cases] = process.argv.slice(1, 3).map(f => JSON.parse(fs.readFileSync(f, "utf8")));

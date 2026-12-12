@@ -46,6 +46,10 @@ Reply with ONLY a JSON object with exactly these fields:
 
 Rules:
 - Include only what the engineer says they did or used. Never guess materials.
+- Leave out anything that is only asked about, denied, planned or not done ("why would I use leak spray?",
+  "no need for nitrogen", "filter should be changed next visit"). Naming an item is not the same as using it.
+- If the note is only a question or a complaint and describes no work, return 0 hours and no materials.
+- If no time is said, labour_hours is 0. Never estimate it.
 - job_type is one of:
 {_TYPES}
 - materials.code is one of (skip materials that are not in the list):
@@ -70,6 +74,32 @@ def structure(transcript: str) -> tuple[WorkOrderExtraction, int, int]:
     data = parse_reply(r.choices[0].message.content or "", transcript)
     usage = r.usage
     return WorkOrderExtraction(**data), (usage.prompt_tokens if usage else 0), (usage.completion_tokens if usage else 0)
+
+
+ANSWER_SYSTEM = """A refrigeration engineer was asked a yes/no question about a finished service job, to decide
+whether an item goes on the invoice. Read their reply (transcribed speech or typed, English or Swedish).
+Reply with ONLY a JSON object: {"answer": "yes" | "no" | "unclear"}
+
+- "yes" only if they clearly say they did it or used it.
+- "no" if they say they did not, and also when the reply is sarcastic, rhetorical or annoyed in a way that
+  means no, such as "Why the hell would I use that?", "yeah right", "what for?", "varför skulle jag det?".
+- "unclear" for a real question back ("which spray do you mean?"), a reply about something else, or anything
+  you are not sure about. When in doubt, answer "unclear": a wrong yes bills the customer for nothing."""
+
+
+def read_answer(question: str, reply: str) -> tuple[bool | None, int, int]:
+    """One reply to one check question. Returns (True/False/None, input tokens, output tokens)."""
+    r = _client(config.AI_BASE_URL, config.AI_API_KEY).with_options(timeout=8, max_retries=0).chat.completions.create(
+        model=config.LLM_MODEL, temperature=0, max_tokens=200,
+        response_format={"type": "json_object"},
+        messages=[{"role": "system", "content": ANSWER_SYSTEM},
+                  {"role": "user", "content": f"Question: {question}\nReply: {reply}"}])
+    text = _THINK.sub("", r.choices[0].message.content or "")
+    start, end = text.find("{"), text.rfind("}")
+    word = str(json.loads(text[start:end + 1]).get("answer", "")).strip().lower() if 0 <= start < end else ""
+    usage = r.usage
+    return ({"yes": True, "no": False}.get(word), (usage.prompt_tokens if usage else 0),
+            (usage.completion_tokens if usage else 0))
 
 
 _THINK = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
