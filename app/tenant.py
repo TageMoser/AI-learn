@@ -38,6 +38,19 @@ DEMO = "demo"
 _ID = re.compile(r"[a-z0-9][a-z0-9_-]{1,39}")
 
 _current: ContextVar[str] = ContextVar("company_id", default=DEMO)
+_user: ContextVar[str | None] = ContextVar("user_id", default=None)      # the signed-in person (app/auth.py)
+
+
+def current_user() -> str | None:
+    return _user.get()
+
+
+def set_user_for_request(user_id: str | None):
+    return _user.set(user_id)
+
+
+def reset_user(token) -> None:
+    _user.reset(token)
 
 
 def current() -> str:

@@ -69,14 +69,14 @@ def get_job(job_id: str) -> dict | None:
 
 
 def save_job(job: dict) -> None:
-    _rows("""insert into jobs (company_id, job_id, site_id, plant_id, technician_id, status, created_at, data)
-             values (%s, %s, %s, %s, %s, %s, %s, %s::jsonb)
+    _rows("""insert into jobs (company_id, job_id, site_id, plant_id, technician_id, status, created_at, data, created_by)
+             values (%s, %s, %s, %s, %s, %s, %s, %s::jsonb, %s)
              on conflict (company_id, job_id) do update set
                site_id = excluded.site_id, plant_id = excluded.plant_id,
                technician_id = excluded.technician_id, status = excluded.status,
                data = excluded.data, updated_at = now()""",
           tenant.current(), job["job_id"], job["site_id"], job["plant_id"], job["technician_id"], job["status"],
-          job["created_at"], json.dumps(job, ensure_ascii=False))
+          job["created_at"], json.dumps(job, ensure_ascii=False), tenant.current_user())
 
 
 def next_job_number() -> int:
@@ -154,7 +154,9 @@ def has_companies() -> bool:
 
 
 def company_for_key_hash(key_hash: str) -> str | None:
-    r = _owner_rows("select company_id from companies where key_hash = %s", key_hash)
+    # A company with personal logins no longer accepts its shared key.
+    r = _owner_rows("""select c.company_id from companies c where c.key_hash = %s
+                       and not exists (select 1 from members m where m.company_id = c.company_id)""", key_hash)
     return r[0][0] if r else None
 
 
@@ -187,3 +189,51 @@ def delete_company_rows(company_id: str) -> list[str]:
     _owner_rows("update companies set key_hash = null where company_id = %s", company_id)
     _has = (0.0, False)
     return paths
+
+
+# --------------------------------------------------------------- members
+# As the owner: the person's company is what we are trying to find out.
+_COLS = "user_id::text, company_id, email, name, role, must_change_password"
+
+
+def _member(row) -> dict | None:
+    if not row:
+        return None
+    return dict(zip(("user_id", "company_id", "email", "name", "role", "must_change_password"), row[0]))
+
+
+def member(user_id: str) -> dict | None:
+    import re
+    if not re.fullmatch(r"[0-9a-f-]{36}", user_id or ""):
+        return None
+    return _member(_owner_rows(f"select {_COLS} from members where user_id = %s", user_id))
+
+
+def member_by_email(email: str) -> dict | None:
+    return _member(_owner_rows(f"select {_COLS} from members where email = %s", email.lower()))
+
+
+def add_member(user_id: str, company_id: str, email: str, name: str, role: str) -> None:
+    _owner_rows("insert into members (user_id, company_id, email, name, role) values (%s, %s, %s, %s, %s)",
+                user_id, company_id, email.lower(), name, role)
+
+
+def set_must_change(user_id: str, value: bool) -> None:
+    _owner_rows("update members set must_change_password = %s where user_id = %s", value, user_id)
+
+
+def set_role(user_id: str, company_id: str, role: str) -> None:
+    _owner_rows("update members set role = %s where user_id = %s and company_id = %s", role, user_id, company_id)
+
+
+def remove_member(user_id: str) -> None:
+    _owner_rows("delete from members where user_id = %s", user_id)
+
+
+def members_of(company_id: str) -> list[dict]:
+    rows = _owner_rows(f"select {_COLS} from members where company_id = %s order by created_at", company_id)
+    return [_member([r]) for r in rows]
+
+
+def company_has_members(company_id: str) -> bool:
+    return bool(_owner_rows("select 1 from members where company_id = %s limit 1", company_id))
