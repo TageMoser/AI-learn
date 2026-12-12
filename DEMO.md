@@ -14,7 +14,7 @@ Chromium and a 1366 px laptop), on main with PR 1 merged.
 
 - [ ] Vercel: **Storage, Upstash Redis** connected. `/healthz` shows `"storage": "shared"`. Without it the job made on the phone can be missing on the laptop.
 - [ ] `DEMO_KEY` set. Open `https://<link>/?key=<DEMO_KEY>` once on the phone **and** the laptop. A shared link is then view-only.
-- [ ] Decide **with or without the key** (`AI_API_KEY`). Without it: samples and typing only, no microphone, and it can't fail on the network. With it: rehearse one real voice note on the same phone and network, and set `STT_LANGUAGE=sv`.
+- [ ] Decide **with or without the key** (`AI_API_KEY`). Without it: samples and typing only, no microphone, and it can't fail on the network. With it: rehearse one real voice note on the same phone and network, and set `STT_LANGUAGE=en` (the demo runs in English for now).
 - [ ] Tap **Reset demo data**, then **Reset**, on the manager screen so the list holds the three seeded jobs.
 - [ ] Open the link once 5 minutes before the meeting, to warm up a cold start (the first request after a quiet spell can take a few seconds).
 - [ ] Have the Render link or `uvicorn app.main:app` on the laptop as a fallback, and the static page (`docs/index.html`) as a last resort.
