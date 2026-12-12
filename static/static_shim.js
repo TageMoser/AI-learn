@@ -25,6 +25,22 @@ function fromNode(node, id, createdAt, tree, path) {
   return Object.assign(j, { created_at: createdAt, _tree: tree, _path: path });
 }
 
+// Photos: like the server without an AI key, the "analysis" comes from the unit
+// register (DATA.plants, made by the real demo stand-in), never from the image.
+// The picture itself is kept small, so it fits in this browser's storage.
+async function thumb(blob) {
+  try {
+    const bmp = await createImageBitmap(blob), k = Math.min(1, 640 / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", .72);
+  } catch (e) { return ""; }
+}
+function seenAt(plantId) {
+  const ps = jobs().flatMap(j => j.photos || []).filter(p => p.plant_id === plantId && p.analysis.location);
+  return ps.sort((a, b) => a.taken_at.localeCompare(b.taken_at)).pop();
+}
+
 async function api(path, opts = {}) {
   const method = opts.method || "GET";
   const body = opts.json || (opts.body instanceof FormData ? Object.fromEntries(opts.body.entries()) : {});
@@ -71,12 +87,28 @@ async function api(path, opts = {}) {
     j.questions.forEach(q => { if (q.answer === null) q.answer = false; });
     j.status = "approved"; j.approved_at = now(); persist(); return j;
   }
+  if ((m = path.match(/^\/api\/jobs\/([\w-]+)\/photos$/)) && method === "POST") {
+    const j = find(m[1]); j.photos = j.photos || [];
+    if (j.status === "approved") fail(400, "Already approved");
+    if (j.photos.length >= DATA.meta.max_photos_per_job) fail(400, `At most ${DATA.meta.max_photos_per_job} photos per job`);
+    const pid = body.plant_id || j.plant_id, base = DATA.plants[pid] || fail(400, "Unknown unit on this site");
+    const before = seenAt(pid), src = await thumb(body.image);
+    const p = { photo_id: `${j.job_id}-P${j.photos.length + 1}-${Date.now() % 1e8}`, taken_at: now(), plant_id: pid, hint: "",
+      analysis: { ...base, location: before ? before.analysis.location : base.location }, analysed_by: "demo", checks: [],
+      moved_from: "", image_kept: !!src, _src: src };
+    j.photos.push(p); persist();
+    return { ...j, photo: p, last_location: before ? before.analysis.location : "", moved: false };
+  }
   if ((m = path.match(/^\/api\/plants\/([\w-]+)\/record$/))) {
     const r = JSON.parse(JSON.stringify(DATA.records[m[1]] || fail(404, "Unit not found")));
     const mine = jobs().filter(j => j.plant_id === m[1] && j.status === "approved").map(j => ({
       job_id: j.job_id, date: j.approved_at.slice(0, 10), technician_name: j.technician_name, job_type_label: j.job_type_label,
       work_done: j.work_done, next_step: j.next_step, total_sek: j.total_sek }));
-    r.entries = mine.concat(r.entries); return r;
+    r.entries = mine.concat(r.entries);
+    const last = seenAt(m[1]);
+    if (last) Object.assign(r.memory, { location: last.analysis.location, location_date: last.taken_at.slice(0, 10), location_source: "photo",
+      identity: { equipment_type: last.analysis.equipment_type, manufacturer: last.analysis.manufacturer, refrigerant: last.analysis.refrigerant } });
+    return r;
   }
   fail(404, "Not found");
 }

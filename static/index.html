@@ -31,6 +31,7 @@
       <button class="round hide" id="mic" aria-label="Record a voice note"></button>
       <button class="round" id="send" aria-label="Send"></button>
     </div>
+    <input type="file" id="cam" accept="image/*" capture="environment" hidden>
   </div>
 </main>
 <script src="/static/common.js"></script>
@@ -46,6 +47,7 @@ const ICON = {
   mic: svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
   stop: svg('<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>'),
   check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  camera: svg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),
 };
 $("#send").innerHTML = ICON.send; $("#mic").innerHTML = ICON.mic;
 const DOTS = '<span class="dots"><i></i><i></i><i></i></span>';
@@ -253,7 +255,60 @@ async function done() {
   const b = await say(`Sent to your manager. Total ${kr(JOB.total_sek)}.`);       // never tell the engineer what they "missed"
   b.classList.add("sent"); b.insertAdjacentHTML("afterbegin", `<i class="ok">${ICON.check}</i>`);
   busy = false;
-  quick(`<button class="chip fill">New job</button>`, "one").firstChild.onclick = () => morph(null, start);
+  if (photoOk()) cap("A photo of the unit shows the next engineer where it is.");
+  after();
+}
+
+// ---- photos: after the job is sent, one or two photos of the unit go with it.
+// They tell the next engineer what the unit is and where it is, and flag a unit that moved.
+const siteOf = id => META.sites.find(s => s.site_id === id);
+const photoOk = () => JOB && JOB.status !== "approved" && siteOf(JOB.site_id)?.photos_allowed !== false && JOB.photos.length < META.max_photos_per_job;
+function after() {
+  const can = photoOk();
+  quick((can ? `<button class="chip photo" id="snap">${ICON.camera}${JOB.photos.length ? "Another photo" : "Add a photo"}</button>` : "") +
+    `<button class="chip fill" id="new">New job</button>`, can ? "two" : "one");
+  if (can) $("#snap").onclick = () => $("#cam").click();
+  $("#new").onclick = () => morph(null, start);
+}
+// A phone photo is several MB and often sideways: shrink it to 1600 px JPEG, upright, before it leaves the phone.
+async function shrink(file, max = 1600, q = .85) {
+  const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const k = Math.min(1, max / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height); bmp.close && bmp.close();
+  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error("no image")), "image/jpeg", q));
+}
+$("#cam").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f || busy) return;
+  let img; try { img = await shrink(f); } catch (err) { img = f; }     // a format the browser can't draw goes as it is; the server explains
+  photo(img);
+};
+async function photo(img) {
+  busy = true; quick(""); tidy(".cap, .undo");
+  const url = URL.createObjectURL(img);
+  const mine = add(`<img src="${url}" alt="Your photo of the unit">`, "b u pic");
+  const wait = add(DOTS, "b a");
+  const fd = new FormData(); fd.append("image", img, "photo.jpg"); fd.append("plant_id", JOB.plant_id);
+  try {
+    const [r] = await Promise.all([api(`/api/jobs/${JOB.job_id}/photos`, { method: "POST", body: fd }), sleep(calm ? 0 : 600)]);
+    JOB = r; wait.remove();
+    await read(r.photo);
+  } catch (e) {
+    wait.remove(); busy = false;
+    if (flaky(e)) return retry(e, () => { mine.remove(); photo(img); });
+    mine.remove(); bot(e.message);
+  }
+  busy = false; after();
+}
+// What the photo told us, as two short rows, then anything the manager needs to know.
+async function read(p) {
+  const a = p.analysis, what = a.equipment_type ? a.equipment_type[0].toUpperCase() + a.equipment_type.slice(1) : "";
+  const facts = [what && ["Unit", what], a.location && ["Where", a.location]].filter(Boolean);
+  await say("Saved with the job.", facts.length ? `<span class="got-l facts">${facts.map(([k, v]) => `<span><i>${k}</i>${esc(v)}</span>`).join("")}</span>` : "");
+  if (p.moved_from) await say(`Last time it was here: ${p.moved_from}. I've marked it as moved.`);
+  if (p.checks.length) await say(`${p.checks.join(" ")} Your manager will check it.`);
+  if (!a.location) await say("I can't tell from the photo where the unit is. Say it in your next note.");
 }
 
 // A typed reply to a check question, read by the same rules as a spoken one

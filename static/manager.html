@@ -26,6 +26,7 @@
     <div id="detail"></div>
   </div>
   <p class="center muted" id="resetbox"></p>
+  <dialog id="photo" aria-label="Photo from the engineer"></dialog>
 </main>
 <script src="/static/common.js"></script>
 <script>
@@ -93,6 +94,32 @@ function askLeave(id) {
   $("#leave-no").focus();
 }
 
+// Photos from the engineer: small in the header, full size on tap.
+const src = p => p._src || (p.image_kept ? `/api/photos/${encodeURIComponent(p.photo_id)}` : "");
+const label = a => a.equipment_type ? a.equipment_type[0].toUpperCase() + a.equipment_type.slice(1) : "Photo";
+const thumbBtn = (p, i) => src(p) ? `<button class="thumb" data-ph="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(src(p))}" alt=""></button>` : "";
+function viewPhoto(p) {
+  const a = p.analysis, d = $("#photo");
+  d.innerHTML = `<img src="${esc(src(p))}" alt="${esc(label(a))}"><div class="pc"><div><b>${esc(label(a))}</b>
+    ${a.location ? esc(a.location) : "Location not visible"}${p.moved_from ? `<div class="mv">Moved. Was: ${esc(p.moved_from)}</div>` : ""}
+    ${a.condition.length ? `<div>Seen: ${esc(a.condition.join(", "))}</div>` : ""}</div><button class="ghost" id="ph-x">Close</button></div>`;
+  $("#ph-x").onclick = () => d.close();
+  d.onclick = e => e.target === d && d.close();
+  d.showModal();
+}
+// What the site memory knows about this unit, above its job history.
+function memory(m) {
+  const id = m.identity || {}, how = m.location_source === "photo" ? "photo" : "said in a note";
+  const rows = [
+    m.location && ["Where it is", `${esc(m.location)} <span class="muted">(${how}, ${esc(m.location_date)})</span>`],
+    ...m.moves.map(x => ["Moved " + esc(x.date), "from " + esc(x.from)]),
+    id.equipment_type && ["Unit", esc(id.equipment_type)],
+    (id.manufacturer || id.model) && ["Make", esc([id.manufacturer, id.model, id.serial_number].filter(Boolean).join(" · "))],
+    id.refrigerant && ["Refrigerant", esc(id.refrigerant)],
+    m.last_condition.length && ["Last seen", esc(m.last_condition.join(", "))]].filter(Boolean);
+  return rows.length ? `<div class="mem"><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>` : "";
+}
+
 function drawDetail() {
   const j = JOBS.find(j => j.job_id === CUR);
   if (!j) { $("#detail").innerHTML = ""; return; }
@@ -107,12 +134,18 @@ function drawDetail() {
   const qs = j.questions.map(q => `<tr><td>${esc(q.text)}<div class="muted">${esc(why(q))}</div></td><td class="n"><b>${q.answer === null ? "–" : q.answer ? "Yes" : "No"}</b></td></tr>`).join("");
   const opts = META.price_list.filter(p => !lines.find(l => l.code === p.code)).map(p => `<option value="${esc(p.code)}">${esc(p.name)}</option>`).join("");
   const next = JOBS.find(x => x.status === "review" && x.job_id !== j.job_id);
+  const pics = j.photos || [], seen = [...pics].reverse().find(p => p.analysis.location);
+  const where = seen ? seen.analysis.location : j.location_said;
+  const checks = [...new Set(pics.flatMap(p => p.checks))];
   $("#detail").innerHTML = `<div class="card">
       <div class="head"><div><div class="ttl">${esc(j.job_type_label)}</div>
-        <div class="meta">${esc(j.site_name)} · ${esc(j.plant_name)} · ${esc(j.technician_name)}</div></div>
+        <div class="meta">${esc(j.site_name)} · ${esc(j.plant_name)} · ${esc(j.technician_name)}</div>
+        ${where || pics.length ? `<div class="where">${pics.map(thumbBtn).join("")}<span>${where ? `Unit is at: ${esc(where)}` : "Location not visible in the photo"}${pics.some(p => p.moved_from) ? ' <b class="mv">Moved</b>' : ""}</span></div>` : ""}</div>
         <span class="tag st-${j.status}">${STATUS[j.status]}</span></div>
       ${j.status === "questions" ? `<p class="hint">${esc(j.technician_name.split(" ")[0])} is still answering check questions. If you approve now, open questions count as no.</p>` : ""}
+      ${checks.map(c => `<p class="hint warn">${esc(c)} Check the unit register, or whether the photo shows another unit.</p>`).join("")}
       <div class="lns">${rows}</div>
+
       <div class="stick"><div class="foot"><div><div class="lab">Total excl. VAT</div>
         ${added > 0 ? `<div class="plus"><span class="dot"></span>${kr(added)} from check questions</div>` : ""}</div>
         <div class="amt">${kr(total)}</div></div>
@@ -129,6 +162,7 @@ function drawDetail() {
       </details>
     </div>`;
 
+  $("#detail").querySelectorAll("[data-ph]").forEach(b => b.onclick = () => viewPhoto(pics[b.dataset.ph]));
   $("#detail details").ontoggle = e => { OPEN = e.target.open; };
   const startEdit = () => { if (!EDIT) EDIT = j.lines.map(l => ({ ...l })); };
   const redraw = focus => { drawDetail(); if (focus) { const el = $(focus); el && el.focus(); } };
@@ -163,9 +197,9 @@ function drawDetail() {
     const box = $("#record"); box.innerHTML = '<p class="muted">Loading…</p>';
     try {
       const r = await api(`/api/plants/${j.plant_id}/record`);
-      HIST = r.entries.length ? `<table><thead><tr><th>Date</th><th>Job</th><th class="n">Amount</th></tr></thead><tbody>${r.entries.map(x =>
+      HIST = (r.memory ? memory(r.memory) : "") + (r.entries.length ? `<table><thead><tr><th>Date</th><th>Job</th><th class="n">Amount</th></tr></thead><tbody>${r.entries.map(x =>
         `<tr><td class="date">${esc(x.date)}</td><td>${esc(x.job_type_label)}<div class="muted">${esc(x.work_done)}</div></td><td class="n">${kr(x.total_sek)}</td></tr>`).join("")}</tbody></table>`
-        : '<p class="muted">No earlier jobs on this unit.</p>';
+        : '<p class="muted">No earlier jobs on this unit.</p>');
       redraw("#rec-link");
     } catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
   };

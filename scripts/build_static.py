@@ -22,7 +22,7 @@ import tempfile
 os.environ["RUNTIME_DIR"] = tempfile.mkdtemp()
 os.environ.pop("AI_API_KEY", None)
 
-from app import pipeline, service, store  # noqa: E402
+from app import photos, pipeline, service, store  # noqa: E402
 
 STATIC = store.ROOT / "static"
 OUT = store.ROOT / "docs" / "index.html"
@@ -53,7 +53,9 @@ def main(out=OUT) -> None:
                                   use_llm=False, job_id="N-X")
         trees.append(tree(job))
     data = {"meta": meta, "trees": trees, "seed": service.manager_jobs(), "catchrate": service.catchrate(),
-            "records": {pid: service.plant_record(pid) for pid in store.PLANTS}}
+            "records": {pid: service.plant_record(pid) for pid in store.PLANTS},
+            # what a photo of each unit reads as without an AI key (app/photos.py, demo_analysis)
+            "plants": {pid: photos.demo_analysis(p, "", "").model_dump() for pid, p in store.PLANTS.items()}}
 
     common = (STATIC / "common.js").read_text(encoding="utf-8")
     # a single file has no /static folder, so the font travels inside the stylesheet

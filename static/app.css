@@ -329,3 +329,25 @@ td.date{white-space:nowrap}
 .hint.leave{margin:0 0 12px;color:var(--ink)}
 .ln .qy .u{min-width:2.2em}
 .ln.ro .qy{gap:4px}.ln.ro .qy .u{min-width:0}
+/* photos: in the engineer chat, and on the manager's invoice */
+.b.pic{padding:0;background:none;overflow:hidden;border-radius:18px}
+.b.pic img{display:block;max-width:min(62vw,240px);max-height:300px}
+.got-l.facts span{grid-template-columns:3.4em 1fr}
+.chips.two .chip{min-height:54px;font-size:17px}
+.chip.photo{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.chip.photo svg{flex:none}
+.head .where{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-top:8px}
+.head .where span{flex:1 1 200px;margin-left:4px}
+.mv{color:var(--add-ink);font-weight:500}
+.thumb{flex:none;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--soft)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+dialog#photo{border:0;border-radius:16px;padding:0;max-width:min(92vw,760px);background:#fff;box-shadow:0 20px 60px -20px #0006}
+dialog#photo::backdrop{background:#0b0b09b3}
+dialog#photo img{display:block;max-width:100%;max-height:70vh;margin:0 auto}
+dialog#photo .pc{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:14px 16px;font-size:14px}
+dialog#photo .pc b{display:block;font-weight:500}
+dialog#photo .ghost{flex:none}
+.hint.warn{background:var(--add);color:var(--add-ink)}
+.mem{margin:4px 0 12px}
+.mem dl{display:grid;grid-template-columns:7.5em 1fr;gap:4px 12px;margin:0;font-size:14px}
+.mem dt{color:var(--muted)}.mem dd{margin:0}
