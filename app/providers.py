@@ -42,7 +42,7 @@ SYSTEM = f"""You turn a refrigeration engineer's spoken note about a finished se
 The note is transcribed speech, in English or Swedish, and may contain mishearings.
 Reply with ONLY a JSON object with exactly these fields:
 {{"job_type": str, "work_done": str, "labour_hours": number, "depot_hours": number,
-  "materials": [{{"code": str, "qty": number}}], "next_step": str, "location": str}}
+  "materials": [{{"code": str, "qty": number}}], "next_step": str, "location": str, "unpriced": [str]}}
 
 Rules:
 - Include only what the engineer says they did or used. Never guess materials.
@@ -50,6 +50,10 @@ Rules:
   "no need for nitrogen", "filter should be changed next visit"). Naming an item is not the same as using it.
 - If the note is only a question or a complaint and describes no work, return 0 hours and no materials.
 - If no time is said, labour_hours is 0. Never estimate it.
+- Use job_type "other" when the note does not clearly fit one of the others. Do not guess "alarm": that is only
+  for a fault or alarm someone called in.
+- unpriced: parts or work the engineer names that are not in the materials list (for example "cooling vent
+  system"), as short English names. They are never billed from here; the service manager prices them.
 - job_type is one of:
 {_TYPES}
 - materials.code is one of (skip materials that are not in the list):
@@ -102,6 +106,55 @@ def read_answer(question: str, reply: str) -> tuple[bool | None, int, int]:
             (usage.completion_tokens if usage else 0))
 
 
+CHAT_SYSTEM = f"""You are the assistant in a phone app for refrigeration service engineers. The engineer has just
+recorded a note about a finished job and you turned it into a draft work order. Now you are chatting with them
+to get the invoice right before it goes to their service manager. Talk like a helpful colleague: short, natural,
+specific to what they just said. One or two sentences. Reply in the engineer's language (English or Swedish).
+
+Each turn you get the job so far, the question that is open (if any), the recent conversation and the engineer's
+new message. Reply with ONLY a JSON object:
+{{"reply": str, "answer": "yes" | "no" | "unclear" | "none", "add": [{{"code": str, "qty": number}}],
+  "remove": [str], "labour_hours": number | null, "ask_less": [str], "done": boolean}}
+
+- reply: what you say back. Answer what they actually asked. If they ask why you ask about something, explain
+  with the numbers in "why" (how many similar jobs had it on the invoice) and that it is easy to forget small
+  items, then take their point. Never state prices or totals, the app shows those. Never say something was
+  added or removed unless it is in "add", "remove", or the answer is "yes". Do not repeat the open question
+  word for word; the Yes and No buttons stay on screen.
+- answer: their answer to the open question. "yes" only if they clearly say they did or used it. "no" if they
+  say they did not, including sarcastic or rhetorical replies ("why the hell would I use that?"). "unclear" if
+  they are answering but you cannot tell. "none" if the message is about something else or there is no open question.
+- add: items they now say they used that are not on the job yet. code must be one of the list below. Only what
+  they clearly say they used. Asking about an item, or naming it while saying they do not use it, adds nothing.
+- remove: codes on the job that they now say they did not use.
+- labour_hours: set only if they state or correct the time on site, otherwise null.
+- ask_less: codes they say they rarely or never use, or ask not to be asked about. Tell them you will ask about it
+  less often, only when it is very likely on a job like this.
+- done: true if they say that is everything.
+- If they mention a part or work that is not in the list, say it is not on the price list and that their manager
+  will price it. Do not pick a different item instead.
+
+Items:
+{_CODES}"""
+
+
+def converse(context: dict, message: str) -> tuple[dict, int, int]:
+    """One turn of the conversation. Returns (the model's JSON as a dict, input tokens, output tokens).
+    The reply is only a proposal: app/pipeline.py, chat() decides what actually changes on the invoice."""
+    r = _client(config.AI_BASE_URL, config.AI_API_KEY).with_options(timeout=12, max_retries=0).chat.completions.create(
+        model=config.LLM_MODEL, temperature=0.3, max_tokens=400,
+        response_format={"type": "json_object"},
+        messages=[{"role": "system", "content": CHAT_SYSTEM},
+                  {"role": "user", "content": json.dumps({**context, "engineer_says": message}, ensure_ascii=False)}])
+    text = _THINK.sub("", r.choices[0].message.content or "")
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end <= start:
+        raise ValueError(f"no JSON object in reply: {text[:120]!r}")
+    data = json.loads(text[start:end + 1])
+    usage = r.usage
+    return data, (usage.prompt_tokens if usage else 0), (usage.completion_tokens if usage else 0)
+
+
 _THINK = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
 
 
@@ -134,4 +187,6 @@ def parse_reply(text: str, transcript: str) -> dict:
     data["work_done"] = str(data.get("work_done") or "")
     data["next_step"] = str(data.get("next_step") or "")
     data["location"] = str(data.get("location") or "")[:160]
+    un = data.get("unpriced")
+    data["unpriced"] = [str(u)[:60] for u in un if isinstance(u, str) and u.strip()][:5] if isinstance(un, list) else []
     return data

@@ -103,6 +103,7 @@ def test_engine_matches_python(tmp_path):
     bad = []
     for c, p, j in zip(cs, py, js):
         p["fields"].pop("location", None), j["fields"].pop("location", None)
+        p["fields"].pop("unpriced", None)                       # only the language model fills this in
         if json.dumps(p, sort_keys=True) != json.dumps(j, sort_keys=True):
             diff = {k: (p[k], j[k]) for k in p if json.dumps(p[k], sort_keys=True) != json.dumps(j[k], sort_keys=True)}
             bad.append((c["note"][:80], diff))

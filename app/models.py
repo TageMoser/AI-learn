@@ -17,6 +17,7 @@ JobType = Literal[
     "sensor",           # Givarbyte / avfrostningsfel
     "preventive",       # Förebyggande underhåll
     "alarm",            # Larmutryckning / felsökning
+    "other",            # anything else: no guessing, and no check questions without similar jobs
 ]
 
 JOB_TYPE_LABEL: dict[str, str] = {
@@ -27,6 +28,7 @@ JOB_TYPE_LABEL: dict[str, str] = {
     "sensor": "Sensor / defrost fault",
     "preventive": "Preventive maintenance",
     "alarm": "Alarm call-out",
+    "other": "Service visit",
 }
 
 LineSource = Literal["note", "auto", "check_question", "manager", "history"]
@@ -154,6 +156,7 @@ class WorkOrderExtraction(BaseModel):
     materials: list[dict] = []           # [{"code": "LSPR", "qty": 1}]
     next_step: str = ""
     location: str = ""                   # where the unit is, if the note says it ("roof of building B")
+    unpriced: list[str] = []             # parts or work the note names that are not on the price list
 
 
 class PhotoAnalysis(BaseModel):
@@ -208,6 +211,9 @@ class DraftWorkOrder(BaseModel):
     structured_by: str = ""              # "llm" or "rules"
     location_said: str = ""              # where the unit is, from the note (site memory without photos)
     photos: list[JobPhoto] = []
+    unpriced: list[str] = []             # named in the note, not on the price list: the manager prices it
+    chat: list[dict] = []                # the conversation after the draft: [{"who": "engineer"|"app", "text": ...}]
+    ask_less: list[str] = []             # items this engineer said they rarely use (matching.py asks them less)
 
 
 class PlantRecordEntry(BaseModel):

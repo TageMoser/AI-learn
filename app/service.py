@@ -278,10 +278,42 @@ def add_more(job_id: str, text: str = "", duration_seconds: float = 0, audio: by
     return {**_view(store.save(job)), "heard": text, "added_lines": [l.model_dump() for l in added]}
 
 
+def chat(job_id: str, text: str = "", duration_seconds: float = 0, audio: bytes | None = None,
+         filename: str = "say.webm") -> dict:
+    """Anything the engineer says or types after the draft: an answer in their own
+    words, something to add, a correction, a question back. See pipeline.chat."""
+    job = _job(job_id)
+    if job.status == "approved":
+        raise ServiceError(400, "Already approved")
+    text, seconds = text.strip()[:600], 0.0
+    if audio is not None:
+        if config.MOCK:
+            raise ServiceError(400, "Voice needs an API key. Type instead.")
+        if len(audio) > MAX_AUDIO_BYTES:
+            raise ServiceError(413, "The recording is too long")
+        _need_ai_budget()
+        seconds = _audio_seconds(max(0.0, min(float(duration_seconds or 0), 600)), audio)
+        _charge(_stt_sek(seconds))
+        try:
+            text = providers.transcribe(audio, filename).strip()[:600]
+        except Exception as e:
+            print(f"[stt] failed: {e!r}")
+            raise ServiceError(502, "Couldn't hear that. Try again or type it.")
+        job.cost.stt_seconds += seconds
+    if not text:
+        raise ServiceError(400, "I didn't catch anything. Try again or type it.")
+    before = job.cost.llm_sek
+    r = pipeline.chat(job, text, _ai_ok(), "voice" if audio is not None else "text")
+    _charge(job.cost.llm_sek - before)
+    return {**_view(store.save(job)), "heard": text, "reply": r["reply"], "added_lines": [l.model_dump() for l in r["added"]],
+            "removed": r["removed"], "answered": r["answered"], "done": r["done"], "replied_by": r["by"]}
+
+
 def manager_jobs() -> list[dict]:
     store.refresh()
     jobs = sorted(store.JOBS.values(), key=lambda j: j.created_at, reverse=True)
-    return [_view(j) for j in jobs]
+    # The conversation stays between the engineer and the app: the manager sees the work order, not the chat.
+    return [{**_view(j), "chat": [], "ask_less": []} for j in jobs]
 
 
 def recent_units(technician_id: str, limit: int = 8) -> list[dict]:

@@ -103,6 +103,11 @@ def qty_before(sentence: str, unit_words: str) -> float | None:
 _BROKEN = re.compile(r"dead|fail|seized|broke|haveri|skurit|sönder|trasig")
 
 
+_FAULT = re.compile(r"alarm|larm|call[- ]?out|called out|utryckning|jour|trip|pressure|tryck|pressostat|reset|återställ|"
+                    r"contactor|kontaktor|fault|fel\b|down\b|stopp|stood still|not running|wouldn't start|restart|omstart|"
+                    r"error|breaker|fuse|säkring|panick|urgent|akut|emergency|tempera|warm|varm|thaw|iced|ice |frost|is ")
+
+
 def classify(text: str) -> str:
     t = text.lower()
     has = lambda *words: any(w in t for w in words)
@@ -127,7 +132,10 @@ def classify(text: str) -> str:
         return "fan_motor"
     if has("sensor", "defrost", "givare", "avfrostning"):
         return "sensor"
-    return "alarm"
+    # A call-out is a fault someone reported. A note with none of these words
+    # ("changed their cooling vent thing") is not one: call it a service visit
+    # and ask nothing, instead of guessing and asking about out-of-hours work.
+    return "alarm" if _FAULT.search(t) else "other"
 
 
 # ---- trade slang. Written from how engineers talk, not from the generator's

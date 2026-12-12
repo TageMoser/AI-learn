@@ -117,6 +117,13 @@ async def add_more(job_id: str, text: str = Form(""), duration_seconds: float = 
     return service.add_more(job_id, text, duration_seconds, data, (audio.filename if audio else None) or "more.webm")
 
 
+@app.post("/api/jobs/{job_id}/chat")
+async def chat(job_id: str, text: str = Form(""), duration_seconds: float = Form(0),
+               audio: Optional[UploadFile] = File(None)) -> dict:
+    data = await audio.read(service.MAX_AUDIO_BYTES + 1) if audio is not None else None
+    return service.chat(job_id, text, duration_seconds, data, (audio.filename if audio else None) or "say.webm")
+
+
 @app.get("/api/manager/jobs")
 def manager_jobs() -> list[dict]:
     return service.manager_jobs()
