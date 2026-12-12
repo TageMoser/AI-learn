@@ -358,16 +358,32 @@ button.unit i{font-style:normal;color:var(--muted);flex:none;font-weight:500}
 @keyframes note{0%{opacity:0}10%,75%{opacity:1}100%{opacity:0}}
 
 /* ---------- sign in ---------- */
-main.signin{max-width:440px;padding-top:48px}
+main.signin{max-width:440px;padding-top:40px}
 main.signin .h1{margin:0 0 4px}
 .who-g h3{font-size:12px;font-weight:500;color:var(--muted);margin:24px 0 8px}
 .who-l{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-button.who-b{background:var(--bg);color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;height:auto;min-height:48px;padding:10px 14px;text-align:left;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;line-height:1.35}
+button.who-b{background:var(--bg);color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;height:auto;min-height:52px;padding:10px 14px;text-align:left;display:flex;align-items:center;gap:12px;line-height:1.35;font-weight:400}
 button.who-b:last-child{border-bottom:0}
 button.who-b::after{content:"";width:7px;height:7px;flex:none;border-right:1.5px solid var(--faint);border-top:1.5px solid var(--faint);transform:rotate(45deg);margin-right:3px}
 @media(hover:hover){button.who-b:hover{background:var(--canvas)}}
-button.who-b b{font-weight:500;font-size:14px;flex:1}
-button.who-b span{font-size:13px;color:var(--muted);font-weight:400}
+button.who-b .av{flex:none;width:32px;height:32px;border-radius:50%;background:var(--soft);border:1px solid var(--line);color:var(--ink-2);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:500}
+button.who-b .av.o{background:var(--ink);border-color:var(--ink);color:#fff}
+button.who-b .nm{flex:1;min-width:0;display:flex;flex-direction:column}
+button.who-b b{font-weight:500;font-size:14px}
+button.who-b .nm span{font-size:13px;color:var(--muted)}
+/* desktop: a real sign-in page, office on the left, the whole team visible at once */
+@media(min-width:760px){
+main.signin{max-width:1040px;padding:56px 40px}
+main.signin>.muted{font-size:14px}
+.who-g{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto auto;grid-auto-flow:column;column-gap:40px;margin-top:12px}
+.who-g h3{margin:24px 0 10px}
+#engineers{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;border:0;border-radius:0;overflow:visible;align-content:start}
+#engineers button.who-b,#office button.who-b{border:1px solid var(--line);border-radius:var(--radius);min-height:56px}
+#office{border:0;overflow:visible}
+#office button.who-b{min-height:76px;padding:14px 16px}
+@media(hover:hover){#engineers button.who-b:hover,#office button.who-b:hover{border-color:var(--edge);background:var(--canvas)}}
+#engineers button.who-b::after{display:none}
+}
 
 /* ---------- engineer: my jobs ---------- */
 main.mine{max-width:640px}
