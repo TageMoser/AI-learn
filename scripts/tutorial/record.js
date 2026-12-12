@@ -92,7 +92,7 @@ body{background:#f4f4f5}
   await tap(L('#find'), 300); await L('#find').pressSequentially('Arboga', { delay: 90 }); await wait(900);
   await tap(L('button.pick >> nth=0'), 1000);
   await app.waitForSelector('#text');
-  await say('<i>Engineer</i> Step 2', 'Describe the job in your own words', 'Say it or type it: what you did, what you used, how long it took. No forms, no item codes.');
+  await say('<i>Engineer</i> Step 2', 'Describe the job in your own words', 'Tap the mic and say it, or type it: what you did, what you used, how long it took.');
   await wait(2600);
   await tap(L('#text'), 300);
   await L('#text').pressSequentially('Low pressure on the freezer room, did a leak search. Found a leak on a Schrader valve and fixed it. Went over the fittings with leak spray. Pressure-tested with nitrogen. On site for three and a half hours.', { delay: 22 });
@@ -115,9 +115,14 @@ body{background:#f4f4f5}
       await wait(3200); first = false;
     } else { await tap(L('#quick .chip[data-a="0"]'), 1100); }
   }
-  await say('<i>Engineer</i> Step 5', 'Send it to the office', 'Anything else to add can be typed now. Otherwise you\'re done.');
-  await wait(2000);
-  await tap(L('#quick .chip.fill'), 1400);
+  await say('<i>Engineer</i> Step 5', 'Add anything the questions missed', 'Tap Yes, add more, then say or type it. It is priced and added to the invoice.');
+  await wait(2400);
+  await tap(L('#more-yes'), 600);
+  await L('#text').pressSequentially('Also replaced the filter drier', { delay: 35 }); await wait(500);
+  await tap(L('#send'), 300); await app.waitForSelector('.got-l >> text=Filter drier'); await wait(2600);
+  await say('<i>Engineer</i> Step 5', 'Send it to the office', 'No, that\'s all sends the work order to your manager.');
+  await wait(1800);
+  await tap(L('#more-no'), 1400);
   await app.waitForSelector('#snap');
   await say('<i>Engineer</i> Step 6', 'Add a photo of the unit', 'The app reads the nameplate and where the unit is, so the next engineer finds it.');
   await wait(2600);
