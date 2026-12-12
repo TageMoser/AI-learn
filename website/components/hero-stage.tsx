@@ -199,7 +199,7 @@ export function HeroStage({ children, narrow = false }: { children: React.ReactN
   const panels = [
     'left-[-9%] top-[14%] h-[78%] w-[46%] bg-brand',
     'right-[-17%] top-[-13%] h-[88%] w-[74%] bg-ink',
-    'right-[-11%] bottom-[-20%] h-[50%] w-[70%] bg-brand-soft',
+    'right-[-11%] bottom-[-27%] h-[56%] w-[70%] bg-brand-soft',
   ]
   // field photos on two of the panels (their colours show while the photos load);
   // the first panel stays plain orange

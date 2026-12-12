@@ -245,7 +245,7 @@ export default function Page() {
             </div>
 
             <div className="hidden lg:block">
-              <div className="sticky top-24 pb-16 pt-14">
+              <div className="sticky top-24 pb-36 pt-14">
                 <div className="intro intro-scale w-full" style={{ '--d': '400ms' } as React.CSSProperties}>
                   <HeroStage>
                     <WorkOrderDemo />
