@@ -138,6 +138,11 @@ class CostBreakdown(BaseModel):
     total_sek: float = 0.0
     stt_model: str = ""
     llm_model: str = ""
+    # Photo analysis (app/photos.py). Zero on jobs without photos.
+    vision_input_tokens: int = 0
+    vision_output_tokens: int = 0
+    vision_sek: float = 0.0
+    vision_model: str = ""
 
 
 class WorkOrderExtraction(BaseModel):
@@ -148,6 +153,35 @@ class WorkOrderExtraction(BaseModel):
     depot_hours: float = Field(default=0, ge=0)
     materials: list[dict] = []           # [{"code": "LSPR", "qty": 1}]
     next_step: str = ""
+    location: str = ""                   # where the unit is, if the note says it ("roof of building B")
+
+
+class PhotoAnalysis(BaseModel):
+    """What the vision model (or the demo stand-in) reads off one photo.
+    Every field is optional: a photo of a dark corner may give only a location."""
+    equipment_type: str = ""             # "condensing unit", "plug-in display case"
+    manufacturer: str = ""
+    model: str = ""
+    serial_number: str = ""
+    refrigerant: str = ""                # as a price code when it is one we know, e.g. R449A
+    components: list[str] = []           # visible parts: "scroll compressor", "sight glass"
+    location: str = ""                   # one line: where the unit is
+    location_cues: list[str] = []        # what the location is read from: signs, room numbers
+    condition: list[str] = []            # visible faults: oil stains, ice, corrosion
+    plate_text: str = ""                 # text read off the rating plate, verbatim
+    confidence: float = 0.0              # 0-1, the model's own view of the photo
+
+
+class JobPhoto(BaseModel):
+    photo_id: str
+    taken_at: str
+    plant_id: str
+    hint: str = ""                       # what the engineer typed or said with the photo
+    analysis: PhotoAnalysis
+    analysed_by: Literal["vision", "demo"] = "demo"
+    checks: list[str] = []               # where the photo disagrees with the unit register
+    moved_from: str = ""                 # last known location, when this photo shows another
+    image_kept: bool = False             # False when storage was off or the image too big
 
 
 JobStatus = Literal["questions", "review", "approved"]
@@ -171,6 +205,8 @@ class DraftWorkOrder(BaseModel):
     added_sek: float = 0.0               # SEK from check questions
     approved_at: Optional[str] = None
     structured_by: str = ""              # "llm" or "rules"
+    location_said: str = ""              # where the unit is, from the note (site memory without photos)
+    photos: list[JobPhoto] = []
 
 
 class PlantRecordEntry(BaseModel):

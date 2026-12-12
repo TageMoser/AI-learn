@@ -13,7 +13,7 @@ from typing import Optional
 from fastapi import FastAPI, File, Form, Request, UploadFile
 import hmac
 
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -35,7 +35,10 @@ async def guard(request: Request, call_next):
     so a link shared in an email can't wipe the demo or spend AI money."""
     key = config.DEMO_KEY
     given = request.query_params.get("key")
-    if key and request.url.path.startswith("/api/") and request.method != "GET":
+    # Photos of a customer's site are more private than a job's text, so with a
+    # key set they need it to be viewed too.
+    private = request.method != "GET" or request.url.path.startswith("/api/photos/")
+    if key and request.url.path.startswith("/api/") and private:
         sent = request.cookies.get("demo_key") or request.headers.get("x-demo-key") or given or ""
         if not hmac.compare_digest(sent.encode(), key.encode()):
             return JSONResponse({"detail": "This demo is read-only on this device. Open the link with its key."},
@@ -121,6 +124,40 @@ def approve(job_id: str) -> dict:
 @app.get("/api/plants/{plant_id}/record")
 def plant_record(plant_id: str) -> dict:
     return service.plant_record(plant_id)
+
+
+@app.post("/api/jobs/{job_id}/photos")
+async def add_photo(job_id: str, image: UploadFile = File(...), hint: str = Form(""), plant_id: str = Form("")) -> dict:
+    """A photo with the job report: what the unit is and where it is go into the site memory."""
+    from .photos import MAX_PHOTO_BYTES
+    data = await image.read(MAX_PHOTO_BYTES + 1)
+    return service.add_photo(job_id, data, hint, plant_id)
+
+
+@app.delete("/api/jobs/{job_id}/photos/{photo_id}")
+def delete_photo(job_id: str, photo_id: str) -> dict:
+    return service.delete_photo(job_id, photo_id)
+
+
+@app.get("/api/photos/{photo_id}")
+def get_photo(photo_id: str) -> Response:
+    data, kind = service.get_photo(photo_id)
+    return Response(data, media_type=kind, headers={"Cache-Control": "private, max-age=86400"})
+
+
+@app.get("/api/sites/{site_id}/memory")
+def site_memory(site_id: str) -> dict:
+    return service.site_memory(site_id)
+
+
+class PhotoPolicyIn(BaseModel):
+    allowed: bool
+    note: str = ""
+
+
+@app.put("/api/sites/{site_id}/photo-policy")
+def photo_policy(site_id: str, body: PhotoPolicyIn) -> dict:
+    return service.set_photo_policy(site_id, body.allowed, body.note)
 
 
 @app.get("/api/catchrate")
