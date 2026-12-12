@@ -42,7 +42,7 @@ SYSTEM = f"""You turn a refrigeration engineer's spoken note about a finished se
 The note is transcribed speech, in English or Swedish, and may contain mishearings.
 Reply with ONLY a JSON object with exactly these fields:
 {{"job_type": str, "work_done": str, "labour_hours": number, "depot_hours": number,
-  "materials": [{{"code": str, "qty": number}}], "next_step": str}}
+  "materials": [{{"code": str, "qty": number}}], "next_step": str, "location": str}}
 
 Rules:
 - Include only what the engineer says they did or used. Never guess materials.
@@ -54,6 +54,8 @@ Rules:
 - Refrigerant is in kg, oil in litres, everything else in pieces.
 - work_done: one or two short, factual sentences in English.
 - next_step: the follow-up the engineer suggests, in English, or an empty string.
+- location: where the unit is, in English, only if the engineer says it (for example "roof of building B",
+  "basement plant room"), otherwise an empty string. Say it was moved if the engineer says so.
 - Read trade terms generously (for example "leak sprej" is leak-detection spray, "four four nine" is R449A)."""
 
 
@@ -101,4 +103,5 @@ def parse_reply(text: str, transcript: str) -> dict:
                          for m in mats if isinstance(m, dict)]
     data["work_done"] = str(data.get("work_done") or "")
     data["next_step"] = str(data.get("next_step") or "")
+    data["location"] = str(data.get("location") or "")[:160]
     return data

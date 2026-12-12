@@ -15,6 +15,7 @@ A pilot would swap both for Postgres.
 """
 from __future__ import annotations
 
+import base64
 import json
 import os
 import threading
@@ -115,10 +116,99 @@ def save(job: DraftWorkOrder) -> DraftWorkOrder:
 def reset() -> None:
     with _lock:
         JOBS.clear()
+        SITE_SETTINGS.clear()
         if SHARED:
             _kv("DEL", _HASH)
-        elif _file.exists():
-            _file.unlink()
+            _kv("DEL", _PHOTOS)
+            _kv("DEL", _SETTINGS)
+        else:
+            for f in (_file, _settings_file()):
+                if f.exists():
+                    f.unlink()
+            for f in (RUNTIME / "photos").glob("*") if (RUNTIME / "photos").exists() else ():
+                f.unlink()
+
+
+# ------------------------------------------------------------ site settings
+# Per-site switches the manager can change, for now only whether photos are
+# allowed. Kept apart from sites.json, which is generated data.
+SITE_SETTINGS: dict[str, dict] = {}
+_SETTINGS = _HASH + ":sites"
+
+
+def _settings_file() -> Path:
+    return RUNTIME / "site_settings.json"
+
+
+def site_settings(site_id: str) -> dict:
+    if SHARED:
+        raw = _kv("HGET", _SETTINGS, site_id)
+        if raw is not None:
+            SITE_SETTINGS[site_id] = json.loads(raw)
+    elif not SITE_SETTINGS and _settings_file().exists():
+        SITE_SETTINGS.update(json.loads(_settings_file().read_text(encoding="utf-8")))
+    return SITE_SETTINGS.get(site_id, {})
+
+
+def save_site_settings(site_id: str, settings: dict) -> dict:
+    with _lock:
+        SITE_SETTINGS[site_id] = settings
+        if SHARED:
+            _kv("HSET", _SETTINGS, site_id, json.dumps(settings, ensure_ascii=False))
+            return settings
+        try:
+            RUNTIME.mkdir(parents=True, exist_ok=True)
+            _settings_file().write_text(json.dumps(SITE_SETTINGS, ensure_ascii=False), encoding="utf-8")
+        except OSError as e:
+            print(f"[store] could not write {_settings_file()}: {e!r}")
+    return settings
+
+
+# ------------------------------------------------------------------ photos
+# The image itself, apart from the job so a job stays small to load. On
+# shared storage a big image is not kept (Upstash's free tier caps a request
+# at 1 MB); what was read off it is still kept on the job.
+_PHOTOS = _HASH + ":photos"
+MAX_SHARED_PHOTO_BYTES = 700_000
+
+
+def save_photo(photo_id: str, data: bytes, content_type: str) -> bool:
+    if SHARED:
+        if len(data) > MAX_SHARED_PHOTO_BYTES:
+            return False
+        _kv("HSET", _PHOTOS, photo_id, json.dumps({"type": content_type, "b64": base64.b64encode(data).decode()}))
+        return True
+    try:
+        folder = RUNTIME / "photos"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / photo_id).write_bytes(data)
+        (folder / f"{photo_id}.type").write_text(content_type, encoding="utf-8")
+        return True
+    except OSError as e:
+        print(f"[store] could not keep photo {photo_id}: {e!r}")
+        return False
+
+
+def load_photo(photo_id: str) -> tuple[bytes, str] | None:
+    if SHARED:
+        raw = _kv("HGET", _PHOTOS, photo_id)
+        if raw is None:
+            return None
+        d = json.loads(raw)
+        return base64.b64decode(d["b64"]), d["type"]
+    f = RUNTIME / "photos" / photo_id
+    if not f.exists():
+        return None
+    return f.read_bytes(), (RUNTIME / "photos" / f"{photo_id}.type").read_text(encoding="utf-8")
+
+
+def delete_photo(photo_id: str) -> None:
+    if SHARED:
+        _kv("HDEL", _PHOTOS, photo_id)
+        return
+    for f in (RUNTIME / "photos" / photo_id, RUNTIME / "photos" / f"{photo_id}.type"):
+        if f.exists():
+            f.unlink()
 
 
 def next_job_id() -> str:

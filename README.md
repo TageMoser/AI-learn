@@ -227,11 +227,49 @@ committed notes, so the honest number is from notes it was not tuned on: 1 to 5
 of 150 still differ on three freshly generated sets (seeds 4242, 7, and 99 with
 unseen vocabulary). The rest is a job for the language model.
 
+## Photos and site memory
+
+Voice alone misses *where* a unit is and which one it is, and units get moved
+between buildings. So a job report can carry one or two photos. A vision model
+reads what each photo shows and saves it on the job, which makes every job
+report also build the site's memory, with no extra work for the technician.
+
+- **What it reads** (`app/photos.py`): equipment type, brand, model, serial and
+  refrigerant from the rating plate, visible parts, visible faults, and where
+  the unit is (roof, plant room, building or room names on signs).
+- **Moved units**: the new location is compared with the last one known for
+  that unit. "Roof of building A" and then "basement, building B" is marked as a
+  move. "Plant room in the cellar" and "basement plant room" is the same place.
+- **Register checks**: when the plate disagrees with the unit register (brand
+  or refrigerant), the job says so. Nothing is changed silently.
+- **No camera allowed**: photos can be switched off per site
+  (`PUT /api/sites/{id}/photo-policy`, or `NO_PHOTO_SITES`). The voice note
+  still feeds the memory: when the technician says where the unit is, the
+  language model (or the free rules) picks it up as `location_said`.
+- **Privacy**: `KEEP_PHOTOS=0` keeps only what was read off a photo, never the
+  image. A technician can delete a photo before approval. With `DEMO_KEY` set,
+  photos can only be viewed with the key.
+- **Model**: `VISION_MODEL`, by default the same Qwen 3.6 that structures notes
+  (it takes images on Scaleway). `mistral-small-3.2-24b-instruct-2506` is the
+  other serverless option there. About 2,000 tokens per photo, around 0.01 SEK.
+- **Without a key** the demo stand-in fills in the analysis from the unit
+  register and the words typed with the photo. It never looks at the image, and
+  the job marks it `analysed_by: "demo"`.
+
+| Endpoint | What it does |
+|---|---|
+| `POST /api/jobs/{id}/photos` | form: `image` (JPEG, PNG or WebP), optional `hint`, optional `plant_id` for another unit on the site. Returns the job plus `photo`, `last_location`, `moved`. |
+| `DELETE /api/jobs/{id}/photos/{photo_id}` | take a photo back |
+| `GET /api/photos/{photo_id}` | the image, if kept |
+| `GET /api/sites/{id}/memory` | per unit: where it is now and how that is known, moves, what the plate says, last visible faults, photos |
+| `PUT /api/sites/{id}/photo-policy` | `{"allowed": false, "note": "No cameras in the dairy"}` |
+| `GET /api/plants/{id}/record` | now also has `memory` for that unit |
+
 ## Data shapes
 
 All in `app/models.py`: `PriceItem`, `Site`, `Plant`, `Technician`, `PastJob`,
 `InvoiceLine`, `DraftWorkOrder`, `CheckQuestion` (with `Evidence`),
-`CostBreakdown`, `PlantRecordEntry`. The API is documented at `/docs`.
+`CostBreakdown`, `PlantRecordEntry`, `PhotoAnalysis`, `JobPhoto`. The API is documented at `/docs`.
 
 ## Not done yet
 

@@ -16,11 +16,17 @@ STT_MODEL = os.getenv("STT_MODEL", "whisper-large-v3")
 # Empty = let Whisper detect the language. Set to "sv" for the Swedish pilot.
 STT_LANGUAGE = os.getenv("STT_LANGUAGE", "")
 LLM_MODEL = os.getenv("LLM_MODEL", "qwen3.6-35b-a3b")
+# Reads equipment photos (app/photos.py). Qwen 3.6 is the same model that
+# structures notes and takes images on Scaleway; mistral-small-3.2-24b-instruct-2506
+# is the other serverless vision model there worth trying.
+VISION_MODEL = os.getenv("VISION_MODEL", LLM_MODEL)
 
 # Prices used by the cost meter (EUR, Scaleway list prices, Dec 2026).
 STT_EUR_PER_MIN = float(os.getenv("STT_EUR_PER_MIN", "0.003"))
 LLM_EUR_PER_M_IN = float(os.getenv("LLM_EUR_PER_M_IN", "0.25"))
 LLM_EUR_PER_M_OUT = float(os.getenv("LLM_EUR_PER_M_OUT", "1.50"))
+VISION_EUR_PER_M_IN = float(os.getenv("VISION_EUR_PER_M_IN", str(LLM_EUR_PER_M_IN)))
+VISION_EUR_PER_M_OUT = float(os.getenv("VISION_EUR_PER_M_OUT", str(LLM_EUR_PER_M_OUT)))
 SEK_PER_EUR = float(os.getenv("SEK_PER_EUR", "11.0"))
 
 MOCK = not AI_API_KEY
@@ -58,3 +64,11 @@ DEMO_KEY = os.getenv("DEMO_KEY", "")
 # above. When it is used up, notes are structured by the free rules and voice
 # is refused with a request to type. 20 SEK is several hundred demo jobs.
 AI_BUDGET_SEK_PER_DAY = float(os.getenv("AI_BUDGET_SEK_PER_DAY", "20"))
+
+# Photos (app/photos.py). KEEP_PHOTOS=0 keeps only what was read off a photo,
+# never the image itself: for customers who allow photos for the job but not
+# on file. NO_PHOTO_SITES lists sites that ban cameras (comma-separated ids);
+# the manager can also switch photos off per site in the app.
+KEEP_PHOTOS = _flag("KEEP_PHOTOS")
+NO_PHOTO_SITES = {s.strip() for s in os.getenv("NO_PHOTO_SITES", "").split(",") if s.strip()}
+MAX_PHOTOS_PER_JOB = int(os.getenv("MAX_PHOTOS_PER_JOB", "4"))
