@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#212121">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23212121'/%3E%3Cpath d='M8 13v6M12 9v14M16 12v8M20 8v16M24 13v6' stroke='%23fc5e0d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="manifest" href="/static/manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Billing</title>
 <link rel="stylesheet" href="/static/app.css">
 </head>
@@ -28,7 +28,7 @@
 <script>
 // Approved invoices leave here for the invoicing system as a CSV file.
 let B_JOBS = [], TAB = "ready", PICKED = new Set(), LAST = null;
-const shortDate = iso => iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
+const shortDate = shortDay;
 function rowsFor() { return B_JOBS.filter(j => j.status === "approved" && (TAB === "ready" ? !j.exported_at : !!j.exported_at)); }
 function draw() {
   const rows = rowsFor(), ready = B_JOBS.filter(j => j.status === "approved" && !j.exported_at).length;

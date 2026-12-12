@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#212121">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23212121'/%3E%3Cpath d='M8 13v6M12 9v14M16 12v8M20 8v16M24 13v6' stroke='%23fc5e0d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="manifest" href="/static/manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Work order by voice</title>
 <link rel="stylesheet" href="/static/app.css">
 </head>
@@ -64,9 +64,9 @@ function add(html, cls) {
 }
 const me = t => add(esc(t), "b u"), cap = (t, r) => add(esc(t), "cap" + (r ? " r" : ""));
 const bot = t => add(esc(t), "b a");
-// The assistant "types" for a moment before each line, so replies do not jump in.
+// One line from the app: plain text, plus optional rows (what was just added).
 async function say(text, html) {
-  const b = add(DOTS, "b a"); await sleep(calm ? 0 : 420);
+  const b = add("", "b a");
   b.textContent = text; if (html) { b.insertAdjacentHTML("beforeend", html); b.classList.add("got"); }
   bottom(); return b;
 }
@@ -107,17 +107,17 @@ function start() {
   mode("note"); strip(false);
   const { s, p } = plantOf(PLANT);
   $("#unit-t").textContent = `${s.name} · ${p.name}`;
-  add(`<div class="k">${esc(s.name)}</div><div class="t">What did you do on the job?</div>
-    <div class="s">${META.static ? "Pick a sample job below to try it." : "Tell it like you would tell a colleague. I write the work order."}</div>
-    ${META.mock ? "" : `<button class="talk" id="talk" aria-label="Record a voice note">${ICON.mic}</button><div class="talkcap">Tap to talk</div>`}`, "hero");
+  add(`<div class="t">Describe the job</div>
+    <div class="s">${META.static ? "Start from a sample job below." : META.mock ? "Type the work, parts and time, or start from a sample job below." : "Say or type the work, parts and time. You get a draft work order to check."}</div>
+    ${META.mock ? "" : `<button class="talk" id="talk" aria-label="Record a voice note">${ICON.mic}</button><div class="talkcap">Tap to record</div>`}`, "hero");
   if ($("#talk")) $("#talk").onclick = () => $("#mic").onclick();
   samples();
 }
 const unitRow = (id, sub) => { const { s, p } = plantOf(id); return `<button class="pick" data-p="${esc(id)}"><b>${esc(p.name)}</b><span>${esc(s.name)} · ${esc(s.city)}${sub ? " · " + esc(sub) : ""}</span></button>`; };
-const ago = d => { const n = Math.round((Date.now() - new Date(d + "T12:00")) / 864e5); return n <= 0 ? "today" : n === 1 ? "yesterday" : n < 14 ? `${n} days ago` : new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
+const ago = d => { const n = Math.round((Date.now() - new Date(d + "T12:00")) / 864e5); return n <= 0 ? "today" : n === 1 ? "yesterday" : n < 14 ? `${n} days ago` : shortDay(d); };
 async function pick() {
   mode("pick"); strip(false);
-  const hero = add(`<div class="k">Hi ${esc(ME_.name.split(" ")[0])}</div><div class="t">Which unit are you at?</div>${META.mock ? '<div class="s">Or tap a sample job below to try it.</div>' : ""}
+  const hero = add(`<div class="t">Choose a unit</div><div class="s">${META.mock ? "Search, pick a recent one, or start from a sample job below." : "Search by site, unit or town."}</div>
     <input type="search" id="find" placeholder="Search site, unit or town" aria-label="Search site, unit or town" autocomplete="off">
     <div class="picks" id="picks" aria-live="polite"></div>`, "hero pickhero");
   const g = GEN, list = $("#picks", hero), find = $("#find", hero);
@@ -196,7 +196,7 @@ async function send(text, blob, secs, ext, from) {
   } catch (e) {
     wait.remove(); busy = false;
     if (flaky(e)) return retry(e, () => { mine.remove(); send(text, blob, secs, ext); });
-    bot(e.message); if (text && !META.static) { $("#text").value = text; swap(); }      // e.g. "I didn't catch the job": let them fix the note
+    bot(e.message); if (text && !META.static) { $("#text").value = text; swap(); }      // e.g. no job found in the note: let them fix it
     samples();
   }
 }
@@ -241,7 +241,7 @@ async function answer(q, yes, viaVoice, from) {
           total();
           while (ok.nextSibling) ok.nextSibling.remove();
           quick("");
-          ok.textContent = "Okay, I took it off."; ok.classList.remove("got"); mine.textContent = "No";
+          ok.textContent = "Removed."; ok.classList.remove("got"); mine.textContent = "No";
           busy = false; next();
         } catch (e) { busy = false; bot(e.message); }
       };
@@ -253,7 +253,7 @@ async function answer(q, yes, viaVoice, from) {
 // Last step: an open question, so the engineer can add what nobody asked about.
 async function anythingElse(g) {
   g = g || ++GEN;
-  await say("Anything else I might have missed?"); if (g !== GEN) return;
+  await say("Anything else to add?"); if (g !== GEN) return;
   mode("more"); ASK = null;
   if (!META.static) cap(META.mock ? "Type it, or tap below" : "Type or say it, or tap below");
   quick(`<button class="chip big fill">No, that's all</button>`, "one").firstChild.onclick = async e => { if (busy) return; await morph(e.currentTarget, () => { quick(""); tidy(".cap, .undo"); return me("No, that's all"); }); done(); };
@@ -270,7 +270,7 @@ async function more(text, blob, secs, ext) {
     JOB = r; if (blob) mine.textContent = r.heard;
     total();
     if (r.added_lines.length) await say("Added to the invoice:", rows(r.added_lines));
-    else await say("Noted. I didn't find anything new to bill in that.");
+    else await say("Noted. Nothing new to bill in that.");
   } catch (e) { bot(e.message); if (text) { $("#text").value = text; swap(); } }
   busy = false; anythingElse();
 }
@@ -334,9 +334,9 @@ async function read(p) {
   const a = p.analysis, what = a.equipment_type ? a.equipment_type[0].toUpperCase() + a.equipment_type.slice(1) : "";
   const facts = [what && ["Unit", what], a.location && ["Where", a.location]].filter(Boolean);
   await say("Saved with the job.", facts.length ? `<span class="got-l facts">${facts.map(([k, v]) => `<span><i>${k}</i>${esc(v)}</span>`).join("")}</span>` : "");
-  if (p.moved_from) await say(`Last time it was here: ${p.moved_from}. I've marked it as moved.`);
+  if (p.moved_from) await say(`Last recorded at: ${p.moved_from}. Marked as moved.`);
   if (p.checks.length) await say(`${p.checks.join(" ")} Your manager will check it.`);
-  if (!a.location) await say("I can't tell from the photo where the unit is. Say it in your next note.");
+  if (!a.location) await say("The photo doesn't show where the unit is. Add it to your next note.");
 }
 
 // A typed reply to a check question, read by the same rules as a spoken one
@@ -409,7 +409,7 @@ $("#mic").onclick = async () => {
       if (MODE === "more") more("", blob, secs, ext); else { if (JOB) start(); send("", blob, secs, ext); }
     });
     recUI(true, stream); tidy(".talk, .talkcap");
-  } catch (e) { recUI(false); bot("I can't use the microphone. Allow it in the browser, or type instead."); }
+  } catch (e) { recUI(false); bot("Microphone blocked. Allow it in the browser, or type instead."); }
 };
 async function voice(q) {
   try {
@@ -423,7 +423,7 @@ async function voice(q) {
         else cap(`I heard "${r.heard}". Tap Yes or No.`, true);
       } catch (e) { cap(e.message, true); }
     });
-  } catch (e) { cap("I can't use the microphone. Tap Yes or No.", true); }
+  } catch (e) { cap("Microphone blocked. Tap Yes or No.", true); }
 }
 
 $("#send").onclick = () => {

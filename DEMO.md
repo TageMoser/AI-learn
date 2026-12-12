@@ -36,7 +36,7 @@ Chromium and a 1366 px laptop), on main with PR 1 merged.
 | Job missing on the laptop | Manager list doesn't show the phone's job | Shared storage isn't on. Refresh once, then demo on one device (the tab bar has both screens) |
 | No network on the phone | "Failed to fetch", and the sample buttons are gone | Type the note or tap **New job** when back online. Better: use the laptop's network, or a hotspot |
 | Cold start | First tap takes several seconds | That's why you warm it up. Talk over it |
-| Mikael types something odd ("hello") | "I didn't catch the job. Say what you did…" | Fixed: it no longer sends a 0-hour draft. Type a real line, e.g. "Swapped the TX valve, three hours" |
+| Mikael types something odd ("hello") | "No job found in that note. Say what you did…" | Fixed: it no longer sends a 0-hour draft. Type a real line, e.g. "Swapped the TX valve, three hours" |
 | A wrong answer tapped | An extra line added | Tap **Undo** in the chat, or remove the line on the manager screen (✕) |
 | A voice answer is unclear ("not sure", "ja… nej") | It asks for a tap | By design: it never guesses on a line that bills money |
 | The AI service is slow or down | The draft comes after about 20 s, from the free rules | It falls back on its own. Mention it as a feature: no single point of failure |

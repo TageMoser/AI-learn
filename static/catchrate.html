@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#212121">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23212121'/%3E%3Cpath d='M8 13v6M12 9v14M16 12v8M20 8v16M24 13v6' stroke='%23fc5e0d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="manifest" href="/static/manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Catch rate on held-back jobs</title>
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
 <header class="top"><h1>Work orders</h1><span class="badge" id="mode"></span><nav></nav><div class="me"></div></header>
 <main class="wide">
-  <div class="h1" id="title">What the check questions catch</div>
+  <div class="h1" id="title">Results</div>
   <div class="money hide" id="money"></div>
   <div class="kpis" id="kpis"></div>
   <p class="muted" id="intro"></p>
@@ -35,7 +35,6 @@ const pct = x => Math.round(x * 100) + "%";
   const month = s.recovered_per_engineer_month_sek, fresh = s.new_money_per_engineer_month_sek, has = fresh != null && month > 0;
   if (has) {
     const share = Math.round(100 * fresh / month), mgr = month - fresh;
-    $("#title").textContent = "What it is worth";
     $("#money").classList.remove("hide");
     $("#money").innerHTML = `<div class="l">New money per engineer, per month</div>
       <div class="v">${kr(fresh)}</div>

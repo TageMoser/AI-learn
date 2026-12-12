@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#212121">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23212121'/%3E%3Cpath d='M8 13v6M12 9v14M16 12v8M20 8v16M24 13v6' stroke='%23fc5e0d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="manifest" href="/static/manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Sites and units</title>
 <link rel="stylesheet" href="/static/app.css">
 </head>
@@ -69,8 +69,8 @@ function unit(u, p) {
   return `<div class="unitrow" id="u-${esc(u.plant_id)}">
     <div class="uh"><div><b>${esc(u.plant_name)}</b><div class="muted">${esc(facts.join(" · "))}</div></div>
       <button class="ghost small" data-h="${esc(u.plant_id)}" aria-expanded="false">Service history</button></div>
-    <div class="uw">${u.location ? `<span>Where: ${esc(u.location)}</span> <span class="muted">(${u.location_source === "photo" ? "photo" : "said in a note"}, ${esc(u.location_date)})</span>` : '<span class="muted">Location not recorded yet</span>'}
-      ${u.moves.length ? `<div class="mv">Moved ${esc(u.moves[u.moves.length - 1].date)}. Was: ${esc(u.moves[u.moves.length - 1].from)}</div>` : ""}
+    <div class="uw">${u.location ? `<span>Where: ${esc(u.location)}</span> <span class="muted">(${u.location_source === "photo" ? "photo" : "said in a note"}, ${esc(shortDay(u.location_date))})</span>` : '<span class="muted">Location not recorded yet</span>'}
+      ${u.moves.length ? `<div class="mv">Moved ${esc(shortDay(u.moves[u.moves.length - 1].date))}. Was: ${esc(u.moves[u.moves.length - 1].from)}</div>` : ""}
       ${u.register_checks.map(c => `<div class="mv">${esc(c)}</div>`).join("")}</div>
     ${pics.length ? `<div class="where">${pics.map((x, i) => `<button class="thumb" data-ph="${esc(src(x))}" data-c="${esc((x.equipment_type || "Photo") + (x.location ? ": " + x.location : ""))}" aria-label="Open photo ${i + 1}"><img src="${esc(src(x))}" alt=""></button>`).join("")}</div>` : ""}
     <div class="hist" id="h-${esc(u.plant_id)}"></div></div>`;
@@ -84,7 +84,7 @@ async function showHist(pid, again) {
   try {
     const r = await api(`/api/plants/${encodeURIComponent(pid)}/record`);
     box.innerHTML = r.entries.length ? `<table><thead><tr><th>Date</th><th>Job</th><th class="n">Amount</th></tr></thead><tbody>${r.entries.map(x =>
-      `<tr><td class="date">${esc(x.date)}</td><td>${esc(x.job_type_label)} · ${esc(x.technician_name)}<div class="muted">${esc(x.work_done)}</div></td><td class="n">${kr(x.total_sek)}</td></tr>`).join("")}</tbody></table>`
+      `<tr><td class="date">${esc(shortDay(x.date))}</td><td>${esc(x.job_type_label)} · ${esc(x.technician_name)}<div class="muted">${esc(x.work_done)}</div></td><td class="n">${kr(x.total_sek)}</td></tr>`).join("")}</tbody></table>`
       : '<p class="muted">No jobs on this unit yet.</p>';
   } catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }

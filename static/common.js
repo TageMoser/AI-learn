@@ -3,6 +3,9 @@ const $ = (sel, el = document) => el.querySelector(sel);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const kr = n => Math.round(n).toLocaleString("en-US") + " kr";
 const num = n => Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 });
+// One date style everywhere: "12 Dec", with the year only when it is not this year.
+const shortDay = iso => { if (!iso) return ""; const d = new Date(iso.length === 10 ? iso + "T12:00" : iso); if (isNaN(d)) return String(iso);
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", ...(d.getFullYear() !== new Date().getFullYear() ? { year: "numeric" } : {}) }); };
 const cost = n => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 3 }) + " kr";
 
 async function api(path, opts = {}) {

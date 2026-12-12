@@ -166,7 +166,7 @@ def _check_is_a_note(text: str) -> None:
     words = re.findall(r"[a-zåäö]+", text.lower())
     if len(words) >= 8:                     # a real description with no numbers: let the manager fill in hours
         return
-    raise ServiceError(400, "I didn't catch the job. Say what you did, what you used and how long it took.")
+    raise ServiceError(400, "No job found in that note. Say what you did, what you used and how long it took.")
 
 
 def get_job(job_id: str) -> dict:
