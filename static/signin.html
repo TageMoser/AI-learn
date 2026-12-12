@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#212121">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23212121'/%3E%3Cpath d='M8 13v6M12 9v14M16 12v8M20 8v16M24 13v6' stroke='%23fc5e0d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Sign in</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top"><h1>Work orders</h1><span class="badge" id="mode"></span><nav></nav><div class="me"></div></header>
+<main class="signin">
+  <h2 class="h1">Sign in</h2>
+  <p class="muted">Choose who you are on this device.</p>
+  <div class="who-g">
+    <h3>Office</h3>
+    <div class="who-l" id="office"></div>
+    <h3>Engineers</h3>
+    <div class="who-l" id="engineers"></div>
+  </div>
+</main>
+<script src="/static/common.js"></script>
+<script>
+// Who uses this device. Signing in here signs out whoever was signed in before.
+let SI_META;
+async function back() {
+  setWho(null); shell("signin");
+  SI_META = SI_META || await api("/api/meta");
+  const person = (role, id, name, sub) => `<button class="who-b" data-role="${role}" data-id="${esc(id)}" data-name="${esc(name)}"><b>${esc(name)}</b>${sub ? `<span>${sub}</span>` : ""}</button>`;
+  $("#office").innerHTML = person("manager", "office", "Service manager", "Review and approve invoices");
+  $("#engineers").innerHTML = SI_META.technicians.map(t => person("engineer", t.technician_id, t.name, "")).join("");
+  $(".who-g").querySelectorAll(".who-b").forEach(b => b.onclick = () => {
+    setWho({ role: b.dataset.role, id: b.dataset.id, name: b.dataset.name });
+    go(HOME[b.dataset.role]);
+  });
+}
+if (!STATIC_BUILD) back().catch(e => { $("#engineers").innerHTML = `<p class="err">${esc(e.message)}</p>`; });
+</script>
+</body>
+</html>

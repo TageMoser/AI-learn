@@ -28,6 +28,7 @@ async function morph(from, update) {
     out = update();
     if (from && out instanceof Element) out.style.viewTransitionName = "pick";
   });
+  t.ready.catch(() => { });                     // leaving the page mid-animation aborts it: harmless
   try { await t.updateCallbackDone; } catch (e) { }
   t.finished.catch(() => { }).then(() => { if (out instanceof Element) out.style.viewTransitionName = ""; });
   return out;
@@ -36,3 +37,39 @@ async function morph(from, update) {
 const CHECK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const STATUS = { questions: "With engineer", review: "To review", approved: "Approved" };
 const why = q => `On ${q.evidence.with_item_count} of ${q.evidence.similar_count} similar jobs`;
+
+// ---- who is signed in, and the header for each screen.
+// Sign-in is a choice of name for now: identity lives on this device only. A
+// pilot swaps who() for company accounts; screens only ever read who().
+const STATIC_BUILD = typeof DATA !== "undefined";            // the one-file demo routes on #hash
+const ROUTES = { signin: "/signin", tech: "/", my: "/my", manager: "/manager", sites: "/sites", billing: "/billing", catchrate: "/catchrate", settings: "/settings" };
+const NAV = {
+  engineer: [["tech", "New job"], ["my", "My jobs"]],
+  manager: [["manager", "Review"], ["sites", "Sites"], ["billing", "Billing"], ["catchrate", "Results"], ["settings", "Settings"]],
+};
+const HOME = { engineer: "tech", manager: "manager" };
+const WHO = "wo-who";
+const link = p => STATIC_BUILD ? "#" + p : ROUTES[p];
+function who() { try { const w = JSON.parse(localStorage.getItem(WHO)); return w && NAV[w.role] ? w : null; } catch (e) { return null; } }
+function setWho(w) { try { w ? localStorage.setItem(WHO, JSON.stringify(w)) : localStorage.removeItem(WHO); } catch (e) { } MEMO = w; }
+let MEMO;                                                     // when storage is blocked, remember for this page view
+const signedIn = () => who() || MEMO || null;
+// "Demo" without an AI key, "Live" with one. The one-file demo has its own badge.
+let METAP;
+function badge() {
+  const el = document.querySelector("header.top #mode");
+  if (!el || STATIC_BUILD || el.textContent) return;
+  (METAP = METAP || api("/api/meta")).then(m => { el.textContent = m.mock ? "Demo" : "Live"; }).catch(() => { });
+}
+function go(p) { if (STATIC_BUILD) location.hash = p; else location.href = ROUTES[p]; }
+// Draws the header for this screen. Returns who is signed in, or null when the
+// screen is not theirs: then it has already sent them where they belong.
+function shell(page) {
+  const w = signedIn();
+  if (page !== "signin" && (!w || !NAV[w.role].some(([p]) => p === page))) { go(w ? HOME[w.role] : "signin"); return null; }
+  const nav = document.querySelector("header.top nav"), mine = document.querySelector("header.top .me");
+  if (nav) nav.innerHTML = w && page !== "signin" ? NAV[w.role].map(([p, l]) => `<a href="${link(p)}" data-p="${p}"${p === page ? ' class="on" aria-current="page"' : ""}>${l}</a>`).join("") : "";
+  badge();
+  if (mine) mine.innerHTML = w && page !== "signin" ? `<span>${esc(w.name)}</span><a href="${link("signin")}">Sign out</a>` : "";
+  return w;
+}

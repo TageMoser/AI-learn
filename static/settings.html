@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#212121">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23212121'/%3E%3Cpath d='M8 13v6M12 9v14M16 12v8M20 8v16M24 13v6' stroke='%23fc5e0d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Settings</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top"><h1>Work orders</h1><span class="badge" id="mode"></span><nav></nav><div class="me"></div></header>
+<main class="wide settings">
+  <div class="h1">Settings</div>
+  <section class="card">
+    <h2>Price list</h2>
+    <p class="muted">The prices every draft invoice uses. To change them, send the new list and we load it.</p>
+    <input type="search" class="pricesearch" id="pq" placeholder="Search items" aria-label="Search the price list">
+    <div class="scroll" id="prices"></div>
+  </section>
+  <section class="card">
+    <h2>Engineers</h2>
+    <div class="people" id="people"></div>
+  </section>
+  <section class="card">
+    <h2>Demo data</h2>
+    <p class="muted">Deletes every job made in the demo and starts again with the sample jobs.</p>
+    <p id="resetbox"></p>
+  </section>
+</main>
+<script src="/static/common.js"></script>
+<script>
+let P_META;
+function prices() {
+  const q = $("#pq").value.trim().toLowerCase();
+  const rows = P_META.price_list.filter(p => !q || `${p.code} ${p.name} ${p.category}`.toLowerCase().includes(q));
+  $("#prices").innerHTML = rows.length ? `<table><thead><tr><th>Item</th><th>Code</th><th>Unit</th><th class="n">Price</th></tr></thead><tbody>
+    ${rows.map(p => `<tr><td>${esc(p.name)}</td><td class="muted">${esc(p.code)}</td><td>${esc(p.unit)}</td><td class="n">${kr(p.unit_price_sek)}</td></tr>`).join("")}</tbody></table>`
+    : '<p class="muted">No item matches.</p>';
+}
+// Resetting wipes every job made in the demo, so it asks first, in place.
+function wireReset() {
+  const p = $("#resetbox");
+  p.innerHTML = '<button class="ghost" id="reset">Reset demo data</button>';
+  $("#reset").onclick = () => {
+    p.innerHTML = `<span>Delete every new job and start again?</span> <button class="danger" id="yes-reset">Reset</button> <button class="ghost" id="no-reset">Cancel</button>`;
+    $("#no-reset").onclick = wireReset;
+    $("#yes-reset").onclick = async () => {
+      $("#yes-reset").disabled = true;
+      try { await api("/api/demo/reset", { method: "POST" }); p.innerHTML = `<span class="ok">${CHECK} Done. The sample jobs are back.</span>`; setTimeout(wireReset, 3000); }
+      catch (e) { p.innerHTML = `<span class="err">${esc(e.message)}</span>`; setTimeout(wireReset, 4000); }
+    };
+    $("#no-reset").focus();
+  };
+}
+async function back() {
+  const w = signedIn(); if (!w || w.role !== "manager") return;
+  P_META = P_META || await api("/api/meta");
+  $("#mode").textContent = P_META.static ? "" : P_META.mock ? "Demo" : "Live";
+  $("#pq").oninput = prices; prices();
+  $("#people").innerHTML = P_META.technicians.map(t => `<div>${esc(t.name)}</div>`).join("");
+  wireReset();
+}
+if (!STATIC_BUILD && shell("settings")) back().catch(e => { $("#prices").innerHTML = `<p class="err">${esc(e.message)}</p>`; });
+</script>
+</body>
+</html>

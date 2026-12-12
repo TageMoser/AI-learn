@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#212121">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23212121'/%3E%3Cpath d='M8 13v6M12 9v14M16 12v8M20 8v16M24 13v6' stroke='%23fc5e0d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>My jobs</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top"><h1>Work orders</h1><span class="badge" id="mode"></span><nav></nav><div class="me"></div></header>
+<main class="mine">
+  <h2 class="h1">My jobs</h2>
+  <div id="mylist" aria-live="polite"></div>
+</main>
+<script src="/static/common.js"></script>
+<script>
+// What happened to each job this engineer sent: still with the manager,
+// approved, or changed before approval. Tap a job to see its invoice.
+const STATE = j => j.status === "questions" ? ["Questions left open", "q"] : j.status === "review" ? ["With your manager", "r"]
+  : j.lines.some(l => l.source === "manager") ? ["Approved with changes", "c"] : ["Approved", "a"];
+const day = iso => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+async function back() {
+  const w = signedIn(); if (!w || w.role !== "engineer") return;
+  const box = $("#mylist");
+  if (!box.children.length) box.innerHTML = '<p class="muted">Loading…</p>';
+  try {
+    const jobs = (await api("/api/manager/jobs")).filter(j => j.technician_id === w.id);
+    box.innerHTML = jobs.length ? jobs.map(j => {
+      const [st, c] = STATE(j);
+      const lines = j.lines.map(l => `<div class="ml ${l.source === "check_question" ? "added" : l.source === "manager" ? "mgr" : ""}"><span>${num(l.qty)} ${esc(l.unit)}</span><span>${esc(l.description)}</span><span>${kr(l.unit_price_sek * l.qty)}</span></div>`).join("");
+      const changed = c === "c" ? '<p class="muted"><span class="dot m"></span> Changed by your manager</p>' : "";
+      const asked = j.lines.some(l => l.source === "check_question") ? '<p class="muted"><span class="dot"></span> Added when you answered yes</p>' : "";
+      return `<details class="job"><summary><div class="jt"><b>${esc(j.job_type_label)}</b><span>${esc(j.site_name)} · ${esc(j.plant_name)}</span></div>
+        <div class="jr"><b>${kr(j.total_sek)}</b><span class="st ${c}">${st}</span></div></summary>
+        <div class="jd"><div class="muted">Sent ${day(j.created_at)}${j.approved_at ? " · approved " + day(j.approved_at) : ""}</div>${lines}${asked}${changed}</div></details>`;
+    }).join("") : '<p class="muted">No jobs yet. Jobs you send show here.</p>';
+  } catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+if (!STATIC_BUILD && shell("my")) back();
+</script>
+</body>
+</html>

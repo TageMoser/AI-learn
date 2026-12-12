@@ -14,13 +14,9 @@
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
-<header class="top">
-  <h1>Work orders</h1>
-  <span class="badge" id="mode"></span>
-  <nav><a class="on" href="/">Engineer</a><a href="/manager">Manager</a><a href="/catchrate">Results</a></nav>
-</header>
+<header class="top"><h1>Work orders</h1><span class="badge" id="mode"></span><nav></nav><div class="me"></div></header>
 <main class="chat">
-  <div class="ctx"><select id="tech" aria-label="Engineer"></select><select id="plant" aria-label="Site and unit"></select>
+  <div class="ctx"><button class="unit hide" id="unit" aria-label="Change unit"><span id="unit-t"></span><i>Change</i></button>
     <div class="jobbar hide" id="jobbar"><div class="w"><b id="jb-t"></b><span id="jb-s"></span></div><div class="n"><i id="jb-d"></i><span id="jb-n"></span></div></div></div>
   <div class="thread" id="thread" role="log" aria-live="polite" aria-label="Conversation"></div>
   <div class="dock">
@@ -92,7 +88,7 @@ function total(first) {
   (function step(t) { const k = Math.min(1, (t - t0) / 450); el.textContent = kr(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(t0);
 }
 function strip(on) {
-  $("#jobbar").classList.toggle("hide", !on); $("#tech").classList.toggle("hide", on); $("#plant").classList.toggle("hide", on);
+  $("#jobbar").classList.toggle("hide", !on); $("#unit").classList.toggle("hide", on || !PLANT);
   if (on) { $("#jb-t").textContent = JOB.job_type_label; $("#jb-s").textContent = `${JOB.site_name} · ${JOB.plant_name}`; total(true); }
 }
 
@@ -100,18 +96,47 @@ function strip(on) {
 function mode(m) {
   MODE = m; if (!META) return;
   $("#text").placeholder = m === "q" ? "Or type yes or no" : m === "more" ? "Type anything else you did"
-    : m === "done" ? "Next job: say or type what you did" : META.mock ? "Type what you did" : "Say or type what you did";
+    : META.mock ? "Type what you did" : "Say or type what you did";
+  $("#composer").classList.toggle("hide", m === "pick" || m === "done" || !!META.static);
 }
+// A job starts at a unit: the engineer's recent units first, any unit by search.
+let PLANT = null, RECENT = null, ME_ = null;
 function start() {
-  GEN++; thread.innerHTML = ""; JOB = null; CARD = null; ASK = null; mode("note"); busy = false; strip(false);
-  const first = $("#tech").selectedOptions[0].textContent.split(" ")[0];
-  add(`<div class="k">Hi ${esc(first)}</div><div class="t">What did you do on the job?</div>
+  GEN++; thread.innerHTML = ""; JOB = null; CARD = null; ASK = null; busy = false;
+  if (!PLANT) return pick();
+  mode("note"); strip(false);
+  const { s, p } = plantOf(PLANT);
+  $("#unit-t").textContent = `${s.name} · ${p.name}`;
+  add(`<div class="k">${esc(s.name)}</div><div class="t">What did you do on the job?</div>
     <div class="s">${META.static ? "Pick a sample job below to try it." : "Tell it like you would tell a colleague. I write the work order."}</div>
     ${META.mock ? "" : `<button class="talk" id="talk" aria-label="Record a voice note">${ICON.mic}</button><div class="talkcap">Tap to talk</div>`}`, "hero");
   if ($("#talk")) $("#talk").onclick = () => $("#mic").onclick();
   samples();
-  $("#composer").classList.toggle("hide", !!META.static);
 }
+const unitRow = (id, sub) => { const { s, p } = plantOf(id); return `<button class="pick" data-p="${esc(id)}"><b>${esc(p.name)}</b><span>${esc(s.name)} · ${esc(s.city)}${sub ? " · " + esc(sub) : ""}</span></button>`; };
+const ago = d => { const n = Math.round((Date.now() - new Date(d + "T12:00")) / 864e5); return n <= 0 ? "today" : n === 1 ? "yesterday" : n < 14 ? `${n} days ago` : new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
+async function pick() {
+  mode("pick"); strip(false);
+  const hero = add(`<div class="k">Hi ${esc(ME_.name.split(" ")[0])}</div><div class="t">Which unit are you at?</div>${META.mock ? '<div class="s">Or tap a sample job below to try it.</div>' : ""}
+    <input type="search" id="find" placeholder="Search site, unit or town" aria-label="Search site, unit or town" autocomplete="off">
+    <div class="picks" id="picks" aria-live="polite"></div>`, "hero pickhero");
+  const g = GEN, list = $("#picks", hero), find = $("#find", hero);
+  const draw = () => {
+    const q = find.value.trim().toLowerCase();
+    if (q) {
+      const hits = META.sites.flatMap(s => s.plants.filter(p => `${s.name} ${s.city} ${s.customer} ${p.name}`.toLowerCase().includes(q)).map(p => p.plant_id));
+      list.innerHTML = hits.slice(0, 30).map(id => unitRow(id)).join("") || '<p class="muted">No unit matches. Try the site or the town.</p>';
+    } else list.innerHTML = RECENT && RECENT.length ? `<p class="lbl">Recent</p>${RECENT.map(u => unitRow(u.plant_id, ago(u.last))).join("")}` : RECENT ? "" : DOTS;
+    list.querySelectorAll(".pick").forEach(b => b.onclick = () => morph(b, () => { PLANT = b.dataset.p; start(); }));
+  };
+  find.oninput = draw; draw();
+  if (META.mock) samples();
+  if (!RECENT) {
+    try { RECENT = await api(`/api/technicians/${encodeURIComponent(ME_.id)}/recent`); } catch (e) { RECENT = []; }
+    if (g === GEN) draw();
+  }
+}
+$("#unit").onclick = () => { if (busy) return; PLANT = null; morph(null, start); };
 // A failed call never leaves a dead end: a lost connection or a server fault
 // gets a "Try again" button that repeats the same step.
 const flaky = e => !e.status || e.status >= 500;
@@ -122,24 +147,26 @@ function retry(e, again) {
 function samples() {
   // four short samples, one per kind of job, so there is something to tap
   const seen = new Set(), picks = META.demo_notes.map((n, i) => ({ n, i })).filter(({ n }) => !seen.has(n.job_type) && seen.add(n.job_type)).slice(0, 4);
-  quick(picks.map(({ n, i }) => `<button class="chip sample" data-i="${i}"><b>${esc(n.job_type_label.split(/ and | \/ /)[0])}</b><span>${esc(plantOf(n.plant_id).s.name)}</span></button>`).join(""), META.static ? "samples" : "samples line");
+  quick(picks.map(({ n, i }) => `<button class="chip sample" data-i="${i}"><b>${esc(n.job_type_label.split(/ and | \/ /)[0])}</b><span>${esc(plantOf(n.plant_id).s.name)}</span></button>`).join(""), META.static && MODE !== "pick" ? "samples" : "samples line");
   quickEl.querySelectorAll(".chip").forEach(b => b.onclick = () => {
-    const n = META.demo_notes[b.dataset.i]; $("#plant").value = n.plant_id; send(n.note, null, 0, "", b);
+    const n = META.demo_notes[b.dataset.i]; PLANT = n.plant_id; $("#unit-t").textContent = `${plantOf(PLANT).s.name} · ${plantOf(PLANT).p.name}`; send(n.note, null, 0, "", b);
   });
 }
 
 async function init() {
   META = await api("/api/meta");
   $("#mode").textContent = META.static ? "" : META.mock ? "Demo" : "Live";
-  $("#tech").innerHTML = META.technicians.map(t => `<option value="${esc(t.technician_id)}">${esc(t.name)}</option>`).join("");
-  $("#plant").innerHTML = META.sites.map(s => s.plants.map(p => `<option value="${esc(p.plant_id)}">${esc(s.name)} · ${esc(p.name)}</option>`).join("")).join("");
-  try { if (localStorage.tech) $("#tech").value = localStorage.tech; } catch (e) { }
   $("#mic").classList.toggle("hide", META.mock);        // no microphone without an AI key
   swap();
+}
+// Runs when this screen opens. A different engineer on the same device starts fresh.
+async function back() {
+  const w = signedIn(); if (!w || w.role !== "engineer") return;
+  if (ME_ && ME_.id === w.id) return;
+  ME_ = w; RECENT = null; PLANT = null;
+  if (!META) await init();
   start();
 }
-$("#tech").onchange = () => { try { localStorage.tech = $("#tech").value; } catch (e) { } morph(null, start); };
-
 function fold(b) {
   if (b.textContent.length <= 150) return;
   b.innerHTML = `<span class="fold">${esc(b.textContent)}</span><span class="moretxt">Show all</span>`;
@@ -158,8 +185,8 @@ async function send(text, blob, secs, ext, from) {
   });
   const wait = add(DOTS, "b a");
   const fd = new FormData();
-  fd.append("technician_id", $("#tech").value); fd.append("plant_id", $("#plant").value);
-  fd.append("site_id", plantOf($("#plant").value).s.site_id); fd.append("duration_seconds", (secs || 0).toFixed(1));
+  fd.append("technician_id", ME_.id); fd.append("plant_id", PLANT);
+  fd.append("site_id", plantOf(PLANT).s.site_id); fd.append("duration_seconds", (secs || 0).toFixed(1));
   if (blob) fd.append("audio", blob, "note." + ext); else fd.append("text", text);
   try {
     [JOB] = await Promise.all([api("/api/jobs", { method: "POST", body: fd }), sleep(calm ? 0 : 500)]);
@@ -262,13 +289,14 @@ async function done() {
 // ---- photos: after the job is sent, one or two photos of the unit go with it.
 // They tell the next engineer what the unit is and where it is, and flag a unit that moved.
 const siteOf = id => META.sites.find(s => s.site_id === id);
-const photoOk = () => JOB && JOB.status !== "approved" && siteOf(JOB.site_id)?.photos_allowed !== false && JOB.photos.length < META.max_photos_per_job;
+// the manager can switch photos off for a site at any time: the job says what holds now (the one-file demo keeps it in META)
+const photoOk = () => JOB && JOB.status !== "approved" && (META.static ? siteOf(JOB.site_id)?.photos_allowed : JOB.photos_allowed) !== false && JOB.photos.length < META.max_photos_per_job;
 function after() {
   const can = photoOk();
   quick((can ? `<button class="chip photo" id="snap">${ICON.camera}${JOB.photos.length ? "Another photo" : "Add a photo"}</button>` : "") +
     `<button class="chip fill" id="new">New job</button>`, can ? "two" : "one");
   if (can) $("#snap").onclick = () => $("#cam").click();
-  $("#new").onclick = () => morph(null, start);
+  $("#new").onclick = () => { PLANT = null; RECENT = null; morph(null, start); };
 }
 // A phone photo is several MB and often sideways: shrink it to 1600 px JPEG, upright, before it leaves the phone.
 async function shrink(file, max = 1600, q = .85) {
@@ -411,7 +439,7 @@ $("#send").onclick = () => {
 function swap() { const typed = !!$("#text").value.trim(); $("#send").classList.toggle("hide", !META.mock && !typed); if (!META.mock) $("#mic").classList.toggle("hide", typed); }
 $("#text").oninput = () => { swap(); const t = $("#text"); t.style.height = "38px"; t.style.height = Math.min(120, t.scrollHeight) + "px"; };
 $("#text").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#send").onclick(); } };
-init().catch(e => bot(e.message));
+if (!STATIC_BUILD && shell("tech")) back().catch(e => bot(e.message));
 </script>
 </body>
 </html>

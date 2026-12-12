@@ -241,6 +241,51 @@ def manager_jobs() -> list[dict]:
     return [_view(j) for j in jobs]
 
 
+def recent_units(technician_id: str, limit: int = 8) -> list[dict]:
+    """The units this engineer worked on most recently: the first thing their
+    phone offers when they start a job, so they rarely have to search."""
+    if technician_id not in store.TECHS:
+        raise ServiceError(404, "Engineer not found")
+    store.refresh()
+    last: dict[str, str] = {}
+    for j in store.HISTORY:
+        if j.technician_id == technician_id:
+            last[j.plant_id] = max(last.get(j.plant_id, ""), j.date)
+    for j in store.JOBS.values():
+        if j.technician_id == technician_id:
+            last[j.plant_id] = max(last.get(j.plant_id, ""), j.created_at[:10])
+    top = sorted(last.items(), key=lambda kv: kv[1], reverse=True)[:limit]
+    return [{"plant_id": p, "site_id": store.PLANTS[p].site_id, "last": d} for p, d in top]
+
+
+EXPORT_COLUMNS = ["invoice", "approved", "customer", "site", "unit", "code", "description", "qty", "unit_of_measure",
+                  "unit_price_sek", "amount_sek"]
+
+
+def export_invoices(job_ids: list[str]) -> dict:
+    """Approved invoices as one CSV, a row per line, for the customer's invoicing
+    system. Marks them as exported so they leave the 'ready' list."""
+    import csv
+    import io
+    if not job_ids:
+        raise ServiceError(400, "Choose at least one invoice")
+    jobs = [_job(i) for i in dict.fromkeys(job_ids)]
+    if any(j.status != "approved" for j in jobs):
+        raise ServiceError(400, "Only approved invoices can be exported")
+    out = io.StringIO()
+    w = csv.writer(out)
+    w.writerow(EXPORT_COLUMNS)
+    now = datetime.now().isoformat(timespec="seconds")
+    for j in jobs:
+        site, plant = store.SITES[j.site_id], store.PLANTS[j.plant_id]
+        for l in j.lines:
+            w.writerow([j.job_id, (j.approved_at or "")[:10], site.customer, site.name, plant.name, l.code, l.description,
+                        l.qty, l.unit, l.unit_price_sek, round(l.unit_price_sek * l.qty, 2)])
+        j.exported_at = now
+        store.save(j)
+    return {"csv": out.getvalue(), "jobs": [_view(j) for j in jobs]}
+
+
 def edit_lines(job_id: str, lines: list[dict]) -> dict:
     """The manager's edit. Unchanged lines keep their origin; changed or new ones become 'manager'."""
     job = _job(job_id)

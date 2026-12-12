@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#212121">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23212121'/%3E%3Cpath d='M8 13v6M12 9v14M16 12v8M20 8v16M24 13v6' stroke='%23fc5e0d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Billing</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top"><h1>Work orders</h1><span class="badge" id="mode"></span><nav></nav><div class="me"></div></header>
+<main class="wide">
+  <div class="h1">Billing</div>
+  <div class="seg" role="tablist" aria-label="Invoices">
+    <button role="tab" id="t-ready" aria-selected="true">Ready to export</button><button role="tab" id="t-done" aria-selected="false">Exported</button>
+  </div>
+  <div class="card" style="padding:0" id="bill"></div>
+  <div class="billbar" id="bar"></div>
+  <p class="muted">One CSV row per invoice line, for import into your invoicing system.</p>
+</main>
+<script src="/static/common.js"></script>
+<script>
+// Approved invoices leave here for the invoicing system as a CSV file.
+let B_JOBS = [], TAB = "ready", PICKED = new Set(), LAST = null;
+const shortDate = iso => iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
+function rowsFor() { return B_JOBS.filter(j => j.status === "approved" && (TAB === "ready" ? !j.exported_at : !!j.exported_at)); }
+function draw() {
+  const rows = rowsFor(), ready = B_JOBS.filter(j => j.status === "approved" && !j.exported_at).length;
+  $("#t-ready").textContent = ready ? `Ready to export (${ready})` : "Ready to export";
+  $("#t-ready").setAttribute("aria-selected", TAB === "ready"); $("#t-done").setAttribute("aria-selected", TAB === "done");
+  for (const id of [...PICKED]) if (!rows.find(j => j.job_id === id)) PICKED.delete(id);
+  const all = rows.length && rows.every(j => PICKED.has(j.job_id));
+  $("#bill").innerHTML = rows.length ? `<div class="scroll"><table class="bill"><thead><tr>
+      <th class="ck"><input type="checkbox" id="all" aria-label="Select all" ${all ? "checked" : ""}></th>
+      <th>${TAB === "ready" ? "Approved" : "Exported"}</th><th>Invoice</th><th class="n">Amount</th></tr></thead><tbody>
+      ${rows.map(j => `<tr><td class="ck"><input type="checkbox" data-id="${esc(j.job_id)}" aria-label="Select ${esc(j.job_id)}" ${PICKED.has(j.job_id) ? "checked" : ""}></td>
+        <td class="date">${shortDate(TAB === "ready" ? j.approved_at : j.exported_at)}</td>
+        <td>${esc(j.customer)}<div class="muted">${esc(j.job_id)} · ${esc(j.job_type_label)} · ${esc(j.site_name)}</div></td>
+        <td class="n">${kr(j.total_sek)}</td></tr>`).join("")}</tbody></table></div>`
+    : `<p class="muted empty">${TAB === "ready" ? "Nothing to export. Approved invoices show up here." : "No invoices exported yet."}</p>`;
+  $("#bill").querySelectorAll("input[data-id]").forEach(c => c.onchange = () => { c.checked ? PICKED.add(c.dataset.id) : PICKED.delete(c.dataset.id); draw(); });
+  if ($("#all")) $("#all").onchange = e => { rows.forEach(j => e.target.checked ? PICKED.add(j.job_id) : PICKED.delete(j.job_id)); draw(); };
+  const sum = rows.filter(j => PICKED.has(j.job_id)).reduce((s, j) => s + j.total_sek, 0);
+  $("#bar").innerHTML = (LAST ? `<div class="done">${CHECK}<span>Exported ${LAST.n} ${LAST.n === 1 ? "invoice" : "invoices"}.</span>
+      <button class="ghost" id="dl">Download CSV</button><button class="ghost" id="cp">Copy CSV</button><span class="muted" id="cpm" role="status"></span></div>` : "")
+    + (rows.length ? `<div class="go"><span>${PICKED.size ? `${PICKED.size} selected · ${kr(sum)}` : "Select invoices to export"}</span>
+      <button id="exp" ${PICKED.size ? "" : "disabled"}>${TAB === "ready" ? "Export" : "Export again"}</button></div>` : "");
+  if ($("#exp")) $("#exp").onclick = exportPicked;
+  if ($("#dl")) $("#dl").onclick = () => save(`invoices-${new Date().toISOString().slice(0, 10)}.csv`, LAST.csv);
+  if ($("#cp")) $("#cp").onclick = async () => {
+    try { await navigator.clipboard.writeText(LAST.csv); $("#cpm").textContent = "Copied"; } catch (e) { $("#cpm").textContent = "Copying is blocked here. Use Download."; }
+  };
+}
+// Inside a viewer that hands out files itself (a Claude artifact), ask it; anywhere else, a normal download.
+async function save(filename, data) {
+  const dl = window.claude && window.claude.use ? await window.claude.use("downloads").catch(() => null) : null;
+  if (dl) { try { await dl.save({ filename, data }); } catch (e) { $("#cpm").textContent = "Not saved. Use Copy CSV instead."; } return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type: "text/csv" }));
+  a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+async function exportPicked() {
+  const b = $("#exp"); b.disabled = true;
+  try {
+    const r = await api("/api/billing/export", { method: "POST", json: { job_ids: [...PICKED] } });
+    LAST = { csv: r.csv, n: r.jobs.length }; PICKED.clear(); TAB = "done";
+    B_JOBS = await api("/api/manager/jobs"); draw();
+  } catch (e) { b.disabled = false; $("#bar").insertAdjacentHTML("afterbegin", `<p class="err">${esc(e.message)}</p>`); }
+}
+$("#t-ready").onclick = () => { TAB = "ready"; PICKED.clear(); draw(); };
+$("#t-done").onclick = () => { TAB = "done"; PICKED.clear(); draw(); };
+async function back() {
+  const w = signedIn(); if (!w || w.role !== "manager") return;
+  try { B_JOBS = await api("/api/manager/jobs"); draw(); }
+  catch (e) { $("#bill").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+if (!STATIC_BUILD && shell("billing")) back();
+</script>
+</body>
+</html>

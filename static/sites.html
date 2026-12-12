@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#212121">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23212121'/%3E%3Cpath d='M8 13v6M12 9v14M16 12v8M20 8v16M24 13v6' stroke='%23fc5e0d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Sites and units</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top"><h1>Work orders</h1><span class="badge" id="mode"></span><nav></nav><div class="me"></div></header>
+<main class="wide">
+  <div class="h1">Sites</div>
+  <div class="split">
+    <div><input type="search" class="lsearch" id="q" placeholder="Search site, customer or town" aria-label="Search sites">
+      <div class="card list" style="padding:0" id="sites"></div></div>
+    <div id="site" aria-live="polite"></div>
+  </div>
+  <dialog id="photo" aria-label="Photo of the unit"></dialog>
+</main>
+<script src="/static/common.js"></script>
+<script>
+// Every site, and for each unit what the site memory knows: where it is, if it
+// moved, what its plate says, its photos and its service history.
+let S_META, SITE = null, OPENH = {};
+const src = p => p._src || (p.image_kept ? `/api/photos/${encodeURIComponent(p.photo_id)}` : "");
+function drawSites() {
+  const q = $("#q").value.trim().toLowerCase();
+  const hits = S_META.sites.filter(s => !q || `${s.name} ${s.customer} ${s.city}`.toLowerCase().includes(q));
+  $("#sites").innerHTML = hits.map(s => `<button class="item${s.site_id === SITE ? " on" : ""}" data-id="${esc(s.site_id)}" aria-current="${s.site_id === SITE}">
+      <div class="t"><span>${esc(s.name)}</span><span class="amt">${s.plants.length} ${s.plants.length === 1 ? "unit" : "units"}</span></div>
+      <div class="m"><span>${esc(s.customer)} · ${esc(s.city)}</span>${s.photos_allowed ? "" : '<span class="st">No photos</span>'}</div></button>`).join("")
+    || '<div class="item empty">No site matches.</div>';
+  $("#sites").querySelectorAll("[data-id]").forEach(b => b.onclick = () => { if (SITE !== b.dataset.id) { SITE = b.dataset.id; OPENH = {}; morph(null, () => { drawSites(); drawSite(); }); } });
+}
+async function drawSite() {
+  const box = $("#site"), id = SITE;
+  if (!id) { box.innerHTML = ""; return; }
+  box.innerHTML = '<div class="card"><p class="muted">Loading…</p></div>';
+  let m;
+  try { m = await api(`/api/sites/${encodeURIComponent(id)}/memory`); } catch (e) { box.innerHTML = `<div class="card"><p class="err">${esc(e.message)}</p></div>`; return; }
+  if (id !== SITE) return;
+  const reg = Object.fromEntries(S_META.sites.find(s => s.site_id === id).plants.map(p => [p.plant_id, p]));
+  box.innerHTML = `<div class="card">
+    <div class="head"><div><div class="ttl">${esc(m.site_name)}</div><div class="meta">${esc(m.customer)} · ${esc(m.city)}</div></div></div>
+    <label class="switch"><input type="checkbox" id="pol" ${m.photos_allowed ? "checked" : ""}><span>Engineers can take photos here</span></label>
+    <p class="muted" id="pol-m">${m.photos_allowed ? "" : "Engineers don't see the photo button at this site. They can still say where a unit is in their note."}</p>
+    <div class="units">${m.plants.map(u => unit(u, reg[u.plant_id])).join("")}</div></div>`;
+  $("#pol").onchange = async e => {
+    const on = e.target.checked; e.target.disabled = true;
+    try {
+      await api(`/api/sites/${encodeURIComponent(id)}/photo-policy`, { method: "PUT", json: { allowed: on } });
+      S_META.sites.find(s => s.site_id === id).photos_allowed = on; drawSites(); drawSite();
+    } catch (err) { e.target.checked = !on; e.target.disabled = false; $("#pol-m").innerHTML = `<span class="err">${esc(err.message)}</span>`; }
+  };
+  box.querySelectorAll("[data-h]").forEach(b => b.onclick = () => showHist(b.dataset.h));
+  box.querySelectorAll("[data-ph]").forEach(b => b.onclick = () => view(b));
+  for (const pid in OPENH) showHist(pid, true);
+}
+function unit(u, p) {
+  const id = u.identity || {}, facts = [id.manufacturer || p.manufacturer, id.refrigerant || p.refrigerant, p.installed_year && "installed " + p.installed_year].filter(Boolean);
+  const pics = u.photos.filter(src).slice(0, 4);
+  return `<div class="unitrow" id="u-${esc(u.plant_id)}">
+    <div class="uh"><div><b>${esc(u.plant_name)}</b><div class="muted">${esc(facts.join(" · "))}</div></div>
+      <button class="ghost small" data-h="${esc(u.plant_id)}" aria-expanded="false">Service history</button></div>
+    <div class="uw">${u.location ? `<span>Where: ${esc(u.location)}</span> <span class="muted">(${u.location_source === "photo" ? "photo" : "said in a note"}, ${esc(u.location_date)})</span>` : '<span class="muted">Location not recorded yet</span>'}
+      ${u.moves.length ? `<div class="mv">Moved ${esc(u.moves[u.moves.length - 1].date)}. Was: ${esc(u.moves[u.moves.length - 1].from)}</div>` : ""}
+      ${u.register_checks.map(c => `<div class="mv">${esc(c)}</div>`).join("")}</div>
+    ${pics.length ? `<div class="where">${pics.map((x, i) => `<button class="thumb" data-ph="${esc(src(x))}" data-c="${esc((x.equipment_type || "Photo") + (x.location ? ": " + x.location : ""))}" aria-label="Open photo ${i + 1}"><img src="${esc(src(x))}" alt=""></button>`).join("")}</div>` : ""}
+    <div class="hist" id="h-${esc(u.plant_id)}"></div></div>`;
+}
+async function showHist(pid, again) {
+  const box = $("#h-" + CSS.escape(pid)), btn = $(`[data-h="${CSS.escape(pid)}"]`);
+  if (!box) return;
+  if (OPENH[pid] && !again) { delete OPENH[pid]; box.innerHTML = ""; btn.setAttribute("aria-expanded", "false"); btn.textContent = "Service history"; return; }
+  OPENH[pid] = 1; btn.setAttribute("aria-expanded", "true"); btn.textContent = "Hide history";
+  box.innerHTML = '<p class="muted">Loading…</p>';
+  try {
+    const r = await api(`/api/plants/${encodeURIComponent(pid)}/record`);
+    box.innerHTML = r.entries.length ? `<table><thead><tr><th>Date</th><th>Job</th><th class="n">Amount</th></tr></thead><tbody>${r.entries.map(x =>
+      `<tr><td class="date">${esc(x.date)}</td><td>${esc(x.job_type_label)} · ${esc(x.technician_name)}<div class="muted">${esc(x.work_done)}</div></td><td class="n">${kr(x.total_sek)}</td></tr>`).join("")}</tbody></table>`
+      : '<p class="muted">No jobs on this unit yet.</p>';
+  } catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+function view(b) {
+  const d = $("#photo");
+  d.innerHTML = `<img src="${esc(b.dataset.ph)}" alt=""><div class="pc"><div>${esc(b.dataset.c)}</div><button class="ghost" id="ph-x">Close</button></div>`;
+  $("#ph-x").onclick = () => d.close(); d.onclick = e => e.target === d && d.close(); d.showModal();
+}
+async function back() {
+  const w = signedIn(); if (!w || w.role !== "manager") return;
+  S_META = await api("/api/meta");
+  $("#mode").textContent = S_META.static ? "" : S_META.mock ? "Demo" : "Live";
+  SITE = SITE || (S_META.sites[0] || {}).site_id;
+  $("#q").oninput = drawSites;
+  drawSites(); drawSite();
+}
+if (!STATIC_BUILD && shell("sites")) back().catch(e => { $("#site").innerHTML = `<p class="err">${esc(e.message)}</p>`; });
+</script>
+</body>
+</html>

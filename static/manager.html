@@ -14,18 +14,13 @@
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
-<header class="top">
-  <h1>Work orders</h1>
-  <span class="badge" id="mode"></span>
-  <nav><a href="/">Engineer</a><a class="on" href="/manager">Manager</a><a href="/catchrate">Results</a></nav>
-</header>
+<header class="top"><h1>Work orders</h1><span class="badge" id="mode"></span><nav></nav><div class="me"></div></header>
 <main class="wide">
   <div class="h1">To review<span class="count" id="count"></span></div>
   <div class="split">
     <div class="card list" style="padding:0" id="list"></div>
     <div id="detail"></div>
   </div>
-  <p class="center muted" id="resetbox"></p>
   <dialog id="photo" aria-label="Photo from the engineer"></dialog>
 </main>
 <script src="/static/common.js"></script>
@@ -205,23 +200,7 @@ function drawDetail() {
   };
 }
 
-// Resetting wipes every job made in the demo, so it asks first, in place.
-function wireReset() {
-  const p = $("#resetbox");
-  p.innerHTML = '<button class="link" id="reset">Reset demo data</button>';
-  $("#reset").onclick = () => {
-    p.innerHTML = `<span id="confirm-reset">Delete every new job and start again? <button class="link danger" id="yes-reset">Reset</button> · <button class="link" id="no-reset">Cancel</button></span>`;
-    $("#no-reset").onclick = wireReset;
-    $("#yes-reset").onclick = async () => {
-      try { await api("/api/demo/reset", { method: "POST" }); SEEN = null; await load(); wireReset(); }
-      catch (e) { p.innerHTML = `<span class="err">${esc(e.message)}</span>`; setTimeout(wireReset, 4000); }
-    };
-    $("#yes-reset").focus();
-  };
-}
-wireReset();
-
-(async () => {
+if (STATIC_BUILD || shell("manager")) (async () => {
   META = await api("/api/meta"); $("#mode").textContent = META.static ? "" : META.mock ? "Demo" : "Live";
   await load();
 })().catch(e => { $("#detail").innerHTML = `<div class="err">${esc(e.message)}</div>`; });

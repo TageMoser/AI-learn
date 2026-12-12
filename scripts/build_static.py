@@ -43,6 +43,16 @@ def part(page: str, tag: str) -> str:
     return re.findall(rf"<{tag}[^>]*>(.*?)</{tag}>", html, re.S)[-1]
 
 
+def main_class(page: str) -> str:
+    """The page's own <main class>, so each screen keeps its layout."""
+    m = re.search(r'<main class="([^"]*)"', (STATIC / page).read_text(encoding="utf-8"))
+    return m.group(1) if m else ""
+
+
+SCREENS = [("signin", "signin.html"), ("tech", "index.html"), ("my", "my.html"), ("manager", "manager.html"),
+           ("sites", "sites.html"), ("billing", "billing.html"), ("catchrate", "catchrate.html"), ("settings", "settings.html")]
+
+
 def main(out=OUT) -> None:
     service.startup()
     meta = {**service.meta(), "static": True}
@@ -55,22 +65,24 @@ def main(out=OUT) -> None:
     data = {"meta": meta, "trees": trees, "seed": service.manager_jobs(), "catchrate": service.catchrate(),
             "records": {pid: service.plant_record(pid) for pid in store.PLANTS},
             # what a photo of each unit reads as without an AI key (app/photos.py, demo_analysis)
-            "plants": {pid: photos.demo_analysis(p, "", "").model_dump() for pid, p in store.PLANTS.items()}}
+            "plants": {pid: photos.demo_analysis(p, "", "").model_dump() for pid, p in store.PLANTS.items()},
+            # each engineer's recent units, from the job history (the page adds jobs made in the browser)
+            "recent": {tid: service.recent_units(tid, limit=20) for tid in store.TECHS},
+            "allowed": {sid: photos.photos_allowed(sid) for sid in store.SITES},
+            "export_columns": service.EXPORT_COLUMNS}
 
     common = (STATIC / "common.js").read_text(encoding="utf-8")
     # a single file has no /static folder, so the font travels inside the stylesheet
     font = base64.b64encode((STATIC / "geist-latin.woff2").read_bytes()).decode()
     css = (STATIC / "app.css").read_text(encoding="utf-8").replace("/static/geist-latin.woff2", f"data:font/woff2;base64,{font}")
     common = re.sub(r"async function api\(.*?\n}\n", "", common, flags=re.S)       # the shim provides api()
-    screens = [("tech", "index.html", "Engineer"), ("manager", "manager.html", "Manager"), ("catchrate", "catchrate.html", "Results")]
     sections, scripts = [], []
-    for sid, page, _ in screens:
-        wide = " chat" if sid == "tech" else " wide"
-        sections.append(f'<main class="screen{wide} hide" id="screen-{sid}"><span id="mode" class="hide"></span>{part(page, "main")}</main>')
-        extra = 'ROOT.addEventListener("show", back);' if sid == "manager" else ""
-        # each screen's script runs with $ scoped to its own section, so ids may repeat
-        scripts.append(f'(function(ROOT){{ const $ = (s, el = ROOT) => el.querySelector(s);\n{part(page, "script")}\n{extra} }})(document.getElementById("screen-{sid}"));')
-    nav = "".join(f'<a href="#{sid}" data-s="{sid}">{label}</a>' for sid, _, label in screens)
+    for sid, page in SCREENS:
+        sections.append(f'<main class="screen {main_class(page)} hide" id="screen-{sid}"><span id="mode" class="hide"></span>{part(page, "main")}</main>')
+        # each screen's script runs with $ scoped to its own section, so ids may repeat;
+        # back() runs each time the screen is shown
+        scripts.append(f'(function(ROOT){{ const $ = (s, el = ROOT) => el.querySelector(s);\n{part(page, "script")}\n'
+                       f'if (typeof back === "function") ROOT.addEventListener("show", () => Promise.resolve(back()).catch(e => console.error(e))); }})(document.getElementById("screen-{sid}"));')
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -86,17 +98,22 @@ def main(out=OUT) -> None:
 <style>{css}</style>
 </head>
 <body>
-<header class="top"><h1>Work orders</h1><span class="badge">Demo</span><nav>{nav}</nav></header>
+<header class="top"><h1>Work orders</h1><span class="badge">Demo</span><nav></nav><div class="me"></div></header>
 {chr(10).join(sections)}
 <script>const DATA = {json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")};</script>
 <script>{(STATIC / "static_shim.js").read_text(encoding="utf-8")}</script>
 <script>{common}</script>
 <script>{chr(10).join(scripts)}</script>
 <script>
+const SCREENS = {json.dumps([sid for sid, _ in SCREENS])};
 function show() {{
-  const s = ["tech", "manager", "catchrate"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "tech";
+  // the screen in the address, unless it isn't this person's: then their home, or sign in
+  let s = location.hash.slice(1), w = signedIn();
+  if (!SCREENS.includes(s)) s = w ? HOME[w.role] : "signin";
+  if (s !== "signin" && (!w || !NAV[w.role].some(([p]) => p === s))) s = w ? HOME[w.role] : "signin";
+  if (location.hash.slice(1) !== s) history.replaceState(null, "", "#" + s);
   document.querySelectorAll(".screen").forEach(el => el.classList.toggle("hide", el.id !== "screen-" + s));
-  document.querySelectorAll("header nav a").forEach(a => a.classList.toggle("on", a.dataset.s === s));
+  shell(s);
   document.getElementById("screen-" + s).dispatchEvent(new Event("show"));
   window.scrollTo(0, 0);
 }}

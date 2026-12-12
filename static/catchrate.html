@@ -14,10 +14,7 @@
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
-<header class="top">
-  <h1>Work orders</h1>
-  <nav><a href="/">Engineer</a><a href="/manager">Manager</a><a class="on" href="/catchrate">Results</a></nav>
-</header>
+<header class="top"><h1>Work orders</h1><span class="badge" id="mode"></span><nav></nav><div class="me"></div></header>
 <main class="wide">
   <div class="h1" id="title">What the check questions catch</div>
   <div class="money hide" id="money"></div>
@@ -28,6 +25,7 @@
 </main>
 <script src="/static/common.js"></script>
 <script>
+if (!STATIC_BUILD) shell("catchrate");
 const pct = x => Math.round(x * 100) + "%";
 (async () => {
   const d = await api("/api/catchrate"), s = d.summary;
