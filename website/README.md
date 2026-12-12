@@ -12,7 +12,7 @@ npm run dev
 ```
 
 - `lib/site.ts`: the product name, the address demo requests go to, and the app link.
-- `components/brand-mark.tsx` and `public/icon.svg`: the logo.
+- `components/brand-mark.tsx`, `public/brand/` and `public/icon.svg`: the logo.
 - `app/globals.css`: the colours (`--ink`, `--brand`).
 - `app/page.tsx`: all the text on the page.
 

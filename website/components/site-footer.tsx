@@ -7,8 +7,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-[1.4fr_1fr_1fr] lg:px-10">
         <div>
           <div className="flex items-center gap-2.5 text-white">
-            <BrandMark className="h-7 w-auto" onDark />
-            <span className="text-lg font-semibold">{site.name}</span>
+            <BrandMark className="h-10 w-auto" onDark />
           </div>
           <p className="mt-4 max-w-sm text-sm leading-6">
             AI work orders for field service. Built first for refrigeration and HVAC, and made for any trade that bills time and materials.
