@@ -12,7 +12,7 @@ Chromium and a 1366 px laptop), on main with PR 1 merged.
 
 ## The day before
 
-- [ ] Vercel: **Storage, Upstash Redis** connected. `/healthz` shows `"storage": "shared"`. Without it the job made on the phone can be missing on the laptop.
+- [ ] Vercel: Supabase set up as in EU-HOSTING.md (`/healthz` shows `"storage": "postgres"`), or for a quick demo Upstash Redis (`"shared"`). Without it the job made on the phone can be missing on the laptop.
 - [ ] `DEMO_KEY` set. Open `https://<link>/?key=<DEMO_KEY>` once on the phone **and** the laptop. A shared link is then view-only.
 - [ ] Decide **with or without the key** (`AI_API_KEY`). Without it: samples and typing only, no microphone, and it can't fail on the network. With it: rehearse one real voice note on the same phone and network, and set `STT_LANGUAGE=sv`.
 - [ ] Tap **Reset demo data** on the manager screen so the list holds the three seeded jobs.

@@ -31,10 +31,16 @@ def _today() -> str:
 
 
 def spent_today() -> float:
+    if store.PG:                         # one budget for all instances, not one each
+        return store.db.spent(_today())
     return _spent.get(_today(), 0.0)
 
 
 def _charge(sek: float) -> None:
+    if store.PG:
+        if sek > 0:
+            store.db.charge(_today(), sek)
+        return
     _spent[_today()] = spent_today() + max(0.0, sek)
 
 
@@ -59,7 +65,12 @@ def deploy_warnings() -> list[str]:
     out = []
     if store.storage() == "memory-per-instance":
         out.append("Jobs are kept per server instance: a job made on one device may be missing on another. "
-                   "Connect Upstash Redis (Vercel Marketplace) or deploy on Render.")
+                   "Set DATABASE_URL (Supabase Postgres, see docs/eu-hosting.md).")
+    if store.PG and config.KEEP_PHOTOS and not store.filestore.ENABLED:
+        out.append("Postgres is on but Supabase Storage is not: photos are read but not kept. "
+                   "Set SUPABASE_URL and SUPABASE_SECRET_KEY.")
+    if store.PG and store.SHARED:
+        out.append("Both Postgres and Upstash Redis are set. Postgres is used; remove the KV_/UPSTASH_ variables.")
     if not config.MOCK and not config.DEMO_KEY:
         out.append("An AI key is set but DEMO_KEY is not: anyone with the link can spend AI money up to the daily budget.")
     if not config.DEMO_KEY:
@@ -346,7 +357,7 @@ def add_photo(job_id: str, image: bytes, hint: str = "", plant_id: str = "") -> 
             _need_ai_budget()
         analysis = photos.demo_analysis(plant, hint, before)
     photo_id = photos.new_photo_id(job)
-    kept = config.KEEP_PHOTOS and store.save_photo(photo_id, image, kind)
+    kept = config.KEEP_PHOTOS and store.save_photo(photo_id, image, kind, job.job_id)
     moved = before if before and photos.same_place(before, analysis.location) is False else ""
     photo = photos.JobPhoto(photo_id=photo_id, taken_at=datetime.now().isoformat(timespec="seconds"), plant_id=plant_id,
                             hint=hint, analysis=analysis, analysed_by=by, checks=photos.register_checks(analysis, plant),
