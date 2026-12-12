@@ -119,7 +119,7 @@ def test_photo_goes_to_storage_not_the_database(pg):
         assert r.status_code == 200, r.text
         pid = r.json()["photo"]["photo_id"]
         assert r.json()["photo"]["image_kept"]
-        assert any(k.startswith(f"job-photos/{job['job_id']}/") for k in pg.objects)
+        assert any(k.startswith(f"job-photos/demo/{job['job_id']}/") for k in pg.objects)
         assert pg.keys == ["sb_secret_test"]
         other_instance()
         got = c.get(f"/api/photos/{pid}")

@@ -20,7 +20,6 @@ def mock(monkeypatch, tmp_path):
         monkeypatch.setattr(config, k, v)
     monkeypatch.setattr(store, "SHARED", False)
     monkeypatch.setattr(store, "RUNTIME", tmp_path)
-    monkeypatch.setattr(store, "_file", tmp_path / "jobs.json")
     store.JOBS.clear()
     store.SITE_SETTINGS.clear()
     yield

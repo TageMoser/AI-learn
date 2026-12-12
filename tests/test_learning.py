@@ -30,7 +30,6 @@ def test_no_answers_means_no_change(monkeypatch):
 def test_approve_learns_from_the_final_invoice_not_the_tap(monkeypatch, tmp_path):
     monkeypatch.setattr(matching, "ANSWERS", {})
     monkeypatch.setattr(store, "RUNTIME", tmp_path)
-    monkeypatch.setattr(store, "_file", tmp_path / "jobs.json")
     h, job = _first_job_with_questions()
     job.job_id = "N-9999"
     q = job.questions[0]

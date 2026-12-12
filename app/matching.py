@@ -19,7 +19,7 @@ from statistics import median
 from . import config
 from .catalog import PRICE, QUESTION, REFRIGERANTS, line_amount
 from .models import CheckQuestion, DraftWorkOrder, Evidence, PastJob
-from .store import HISTORY, PLANTS, SITES
+from .store import HISTORY, PLANTS, SITES, PerCompany
 
 SKIP = {"ARB", "RESA", "MILJ"}          # always present, or follows another line
 VALVES = {"TXV", "EXV"}
@@ -39,7 +39,20 @@ HAS_CORRECTIONS = any(l.source == "manager" for j in HISTORY for l in j.lines)
 #
 # Seeded from data/generated/answer_log.json (scripts/simulate_answers.py, a
 # simulated first months of use) and updated live when a manager approves a job.
-ANSWERS: dict[tuple[str, str], list[int]] = {}
+# Per company: one company's answers never change which questions another
+# company's engineers are asked.
+def _seed(into: dict) -> None:
+    import json
+    from .store import GEN
+    f = GEN / "answer_log.json"
+    if f.exists():
+        for a in json.loads(f.read_text(encoding="utf-8")):
+            s = into.setdefault((a["job_type"], _group(a["code"])), [0, 0])
+            s[0] += 1
+            s[1] += int(bool(a["yes"]))
+
+
+ANSWERS: PerCompany = PerCompany(_seed)
 
 
 def record_answer(job_type: str, code: str, yes: bool) -> None:
@@ -49,13 +62,9 @@ def record_answer(job_type: str, code: str, yes: bool) -> None:
 
 
 def load_answer_log() -> int:
-    import json
-    from .store import GEN
-    f = GEN / "answer_log.json"
+    """Back to the seed answers, for the current company."""
     ANSWERS.clear()
-    if f.exists():
-        for a in json.loads(f.read_text(encoding="utf-8")):
-            record_answer(a["job_type"], a["code"], a["yes"])
+    _seed(ANSWERS)
     return sum(v[0] for v in ANSWERS.values())
 
 
