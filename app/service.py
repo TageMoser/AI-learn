@@ -245,60 +245,6 @@ def manager_jobs() -> list[dict]:
     return [_view(j) for j in jobs]
 
 
-MAX_IMPORT_BYTES = 30 * 1024 * 1024
-
-
-def prices(q: str = "", customer: str = "", limit: int = 20) -> dict:
-    book = pricebook.book()
-    out = {"summary": book.summary()}
-    if q:
-        best, score, others = book.match(q)
-        hits = ([best] if best and score >= 0.5 else []) + others
-        out["matches"] = [{"code": a.code, "article_no": a.article_no, "name": a.name, "unit": a.unit,
-                           "category": a.category, "score": score if i == 0 else None,
-                           **dict(zip(("unit_price_sek", "price_source", "price_note"), book.usual_price(a.code, customer)))}
-                          for i, a in enumerate(hits[:max(1, min(limit, 50))])]
-    return out
-
-
-def import_prices(files: dict[str, list[tuple[str, bytes]]], dry_run: bool = False) -> dict:
-    """Build the price book from uploaded files, report what was found, and
-    (unless dry_run) start using it straight away."""
-    import tempfile
-    from pathlib import Path
-    from . import price_import
-    if not files["prices"] and not files["invoices"]:
-        raise ServiceError(400, "Choose a price list or invoice file")
-    with tempfile.TemporaryDirectory() as d:
-        paths: dict[str, list[Path]] = {"prices": [], "invoices": []}
-        for kind, items in files.items():
-            for i, (name, data) in enumerate(items):
-                if len(data) > MAX_IMPORT_BYTES:
-                    raise ServiceError(413, f"{name} is too large (max 30 MB)")
-                suffix = Path(name).suffix.lower()
-                if suffix not in (".csv", ".txt", ".xlsx", ".xlsm"):
-                    raise ServiceError(400, f"{name}: use Excel (.xlsx) or CSV")
-                p = Path(d) / f"{kind}{i}{suffix}"
-                p.write_bytes(data)
-                paths[kind].append(p)
-        try:
-            book, report = price_import.build(paths["prices"], paths["invoices"])
-        except Exception as e:                              # a broken file must give a message, not a 500
-            raise ServiceError(400, f"Could not read the file: {e}")
-    names = [n for kind in ("prices", "invoices") for n, _ in files[kind]]
-    for f, n in zip(report["files"], names):
-        f["file"] = n
-    if not book.articles:
-        raise ServiceError(400, "No articles found. Check that the file has an article or description column and a price.")
-    if not dry_run:
-        try:
-            price_import.write(book, report)
-        except OSError as e:                                # read-only host: use it until the next restart
-            report["warning"] = f"Could not save the price book ({e}); it is used until the server restarts."
-        pricebook.use(book)
-    return {"saved": not dry_run, "report": report}
-
-
 def edit_lines(job_id: str, lines: list[dict]) -> dict:
     """The manager's edit. Unchanged lines keep their origin; changed or new ones become 'manager'.
     A line can be any article in the price book. A line with no code yet (an
@@ -493,3 +439,57 @@ def demo_reset() -> dict:
 def startup() -> None:
     store.load_jobs()
     seed_demo_jobs()
+
+
+MAX_IMPORT_BYTES = 30 * 1024 * 1024
+
+
+def prices(q: str = "", customer: str = "", limit: int = 20) -> dict:
+    book = pricebook.book()
+    out = {"summary": book.summary()}
+    if q:
+        best, score, others = book.match(q)
+        hits = ([best] if best and score >= 0.5 else []) + others
+        out["matches"] = [{"code": a.code, "article_no": a.article_no, "name": a.name, "unit": a.unit,
+                           "category": a.category, "score": score if i == 0 else None,
+                           **dict(zip(("unit_price_sek", "price_source", "price_note"), book.usual_price(a.code, customer)))}
+                          for i, a in enumerate(hits[:max(1, min(limit, 50))])]
+    return out
+
+
+def import_prices(files: dict[str, list[tuple[str, bytes]]], dry_run: bool = False) -> dict:
+    """Build the price book from uploaded files, report what was found, and
+    (unless dry_run) start using it straight away."""
+    import tempfile
+    from pathlib import Path
+    from . import price_import
+    if not files["prices"] and not files["invoices"]:
+        raise ServiceError(400, "Choose a price list or invoice file")
+    with tempfile.TemporaryDirectory() as d:
+        paths: dict[str, list[Path]] = {"prices": [], "invoices": []}
+        for kind, items in files.items():
+            for i, (name, data) in enumerate(items):
+                if len(data) > MAX_IMPORT_BYTES:
+                    raise ServiceError(413, f"{name} is too large (max 30 MB)")
+                suffix = Path(name).suffix.lower()
+                if suffix not in (".csv", ".txt", ".xlsx", ".xlsm"):
+                    raise ServiceError(400, f"{name}: use Excel (.xlsx) or CSV")
+                p = Path(d) / f"{kind}{i}{suffix}"
+                p.write_bytes(data)
+                paths[kind].append(p)
+        try:
+            book, report = price_import.build(paths["prices"], paths["invoices"])
+        except Exception as e:                              # a broken file must give a message, not a 500
+            raise ServiceError(400, f"Could not read the file: {e}")
+    names = [n for kind in ("prices", "invoices") for n, _ in files[kind]]
+    for f, n in zip(report["files"], names):
+        f["file"] = n
+    if not book.articles:
+        raise ServiceError(400, "No articles found. Check that the file has an article or description column and a price.")
+    if not dry_run:
+        try:
+            price_import.write(book, report)
+        except OSError as e:                                # read-only host: use it until the next restart
+            report["warning"] = f"Could not save the price book ({e}); it is used until the server restarts."
+        pricebook.use(book)
+    return {"saved": not dry_run, "report": report}

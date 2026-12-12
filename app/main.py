@@ -98,6 +98,21 @@ async def add_more(job_id: str, text: str = Form(""), duration_seconds: float = 
     return service.add_more(job_id, text, duration_seconds, data, (audio.filename if audio else None) or "more.webm")
 
 
+@app.get("/api/prices")
+def prices(q: str = "", customer: str = "", limit: int = 20) -> dict:
+    """The price book: a summary, or articles matching q with the price this customer pays."""
+    return service.prices(q, customer, limit)
+
+
+@app.post("/api/prices/import")
+async def import_prices(prices: list[UploadFile] = File([]), invoices: list[UploadFile] = File([]),
+                        dry_run: bool = Form(False)) -> dict:
+    """Upload the price list and past invoice lines (Excel or CSV). dry_run: report only."""
+    files = {"prices": [(f.filename or "prices.csv", await f.read(service.MAX_IMPORT_BYTES + 1)) for f in prices],
+             "invoices": [(f.filename or "invoices.csv", await f.read(service.MAX_IMPORT_BYTES + 1)) for f in invoices]}
+    return service.import_prices(files, dry_run)
+
+
 @app.get("/api/manager/jobs")
 def manager_jobs() -> list[dict]:
     return service.manager_jobs()
@@ -112,21 +127,6 @@ class LineIn(BaseModel):
 
 class LinesIn(BaseModel):
     lines: list[LineIn]
-
-
-@app.get("/api/prices")
-def prices(q: str = "", customer: str = "", limit: int = 20) -> dict:
-    """The price book: a summary, or articles matching q with the price this customer pays."""
-    return service.prices(q, customer, limit)
-
-
-@app.post("/api/prices/import")
-async def import_prices(prices: list[UploadFile] = File([]), invoices: list[UploadFile] = File([]),
-                        dry_run: bool = Form(False)) -> dict:
-    """Upload the price list and past invoice lines (Excel or CSV). dry_run: report only."""
-    files = {"prices": [(f.filename or "prices.csv", await f.read(service.MAX_IMPORT_BYTES + 1)) for f in prices],
-             "invoices": [(f.filename or "invoices.csv", await f.read(service.MAX_IMPORT_BYTES + 1)) for f in invoices]}
-    return service.import_prices(files, dry_run)
 
 
 @app.put("/api/jobs/{job_id}/lines")
