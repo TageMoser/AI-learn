@@ -77,8 +77,10 @@ def create_job(*, technician_id: str, site_id: str, plant_id: str, transcript: s
         job_id=job_id or store.next_job_id(), created_at=datetime.now().isoformat(timespec="seconds"),
         status="questions", technician_id=technician_id, site_id=site_id, plant_id=plant_id,
         transcript=transcript, job_type=fields.job_type, work_done=fields.work_done or transcript,
-        next_step=fields.next_step, lines=lines_from(fields, store.PLANTS[plant_id].refrigerant if plant_id in store.PLANTS else None), questions=[], cost=cost, structured_by=by,
+        next_step=fields.next_step, unpriced=fields.unpriced, lines=lines_from(fields, store.PLANTS[plant_id].refrigerant if plant_id in store.PLANTS else None), questions=[], cost=cost, structured_by=by,
         location_said=fields.location or photos.location_in(transcript))
+    if job.unpriced:                                 # the manager reads work_done: say what still needs a price
+        job.work_done = f"{job.work_done.rstrip()} Not on the price list: {', '.join(job.unpriced)}."
     add_questions(job, history)
     if not job.questions:
         job.status = "review"
@@ -183,3 +185,181 @@ def yes_no(text: str) -> bool | None:
     # Both, as in "ja, det gjorde jag inte" or "yes, but not the spray". Guessing
     # here bills or drops a line on a coin toss, so ask for a tap instead.
     return None
+
+
+# ---------------------------------------------------------------- the conversation after the draft
+# The engineer can say anything: answer the open question in their own words,
+# add something, correct the time, or ask why the app keeps asking about leak
+# spray. With an AI key the language model reads the message and writes the
+# reply. It only proposes what should change; the checks below decide. That
+# split is the point: the model makes it feel like a conversation, the code
+# keeps the invoice honest.
+#   - a "yes" needs the model and the word rules not to contradict each other
+#   - a question or an objection never adds anything
+#   - items come from the price list only, at price-list prices
+#   - if a proposal is refused, the model's reply is dropped too, so the app
+#     never says "added" about something that was not
+_QUESTIONING = re.compile(r"^(why|what|how come|who|which|are you|do you|did you|should i|varför|vad|vem|vilken|ska jag)\b|\?\s*$", re.I)
+_WHY_ASK = re.compile(r"\bwhy\b.*\bask|\bstop asking\b|\bvarför\b.*\bfråga|\bsluta fråga\b", re.I)
+_RARELY = re.compile(r"\b(never|rarely|hardly ever|seldom|don'?t (usually|normally|ever)|stop asking|aldrig|sällan|sluta fråga)\b", re.I)
+_DONE = re.compile(r"^\W*(no|nope|nah|nej|nothing( else)?|that'?s (all|it)|that is all|all done|done|inget( mer)?|det var allt|klart)"
+                   r"\W*(thanks|thank you|tack)?\W*$", re.I)
+_PRICE_TALK = re.compile(r"\d\s*(kr|sek|kronor)\b", re.I)
+_BILLABLE = ("material", "refrigerant", "part")
+
+
+def _why(q: CheckQuestion) -> str:
+    ev = q.evidence
+    return (f"on the invoice on {ev.with_item_count} of {ev.similar_count} similar jobs" if ev.with_item_count
+            else ev.example_text)
+
+
+def _context(job: DraftWorkOrder, q: CheckQuestion | None) -> dict:
+    site, plant = store.SITES[job.site_id], store.PLANTS[job.plant_id]
+    return {
+        "job": {"type": store_label(job.job_type), "site": site.name, "unit": plant.name, "note": job.transcript[:1500],
+                "lines": [{"code": l.code, "item": l.description, "qty": l.qty, "unit": l.unit} for l in job.lines],
+                "not_on_price_list": job.unpriced},
+        "open_question": {"text": q.text, "code": q.code, "item": PRICE[q.code].name, "why": _why(q)} if q else None,
+        "earlier_questions": [{"text": x.text, "code": x.code, "answer": "yes" if x.answer else "no", "why": _why(x)}
+                              for x in job.questions if x.answer is not None],
+        "conversation": job.chat[-8:],
+    }
+
+
+def store_label(job_type: str) -> str:
+    from .models import JOB_TYPE_LABEL
+    return JOB_TYPE_LABEL[job_type]
+
+
+def _named(job: DraftWorkOrder, q: CheckQuestion | None, text: str) -> tuple[CheckQuestion | None, str]:
+    """What the engineer is talking about: (a question on this job, the item's code). A question whose
+    item they name wins, then any item they name, then the open or the latest question."""
+    low, qs = text.lower(), ([q] if q else []) + [x for x in reversed(job.questions) if x is not q]
+    for x in qs:
+        words = [w for w in re.findall(r"[a-zåäö]{4,}", PRICE[x.code].name.lower()) if w not in ("with", "and")]
+        if any(w in low for w in words):
+            return x, x.code
+    flat = re.sub(r"[-\s]+", " ", low)
+    hit = next((p.code for p in PRICE.values() if p.category in _BILLABLE and
+                any(re.sub(r"[-\s]+", " ", f.lower()) in flat for f in [p.name, *p.spoken] if len(f) > 3)), "")
+    if hit:
+        return None, hit
+    return (qs[0], qs[0].code) if qs else (None, "")
+
+
+def _chat_by_rules(job: DraftWorkOrder, q: CheckQuestion | None, text: str, said: WorkOrderExtraction,
+                   questioning: bool, by_rules: bool | None) -> dict:
+    """The same turn with no language model (demo mode, budget used up, model down)."""
+    out: dict = {"reply": "", "answer": "none", "add": [], "remove": [], "labour_hours": None, "ask_less": [], "done": False}
+    about, code = _named(job, q, text)
+    if _WHY_ASK.search(text):
+        what = PRICE[code].name.lower() if code else "an item"
+        out["reply"] = (f"Fair question. I ask because {what} was {_why(about)}, and small items are easy to forget." if about else
+                        f"Fair question. I ask about {what} when similar past jobs usually had it on the invoice, because small items are easy to forget.")
+        if code and _RARELY.search(text):
+            out["ask_less"] = [code]
+            out["reply"] += " I'll ask you about it less often, only when it is very likely on a job like this."
+        if q and about is q:
+            out["answer"] = "no" if by_rules is False else "none"
+        return out
+    if q and by_rules is not None:
+        out["answer"] = "yes" if by_rules else "no"
+        out["reply"] = "" if by_rules else "OK, left off."
+        return out
+    if q and not said.materials and not said.labour_hours:
+        out["answer"] = "unclear"
+        out["reply"] = f"I ask because it was {_why(q)}. Tap Yes or No so I get it right."
+        return out
+    if not q and _DONE.search(text):
+        out["done"] = True
+        return out
+    if not questioning:
+        out["add"] = said.materials
+        out["labour_hours"] = said.labour_hours or None
+    out["reply"] = "" if out["add"] or out["labour_hours"] else "Got it. Nothing new to bill in that."
+    return out
+
+
+def chat(job: DraftWorkOrder, text: str, use_llm: bool, via: str = "text") -> dict:
+    """One message from the engineer. Changes the job and returns
+    {"reply", "added": [lines], "removed": [codes], "answered": {"question_id", "yes"} | None, "done"}."""
+    q = next((x for x in job.questions if x.answer is None), None)
+    low = text.lower()
+    questioning = bool(_QUESTIONING.search(text.strip()) or _SCOFF.search(low))
+    by_rules = yes_no(text) if q else None
+    said = rules.extract(text)
+    out, by_model = None, False
+    if use_llm:
+        try:
+            out, tin, tout = providers.converse(_context(job, q), text)
+            job.cost.llm_input_tokens += tin
+            job.cost.llm_output_tokens += tout
+            by_model = isinstance(out, dict)
+        except Exception as e:
+            print(f"[chat] LLM failed, using rules: {e!r}")
+    if not by_model:
+        out = _chat_by_rules(job, q, text, said, questioning, by_rules)
+    reply, refused = str(out.get("reply") or "").strip()[:400], ""
+
+    # 1. the open question
+    answered = None
+    word = str(out.get("answer") or "").lower()
+    ans = {"yes": True, "no": False}.get(word)
+    if q and ans is not None:
+        if (ans and (by_rules is False or questioning)) or (not ans and by_rules is True):
+            refused = "I'm not sure I got that right. Tap Yes or No."          # model and words disagree: never guess
+        else:
+            answer(job, q.question_id, ans, via)
+            answered = {"question_id": q.question_id, "yes": ans}
+
+    # 2. things to add: price-list items only, never from a question or an objection
+    have = {l.code for l in job.lines}
+    wanted = [m for m in (out.get("add") or []) if isinstance(m, dict)][:6]
+    mats = []
+    for m in wanted:
+        code, qty = str(m.get("code", "")).upper().strip(), providers._number(m.get("qty", 1)) or 1.0
+        ok = (code in PRICE and PRICE[code].category in _BILLABLE) or code == "REF"
+        if ok and not questioning and 0 < qty <= 200 and not (q and matching._group(code) == matching._group(q.code)):
+            mats.append({"code": code, "qty": qty})
+    plant = store.PLANTS.get(job.plant_id)
+    fields = WorkOrderExtraction(job_type=job.job_type, work_done="", labour_hours=0, materials=mats)
+    added = [l for l in lines_from(fields, plant.refrigerant if plant else None) if l.code not in have and l.code not in ("ARB", "RESA")]
+    job.lines += added
+    if wanted and not added and not refused and answered is None:
+        refused = "I couldn't match that to the price list, so I've left it for your manager to price."
+
+    # 3. things to take off again
+    removed = []
+    for code in [str(c).upper().strip() for c in (out.get("remove") or []) if isinstance(c, str)][:6]:
+        for l in [l for l in job.lines if l.code == code and l.code not in ("ARB", "RESA") and l not in added]:
+            if l.source == "check_question" and l.question_id:
+                answer(job, l.question_id, False, via)
+            elif l.source == "note":
+                job.lines.remove(l)
+            else:
+                continue
+            removed.append(code)
+
+    # 4. time on site, only when the message itself has a number in it
+    hours = providers._number(out.get("labour_hours")) if out.get("labour_hours") is not None else 0.0
+    if 0 < hours <= 24 and not questioning and (said.labour_hours or re.search(r"\d", text)):
+        at = next((i for i, l in enumerate(job.lines) if l.code == "ARB"), None)
+        if at is not None and job.lines[at].qty != hours:
+            job.lines[at] = mk_line("ARB", hours, "note")
+            added = [job.lines[at]] + added
+
+    # 5. "I almost never use that": ask this engineer less (matching.py, personal)
+    for code in [str(c).upper().strip() for c in (out.get("ask_less") or []) if isinstance(c, str)][:4]:
+        if code in PRICE and code not in job.ask_less:
+            job.ask_less.append(code)
+
+    if refused or _PRICE_TALK.search(reply):
+        reply = refused or ""
+    if added or removed:
+        job.transcript = f"{job.transcript} {text}".strip()       # the manager sees what the lines are based on
+        job.location_said = said.location or photos.location_in(text) or job.location_said
+    done = bool(out.get("done")) and not added and not any(x.answer is None for x in job.questions)
+    job.chat = (job.chat + [{"who": "engineer", "text": text[:400]}] + ([{"who": "app", "text": reply}] if reply else []))[-12:]
+    recalc(job)
+    return {"reply": reply, "added": added, "removed": removed, "answered": answered, "done": done, "by": "llm" if by_model else "rules"}

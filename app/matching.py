@@ -76,6 +76,38 @@ def learned(job_type: str, group: str, p_similar: float) -> float:
     return (yes + k * p_similar) / (asked + k)
 
 
+# ---------------------------------------------------------------- this engineer's own answers
+# "Why do you always ask about leak spray, I almost never use it." Two things
+# make a question rarer for one engineer, both read from their own saved jobs
+# (so it survives restarts and needs no extra table):
+#   - their own yes/no answers to it, blended in with PERSONAL_PRIOR;
+#   - having said they rarely use it (job.ask_less): then it is asked only when
+#     similar jobs make it more likely than not (ASK_LESS_THRESHOLD).
+# Nothing here is shown to a manager or used to rate anyone: it only changes
+# which questions that engineer's own phone asks.
+PERSONAL_PRIOR = 3.0
+ASK_LESS_THRESHOLD = 0.5
+
+
+def personal(technician_id: str, but_not: str = "") -> tuple[dict[str, list[int]], set[str]]:
+    """({item group: [asked, yes]}, {groups this engineer asked to hear less}), from their saved jobs."""
+    from .store import JOBS
+    counts: dict[str, list[int]] = {}
+    less: set[str] = set()
+    for j in JOBS.values():
+        if j.technician_id != technician_id:
+            continue
+        less |= {_group(c) for c in j.ask_less}
+        if j.job_id == but_not:
+            continue
+        for q in j.questions:
+            if q.answer is not None:
+                s = counts.setdefault(_group(q.code), [0, 0])
+                s[0] += 1
+                s[1] += int(q.answer)
+    return counts, less
+
+
 def _group(code: str) -> str:
     """Codes that are 'the same thing' for the purpose of asking."""
     if code in VALVES:
@@ -194,6 +226,8 @@ def candidate_questions(job: DraftWorkOrder, history: list[PastJob] | None = Non
     for g in extra:
         stats.setdefault(g, [])
 
+    mine, less = personal(job.technician_id, job.job_id)
+    less |= {_group(c) for c in job.ask_less}
     out = []
     for g, hits in stats.items():
         if g in have or g in asked:
@@ -211,7 +245,10 @@ def candidate_questions(job: DraftWorkOrder, history: list[PastJob] | None = Non
             p_yes = n_with / len(similar)       # no correction data: fall back to plain frequency
         p_yes = max(p_yes, extra.get(g, 0.0))
         p_yes = learned(job.job_type, g, p_yes)
-        if p_yes < config.ASK_THRESHOLD:
+        if g in mine:
+            n, y = mine[g]
+            p_yes = (y + PERSONAL_PRIOR * p_yes) / (n + PERSONAL_PRIOR)
+        if p_yes < (ASK_LESS_THRESHOLD if g in less else config.ASK_THRESHOLD):
             continue
         if g == "REF":
             code = plant.refrigerant

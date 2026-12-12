@@ -97,7 +97,7 @@ function strip(on) {
 // What the text box is for right now: a new note, an answer, an addition, or (when done) the next job.
 function mode(m) {
   MODE = m; if (!META) return;
-  $("#text").placeholder = m === "q" ? "Or type yes or no" : m === "more" ? "Type anything else you did"
+  $("#text").placeholder = m === "q" ? (STATIC_BUILD ? "Or type yes or no" : "Or reply in your own words") : m === "more" ? "Type anything else you did"
     : VOICE ? "Say or type what you did" : "Type what you did";
   $("#composer").classList.toggle("hide", m === "pick" || m === "done");
 }
@@ -198,7 +198,9 @@ async function send(text, blob, secs, ext, from) {
     [JOB] = await Promise.all([api("/api/jobs", { method: "POST", body: fd }), sleep(calm ? 0 : 500)]);
     wait.remove();
     if (blob) { mine.textContent = JOB.transcript; fold(mine); }
-    draft(); strip(true); busy = false; next();
+    draft(); strip(true); busy = false;
+    if ((JOB.unpriced || []).length) bot(`Not on the price list: ${JOB.unpriced.join(", ")}. Your manager will price it.`);
+    next();
   } catch (e) {
     wait.remove(); busy = false;
     if (flaky(e)) return retry(e, () => { mine.remove(); send(text, blob, secs, ext); });
@@ -292,6 +294,7 @@ async function more(text, blob, secs, ext) {
   const mine = me(blob ? "Voice note" : text);
   const hours = HOURS; HOURS = false;
   if (hours && /^\s*\d+([.,]\d+)?\s*$/.test(text || "")) text = text.trim() + " hours";     // a bare "2.5" is hours here
+  if (!STATIC_BUILD) { mine.remove(); busy = false; return talk(text, blob, secs, ext, hours); }
   const fd = new FormData(); fd.append("duration_seconds", (secs || 0).toFixed(1));
   if (blob) fd.append("audio", blob, "more." + ext); else fd.append("text", text);
   try {
@@ -398,15 +401,33 @@ async function typed(t) {
     if (yes !== null) return answer(q, yes, false, null, t);
     me(t); cap("Tap Yes or No so I get it right."); return;
   }
-  busy = true; tidy(".cap");
-  const mine = me(t);
-  try {
-    const r = await api(`/api/jobs/${JOB.job_id}/questions/${q.question_id}/reply`, { method: "POST", json: { text: t } });
-    busy = false; JOB = r;
-    if (!r.understood) return cap(r.note || "Tap Yes or No so I get it right.");
-    mine.remove();
-    answer(q, JOB.questions.find(x => x.question_id === q.question_id).answer, true, null, t);
-  } catch (e) { busy = false; cap(e.message); }
+  talk(t);
+}
+// Anything said or typed after the draft is one message to the server (app/pipeline.py, chat).
+// With an AI key the language model reads it and writes the reply; the server decides what
+// changes on the invoice. Yes and No stay on screen while a question is open.
+async function talk(text, blob, secs, ext, hours) {
+  if (busy) return; busy = true;
+  const q = ASK, inQ = MODE === "q";
+  tidy(".cap"); if (!inQ) quick("");
+  const mine = me(blob ? "Voice note" : text), wait = add(DOTS, "b a");
+  const fd = new FormData(); fd.append("duration_seconds", (secs || 0).toFixed(1));
+  if (blob) fd.append("audio", blob, "say." + ext); else fd.append("text", text);
+  let r;
+  try { r = await api(`/api/jobs/${JOB.job_id}/chat`, { method: "POST", body: fd }); }
+  catch (e) { wait.remove(); busy = false; if (blob) mine.remove(); else { $("#text").value = text; swap(); mine.remove(); } return inQ ? cap(e.message, true) : bot(e.message); }
+  wait.remove(); JOB = r; if (blob) mine.textContent = r.heard;
+  total();
+  const yes = r.answered && r.answered.yes, got = [...(yes ? JOB.lines.filter(l => l.question_id === r.answered.question_id) : []), ...r.added_lines];
+  await say(r.reply || (got.length ? "Added to the invoice:" : r.answered ? "OK, left off." : r.removed.length ? "Removed." : hours ? "I didn't get a time from that. Your manager will fill it in." : "Got it."), got.length ? rows(got) : "");
+  busy = false;
+  if (r.answered) { quick(""); tidy(".undo"); return next(); }
+  if (inQ) return;                                              // still open: the buttons are still there
+  if (hours) return next();
+  if (r.done) return done();
+  mode("more");
+  quick(`<button class="chip fill" id="more-done">That's all, send it</button>`, "one");
+  $("#more-done").onclick = () => { if (!busy) { quick(""); me("That's all"); done(); } };
 }
 
 // ---- voice: MediaRecorder gives webm/opus on Android and Chrome, mp4/aac on iPhone
@@ -477,32 +498,17 @@ $("#cancel").onclick = () => { dropped = true; recorder && recorder.state === "r
 $("#mic").onclick = async () => {
   if (!SERVER_STT) return dictate();
   if (recorder && recorder.state === "recording") return recorder.stop();
-  if (MODE === "q" && ASK) return voice(ASK);           // during a question the mic answers it
   try {
     dropped = false;
     const stream = await record(150, (blob, secs, ext) => {
       recUI(false);
       if (dropped) return;
-      if (MODE === "more") more("", blob, secs, ext); else { if (JOB) start(); send("", blob, secs, ext); }
+      if (MODE === "q") talk("", blob, secs, ext);              // during a question the mic answers it, in any words
+      else if (MODE === "more") more("", blob, secs, ext); else { if (JOB) start(); send("", blob, secs, ext); }
     });
     recUI(true, stream); tidy(".talk, .talkcap");
   } catch (e) { recUI(false); tidy(".cap"); bot(micHelp(e)); }
 };
-async function voice(q) {
-  try {
-    cap("Listening, say yes or no", true);
-    await record(3, async (blob, secs, ext) => {
-      const fd = new FormData(); fd.append("audio", blob, "answer." + ext); fd.append("duration_seconds", secs.toFixed(1));
-      try {
-        const r = await api(`/api/jobs/${JOB.job_id}/questions/${q.question_id}/voice`, { method: "POST", body: fd });
-        JOB = r;
-        if (r.understood) answer(q, JOB.questions.find(x => x.question_id === q.question_id).answer, true);
-        else cap(`I heard "${r.heard}". ${r.note || "Tap Yes or No."}`, true);
-      } catch (e) { cap(e.message, true); }
-    });
-  } catch (e) { cap(micHelp(e) + " Or tap Yes or No.", true); }
-}
-
 // ---- voice without an AI key: the browser turns speech into text as you talk.
 // The words appear in the text box; tap the mic again (or stop talking) and they are sent.
 // Inside a Claude artifact the browser's own recognition is blocked, so the

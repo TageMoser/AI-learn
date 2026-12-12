@@ -96,7 +96,7 @@ const Engine = (() => {
     if (has("superheat", "poor cooling", "expansion valve", "överhettning", "kyleffekt", "expansionsventil")) return "exp_valve";
     if (has("fan motor", "evaporator fan", "fläktmotor", "förångarfläkt", "fläkten")) return "fan_motor";
     if (has("sensor", "defrost", "givare", "avfrostning")) return "sensor";
-    return "alarm";
+    return /alarm|larm|call[- ]?out|called out|utryckning|jour|trip|pressure|tryck|pressostat|reset|återställ|contactor|kontaktor|fault|fel(?![\p{L}\d_])|down(?![\p{L}\d_])|stopp|stood still|not running|wouldn't start|restart|omstart|error|breaker|fuse|säkring|panick|urgent|akut|emergency|tempera|warm|varm|thaw|iced|ice |frost|is /u.test(t) ? "alarm" : "other";
   }
 
   const _SLANG = {
