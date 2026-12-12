@@ -73,11 +73,11 @@
   --radius: 0.75rem;
 
   /* Brand palette */
-  --ink: #131A26;
+  --ink: #10151E;
   --brand: #FF8A3D;
   --brand-strong: #BF400C;
   --brand-soft: #FFEADB;
-  --hero: #131A26;
+  --hero: #10151E;
   --hero-foreground: oklch(0.97 0.005 240);
   --hero-muted: oklch(0.72 0.02 250);
 
