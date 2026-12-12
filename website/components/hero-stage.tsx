@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { photoPanel, photos } from '@/lib/photos'
 import { ClipboardCheck, MessageCircleQuestion, PenLine, Sparkles } from 'lucide-react'
 
 // Scroll scene for the hero visual (desktop). The demo card stays in view while
@@ -197,9 +198,11 @@ export function HeroStage({ children, narrow = false }: { children: React.ReactN
 
   const panels = [
     'left-[-7%] top-[14%] h-[78%] w-[46%] bg-brand',
-    'right-[-9%] top-[-9%] h-[84%] w-[62%] bg-ink sensor-grid',
-    'right-[-5%] bottom-[-12%] h-[40%] w-[58%] bg-brand-soft sensor-grid-light',
+    'right-[-9%] top-[-9%] h-[84%] w-[62%] bg-ink',
+    'right-[-5%] bottom-[-12%] h-[40%] w-[58%] bg-brand-soft',
   ]
+  // field photos on the panels; the colours above show while they load
+  const panelPhotos = [photos.toolBelt, photos.rooftopUnits, photos.tabletOnSite]
 
   return (
     <div ref={stageRef} className="relative">
@@ -210,7 +213,8 @@ export function HeroStage({ children, narrow = false }: { children: React.ReactN
             panelRefs.current[i] = el
           }}
           aria-hidden="true"
-          className={`pointer-events-none absolute rounded-[1.75rem] will-change-transform ${cls}`}
+          style={photoPanel(panelPhotos[i])}
+          className={`pointer-events-none absolute overflow-hidden rounded-[1.75rem] will-change-transform ${cls}`}
         />
       ))}
       <div ref={cardRef} className="relative origin-center will-change-transform">

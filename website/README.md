@@ -15,6 +15,7 @@ npm run dev
 - `components/brand-mark.tsx`, `public/brand/` and `public/icon.svg`: the logo.
 - `app/globals.css`: the colours (`--ink`, `--brand`).
 - `app/page.tsx`: all the text on the page.
+- `lib/photos.ts`: the field photos behind the hero card and the phone.
 
 To deploy on Vercel, create a project from this repository with **Root Directory**
 set to `website`.

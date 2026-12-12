@@ -7,6 +7,7 @@ import { DemoForm } from '@/components/demo-form'
 import { Motion } from '@/components/motion'
 import { HeroStage } from '@/components/hero-stage'
 import { site } from '@/lib/site'
+import { photoPanel, photos } from '@/lib/photos'
 
 const steps = [
   {
@@ -283,8 +284,8 @@ export default function Page() {
             </div>
             <div data-reveal className="mx-auto w-full max-w-[22rem]">
               <div className="relative">
-              <div aria-hidden="true" className="sensor-grid absolute -right-10 -top-8 h-[70%] w-[75%] rounded-[1.75rem] bg-ink" />
-              <div aria-hidden="true" className="absolute -bottom-8 -left-10 h-[45%] w-[70%] rounded-[1.75rem] bg-brand" />
+              <div aria-hidden="true" style={photoPanel(photos.rooftopWalk)} className="absolute -right-16 -top-8 h-[70%] w-[85%] rounded-[1.75rem] bg-ink" />
+              <div aria-hidden="true" style={photoPanel(photos.ceilingInstall)} className="absolute -bottom-8 -left-16 h-[45%] w-[80%] rounded-[1.75rem] bg-brand" />
               <div className="float-slow relative overflow-hidden rounded-[2.25rem] bg-white p-2 shadow-[0_30px_80px_-30px_rgb(19_26_38/0.45)] ring-1 ring-black/10">
                 <Image src="/images/engineer-check-question.png" alt="The technician’s phone: a draft work order with prices and the check question “Did you replace the expansion valve?”" width={1170} height={1992} className="h-auto w-full rounded-[1.75rem]" />
               </div>
