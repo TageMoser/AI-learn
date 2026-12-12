@@ -50,3 +50,14 @@ Chromium and a 1366 px laptop), on main with PR 1 merged.
 - Not "74% caught": say "about two thirds to four fifths, on synthetic data".
 - Not "14,000 SEK per engineer per month": that counts money the manager would have billed anyway.
 - Not "works on real speech": Swedish voice has not run on real audio yet (`scripts/make_test_audio.py` and `scripts/run_test_audio.py` are ready for when the key arrives).
+
+## Tutorial video
+
+`docs/tutorial.mp4` (about 2 minutes, captions, no sound) walks through the whole product on the real backend: the engineer on a phone, then the manager on a laptop.
+To record it again after the data or the screens change, start the server on port 8000 and run:
+
+```bash
+node scripts/tutorial/record.js && ffmpeg -ss 0.6 -i video/*.webm -c:v libx264 -crf 20 -pix_fmt yuv420p -movflags +faststart docs/tutorial.mp4
+```
+
+It needs Playwright (`npm i playwright`) and resets the demo data first.

@@ -26,6 +26,8 @@
 <script src="/static/common.js"></script>
 <script>
 let META, JOBS = [], CUR = null, EDIT = null;   // EDIT = working copy of the lines while the manager edits
+let PRESS = null;                                 // the button under the pointer while a quantity edit is committed
+document.addEventListener("pointerup", () => setTimeout(() => { PRESS = null; }));
 let OPEN = false, SEEN = null, SIG = "", HIST = null;   // Details open, job ids already shown, last data, unit history shown
 
 // The list refreshes by itself so a job sent from a phone shows up here.
@@ -169,8 +171,12 @@ function drawDetail() {
       if (!(v > 0) || v > 1000) { inp.value = cur; return; }        // a typo puts the old value back
       if (v === cur) return;
       startEdit(); const l = EDIT[inp.dataset.i]; l.qty = v; l.source = "manager"; redraw();
+      // the change fires as the manager presses a button (the input loses focus). The redraw
+      // replaces that button, so its click would be lost: press the new one instead.
+      if (PRESS) { const id = PRESS; PRESS = null; const btn = $("#" + id); btn && btn.click(); }
     };
   });
+  $("#detail").onpointerdown = e => { const b = e.target.closest("button[id]"); PRESS = b ? b.id : null; };
   $("#detail").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { startEdit(); EDIT.splice(b.dataset.del, 1); redraw("#approve"); });
   if ($("#add-code")) $("#add-code").onchange = e => {
     const p = META.price_list.find(p => p.code === e.target.value); if (!p) return;
