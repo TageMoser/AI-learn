@@ -197,13 +197,13 @@ export function HeroStage({ children, narrow = false }: { children: React.ReactN
   }, [narrow])
 
   const panels = [
-    'left-[-9%] top-[14%] h-[78%] w-[46%] bg-brand',
-    'right-[-17%] top-[-13%] h-[88%] w-[74%] bg-ink',
-    'right-[-11%] bottom-[-27%] h-[56%] w-[70%] bg-brand-soft',
+    'left-[-11%] bottom-[-16%] h-[46%] w-[60%] bg-ink',
+    'right-[-15%] top-[-12%] h-[80%] w-[68%] bg-ink',
+    'right-[-7%] bottom-[-10%] h-[34%] w-[40%] bg-brand',
   ]
   // field photos on two of the panels (their colours show while the photos load);
-  // the first panel stays plain orange
-  const panelPhotos = [null, photos.rooftopUnits, photos.tabletOnSite]
+  // the last panel stays plain orange
+  const panelPhotos = [photos.ceilingInstall, photos.rooftopWalk, null]
 
   return (
     <div ref={stageRef} className="relative">
