@@ -67,15 +67,16 @@ export function DemoForm() {
           Book a demo <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
         </button>
         <p className="text-sm text-ink/75" aria-live="polite">
-          {sent ? (
-            <>Your email program should have opened with the request. If it did not, write to </>
-          ) : (
-            <>Sending opens your email program. Or write to </>
+          {sent ? 'Your email program should have opened with the request.' : 'Sending opens your email program with the request filled in.'}
+          {site.contactEmail && (
+            <>
+              {' '}Or write to{' '}
+              <a href={`mailto:${site.contactEmail}?subject=${encodeURIComponent(`Demo of ${site.name}`)}`} className="font-semibold underline underline-offset-4">
+                {site.contactEmail}
+              </a>
+              .
+            </>
           )}
-          <a href={`mailto:${site.contactEmail}?subject=${encodeURIComponent(`Demo of ${site.name}`)}`} className="font-semibold underline underline-offset-4">
-            {site.contactEmail}
-          </a>
-          .
         </p>
       </div>
     </form>

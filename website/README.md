@@ -3,8 +3,7 @@
 The public website for Verk AI. It is separate from the app in the rest of this
 repository and shares no code with it.
 
-Built on the same code as the Verdan Medical website (Next.js, Tailwind, the same
-scroll scene and motion), with Verk AI content and branding.
+Next.js and Tailwind, with a scroll scene in the hero and reveal animations.
 
 ```bash
 cd website

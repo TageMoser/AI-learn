@@ -19,9 +19,11 @@ export function SiteFooter() {
           <a href="#demo" className="mt-3 block hover:text-white">
             Book a demo
           </a>
-          <a href={`mailto:${site.contactEmail}`} className="mt-2 block hover:text-white">
-            {site.contactEmail}
-          </a>
+          {site.contactEmail && (
+            <a href={`mailto:${site.contactEmail}`} className="mt-2 block hover:text-white">
+              {site.contactEmail}
+            </a>
+          )}
           <a href={site.appUrl} className="mt-2 block hover:text-white">
             Sign in
           </a>
