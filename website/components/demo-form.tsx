@@ -22,7 +22,7 @@ export function DemoForm() {
       '',
       get('message'),
     ].join('\n')
-    const subject = `Demo of Verk for ${get('company')}`
+    const subject = `Demo of ${site.name} for ${get('company')}`
     window.location.href = `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setSent(true)
   }
@@ -72,7 +72,7 @@ export function DemoForm() {
           ) : (
             <>Sending opens your email program. Or write to </>
           )}
-          <a href={`mailto:${site.contactEmail}?subject=${encodeURIComponent('Demo of Verk')}`} className="font-semibold underline underline-offset-4">
+          <a href={`mailto:${site.contactEmail}?subject=${encodeURIComponent(`Demo of ${site.name}`)}`} className="font-semibold underline underline-offset-4">
             {site.contactEmail}
           </a>
           .

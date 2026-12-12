@@ -140,7 +140,7 @@ export default function Page() {
                 </h1>
                 <div className="hidden lg:block">
                 <p className="intro mt-7 max-w-xl text-lg leading-8 text-muted-foreground" style={{ '--d': '650ms' } as React.CSSProperties}>
-                  {site.name} is an AI assistant for field service. Technicians describe the job in their own words, by text or voice. It drafts the work order, asks about the billable items that tend to be forgotten, and prices every line from your own price list.
+                  {site.name} is an assistant for field service companies. Technicians describe the job in their own words, by text or voice. It drafts the work order, asks about the billable items that tend to be forgotten, and prices every line from your own price list.
                 </p>
                 <div className="intro mt-10 flex flex-wrap items-center gap-4" style={{ '--d': '800ms' } as React.CSSProperties}>
                   <a href="#demo" className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-white transition hover:bg-brand-strong active:scale-[0.97]">
@@ -195,7 +195,7 @@ export default function Page() {
                     so the visual follows straight after the headline. */}
                 <div className="pb-10 pt-6 lg:hidden">
                 <p data-reveal className="max-w-xl text-lg leading-8 text-muted-foreground">
-                  {site.name} is an AI assistant for field service. Technicians describe the job in their own words, by text or voice. It drafts the work order, asks about the billable items that tend to be forgotten, and prices every line from your own price list.
+                  {site.name} is an assistant for field service companies. Technicians describe the job in their own words, by text or voice. It drafts the work order, asks about the billable items that tend to be forgotten, and prices every line from your own price list.
                 </p>
                 <div data-reveal className="mt-10 flex flex-wrap items-center gap-4">
                   <a href="#demo" className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-white transition hover:bg-brand-strong active:scale-[0.97]">
