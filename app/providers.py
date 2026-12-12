@@ -38,6 +38,27 @@ _CODES = "\n".join(f"- {p.code}: {p.name} ({p.unit})" for p in PRICE_ITEMS
                    if p.category in ("material", "refrigerant", "part"))
 _TYPES = "\n".join(f"- {k}: {v}" for k, v in JOB_TYPE_LABEL.items())
 
+
+def _usual() -> str:
+    """What the invoice history says each kind of job normally includes, as one line per job type.
+    This is how the model "knows" the company's past jobs: nothing is trained, the counts are put in
+    the prompt. For the demo they come from the synthetic history; with a customer, from their invoices."""
+    from .store import HISTORY
+    skip, by = {"ARB", "RESA", "MILJ"}, {}
+    for j in HISTORY:
+        n, c = by.setdefault(j.job_type, [0, {}])
+        by[j.job_type][0] = n + 1
+        for code in {l.code for l in j.lines} - skip:
+            c[code] = c.get(code, 0) + 1
+    rows = []
+    for t, (n, c) in sorted(by.items(), key=lambda kv: -kv[1][0]):
+        top = sorted(c.items(), key=lambda kv: -kv[1])[:7]
+        rows.append(f"- {t} ({n} past jobs): " + ", ".join(f"{code} {round(100 * k / n)}%" for code, k in top if k / n >= 0.08))
+    return "\n".join(rows)
+
+
+_USUAL = _usual()
+
 SYSTEM = f"""You turn a refrigeration engineer's spoken note about a finished service job into a work order.
 The note is transcribed speech, in English or Swedish, and may contain mishearings.
 Reply with ONLY a JSON object with exactly these fields:
@@ -57,7 +78,9 @@ Rules:
   most likely first, each as {{"code": str, "question": str, "why": str}}. Think like an experienced colleague
   reading the note: what would you expect on the invoice that is missing? A fan or ventilation job: fan motor,
   contactor, sensor. Opening the refrigerant circuit: nitrogen, brazing material, filter drier, refrigerant.
-  A leak: leak-detection spray, nitrogen, refrigerant. Dirty coils: cleaning agent. "question" is a short,
+  A leak: leak-detection spray, nitrogen, refrigerant. Dirty coils: cleaning agent. Use the table "What past
+  invoices include" below as your main evidence: an item billed on a large share of past jobs of this type and
+  missing from the note is a strong candidate. "question" is a short,
   specific yes/no question in the note's language that refers to what they said ("You changed the vent system:
   did you fit a new fan motor?"). "why" is a few words ("usual for a fan replacement"). Empty list if nothing fits.
 - clarify: if the note is vague about what was replaced or done ("vent system thing", "fixed a couple of things"),
@@ -76,7 +99,10 @@ Rules:
 - next_step: the follow-up the engineer suggests, in English, or an empty string.
 - location: where the unit is, in English, only if the engineer says it (for example "roof of building B",
   "basement plant room"), otherwise an empty string. Say it was moved if the engineer says so.
-- Read trade terms generously (for example "leak sprej" is leak-detection spray, "four four nine" is R449A)."""
+- Read trade terms generously (for example "leak sprej" is leak-detection spray, "four four nine" is R449A).
+
+What past invoices include (share of this company's past jobs of each type that billed the item):
+{_USUAL}"""
 
 
 def structure(transcript: str) -> tuple[WorkOrderExtraction, int, int]:
@@ -165,7 +191,11 @@ the invoice only when the engineer says they used it. Reply with ONLY a JSON obj
   will price it. Do not pick a different item instead.
 
 Items:
-{_CODES}"""
+{_CODES}
+
+What past invoices include, across all of this company's past jobs (share of jobs of each type that billed the
+item). Use it when "similar_jobs" is empty, which happens for a job type with no history:
+{_USUAL}"""
 
 
 def converse(context: dict, message: str) -> tuple[dict, int, int]:
