@@ -77,8 +77,9 @@ function seedPeople() {
 let PEOPLE_;
 function people() { if (!PEOPLE_) { try { PEOPLE_ = JSON.parse(localStorage.getItem(PEOPLEKEY)); } catch (e) { } if (!Array.isArray(PEOPLE_)) PEOPLE_ = seedPeople(); } return PEOPLE_; }
 function savePeople() { try { localStorage.setItem(PEOPLEKEY, JSON.stringify(PEOPLE_)); } catch (e) { } }
-function session() { try { return people().find(p => p.user_id === localStorage.getItem(SESSIONKEY)) || null; } catch (e) { return null; } }
-function setSession(p) { try { p ? localStorage.setItem(SESSIONKEY, p.user_id) : localStorage.removeItem(SESSIONKEY); } catch (e) { } }
+let SESSION_MEM = null;                                     // when storage is blocked: this page view only
+function session() { let id = SESSION_MEM; try { id = localStorage.getItem(SESSIONKEY) || id; } catch (e) { } return people().find(p => p.user_id === id) || null; }
+function setSession(p) { SESSION_MEM = p ? p.user_id : null; try { p ? localStorage.setItem(SESSIONKEY, p.user_id) : localStorage.removeItem(SESSIONKEY); } catch (e) { } }
 const pub = p => ({ email: p.email, name: p.name, company: p.company_id, company_name: p.company_id, role: p.role, must_change_password: p.must_change_password });
 const member = p => ({ user_id: p.user_id, company_id: p.company_id, email: p.email, name: p.name, role: p.role, must_change_password: p.must_change_password });
 function otp() { const a = "abcdefghjkmnpqrstuvwxyz23456789"; return [0, 1, 2].map(() => Array.from({ length: 4 }, () => a[Math.floor(Math.random() * a.length)]).join("")).join("-"); }
