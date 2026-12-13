@@ -64,10 +64,77 @@ function memoryOf(pid) {
 }
 function csvCell(v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
 
+// Personal logins, as the server does them with Supabase Auth (app/auth.py,
+// LOGINS.md), kept in this browser. The demo accounts' password is "demo"; a
+// person an admin adds gets a one-time password and chooses their own.
+const PEOPLEKEY = "wo-demo-people-v1", SESSIONKEY = "wo-demo-session-v1";
+const ascii = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function seedPeople() {
+  return [{ name: "Karin Lund", role: "admin" }, ...DATA.meta.technicians.map(t => ({ name: t.name, role: "technician" }))]
+    .map((p, i) => ({ user_id: "u-" + (i + 1), email: ascii(p.name).replace(/\s+/g, ".") + "@norrkyl.se", name: p.name, role: p.role,
+      company_id: "Norrkyl AB", must_change_password: false, password: "demo" }));
+}
+let PEOPLE_;
+function people() { if (!PEOPLE_) { try { PEOPLE_ = JSON.parse(localStorage.getItem(PEOPLEKEY)); } catch (e) { } if (!Array.isArray(PEOPLE_)) PEOPLE_ = seedPeople(); } return PEOPLE_; }
+function savePeople() { try { localStorage.setItem(PEOPLEKEY, JSON.stringify(PEOPLE_)); } catch (e) { } }
+function session() { try { return people().find(p => p.user_id === localStorage.getItem(SESSIONKEY)) || null; } catch (e) { return null; } }
+function setSession(p) { try { p ? localStorage.setItem(SESSIONKEY, p.user_id) : localStorage.removeItem(SESSIONKEY); } catch (e) { } }
+const pub = p => ({ email: p.email, name: p.name, company: p.company_id, company_name: p.company_id, role: p.role, must_change_password: p.must_change_password });
+const member = p => ({ user_id: p.user_id, company_id: p.company_id, email: p.email, name: p.name, role: p.role, must_change_password: p.must_change_password });
+function otp() { const a = "abcdefghjkmnpqrstuvwxyz23456789"; return [0, 1, 2].map(() => Array.from({ length: 4 }, () => a[Math.floor(Math.random() * a.length)]).join("")).join("-"); }
+const RANK = { technician: 0, manager: 1, admin: 2 };
+function authApi(path, method, body) {
+  let m;
+  const me = session();
+  if (path === "/api/auth/me") return { signed_in: !!me, ...(me ? pub(me) : {}), logins: true,
+    demo_accounts: people().filter(p => p.password === "demo").map(p => ({ email: p.email, name: p.name, role: p.role })) };
+  if (path === "/api/auth/login") {
+    const p = people().find(p => p.email === String(body.email || "").trim().toLowerCase());
+    if (!p || p.password !== body.password) fail(401, "Wrong email or password");
+    setSession(p); return pub(p);
+  }
+  if (path === "/api/auth/logout") { setSession(null); return { ok: true }; }
+  if (path === "/api/auth/password") {
+    if (!me) fail(401, "Sign in first");
+    if (String(body.password || "").length < 10) fail(400, "Use at least 10 characters");
+    me.password = body.password; me.must_change_password = false; savePeople(); return { ok: true };
+  }
+  if (!me) fail(401, "Sign in first");
+  if (RANK[me.role] < 2) fail(403, "Only an admin can do this.");
+  const own = id => people().find(p => p.user_id === id) || fail(404, "No such person");
+  if (path === "/api/people" && method === "GET") return people().map(member);
+  if (path === "/api/people" && method === "POST") {
+    const email = String(body.email || "").trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) fail(400, "Not an email address");
+    if (people().some(p => p.email === email)) fail(409, "That email already has a login");
+    const pw = otp(), p = { user_id: "u-" + Date.now(), email, name: (body.name || email.split("@")[0]).trim().slice(0, 100), role: body.role,
+      company_id: me.company_id, must_change_password: true, password: pw };
+    people().push(p); savePeople(); return { ...pub(p), user_id: p.user_id, one_time_password: pw };
+  }
+  if ((m = path.match(/^\/api\/people\/([\w-]+)\/reset-password$/))) {
+    const p = own(m[1]), pw = otp(); p.password = pw; p.must_change_password = true; savePeople(); return { one_time_password: pw };
+  }
+  if ((m = path.match(/^\/api\/people\/([\w-]+)$/)) && method === "PUT") {
+    const p = own(m[1]);
+    if (!(body.role in RANK)) fail(400, "Unknown role");
+    if (p === me && body.role !== "admin") fail(400, "You can't remove your own admin role");
+    p.role = body.role; savePeople(); return member(p);
+  }
+  if ((m = path.match(/^\/api\/people\/([\w-]+)$/)) && method === "DELETE") {
+    const p = own(m[1]); if (p === me) fail(400, "You can't remove yourself");
+    PEOPLE_ = people().filter(x => x !== p); savePeople(); return { ok: true };
+  }
+  fail(404, "Not found");
+}
+
 async function api(path, opts = {}) {
   const method = opts.method || "GET";
   const body = opts.json || (opts.body instanceof FormData ? Object.fromEntries(opts.body.entries()) : {});
   let m;
+  if (path.startsWith("/api/auth/") || path.startsWith("/api/people")) {
+    try { return authApi(path, method, body); }
+    catch (e) { if (e.status === 401 && !path.startsWith("/api/auth/")) { setWho(null); go("signin"); } throw e; }
+  }
   if (path === "/api/meta") return DATA.meta;
   if (path === "/api/catchrate") return DATA.catchrate;
   if (path === "/api/manager/jobs") return [...jobs()].sort((a, b) => b.created_at.localeCompare(a.created_at));

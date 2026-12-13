@@ -14,6 +14,7 @@ async function api(path, opts = {}) {
   try { r = await fetch(path, opts); }
   catch (e) { const err = new Error("No connection. Check your signal and try again."); err.status = 0; throw err; }
   const data = await r.json().catch(() => ({}));
+  if (r.status === 401 && !path.startsWith("/api/auth/")) { setWho(null); go("signin"); }     // signed out elsewhere, or removed
   if (!r.ok) { const err = new Error(data.detail || "Something went wrong (" + r.status + ")"); err.status = r.status; throw err; }
   return data;
 }
@@ -42,21 +43,48 @@ const STATUS = { questions: "With engineer", review: "To review", approved: "App
 const why = q => q.evidence.similar_count ? `On ${q.evidence.with_item_count} of ${q.evidence.similar_count} similar jobs` : q.evidence.example_text;
 
 // ---- who is signed in, and the header for each screen.
-// Sign-in is a choice of name for now: identity lives on this device only. A
-// pilot swaps who() for company accounts; screens only ever read who().
+// Two ways in. With personal logins (a server on Supabase Auth, LOGINS.md) the
+// server knows who is signed in: email and password, a role per company. Without
+// them (a server with no logins set up) sign-in is a choice of name on this
+// device. Either way the screens only ever read signedIn(): this device keeps a
+// copy, so a screen draws at once, and checks it with the server in the background.
 const STATIC_BUILD = typeof DATA !== "undefined";            // the one-file demo routes on #hash
-const ROUTES = { signin: "/signin", tech: "/", my: "/my", manager: "/manager", sites: "/sites", billing: "/billing", catchrate: "/catchrate", settings: "/settings" };
+const ROUTES = { signin: "/signin", tech: "/", my: "/my", manager: "/manager", sites: "/sites", billing: "/billing", catchrate: "/catchrate", people: "/people", settings: "/settings" };
 const NAV = {
   engineer: [["tech", "New job"], ["my", "My jobs"]],
   manager: [["manager", "Review"], ["sites", "Sites"], ["billing", "Billing"], ["catchrate", "Results"], ["settings", "Settings"]],
 };
 const HOME = { engineer: "tech", manager: "manager" };
+const ROLE_NAME = { technician: "Engineer", manager: "Manager", admin: "Admin" };
+// an admin is a manager who also manages people
+const navOf = w => w.admin ? [...NAV.manager.slice(0, -1), ["people", "People"], ...NAV.manager.slice(-1)] : NAV[w.role];
 const WHO = "wo-who";
 const link = p => STATIC_BUILD ? "#" + p : ROUTES[p];
 function who() { try { const w = JSON.parse(localStorage.getItem(WHO)); return w && NAV[w.role] ? w : null; } catch (e) { return null; } }
 function setWho(w) { try { w ? localStorage.setItem(WHO, JSON.stringify(w)) : localStorage.removeItem(WHO); } catch (e) { } MEMO = w; }
 let MEMO;                                                     // when storage is blocked, remember for this page view
 const signedIn = () => who() || MEMO || null;
+// The server's account (/api/auth/me) as this device's copy. tech: which
+// engineer on the job sheets this login is (engineers only).
+const fromLogin = (m, tech) => ({ role: m.role === "technician" ? "engineer" : "manager", admin: m.role === "admin",
+  id: m.role === "technician" ? tech : "office", name: m.name || m.email, email: m.email, company: m.company_name || m.company, login: true });
+let MEP;
+const account = (fresh) => (!fresh && MEP) || (MEP = api("/api/auth/me").catch(() => ({ logins: false, signed_in: false })));
+async function signOut() {
+  const w = signedIn();
+  if (w && w.login) await api("/api/auth/logout", { method: "POST" }).catch(() => { });
+  MEP = null; setWho(null); go("signin");
+}
+// The copy on this device must match the server: signed out, removed, or a new role.
+function verify() {
+  const w = signedIn();
+  account(true).then(m => {
+    if (!m.logins) { if (w && w.login) { setWho(null); go("signin"); } return; }
+    if (!m.signed_in || m.must_change_password || !w || w.email !== m.email) { setWho(null); go("signin"); return; }
+    const now = fromLogin(m, w.id);
+    if (now.role !== w.role || now.admin !== !!w.admin || now.name !== w.name) { setWho(now); if (STATIC_BUILD) go(HOME[now.role]); else location.reload(); }
+  });
+}
 // "Demo" without an AI key, "Live" with one. The one-file demo has its own badge.
 let METAP;
 function badge() {
@@ -69,10 +97,14 @@ function go(p) { if (STATIC_BUILD) location.hash = p; else location.href = ROUTE
 // screen is not theirs: then it has already sent them where they belong.
 function shell(page) {
   const w = signedIn();
-  if (page !== "signin" && (!w || !NAV[w.role].some(([p]) => p === page))) { go(w ? HOME[w.role] : "signin"); return null; }
+  if (page !== "signin" && (!w || !navOf(w).some(([p]) => p === page))) { go(w ? HOME[w.role] : "signin"); return null; }
   const nav = document.querySelector("header.top nav"), mine = document.querySelector("header.top .me");
-  if (nav) nav.innerHTML = w && page !== "signin" ? NAV[w.role].map(([p, l]) => `<a href="${link(p)}" data-p="${p}"${p === page ? ' class="on" aria-current="page"' : ""}>${l}</a>`).join("") : "";
+  if (nav) nav.innerHTML = w && page !== "signin" ? navOf(w).map(([p, l]) => `<a href="${link(p)}" data-p="${p}"${p === page ? ' class="on" aria-current="page"' : ""}>${l}</a>`).join("") : "";
   badge();
-  if (mine) mine.innerHTML = w && page !== "signin" ? `<span>${esc(w.name)}</span><a href="${link("signin")}">Sign out</a>` : "";
+  if (mine) {
+    mine.innerHTML = w && page !== "signin" ? `<span title="${esc(w.email || "")}">${esc(w.name)}</span><a href="${link("signin")}" id="signout">Sign out</a>` : "";
+    const out = mine.querySelector("#signout"); if (out) out.onclick = e => { e.preventDefault(); signOut(); };
+  }
+  if (w && page !== "signin") verify();
   return w;
 }

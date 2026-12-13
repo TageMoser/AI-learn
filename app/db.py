@@ -168,6 +168,17 @@ def add_company(company_id: str, name: str, key_hash: str) -> None:
     _has = (0.0, False)
 
 
+_NAMES: dict[str, str] = {}
+
+
+def company_name(company_id: str) -> str:
+    """The name people see ("NCG Kyl AB"); remembered, since it is read on every page."""
+    if company_id not in _NAMES:
+        r = _owner_rows("select name from companies where company_id = %s", company_id)
+        _NAMES[company_id] = (r[0][0] if r else "") or company_id
+    return _NAMES[company_id]
+
+
 def list_companies() -> list[tuple]:
     """(id, name, has a key, jobs, photos, created)"""
     return _owner_rows("""select c.company_id, c.name, c.key_hash is not null,

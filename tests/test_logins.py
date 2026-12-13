@@ -68,6 +68,8 @@ def test_first_sign_in_with_a_one_time_password(gotrue):
         job = _job(c)
         assert job.status_code == 200, job.text
         assert c.get("/api/meta").json()["company"] == "ncg"
+        assert c.get("/api/auth/me").json()["company_name"] == "NCG"
+        assert c.get("/login", follow_redirects=False).headers["location"] == "/signin"
     assert gotrue.users[p.user_id]["password"] == "a-long-own-password"
     with tenant.use("ncg"):
         assert db._rows("select created_by::text from jobs")[0][0] == p.user_id

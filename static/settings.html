@@ -25,6 +25,7 @@
   </section>
   <section class="card">
     <h2>Engineers</h2>
+    <p class="muted" id="people-note"></p>
     <div class="people" id="people"></div>
   </section>
   <section class="card">
@@ -64,6 +65,7 @@ async function back() {
   $("#mode").textContent = P_META.static ? "" : P_META.mock ? "Demo" : "Live";
   $("#pq").oninput = prices; prices();
   $("#people").innerHTML = P_META.technicians.map(t => `<div>${esc(t.name)}</div>`).join("");
+  $("#people-note").innerHTML = w.admin ? `Who can sign in, and their roles, is on <a href="${link("people")}">People</a>.` : "";
   wireReset();
 }
 if (!STATIC_BUILD && shell("settings")) back().catch(e => { $("#prices").innerHTML = `<p class="err">${esc(e.message)}</p>`; });

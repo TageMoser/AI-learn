@@ -63,12 +63,23 @@ added later at no cost.
 
 ## Pages
 
-- `/login`: sign in, choose your own password, sign out.
-- `/people`: admins add people, change roles, give new one-time passwords,
-  remove people.
+- `/signin` (`/login` redirects there): email and password; at first sign-in,
+  the person chooses their own password. An engineer whose name isn't on the
+  job sheets picks it once on that device. With logins not set up, the same page
+  is the demo's choice of name.
+- `/people` (admins, in the sidebar): add a person and get their one-time
+  password, change roles, give a new one-time password, remove people.
+- Every screen shows who is signed in and a Sign out link. The menu follows the
+  role: engineers get New job and My jobs, managers the office screens, admins
+  also People. A session that ends (signed out elsewhere, removed, role changed)
+  is noticed on the next page.
 
-The technician and manager screens don't show who is signed in yet; that
-belongs with the front-end work (`/api/auth/me` returns name, company and role).
+The one-file demo (`docs/index.html`) simulates logins in the browser, with
+one-click demo accounts (password `demo`), so the flow can be tried without a server.
+
+Engineers are still linked to the job sheets' technician list by name
+(`/api/meta` technicians). A company's own technicians come with its pilot
+data; until then, an engineer whose name isn't on the list picks it once.
 
 ## Limits
 

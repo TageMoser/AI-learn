@@ -13,7 +13,7 @@ from typing import Optional
 
 from fastapi import FastAPI, File, Form, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -93,7 +93,7 @@ async def guard(request: Request, call_next):
         if person.must_change_password and private:
             refuse = (403, "Choose your own password first.")
         elif not person.can(_role_needed(path)):
-            refuse = (403, f"Only a {_role_needed(path)} can do this.")
+            refuse = (403, f"Only {'an admin' if _role_needed(path) == 'admin' else 'a manager'} can do this.")
     elif person is None and path.startswith("/api/people"):
         refuse = (401, "Sign in first.")
     if refuse:
@@ -312,7 +312,8 @@ def logout(request: Request) -> JSONResponse:
 @app.get("/api/auth/me")
 def me(request: Request) -> dict:
     p = request.state.person
-    return {"signed_in": p is not None, **(p.public() if p else {}), "logins": auth.enabled()}
+    return {"signed_in": p is not None, **(p.public() if p else {}), "logins": auth.enabled(),
+            **({"company_name": store.db.company_name(p.company_id)} if p else {})}
 
 
 class PasswordIn(BaseModel):
@@ -394,8 +395,8 @@ def remove_person(user_id: str, request: Request) -> dict:
 
 
 @app.get("/login")
-def login_page() -> FileResponse:
-    return FileResponse(STATIC / "login.html")
+def login_page() -> RedirectResponse:
+    return RedirectResponse("/signin", status_code=307)       # one sign-in page for both ways in
 
 
 @app.get("/people")

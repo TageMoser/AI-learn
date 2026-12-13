@@ -279,8 +279,8 @@ All in `app/models.py`: `PriceItem`, `Site`, `Plant`, `Technician`, `PastJob`,
 
 - Real speech has only been wired, not tested: it needs an API key.
 - Each company sees only its own data ([COMPANIES.md](COMPANIES.md)), and each
-  person signs in with their own email ([LOGINS.md](LOGINS.md)). The screens
-  don't show who is signed in yet; sign in at `/login`, manage people at `/people`.
+  person signs in with their own email ([LOGINS.md](LOGINS.md)): sign in at
+  `/signin`, admins manage people at `/people`.
 - See `REDTEAM.md` for the review findings and `python -m scripts.eval_audit`
   for the stress tests.
 

@@ -61,7 +61,7 @@ def main_class(page: str) -> str:
 
 
 SCREENS = [("signin", "signin.html"), ("tech", "index.html"), ("my", "my.html"), ("manager", "manager.html"),
-           ("sites", "sites.html"), ("billing", "billing.html"), ("catchrate", "catchrate.html"), ("settings", "settings.html")]
+           ("sites", "sites.html"), ("billing", "billing.html"), ("catchrate", "catchrate.html"), ("people", "people.html"), ("settings", "settings.html")]
 
 
 def main(out=OUT) -> None:
@@ -117,7 +117,7 @@ function show() {{
   // the screen in the address, unless it isn't this person's: then their home, or sign in
   let s = location.hash.slice(1), w = signedIn();
   if (!SCREENS.includes(s)) s = w ? HOME[w.role] : "signin";
-  if (s !== "signin" && (!w || !NAV[w.role].some(([p]) => p === s))) s = w ? HOME[w.role] : "signin";
+  if (s !== "signin" && (!w || !navOf(w).some(([p]) => p === s))) s = w ? HOME[w.role] : "signin";
   if (location.hash.slice(1) !== s) history.replaceState(null, "", "#" + s);
   document.querySelectorAll(".screen").forEach(el => el.classList.toggle("hide", el.id !== "screen-" + s));
   shell(s);
