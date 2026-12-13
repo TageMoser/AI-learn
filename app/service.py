@@ -303,7 +303,7 @@ def _read_reply(job: DraftWorkOrder, question_id: str, heard: str, via: str) -> 
         _charge(job.cost.llm_sek - before)
         ev = q.evidence
         return {**out, "understood": False, "heard": heard,
-                "note": f"I ask because {pipeline._why(q)}. Tap Yes or No."}
+                "note": f"Asked because {pipeline._why(q)}. Tap Yes or No."}
     out = _view(store.save(pipeline.answer(job, question_id, yes, via)))
     _charge(job.cost.llm_sek - before)
     return {**out, "understood": True, "heard": heard}
@@ -360,7 +360,7 @@ def chat(job_id: str, text: str = "", duration_seconds: float = 0, audio: bytes 
             raise ServiceError(502, "Couldn't hear that. Try again or type it.")
         job.cost.stt_seconds += seconds
     if not text:
-        raise ServiceError(400, "I didn't catch anything. Try again or type it.")
+        raise ServiceError(400, "Nothing heard. Try again or type it.")
     before = job.cost.llm_sek
     r = pipeline.chat(job, text, _ai_ok(), "voice" if audio is not None else "text", question_id)
     _charge(job.cost.llm_sek - before)

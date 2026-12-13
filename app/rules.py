@@ -334,7 +334,7 @@ _HINTS = [
     (r"sensor|givare|probe", ["GIV"]),
 ]
 _HINT_WHY = "Usually needed for this kind of work"
-_CLARIFY = "Which parts or materials did you use? Name them and I'll add them."
+_CLARIFY = "Which parts or materials did you use? Name them to add them."
 
 
 def suggest(text: str, job_type: str, materials: list[dict]) -> tuple[list[dict], str]:

@@ -419,7 +419,7 @@ const Engine = (() => {
         answer: null, answered_via: null });
       asked.add(g); room--;
     }
-    if (!f.materials.length) job.clarify = "Which parts or materials did you use? Name them and I'll add them.";
+    if (!f.materials.length) job.clarify = "Which parts or materials did you use? Name them to add them.";
   }
   function answer(job, question_id, yes, via) {
     const q = job.questions.find(q => q.question_id === question_id);

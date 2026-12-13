@@ -260,7 +260,7 @@ _BILLABLE = ("material", "refrigerant", "part")
 
 
 def _why(q: CheckQuestion) -> str:
-    """Why the app asks, as the end of "I ask because ..."."""
+    """Why the app asks, as the end of "Asked because ..."."""
     ev = q.evidence
     if ev.with_item_count:
         return f"it was on the invoice on {ev.with_item_count} of {ev.similar_count} similar jobs"
@@ -339,11 +339,11 @@ def _chat_by_rules(job: DraftWorkOrder, q: CheckQuestion | None, text: str, said
         return out
     if _WHY_ASK.search(text):
         what = PRICE[code].name.lower() if code else "an item"
-        out["reply"] = (f"Fair question. I ask about {what} because {_why(about)}, and small items are easy to forget." if about else
-                        f"Fair question. I ask about {what} when similar past jobs usually had it on the invoice, because small items are easy to forget.")
+        out["reply"] = (f"Fair question. The app asks about {what} because {_why(about)}, and small items are easy to forget." if about else
+                        f"Fair question. The app asks about {what} when similar past jobs usually had it on the invoice, because small items are easy to forget.")
         if code and _RARELY.search(text):
             out["ask_less"] = [code]
-            out["reply"] += " I'll ask you about it less often, only when it is very likely on a job like this."
+            out["reply"] += " You'll be asked about it less often, only when it is very likely on a job like this."
         if q and about is q:
             out["answer"] = "no" if by_rules is False else "none"
         return out
@@ -353,7 +353,7 @@ def _chat_by_rules(job: DraftWorkOrder, q: CheckQuestion | None, text: str, said
         return out
     if q and not said.materials and not said.labour_hours:
         out["answer"] = "unclear"
-        out["reply"] = f"I ask because {_why(q)}. Tap Yes or No so I get it right."
+        out["reply"] = f"Asked because {_why(q)}. Tap Yes or No."
         return out
     if not q and _DONE.search(text):
         out["done"] = True
@@ -399,7 +399,7 @@ def chat(job: DraftWorkOrder, text: str, use_llm: bool, via: str = "text", quest
             reply = _opinion(q)
     elif q and ans is not None:
         if (ans and (by_rules is False or questioning)) or (not ans and by_rules is True):
-            refused = "I'm not sure I got that right. Tap Yes or No."          # model and words disagree: never guess
+            refused = "Not clear if that is a yes or a no. Tap Yes or No."          # model and words disagree: never guess
         else:
             answer(job, q.question_id, ans, via)
             answered = {"question_id": q.question_id, "yes": ans}
@@ -424,7 +424,7 @@ def chat(job: DraftWorkOrder, text: str, use_llm: bool, via: str = "text", quest
             added += [x for x in job.lines if x.question_id == old.question_id]
     job.lines += [l for l in added if l not in job.lines]
     if wanted and not added and not refused and answered is None:
-        refused = "I couldn't match that to the price list, so I've left it for your manager to price."
+        refused = "That is not on the price list, so it is left for your manager to price."
 
     # 3. things to take off again
     removed = []
