@@ -45,7 +45,10 @@ added later at no cost.
 1. **Supabase, Authentication, Sign In / Providers:** keep Email on, and switch
    **Allow new users to sign up off**. People are only ever added by an admin.
    (A stranger who signed up anyway would belong to no company and be refused.)
-2. **Supabase, SQL Editor:** run `db/migrations/003_members.sql`, then
+2. **Supabase, SQL Editor:** run `db/migrations/003_members.sql`. Until it has
+   run, the app works as before (keys and the demo) and the sign-in page stays
+   the demo's choice of name: logins switch on within a minute of the table
+   existing. Then run it, then
    `insert into schema_migrations (name) values ('003_members.sql');`
    (or `python -m scripts.migrate`). It only adds a table and a column, so it is
    safe to run before the code is deployed.

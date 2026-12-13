@@ -81,14 +81,16 @@ async def guard(request: Request, call_next):
         company = await run_in_threadpool(tenant.company_for_key, sent, config.DEMO_KEY)
         can_write = company is not None or not await run_in_threadpool(tenant.any_keys, config.DEMO_KEY)
     request.state.person = person
+    request.state.can_write = can_write                 # for /api/auth/me: can this device save?
     if path.startswith("/api/auth/"):
         can_write = True                                # signing in needs no key
     # Photos of a customer's site are more private than a job's text, so with a
     # key set they need it to be viewed too.
-    private = request.method != "GET" or path.startswith("/api/photos/")
+    # Customer prices are private too.
+    private = request.method != "GET" or path.startswith(("/api/photos/", "/api/prices"))
     refuse = None
     if path.startswith("/api/") and private and not can_write:
-        refuse = (403, "This demo is read-only on this device. Sign in, or open the link with its key.")
+        refuse = (403, "This device can't save yet. Sign out and add the access key on the sign-in page.")
     elif person is not None and not path.startswith("/api/auth/"):
         if person.must_change_password and private:
             refuse = (403, "Choose your own password first.")
@@ -186,6 +188,21 @@ async def chat(job_id: str, text: str = Form(""), duration_seconds: float = Form
     return service.chat(job_id, text, duration_seconds, data, (audio.filename if audio else None) or "say.webm", question_id)
 
 
+@app.get("/api/prices")
+def prices(q: str = "", customer: str = "", limit: int = 20) -> dict:
+    """The price book: a summary, or articles matching q with the price this customer pays."""
+    return service.prices(q, customer, limit)
+
+
+@app.post("/api/prices/import")
+async def import_prices(prices: list[UploadFile] = File([]), invoices: list[UploadFile] = File([]),
+                        dry_run: bool = Form(False)) -> dict:
+    """Upload the price list and past invoice lines (Excel or CSV). dry_run: report only."""
+    files = {"prices": [(f.filename or "prices.csv", await f.read(service.MAX_IMPORT_BYTES + 1)) for f in prices],
+             "invoices": [(f.filename or "invoices.csv", await f.read(service.MAX_IMPORT_BYTES + 1)) for f in invoices]}
+    return service.import_prices(files, dry_run)
+
+
 @app.get("/api/manager/jobs")
 def manager_jobs() -> list[dict]:
     return service.manager_jobs()
@@ -194,6 +211,8 @@ def manager_jobs() -> list[dict]:
 class LineIn(BaseModel):
     code: str
     qty: float
+    unit_price_sek: float | None = None     # the manager's own price; checked against the usual one
+    description: str = ""                   # identifies a flagged line with no code yet (code "")
 
 
 class LinesIn(BaseModel):
@@ -313,6 +332,7 @@ def logout(request: Request) -> JSONResponse:
 def me(request: Request) -> dict:
     p = request.state.person
     return {"signed_in": p is not None, **(p.public() if p else {}), "logins": auth.enabled(),
+            "can_write": bool(getattr(request.state, "can_write", False)),
             **({"company_name": store.db.company_name(p.company_id)} if p else {})}
 
 

@@ -155,9 +155,31 @@ def has_companies() -> bool:
 
 def company_for_key_hash(key_hash: str) -> str | None:
     # A company with personal logins no longer accepts its shared key.
-    r = _owner_rows("""select c.company_id from companies c where c.key_hash = %s
-                       and not exists (select 1 from members m where m.company_id = c.company_id)""", key_hash)
+    if not has_members_table():
+        r = _owner_rows("select company_id from companies where key_hash = %s", key_hash)
+    else:
+        r = _owner_rows("""select c.company_id from companies c where c.key_hash = %s
+                           and not exists (select 1 from members m where m.company_id = c.company_id)""", key_hash)
     return r[0][0] if r else None
+
+
+_members: tuple[float, bool] = (0.0, False)
+
+
+def has_members_table() -> bool:
+    """Personal logins need db/migrations/003_members.sql. Until it is applied
+    the app runs as before (keys and the demo), instead of failing."""
+    global _members
+    if not ENABLED:
+        return False
+    if _members[1] or time.monotonic() - _members[0] > 60:      # checked again each minute until it exists
+        if not _members[1]:
+            try:
+                _members = (time.monotonic(), bool(_owner_rows("select to_regclass('public.members') is not null")[0][0]))
+            except Exception as e:
+                print(f"[db] could not check for the members table: {e!r}")
+                _members = (time.monotonic(), False)
+    return _members[1]
 
 
 def add_company(company_id: str, name: str, key_hash: str) -> None:

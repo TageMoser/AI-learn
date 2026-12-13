@@ -9,31 +9,107 @@ from __future__ import annotations
 import re
 from datetime import datetime
 
-from . import config, matching, photos, providers, rules, store
+from . import config, matching, photos, pricebook, providers, rules, store
 from .catalog import PRICE, line_amount
 from .models import (JOB_TYPE_LABEL, CheckQuestion, CostBreakdown, DraftWorkOrder, InvoiceLine, PastJob,
                      WorkOrderExtraction)
 
 
-def mk_line(code: str, qty: float, source: str, question_id: str | None = None) -> InvoiceLine:
-    it = PRICE[code]
-    return InvoiceLine(code=code, description=it.name, qty=qty, unit=it.unit, unit_price_sek=it.unit_price_sek,
-                       amount_sek=line_amount(code, qty), source=source, question_id=question_id)
+def customer_of(site_id: str) -> str:
+    return store.SITES[site_id].customer if site_id in store.SITES else ""
 
 
-def lines_from(fields: WorkOrderExtraction, refrigerant: str | None = None) -> list[InvoiceLine]:
+def refrigerant_of(plant_id: str) -> str | None:
+    return store.PLANTS[plant_id].refrigerant if plant_id in store.PLANTS else None
+
+
+def _flag(line: InvoiceLine, flag: str, note: str) -> None:
+    """Keep the most serious flag: a blocking one is never hidden by a warning."""
+    if line.flag in pricebook.BLOCKING and flag not in pricebook.BLOCKING:
+        line.flag_note = f"{line.flag_note} {note}".strip()
+        return
+    line.flag, line.flag_note = flag, note
+
+
+def check_price(line: InvoiceLine, customer: str) -> InvoiceLine:
+    """Flag a price that is off the usual one for this customer."""
+    usual, src, _ = pricebook.book().usual_price(line.code, customer)
+    if usual and line.unit_price_sek and abs(line.unit_price_sek - usual) > pricebook.PRICE_TOLERANCE * usual:
+        who = f"{customer}'s usual price" if src == "customer" else "the list price"
+        _flag(line, pricebook.OFF_PRICE, f"{line.unit_price_sek:,.0f} kr, {who} is {usual:,.0f} kr.")
+    return line
+
+
+def mk_line(code: str, qty: float, source: str, question_id: str | None = None, *, customer: str = "",
+            refrigerant: str | None = None, said_as: str = "") -> InvoiceLine:
+    """One invoice line, priced from the price book (never by a model)."""
+    book = pricebook.book()
+    a = book.get(code)
+    if a is None:                      # a code we know but the company's price book lacks
+        name = PRICE[code].name if code in PRICE else (said_as or code)
+        unit = PRICE[code].unit if code in PRICE else "pcs"
+        line = InvoiceLine(code=code, description=name, qty=qty, unit=unit, unit_price_sek=0, amount_sek=0,
+                           source=source, question_id=question_id, price_source="none", said_as=said_as)
+        _flag(line, pricebook.NO_PRICE, "Not in the price book: pick the article or set a price.")
+        return line
+    price, src, note = book.usual_price(a.code, customer)
+    line = InvoiceLine(code=a.code, description=a.name, qty=qty, unit=a.unit, unit_price_sek=price or 0,
+                       amount_sek=round((price or 0) * qty, 2), source=source, question_id=question_id,
+                       price_source=src, price_note=note, article_no=a.article_no, said_as=said_as)
+    if price is None:
+        _flag(line, pricebook.NO_PRICE, note)
+    if a.category == "refrigerant" and refrigerant and a.code != refrigerant:
+        _flag(line, pricebook.WRONG_REFRIGERANT, f"This unit runs on {refrigerant}, not {a.code}.")
+    return line
+
+
+def line_for_said(said: str, qty: float, source: str, *, customer: str = "", refrigerant: str | None = None
+                  ) -> InvoiceLine:
+    """An item the structuring step could not put a code on: match it against
+    the price book. Sure: priced. Unsure: priced, flagged with the guess. No
+    match: added unpriced and flagged, so it is never billed by accident and
+    never silently lost."""
+    a, score, others = pricebook.book().match(said)
+    sugg = [x for x in ([a] if a else []) + others]
+    sugg = [{"code": x.code, "name": x.name, "unit_price_sek": pricebook.book().usual_price(x.code, customer)[0]}
+            for x in sugg]
+    if a is not None and score >= pricebook.MAYBE and a.category not in ("labour", "travel"):
+        line = mk_line(a.code, qty, source, customer=customer, refrigerant=refrigerant, said_as=said)
+        if score < pricebook.SURE:
+            _flag(line, pricebook.UNSURE, f'"{said}" read as {a.name} ({score:.0%} sure).')
+            line.suggestions = sugg
+        return line
+    line = InvoiceLine(code="", description=said, qty=qty, unit="pcs", unit_price_sek=0, amount_sek=0,
+                       source=source, price_source="none", said_as=said, suggestions=sugg)
+    _flag(line, pricebook.UNMATCHED, f'"{said}" is not in the price book: pick the article or remove the line.')
+    return line
+
+
+def lines_from(fields: WorkOrderExtraction, refrigerant: str | None = None, customer: str = "") -> list[InvoiceLine]:
     """refrigerant: the plant's own, used when the note says "gas" without naming it."""
-    lines = [mk_line("ARB", fields.labour_hours, "note"), mk_line("RESA", 1, "auto")]
+    kw = dict(customer=customer, refrigerant=refrigerant)
+    lines = [mk_line("ARB", fields.labour_hours, "note", **kw), mk_line("RESA", 1, "auto", **kw)]
+    book = pricebook.book()
     for m in fields.materials:
         code, qty = str(m.get("code", "")), float(m.get("qty") or 1)
+        name = str(m.get("name", "") or "").strip()
         if code == "REF" and refrigerant:
             code = refrigerant
+        a = book.get(code) if code else None
+        cat = a.category if a else (PRICE[code].category if code in PRICE else "")
         if code == "JOUR" and qty > 0:
-            lines.append(mk_line(code, 1, "note"))
-        elif code in PRICE and PRICE[code].category in ("material", "refrigerant", "part") and qty > 0:
-            lines.append(mk_line(code, qty, "note"))
+            lines.append(mk_line(code, 1, "note", **kw))
+        elif cat in ("material", "refrigerant", "part") and qty > 0:
+            lines.append(mk_line(code, qty, "note", **kw))
+        elif name and qty > 0:                       # said, but no code: match it, or flag it
+            lines.append(line_for_said(name, qty, "note", **kw))
+    # Named in the note but not in the app's item list ("unpriced"): the company's
+    # own price book decides. A sure match is priced, anything else is flagged.
+    for said in fields.unpriced:
+        if not any(l.said_as == said for l in lines):
+            lines.append(line_for_said(said, 1, "note", **kw))
     if fields.depot_hours > 0:
-        lines += [mk_line("DEPA", fields.depot_hours, "note"), mk_line("MILJ", 1, "auto")]
+        lines += [mk_line("DEPA", fields.depot_hours, "note", **kw), mk_line("MILJ", 1, "auto", **kw)]
     return lines
 
 
@@ -118,8 +194,9 @@ def create_job(*, technician_id: str, site_id: str, plant_id: str, transcript: s
         job_id=job_id or store.next_job_id(), created_at=datetime.now().isoformat(timespec="seconds"),
         status="questions", technician_id=technician_id, site_id=site_id, plant_id=plant_id,
         transcript=transcript, job_type=fields.job_type, work_done=fields.work_done or transcript,
-        next_step=fields.next_step, unpriced=fields.unpriced, lines=lines_from(fields, store.PLANTS[plant_id].refrigerant if plant_id in store.PLANTS else None), questions=[], cost=cost, structured_by=by,
+        next_step=fields.next_step, lines=lines_from(fields, refrigerant_of(plant_id), customer_of(site_id)), questions=[], cost=cost, structured_by=by,
         location_said=fields.location or photos.location_in(transcript))
+    job.unpriced = [l.said_as for l in job.lines if l.flag == pricebook.UNMATCHED]
     if job.unpriced:                                 # the manager reads work_done: say what still needs a price
         job.work_done = f"{job.work_done.rstrip()} Not on the price list: {', '.join(job.unpriced)}."
     add_questions(job, history)
@@ -138,9 +215,10 @@ def answer(job: DraftWorkOrder, question_id: str, yes: bool, via: str, history: 
         job.lines = [l for l in job.lines if l.question_id != question_id]
     q.answer, q.answered_via = yes, via
     if yes:
-        job.lines.append(mk_line(q.code, q.evidence.typical_qty, "check_question", question_id))
+        kw = dict(customer=customer_of(job.site_id), refrigerant=refrigerant_of(job.plant_id))
+        job.lines.append(mk_line(q.code, q.evidence.typical_qty, "check_question", question_id, **kw))
         if q.code == "DEPA":
-            job.lines.append(mk_line("MILJ", 1, "check_question", question_id))
+            job.lines.append(mk_line("MILJ", 1, "check_question", question_id, **kw))
         add_questions(job, history)
     if all(q.answer is not None for q in job.questions):
         job.status = "review"
@@ -163,7 +241,8 @@ def add_more(job: DraftWorkOrder, text: str, audio_seconds: float, use_llm: bool
         job.cost.llm_input_tokens += len(providers.SYSTEM) // 3 + len(text) // 3
         job.cost.llm_output_tokens += 60 + 15 * len(fields.materials)
     have = {l.code for l in job.lines}
-    new = [l for l in lines_from(fields, store.PLANTS[job.plant_id].refrigerant if job.plant_id in store.PLANTS else None) if l.code not in have and l.code not in ("ARB", "RESA")]
+    new = [l for l in lines_from(fields, refrigerant_of(job.plant_id), customer_of(job.site_id))
+           if (l.code not in have or not l.code) and l.code not in ("ARB", "RESA")]
     # The note gave no time and this one does ("it took two hours"): fill in the labour line.
     job.lines += new
     at = next((i for i, l in enumerate(job.lines) if l.code == "ARB"), None)

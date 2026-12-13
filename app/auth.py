@@ -44,7 +44,8 @@ RANK = {r: i for i, r in enumerate(ROLES)}
 
 
 def enabled() -> bool:
-    return bool(URL and filestore.KEY and db.ENABLED)
+    """Supabase is configured and the members table exists (LOGINS.md, step 2)."""
+    return bool(URL and filestore.KEY and db.ENABLED and db.has_members_table())
 
 
 class AuthError(Exception):

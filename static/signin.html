@@ -59,6 +59,16 @@
       <p class="muted fine">Demo only: one click signs in. A real company gets an email and password per person.</p>
     </div>
   </div>
+  <div class="keybox hide" id="keybox">
+    <p class="ok hide" id="key-ok" role="status"></p>
+    <details id="key-d"><summary id="key-s">Have an access key?</summary>
+      <p class="muted fine" id="key-why">The key from your invite link lets this device save jobs.</p>
+      <form id="key-f" class="keyrow" novalidate><label for="key-in" class="vh">Access key</label>
+        <input id="key-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the key">
+        <button type="submit" class="ghost">Use key</button></form>
+      <p class="err hide" id="key-err" role="alert"></p>
+    </details>
+  </div>
 </main>
 <script src="/static/common.js"></script>
 <script>
@@ -94,6 +104,7 @@ async function back() {
   setWho(null); shell("signin");
   SI_META = SI_META || await api("/api/meta");
   const m = await account(true);
+  keyBox(m);
   $("#pickbox").classList.toggle("hide", !!m.logins); $("#authbox").classList.toggle("hide", !m.logins);
   if (m.logins) {
     if (m.signed_in) return enter(m);
@@ -113,6 +124,24 @@ async function back() {
     go(HOME[b.dataset.role]);
   });
 }
+// A device opened without the link's key can look but not save. The key can be
+// pasted here instead of needing the exact link (the server keeps it in a cookie).
+function keyBox(m) {
+  if (STATIC_BUILD || m.can_write === undefined) return;
+  const tried = new URLSearchParams(location.search).has("key");
+  if (tried) history.replaceState(null, "", location.pathname);
+  $("#keybox").classList.toggle("hide", m.signed_in || (m.can_write && !tried));
+  $("#key-ok").classList.toggle("hide", !(tried && m.can_write));
+  $("#key-ok").innerHTML = `${CHECK} Key accepted. This device can now save jobs.`;
+  $("#key-err").classList.toggle("hide", !(tried && !m.can_write));
+  $("#key-err").textContent = "That key wasn't recognised. Check it and try again.";
+  if (!m.can_write) { $("#key-d").open = true; $("#key-s").textContent = "This device can look around but not save. Add the access key:"; }
+}
+$("#key-f").onsubmit = e => {
+  e.preventDefault(); const k = $("#key-in").value.trim();
+  if (!k) return $("#key-in").focus();
+  location.href = location.pathname + "?key=" + encodeURIComponent(k);
+};
 $("#login").onsubmit = async e => {
   e.preventDefault(); $("#lerr").classList.add("hide");
   const email = $("#em").value.trim(), password = $("#pw").value;

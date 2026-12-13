@@ -261,7 +261,7 @@ def candidate_questions(job: DraftWorkOrder, history: list[PastJob] | None = Non
         if code not in PRICE:
             continue
         qty = float(median(qtys))
-        amount = line_amount(code, qty) + (PRICE["MILJ"].unit_price_sek if code == "DEPA" else 0)
+        amount = _amount(code, qty, SITES[job.site_id].customer if job.site_id in SITES else "")
         # prefer an example from the same site, otherwise the most recent
         ex = sorted(hits, key=lambda h: (h[0].site_id == job.site_id, h[0].date), reverse=True)[0][0] if hits else None
         ev = Evidence(similar_count=len(similar), with_item_count=n_with, manager_added_count=n_mgr,
@@ -274,6 +274,28 @@ def candidate_questions(job: DraftWorkOrder, history: list[PastJob] | None = Non
         out.append((p_yes * amount, CheckQuestion(question_id="", code=code, text=text, evidence=ev)))
     out.sort(key=lambda t: t[0], reverse=True)
     return [q for _, q in out]
+
+
+def _amount(code: str, qty: float, customer: str) -> float:
+    """What a 'yes' adds, at the price this customer pays (app/pricebook.py)."""
+    from . import pricebook
+    book = pricebook.book()
+    unit = book.usual_price(code, customer)[0]
+    amount = (unit if unit is not None else 0) * qty
+    if code == "DEPA":
+        amount += book.usual_price("MILJ", customer)[0] or 0
+    return round(amount, 2)
+
+
+def _amount(code: str, qty: float, customer: str) -> float:
+    """What a 'yes' adds, at the price this customer pays (app/pricebook.py)."""
+    from . import pricebook
+    book = pricebook.book()
+    unit = book.usual_price(code, customer)[0]
+    amount = (unit if unit is not None else 0) * qty
+    if code == "DEPA":
+        amount += book.usual_price("MILJ", customer)[0] or 0
+    return round(amount, 2)
 
 
 load_answer_log()
