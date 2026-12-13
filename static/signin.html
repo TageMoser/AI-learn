@@ -135,7 +135,10 @@ function keyBox(m) {
   $("#key-ok").innerHTML = `${CHECK} Key accepted. This device can now save jobs.`;
   $("#key-err").classList.toggle("hide", !(tried && !m.can_write));
   $("#key-err").textContent = "That key wasn't recognised. Check it and try again.";
-  if (!m.can_write) { $("#key-d").open = true; $("#key-s").textContent = "This device can look around but not save. Add the access key:"; }
+  if (!m.can_write) {                               // can't save: say so first, above the names
+    $("#key-d").open = true; $("#key-s").textContent = "This device can look around but not save. Add the access key:";
+    $("#keybox").classList.add("top"); $("main.signin").prepend($("#keybox"));
+  }
 }
 $("#key-f").onsubmit = e => {
   e.preventDefault(); const k = $("#key-in").value.trim();
