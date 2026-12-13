@@ -60,6 +60,17 @@ def main_class(page: str) -> str:
     return m.group(1) if m else ""
 
 
+def price_demo() -> dict:
+    """The price import in Settings, for the one-file demo: the two sample files
+    and the report the server's import (PRICES.md) makes from them. The page has
+    no server to read other files."""
+    fix = json.loads((STATIC / "demo_price_import.json").read_text(encoding="utf-8"))
+    rows = [r.split(";") for r in fix["prices_csv"].splitlines()[2:] if r.strip()]
+    arts = [{"article_no": r[0], "name": r[1], "unit": {"st": "pcs", "tim": "h"}.get(r[2], r[2]),
+             "unit_price_sek": float(r[3].replace(" ", "").replace(",", ".")) if r[3].strip() else None, "category": r[4]} for r in rows]
+    return {"prices_csv": fix["prices_csv"], "invoices_csv": fix["invoices_csv"], "report": fix["report"], "articles": arts}
+
+
 SCREENS = [("signin", "signin.html"), ("tech", "index.html"), ("my", "my.html"), ("manager", "manager.html"),
            ("sites", "sites.html"), ("billing", "billing.html"), ("catchrate", "catchrate.html"), ("people", "people.html"), ("settings", "settings.html")]
 
@@ -74,7 +85,8 @@ def main(out=OUT) -> None:
             # each engineer's recent units, from the job history (the page adds jobs made in the browser)
             "recent": {tid: service.recent_units(tid, limit=20) for tid in store.TECHS},
             "allowed": {sid: photos.photos_allowed(sid) for sid in store.SITES},
-            "export_columns": service.EXPORT_COLUMNS}
+            "export_columns": service.EXPORT_COLUMNS,
+            "price_demo": price_demo()}
 
     common = (STATIC / "common.js").read_text(encoding="utf-8")
     # a single file has no /static folder, so the font travels inside the stylesheet

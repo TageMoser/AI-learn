@@ -62,7 +62,7 @@ function drawList(fresh = []) {
   $("#count").textContent = waiting ? `${waiting} waiting` : JOBS.length ? "all done" : "";
   $("#list").innerHTML = JOBS.map(j => `<button class="item${j.job_id === CUR ? " on" : ""}${fresh.includes(j.job_id) ? " fresh" : ""}" data-id="${esc(j.job_id)}" aria-current="${j.job_id === CUR}">
       <div class="t"><span>${esc(j.job_type_label)}</span><span class="amt">${kr(j.total_sek)}</span></div>
-      <div class="m"><span>${esc(j.site_name)} · ${esc(j.technician_name.split(" ")[0])}</span>${j.status !== "review" ? `<span class="st">${STATUS[j.status]}</span>` : j.added_sek > 0 ? `<span class="plus">+${kr(j.added_sek)}</span>` : ""}</div>
+      <div class="m"><span>${esc(j.site_name)} · ${esc(j.technician_name.split(" ")[0])}</span>${j.status !== "review" ? `<span class="st">${STATUS[j.status]}</span>` : j.can_approve === false ? `<span class="st fl">Needs a price</span>` : j.added_sek > 0 ? `<span class="plus">+${kr(j.added_sek)}</span>` : ""}</div>
     </button>`).join("") || '<div class="item empty">No jobs yet. Send one from the Engineer screen.</div>';
   // on a phone the list is a strip of cards: keep the open one in view, sideways only
   const list = $("#list"), on = $("#list .item.on");
@@ -117,16 +117,30 @@ function memory(m) {
   return rows.length ? `<div class="mem"><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>` : "";
 }
 
+// Price checks (PRICES.md): a line the price list couldn't match, or with no
+// price, blocks approval until the manager picks the article or removes it.
+const BLOCKING = ["unmatched", "no_price"];
+const FLAG = { unmatched: "Not on the price list", no_price: "No price for this article", unsure_match: "Check the article", off_price: "Unusual price", wrong_refrigerant: "Check the refrigerant" };
+function lineNote(l, i, done) {
+  const src = l.price_source === "customer" || l.price_source === "history" ? `<span class="pn">${esc(l.price_note || (l.price_source === "customer" ? "Customer price" : "Price from past invoices"))}</span>` : "";
+  if (!l.flag) return src;
+  const said = l.said_as && l.said_as !== l.description ? ` Said: “${esc(l.said_as)}”.` : "";
+  const sug = !done && (l.suggestions || []).length ? `<span class="sugs">${l.suggestions.slice(0, 4).map((s, k) => `<button class="chip sug" data-sug="${i}:${k}">${esc(s.name)}${s.unit_price_sek ? ` · ${kr(s.unit_price_sek)}` : ""}</button>`).join("")}</span>` : "";
+  const setp = !done && l.flag === "no_price" && l.code ? `<span class="setp"><label for="pr-${i}">Price per ${esc(l.unit || "unit")}</label><input type="number" id="pr-${i}" data-price="${i}" min="0" step="1" inputmode="decimal" placeholder="kr"></span>` : "";
+  return `<span class="fn"><b>${FLAG[l.flag] || "Check this line"}.</b> ${esc(l.flag_note || "")}${said}</span>${sug}${setp}${src}`;
+}
+
 function drawDetail() {
   const j = JOBS.find(j => j.job_id === CUR);
   if (!j) { $("#detail").innerHTML = ""; return; }
   const done = j.status === "approved", lines = EDIT || j.lines;
   const total = lines.reduce((s, l) => s + l.unit_price_sek * l.qty, 0);
   const added = lines.filter(l => l.source === "check_question").reduce((s, l) => s + l.unit_price_sek * l.qty, 0);
-  const rows = lines.map((l, i) => `<div class="ln ${done ? "ro " : ""}${l.source === "check_question" ? "added" : l.source === "manager" ? "mgr" : ""}">
-      <div class="d">${l.source === "check_question" ? '<span class="dot" title="Added by a check question"></span>' : l.source === "manager" ? '<span class="dot m" title="Changed by you"></span>' : ""}${esc(l.description)}</div>
+  const blocked = lines.filter(l => BLOCKING.includes(l.flag)).length;
+  const rows = lines.map((l, i) => `<div class="ln ${done ? "ro " : ""}${l.source === "check_question" ? "added" : l.source === "manager" ? "mgr" : ""}${l.flag ? (BLOCKING.includes(l.flag) ? " fl-b" : " fl-w") : ""}">
+      <div class="d">${l.source === "check_question" ? '<span class="dot" title="Added by a check question"></span>' : l.source === "manager" ? '<span class="dot m" title="Changed by you"></span>' : ""}${esc(l.description)}${lineNote(l, i, done)}</div>
       <div class="qy">${done ? num(l.qty) : `<input type="number" inputmode="decimal" min="0.5" step="0.5" value="${l.qty}" data-i="${i}" aria-label="Quantity, ${esc(l.description)}">`}<span class="u">${esc(l.unit)}</span></div>
-      <div class="am">${kr(l.unit_price_sek * l.qty)}</div>
+      <div class="am">${l.flag === "no_price" || (!l.code && !l.unit_price_sek) ? "–" : kr(l.unit_price_sek * l.qty)}</div>
       ${done ? "" : `<button class="x" data-del="${i}" aria-label="Remove ${esc(l.description)}">✕</button>`}</div>`).join("");
   const qs = j.questions.map(q => `<tr><td>${esc(q.text)}<div class="muted">${esc(why(q))}</div></td><td class="n"><b>${q.answer === null ? "–" : q.answer ? "Yes" : "No"}</b></td></tr>`).join("");
   const opts = META.price_list.filter(p => !lines.find(l => l.code === p.code)).map(p => `<option value="${esc(p.code)}">${esc(p.name)}</option>`).join("");
@@ -141,14 +155,16 @@ function drawDetail() {
         <span class="tag st-${j.status}">${STATUS[j.status]}</span></div>
       ${j.status === "questions" ? `<p class="hint">${esc(j.technician_name.split(" ")[0])} is still answering check questions. If you approve now, open questions count as no.</p>` : ""}
       ${checks.map(c => `<p class="hint warn">${esc(c)} Check the unit register, or whether the photo shows another unit.</p>`).join("")}
+      ${(j.unpriced || []).length && !done ? `<p class="hint warn">Not on the price list: ${esc(j.unpriced.join(", "))}. Add it as a line below, or leave it off.</p>` : ""}
       <div class="lns">${rows}</div>
 
       <div class="stick"><div class="foot"><div><div class="lab">Total excl. VAT</div>
         ${added > 0 ? `<div class="plus"><span class="dot"></span>${kr(added)} from check questions</div>` : ""}</div>
         <div class="amt">${kr(total)}</div></div>
       <div id="err" class="err hide" role="alert"></div>
+      ${blocked && !done ? `<p class="hint block">To approve, fix the flagged ${blocked === 1 ? "line" : "lines"}: pick the article, set a price, or remove ${blocked === 1 ? "it" : "them"}.</p>` : ""}
       <div class="acts">${done ? `<span class="okd">${CHECK}Approved</span>${next ? `<button class="ghost" id="next">Next job</button>` : ""}` :
-        `${EDIT ? '<button class="ghost" id="discard">Discard</button><button class="ghost" id="save">Save</button>' : ""}<button id="approve">${EDIT ? "Save and approve" : "Approve"}</button>`}</div></div>
+        `${EDIT ? '<button class="ghost" id="discard">Discard</button><button class="ghost" id="save">Save</button>' : ""}<button id="approve"${blocked ? " disabled" : ""}>${EDIT ? "Save and approve" : "Approve"}</button>`}</div></div>
       <details class="more"${OPEN ? " open" : ""}><summary>Details</summary>
         ${done ? "" : `<label for="add-code">Add a line</label><select id="add-code"><option value="">Choose an item…</option>${opts}</select>`}
         <label>Engineer's note</label><div class="quote">${esc(j.transcript)}</div>
@@ -178,12 +194,28 @@ function drawDetail() {
   });
   $("#detail").onpointerdown = e => { const b = e.target.closest("button[id]"); PRESS = b ? b.id : null; };
   $("#detail").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { startEdit(); EDIT.splice(b.dataset.del, 1); redraw("#approve"); });
+  $("#detail").querySelectorAll("[data-sug]").forEach(b => b.onclick = () => {
+    const [i, k] = b.dataset.sug.split(":").map(Number), s = (EDIT || j.lines)[i].suggestions[k];
+    startEdit(); const l = EDIT[i];
+    EDIT[i] = { code: s.code, description: s.name, qty: l.qty, unit: s.unit || l.unit, unit_price_sek: s.unit_price_sek || 0, source: "manager" };
+    redraw(BLOCKING.includes(l.flag) && !EDIT.some(x => BLOCKING.includes(x.flag)) ? "#approve" : null);
+  });
+  $("#detail").querySelectorAll("input[data-price]").forEach(inp => {
+    inp.onkeydown = e => { if (e.key === "Enter") inp.blur(); };
+    inp.onchange = () => {
+      const v = parseFloat(String(inp.value).replace(",", "."));
+      if (!(v > 0) || v > 1000000) { inp.value = ""; return; }
+      startEdit(); const l = EDIT[inp.dataset.price];
+      Object.assign(l, { unit_price_sek: v, price_set: true, flag: "", flag_note: "", source: "manager", price_source: "manager", price_note: "" });
+      redraw(); if (PRESS) { const id = PRESS; PRESS = null; const btn = $("#" + id); btn && btn.click(); }
+    };
+  });
   if ($("#add-code")) $("#add-code").onchange = e => {
     const p = META.price_list.find(p => p.code === e.target.value); if (!p) return;
     startEdit(); EDIT.push({ code: p.code, description: p.name, qty: 1, unit: p.unit, unit_price_sek: p.unit_price_sek, source: "manager" });
     redraw(`input[data-i="${EDIT.length - 1}"]`);
   };
-  const save = async () => { if (EDIT) await api(`/api/jobs/${j.job_id}/lines`, { method: "PUT", json: { lines: EDIT.map(l => ({ code: l.code, qty: l.qty })) } }); };
+  const save = async () => { if (EDIT) await api(`/api/jobs/${j.job_id}/lines`, { method: "PUT", json: { lines: EDIT.map(l => l.code ? { code: l.code, qty: l.qty, ...(l.price_set ? { unit_price_sek: l.unit_price_sek } : {}) } : { code: "", description: l.description, qty: l.qty }) } }); };
   const guard = (btn, fn) => async () => {
     const b = $(btn); b.disabled = true;
     try { await fn(); EDIT = null; if (LOADING) await LOADING.catch(() => { }); await load(true); drawDetail(); }

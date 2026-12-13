@@ -127,6 +127,36 @@ function authApi(path, method, body) {
   fail(404, "Not found");
 }
 
+// Settings > Price list. The demo's own list, and the price import (PRICES.md)
+// with the two sample files: their report is what the server made from them.
+const BOOKKEY = "wo-demo-book-v1";
+let BOOK = null; try { BOOK = JSON.parse(localStorage.getItem(BOOKKEY)); } catch (e) { }
+function bookSummary() {
+  if (BOOK) return BOOK.summary;
+  return { source: "synthetic", imported_at: "", articles: DATA.meta.price_list.length, with_list_price: DATA.meta.price_list.length, past_invoice_lines: 0, customers: 0 };
+}
+DATA.meta.price_book = bookSummary();
+DATA.meta.sample_files = { prices: DATA.price_demo.prices_csv, invoices: DATA.price_demo.invoices_csv };
+function priceSearch(q) {
+  const t = ascii(q);
+  const list = BOOK ? DATA.price_demo.articles.map(a => ({ code: a.article_no, article_no: a.article_no, name: a.name, unit: a.unit, category: a.category, unit_price_sek: a.unit_price_sek }))
+                    : DATA.meta.price_list.map(p => ({ ...p, article_no: "", spoken: ((ENGINE.items.find(i => i.code === p.code) || {}).spoken || []).join(" ") }));
+  return list.filter(a => ascii(`${a.code} ${a.article_no} ${a.name} ${a.category} ${a.spoken || ""}`).includes(t)).map(({ spoken, ...a }) => a)
+    .map(a => ({ ...a, score: null, price_source: a.unit_price_sek == null ? "history" : "list", price_note: "" }));
+}
+function priceImport(fd) {
+  const names = [...fd.getAll("prices"), ...fd.getAll("invoices")].map(f => f.name);
+  const sample = ["prislista_exempel.csv", "fakturarader_exempel.csv"];
+  if (!names.length) fail(400, "Choose a price list or invoice file");
+  if (names.some(n => !sample.includes(n))) fail(400, "This demo has no server to read your own files. Try the sample files; with the server, your Excel or CSV files are read the same way.");
+  const report = JSON.parse(JSON.stringify(DATA.price_demo.report));
+  if (fd.get("dry_run") === "true") return { saved: false, report };
+  report.summary.imported_at = now();
+  BOOK = { summary: report.summary }; try { localStorage.setItem(BOOKKEY, JSON.stringify(BOOK)); } catch (e) { }
+  DATA.meta.price_book = report.summary;
+  return { saved: true, report };
+}
+
 async function api(path, opts = {}) {
   const method = opts.method || "GET";
   const body = opts.json || (opts.body instanceof FormData ? Object.fromEntries(opts.body.entries()) : {});
@@ -135,12 +165,15 @@ async function api(path, opts = {}) {
     try { return authApi(path, method, body); }
     catch (e) { if (e.status === 401 && !path.startsWith("/api/auth/")) { setWho(null); go("signin"); } throw e; }
   }
+  if (path.startsWith("/api/prices/import")) return priceImport(opts.body);
+  if (path.startsWith("/api/prices")) { const u = new URL(path, "http://x"); return { summary: bookSummary(), matches: u.searchParams.get("q") ? priceSearch(u.searchParams.get("q")) : [] }; }
   if (path === "/api/meta") return DATA.meta;
   if (path === "/api/catchrate") return DATA.catchrate;
   if (path === "/api/manager/jobs") return [...jobs()].sort((a, b) => b.created_at.localeCompare(a.created_at));
   if (path === "/api/demo/reset") {
     JOBSTORE = JSON.parse(JSON.stringify(DATA.seed)); persist();
-    SITEPOL = {}; try { localStorage.removeItem(SITEKEY); } catch (e) { }
+    SITEPOL = {}; try { localStorage.removeItem(SITEKEY); localStorage.removeItem(BOOKKEY); } catch (e) { }
+    BOOK = null; DATA.meta.price_book = bookSummary();
     DATA.meta.sites.forEach(s => s.photos_allowed = DATA.allowed[s.site_id]);
     return { ok: true };
   }
