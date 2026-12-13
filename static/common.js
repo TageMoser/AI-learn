@@ -15,7 +15,15 @@ async function api(path, opts = {}) {
   catch (e) { const err = new Error("No connection. Check your signal and try again."); err.status = 0; throw err; }
   const data = await r.json().catch(() => ({}));
   if (r.status === 401 && !path.startsWith("/api/auth/")) { setWho(null); go("signin"); }     // signed out elsewhere, or removed
-  if (!r.ok) { const err = new Error(data.detail || "Something went wrong (" + r.status + ")"); err.status = r.status; throw err; }
+  if (!r.ok) {
+    // detail is a sentence from the server; anything else (a 422 list, a host's own error page) gets one here
+    const said = typeof data.detail === "string" ? data.detail : "";
+    const msg = said || (r.status === 413 ? "That file is too large to send."
+      : r.status >= 502 ? "The server took too long to answer. Nothing was lost: try again."
+      : r.status === 422 ? "Something in that was missing or not valid. Check it and try again."
+      : "That didn't go through. Try again.");
+    const err = new Error(msg); err.status = r.status; throw err;
+  }
   return data;
 }
 
