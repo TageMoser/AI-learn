@@ -115,6 +115,16 @@ async def guard(request: Request, call_next):
     return response
 
 
+@app.exception_handler(Exception)
+async def _unexpected(request: Request, e: Exception) -> JSONResponse:
+    """A bug, not a refusal: the traceback goes to the server log (Vercel's
+    function logs), the person gets a sentence they can act on, never a bare 500."""
+    import traceback
+    print(f"[error] {request.method} {request.url.path}: {e!r}\n{traceback.format_exc()}", flush=True)
+    return JSONResponse({"detail": "That didn't go through because of an error on our side. Nothing was lost: try again."},
+                        status_code=500)
+
+
 @app.exception_handler(service.ServiceError)
 async def _service_error(_: Request, e: service.ServiceError) -> JSONResponse:
     return JSONResponse({"detail": e.message}, status_code=e.status)

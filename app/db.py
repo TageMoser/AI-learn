@@ -69,14 +69,17 @@ def get_job(job_id: str) -> dict | None:
 
 
 def save_job(job: dict) -> None:
-    _rows("""insert into jobs (company_id, job_id, site_id, plant_id, technician_id, status, created_at, data, created_by)
-             values (%s, %s, %s, %s, %s, %s, %s, %s::jsonb, %s)
+    # created_by comes with db/migrations/003_members.sql. A database that has not
+    # run it yet must still save jobs, so the column is only written once it exists.
+    who = has_members_table()
+    _rows(f"""insert into jobs (company_id, job_id, site_id, plant_id, technician_id, status, created_at, data{', created_by' if who else ''})
+             values (%s, %s, %s, %s, %s, %s, %s, %s::jsonb{', %s' if who else ''})
              on conflict (company_id, job_id) do update set
                site_id = excluded.site_id, plant_id = excluded.plant_id,
                technician_id = excluded.technician_id, status = excluded.status,
                data = excluded.data, updated_at = now()""",
           tenant.current(), job["job_id"], job["site_id"], job["plant_id"], job["technician_id"], job["status"],
-          job["created_at"], json.dumps(job, ensure_ascii=False), tenant.current_user())
+          job["created_at"], json.dumps(job, ensure_ascii=False), *([tenant.current_user()] if who else []))
 
 
 def next_job_number() -> int:

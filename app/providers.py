@@ -252,6 +252,13 @@ def parse_reply(text: str, transcript: str) -> dict:
         data["job_type"] = classify(transcript)
     data["labour_hours"] = max(0.0, _number(data.get("labour_hours")))
     data["depot_hours"] = max(0.0, _number(data.get("depot_hours")))
+    if not data["labour_hours"]:
+        # A model that misses "8 hours in total" would bill no labour without a word.
+        # The rules only find time that is said outright, so they are safe to fill in.
+        from .rules import extract
+        said = extract(transcript)
+        data["labour_hours"] = said.labour_hours
+        data["depot_hours"] = data["depot_hours"] or said.depot_hours
     mats = data.get("materials") or []
     data["materials"] = [{"code": str(m.get("code", "") or "").upper().strip(), "name": str(m.get("name", "") or "")[:120],
                           "qty": _number(m.get("qty", 1)) or 1.0}
