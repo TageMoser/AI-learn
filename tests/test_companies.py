@@ -145,6 +145,7 @@ def pg(monkeypatch):
     migrate.main()
     with psycopg.connect(URL, autocommit=True) as c:
         c.execute("truncate jobs, site_settings, photos, ai_spend")
+        c.execute("delete from members")
         c.execute("delete from companies where company_id <> 'demo'")
     fake = FakeStorage()
     monkeypatch.setattr(db, "URL", URL)

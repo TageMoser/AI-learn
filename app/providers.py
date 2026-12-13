@@ -87,12 +87,14 @@ Rules:
   one short, specific question that asks exactly that, in the note's language. Otherwise an empty string.
 - place_said: the customer, site or building the engineer names ("ICA", "Hotell Strandvik"), as said. Not a spot
   inside a site ("the roof"). Empty string if none.
-- unpriced: parts or work the engineer names that are not in the materials list (for example "cooling vent
-  system"), as short English names. They are never billed from here; the service manager prices them.
+- unpriced: parts or work the engineer names and used that are not in the materials list (for example "cooling
+  vent system", "Danfoss flow switch"), as said, with make and model if given. Never invent a code or a price:
+  they are matched against the company's own price book, and the service manager prices what does not match.
 - job_type is one of:
 {_TYPES}
-- materials.code is one of (skip materials that are not in the list):
+- materials.code is one of:
 {_CODES}
+- Parts not in that list go in "unpriced", not in materials.
 - labour_hours is time on site in hours. depot_hours is time at the depot handling waste oil or scrap, otherwise 0.
 - Refrigerant is in kg, oil in litres, everything else in pieces.
 - work_done: one or two short, factual sentences in English.
@@ -148,6 +150,9 @@ CHAT_SYSTEM = f"""You are the assistant in a phone app for refrigeration service
 recorded a note about a finished job and you turned it into a draft work order. Now you are chatting with them
 to get the invoice right before it goes to their service manager. Talk like a helpful colleague: short, natural,
 specific to what they just said. One or two sentences. Reply in the engineer's language (English or Swedish).
+Write in a neutral voice: never refer to yourself (no "I", "me", "my", "I'll", "I've"). Say what happened or
+what is true ("Added.", "Left for your manager to price.", "It was on 14 of 25 similar jobs.") and address the
+engineer as "you".
 
 Each turn you get the job so far, the question that is open (if any), the recent conversation and the engineer's
 new message. You also get "similar_jobs" (how many similar past jobs there are and on how many of them each item
@@ -175,8 +180,8 @@ the invoice only when the engineer says they used it. Reply with ONLY a JSON obj
   they clearly say they used. Asking about an item, or naming it while saying they do not use it, adds nothing.
 - remove: codes on the job that they now say they did not use.
 - labour_hours: set only if they state or correct the time on site, otherwise null.
-- ask_less: codes they say they rarely or never use, or ask not to be asked about. Tell them you will ask about it
-  less often, only when it is very likely on a job like this.
+- ask_less: codes they say they rarely or never use, or ask not to be asked about. Tell them they will be asked
+  about it less often, only when it is very likely on a job like this.
 - ask: be proactive. Whenever they tell you more about the work, or ask you for follow-ups or suggestions, think
   like an experienced colleague: which items from the list does this work normally need that are not on the job
   and have not been asked yet? Give up to 3, most likely first, each with a short specific yes/no "question" that
@@ -248,8 +253,9 @@ def parse_reply(text: str, transcript: str) -> dict:
     data["labour_hours"] = max(0.0, _number(data.get("labour_hours")))
     data["depot_hours"] = max(0.0, _number(data.get("depot_hours")))
     mats = data.get("materials") or []
-    data["materials"] = [{"code": str(m.get("code", "")).upper().strip(), "qty": _number(m.get("qty", 1)) or 1.0}
-                         for m in mats if isinstance(m, dict)]
+    data["materials"] = [{"code": str(m.get("code", "") or "").upper().strip(), "name": str(m.get("name", "") or "")[:120],
+                          "qty": _number(m.get("qty", 1)) or 1.0}
+                         for m in mats if isinstance(m, dict) and (m.get("code") or m.get("name"))]
     data["work_done"] = str(data.get("work_done") or "")
     data["next_step"] = str(data.get("next_step") or "")
     data["location"] = str(data.get("location") or "")[:160]

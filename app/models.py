@@ -76,6 +76,17 @@ class InvoiceLine(BaseModel):
     amount_sek: float
     source: LineSource = "note"
     question_id: Optional[str] = None   # set when a check question added the line
+    # Where the price came from (see app/pricebook.py): "customer" (this customer's
+    # agreement price from past invoices), "list", "history", "manager" or "none".
+    price_source: str = "list"
+    price_note: str = ""                # e.g. "ICA Maxi's price on 3 of their last 3 invoices (list price 2,450 kr)"
+    article_no: str = ""                # the company's own article number, when imported
+    said_as: str = ""                   # what the engineer said, when it had to be matched
+    # For the manager: "" (fine), "unmatched" or "no_price" (must be fixed before
+    # approval), "unsure_match", "off_price" or "wrong_refrigerant" (check it).
+    flag: str = ""
+    flag_note: str = ""
+    suggestions: list[dict] = []        # [{"code", "name", "unit_price_sek"}]: likely articles for a flagged line
 
 
 class PastJob(BaseModel):
@@ -153,7 +164,7 @@ class WorkOrderExtraction(BaseModel):
     work_done: str
     labour_hours: float = Field(ge=0)
     depot_hours: float = Field(default=0, ge=0)
-    materials: list[dict] = []           # [{"code": "LSPR", "qty": 1}]
+    materials: list[dict] = []           # [{"code": "LSPR", "qty": 1}] or [{"name": "what was said", "qty": 1}]
     next_step: str = ""
     location: str = ""                   # where the unit is, if the note says it ("roof of building B")
     unpriced: list[str] = []             # parts or work the note names that are not on the price list

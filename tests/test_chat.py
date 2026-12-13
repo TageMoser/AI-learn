@@ -42,7 +42,7 @@ def _model(live, **k):
 def test_why_do_you_always_ask_gets_a_real_answer_and_is_asked_less(live):
     with TestClient(main.app) as c:
         job, q = _job(c, live)
-        _model(live, reply="Fair point. It was on 14 of 25 similar jobs, so I check. I'll ask you less often.",
+        _model(live, reply="Fair point. It was on 14 of 25 similar jobs. You'll be asked less often.",
                answer="no", ask_less=[q["code"]])
         r = _say(c, job, "Why do you always ask about that, I almost never use it", q)
         assert r["reply"].startswith("Fair point") and r["replied_by"] == "llm"
@@ -129,7 +129,9 @@ def test_vague_note_gets_specific_follow_ups_and_a_unit_check(live):
         assert job["clarify"].startswith("Which part") and job["unpriced"] == ["vent system"]
         assert "Not on the price list: vent system" in job["work_done"]            # the manager sees it
         assert job["place_said"] == "Ica's cold store"                             # no site of ours shares a word with it
-        assert [l["code"] for l in job["lines"]] == ["ARB", "RESA"]                # nothing billed on a guess
+        assert [l["code"] for l in job["lines"]] == ["ARB", "RESA", ""]            # nothing billed on a guess:
+        flagged = job["lines"][2]                                                   # the unknown item waits for the manager
+        assert flagged["flag"] == "unmatched" and flagged["amount_sek"] == 0 and not job["can_approve"]
         # a yes adds the item at our price and usual quantity
         r = c.post(f"/api/jobs/{job['job_id']}/questions/{qs['FMOT']['question_id']}/answer", json={"yes": True}).json()
         line = next(l for l in r["lines"] if l["code"] == "FMOT")

@@ -87,11 +87,9 @@ environment does the same, with each company's files under
 
 ## Not done yet
 
-- **Logins.** A key per company says *which company*, not *which person*.
-  Anyone with NCG's link is NCG. For the pilot that is the same level as
-  today's demo key, but per company. Next: Supabase Auth (email link) with each
-  user belonging to one company and a role (technician or manager). Only
-  `tenant.company_for_key` changes (the company then comes from the signed-in user); the database side is already built for it.
+- **Logins** are built separately: each person signs in with their own email,
+  see [LOGINS.md](LOGINS.md). A company's shared key stops working once it has
+  its first login.
 - **A company's own sites, technicians and past jobs.** These are still the
   synthetic sample set, shared by all companies (no real data in it). When
   NCG's real sites and technicians are loaded, they go per company the same way.

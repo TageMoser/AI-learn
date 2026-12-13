@@ -244,7 +244,7 @@ async function askPlace(g) {
     try {
       JOB = await api(`/api/jobs/${JOB.job_id}/place`, { method: "POST", json: p ? { plant_id: p } : { ok } });
       if (p) { PLANT = p; $("#unit-t").textContent = `${JOB.site_name} · ${JOB.plant_name}`; if (CARD) CARD.querySelector(".sub").textContent = `${JOB.site_name} · ${JOB.plant_name}`; bot("Moved."); }
-      else if (!ok) bot("OK. I've flagged it so your manager can move it to the right unit.");
+      else if (!ok) bot("Flagged for your manager to move to the right unit.");
     } catch (e) { bot(e.message); JOB.place_said = ""; }
     busy = false; next();
   });
@@ -331,7 +331,7 @@ async function more(text, blob, secs, ext) {
     JOB = r; if (blob) mine.textContent = r.heard;
     total();
     if (r.added_lines.length) await say("Added to the invoice:", rows(r.added_lines));
-    else await say(hours ? "I didn't get a time from that. Your manager will fill it in." : "Noted. Nothing new to bill in that.");
+    else await say(hours ? "No time in that. Your manager will fill it in." : "Noted. Nothing new to bill in that.");
   } catch (e) { bot(e.message); if (text && !hours) { $("#text").value = text; swap(); } }
   busy = false; hours ? next() : anythingElse();
 }
@@ -430,7 +430,7 @@ async function typed(t) {
   if (STATIC_BUILD) {
     const yes = yesNo(t);
     if (yes !== null) return answer(q, yes, false, null, t);
-    me(t); cap("Tap Yes or No so I get it right."); return;
+    me(t); cap("Tap Yes or No."); return;
   }
   talk(t);
 }
@@ -451,7 +451,7 @@ async function talk(text, blob, secs, ext, hours) {
   wait.remove(); JOB = r; if (blob) mine.textContent = r.heard;
   total();
   const yes = r.answered && r.answered.yes, got = [...(yes ? JOB.lines.filter(l => l.question_id === r.answered.question_id) : []), ...r.added_lines];
-  await say(r.reply || (got.length ? "Added to the invoice:" : r.answered ? "OK, left off." : r.removed.length ? "Removed." : hours ? "I didn't get a time from that. Your manager will fill it in." : "Got it."), got.length ? rows(got) : "");
+  await say(r.reply || (got.length ? "Added to the invoice:" : r.answered ? "OK, left off." : r.removed.length ? "Removed." : hours ? "No time in that. Your manager will fill it in." : "Got it."), got.length ? rows(got) : "");
   busy = false;
   if (r.answered) { quick(""); tidy(".undo"); return next(); }
   if (inQ) return;                                              // still open: the buttons are still there

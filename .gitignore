@@ -3,5 +3,6 @@ __pycache__/
 .env
 .venv/
 data/runtime/
+data/internal/
 data/test_audio/voice/
 .preview/

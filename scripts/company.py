@@ -2,11 +2,15 @@
 
     python -m scripts.company add ncg "NCG Kyl AB"     # prints the key once; only its hash is stored
     python -m scripts.company new-key ncg              # a new key; the old one stops working within a minute
+    python -m scripts.company add-user ncg anna@ncg.se "Anna Berg" admin
+                                                       # a personal login; prints a one-time password
     python -m scripts.company list
     python -m scripts.company export ncg > ncg.json    # every job of that company (GDPR access, end of contract)
     python -m scripts.company erase ncg                # deletes its jobs, photos, settings and spend; asks first
 
-Needs DATABASE_URL (the session or direct connection string, like migrations).
+Needs DATABASE_URL (the session or direct connection string, like migrations),
+and for add-user also SUPABASE_URL and SUPABASE_SECRET_KEY.
+Once a company has its first personal login, its shared key stops working.
 Without Postgres, give companies keys with COMPANY_KEYS="ncg=<key>" instead.
 """
 from __future__ import annotations
@@ -15,7 +19,7 @@ import json
 import secrets
 import sys
 
-from app import db, filestore, tenant
+from app import auth, db, filestore, tenant
 
 
 def _need_db() -> None:
@@ -43,6 +47,20 @@ def main(argv: list[str]) -> None:
         if argv[1] not in rows:
             sys.exit(f"No company {argv[1]}")
         print(f"New key for {argv[1]}:\n\n  {add(argv[1], rows[argv[1]][1])}\n")
+    elif cmd == "add-user" and len(argv) == 5:
+        if not auth.enabled():
+            sys.exit("Set SUPABASE_URL and SUPABASE_SECRET_KEY too.")
+        if argv[1] not in {r[0] for r in db.list_companies()}:
+            sys.exit(f"No company {argv[1]}. Add it first.")
+        first = not db.company_has_members(argv[1])
+        try:
+            person, pw = auth.add_person(argv[1], argv[2], argv[3], argv[4])
+        except auth.AuthError as e:
+            sys.exit(e.message)
+        print(f"{person.email} can sign in at https://<host>/login with this one-time password:\n\n  {pw}\n")
+        print("They choose their own password at first sign-in.")
+        if first:
+            print(f"This is {argv[1]}'s first login: its shared key no longer works.")
     elif cmd == "list":
         for cid, name, has_key, jobs, photos, created in db.list_companies():
             print(f"{cid:20} {name:30} key={'yes' if has_key else 'no ':3} jobs={jobs:<6} photos={photos:<6} {created:%Y-%m-%d}")
@@ -55,6 +73,8 @@ def main(argv: list[str]) -> None:
             sys.exit("Use the reset button for the demo.")
         if input(f"Erase every job, photo and setting of {cid}? Type the id to confirm: ").strip() != cid:
             sys.exit("Not erased.")
+        for m in db.members_of(cid):                  # their logins go too
+            auth.remove_person(m["user_id"])
         paths = db.delete_company_rows(cid)
         if paths and filestore.ENABLED:
             filestore.delete(paths)

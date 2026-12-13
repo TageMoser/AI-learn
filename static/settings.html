@@ -17,14 +17,37 @@
 <header class="top"><h1>Work orders</h1><span class="badge" id="mode"></span><nav></nav><div class="me"></div></header>
 <main class="wide settings">
   <div class="h1">Settings</div>
-  <section class="card">
-    <h2>Price list</h2>
-    <p class="muted">The prices every draft invoice uses. To change them, send the new list and we load it.</p>
-    <input type="search" class="pricesearch" id="pq" placeholder="Search items" aria-label="Search the price list">
+  <section class="card" id="pricecard">
+    <div class="sechead">
+      <div><h2>Price list</h2><p class="muted" id="pbook"></p></div>
+      <button class="ghost hide" id="imp-open">Import from Excel or CSV</button>
+    </div>
+    <div class="imp hide" id="imp">
+      <div id="imp-pick">
+        <p class="muted">Every invoice line is priced from your own price list and past invoices, never by the AI. Export both from your business system. Swedish or English column names work.</p>
+        <div class="drops">
+          <label class="drop" id="d-prices"><input type="file" id="f-prices" accept=".xlsx,.xlsm,.csv,.txt" multiple>
+            <b>Price list</b><span>One row per article: article number, name, price excl. VAT. Unit and group if you have them.</span>
+            <em class="files" id="n-prices">Choose or drop a file</em></label>
+          <label class="drop" id="d-invoices"><input type="file" id="f-invoices" accept=".xlsx,.xlsm,.csv,.txt" multiple>
+            <b>Past invoice lines <i>optional</i></b><span>6 to 12 months, one row per line: invoice, date, customer, article, quantity, price or amount.</span>
+            <em class="files" id="n-invoices">Choose or drop files</em></label>
+        </div>
+        <p class="err hide" id="imp-err" role="alert"></p>
+        <div class="impacts"><button id="imp-check" disabled>Check files</button><button class="ghost" id="imp-cancel">Cancel</button>
+          <button class="link hide" id="imp-sample">Try the sample files</button></div>
+      </div>
+      <div id="imp-report" class="hide" aria-live="polite"></div>
+    </div>
+    <div class="pfind">
+      <input type="search" class="pricesearch" id="pq" placeholder="Search articles, e.g. torkfilter" aria-label="Search the price list">
+      <select id="pc" class="hide" aria-label="Prices for customer"><option value="">List prices</option></select>
+    </div>
     <div class="scroll" id="prices"></div>
   </section>
   <section class="card">
     <h2>Engineers</h2>
+    <p class="muted" id="people-note"></p>
     <div class="people" id="people"></div>
   </section>
   <section class="card">
@@ -35,13 +58,121 @@
 </main>
 <script src="/static/common.js"></script>
 <script>
-let P_META;
-function prices() {
-  const q = $("#pq").value.trim().toLowerCase();
-  const rows = P_META.price_list.filter(p => !q || `${p.code} ${p.name} ${p.category}`.toLowerCase().includes(q));
-  $("#prices").innerHTML = rows.length ? `<table><thead><tr><th>Item</th><th>Code</th><th>Unit</th><th class="n">Price</th></tr></thead><tbody>
-    ${rows.map(p => `<tr><td>${esc(p.name)}</td><td class="muted">${esc(p.code)}</td><td>${esc(p.unit)}</td><td class="n">${kr(p.unit_price_sek)}</td></tr>`).join("")}</tbody></table>`
-    : '<p class="muted">No item matches.</p>';
+let P_META, P_FILES = { prices: [], invoices: [] }, P_SEQ = 0;
+const SOURCE = { customer: "Customer price", list: "List price", history: "Past invoices", manager: "Manager's price", none: "No price" };
+const APPNAME = c => (P_META.price_list.find(p => p.code === c) || {}).name || c;
+const n0 = n => Number(n).toLocaleString("en-US");
+function bookLine(b) {
+  const extra = [`${n0(b.articles)} articles`, b.past_invoice_lines ? `${n0(b.past_invoice_lines)} past invoice lines` : "", b.customers ? `${n0(b.customers)} customers` : ""].filter(Boolean).join(", ");
+  return b.source === "imported" ? `Your list, imported ${shortDay(b.imported_at)}: ${extra}.` : `Sample list: ${extra}. Import your own to price real invoices.`;
+}
+// No search: the items the app knows, at list price. A search, or a customer,
+// goes to the price book (GET /api/prices), with the price that customer pays.
+async function prices() {
+  const q = $("#pq").value.trim(), cust = $("#pc").value, seq = ++P_SEQ;
+  let rows = P_META.price_list.map(p => ({ ...p, price_source: "list" }));
+  if (q || cust) {
+    if (!P_META.price_book) rows = rows.filter(p => `${p.code} ${p.name} ${p.category}`.toLowerCase().includes(q.toLowerCase()));
+    else if (q) {
+      try { rows = (await api(`/api/prices?q=${encodeURIComponent(q)}&customer=${encodeURIComponent(cust)}&limit=50`)).matches || []; }
+      catch (e) { if (seq === P_SEQ) $("#prices").innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+    }
+    if (seq !== P_SEQ) return;
+  }
+  const showNo = rows.some(r => r.article_no), showSrc = !!(cust && q && P_META.price_book);
+  const hint = cust && !q ? `<p class="muted pnote">Search for an article to see what ${esc(cust)} pays.</p>` : "";
+  $("#prices").innerHTML = hint + (rows.length ? `<table><thead><tr><th>Item</th><th>${showNo ? "Article" : "Code"}</th><th>Unit</th>${showSrc ? "<th>Price from</th>" : ""}<th class="n">Price</th></tr></thead><tbody>
+    ${rows.map(p => `<tr><td>${esc(p.name)}${p.price_note ? `<div class="pnote">${esc(p.price_note)}</div>` : ""}</td><td class="muted">${esc(showNo ? p.article_no || "" : p.code)}</td><td>${esc(p.unit)}</td>${showSrc ? `<td><span class="src src-${esc(p.price_source)}">${SOURCE[p.price_source] || ""}</span></td>` : ""}<td class="n">${p.unit_price_sek == null ? "–" : kr(p.unit_price_sek)}</td></tr>`).join("")}</tbody></table>`
+    : `<p class="muted">Nothing on the price list matches “${esc(q)}”.</p>`);
+}
+let P_T;
+function searchSoon() { clearTimeout(P_T); P_T = setTimeout(prices, $("#pq").value ? 200 : 0); }
+
+// ---- import: choose files, check them (nothing is saved), then use them
+function impOpen(on) {
+  $("#imp").classList.toggle("hide", !on); $("#imp-open").classList.toggle("hide", on);
+  if (on) {
+    P_FILES = { prices: [], invoices: [] }; $("#f-prices").value = $("#f-invoices").value = ""; impPick();
+    $("#imp-pick").classList.remove("hide"); $("#imp-report").classList.add("hide"); $("#imp-err").classList.add("hide");
+  } else $("#imp-open").focus();
+}
+function impPick() {
+  for (const k of ["prices", "invoices"]) {
+    const f = P_FILES[k];
+    $("#n-" + k).textContent = f.length ? f.map(x => x.name).join(", ") : k === "prices" ? "Choose or drop a file" : "Choose or drop files";
+    $("#d-" + k).classList.toggle("has", !!f.length);
+  }
+  $("#imp-check").disabled = !P_FILES.prices.length && !P_FILES.invoices.length;
+}
+function impForm(dry) {
+  const fd = new FormData();
+  P_FILES.prices.forEach(f => fd.append("prices", f, f.name)); P_FILES.invoices.forEach(f => fd.append("invoices", f, f.name));
+  fd.append("dry_run", dry ? "true" : "false"); return fd;
+}
+const COL = { article_no: "Article number", name: "Name", unit: "Unit", price: "Price", category: "Group", internal_code: "App code", customer: "Customer", date: "Date", invoice: "Invoice", qty: "Quantity", amount: "Amount" };
+const more = (xs, n) => esc(xs.slice(0, n).join(", ")) + (xs.length > n ? ` and ${xs.length - n} more` : "");
+function report(r, saved) {
+  const s = r.summary, linked = Object.entries(r.linked || {}), whole = r.skipped.filter(x => !x.row);
+  const reasons = {}; r.skipped.filter(x => x.row).forEach(x => (reasons[x.reason] = reasons[x.reason] || []).push(`${x.file} row ${x.row}`));
+  const attention = [
+    ...whole.map(x => `<li><b>${esc(x.file)} was not used.</b> It ${esc(x.reason)}.</li>`),
+    ...Object.entries(reasons).map(([why, at]) => `<li><b>${at.length} ${at.length === 1 ? "row" : "rows"} skipped, ${esc(why)}.</b> <span class="muted">${more(at, 6)}</span></li>`),
+    ...r.price_conflicts.map(c => c.median != null
+      ? `<li><b>${esc(c.article)} was billed at very different prices:</b> ${c.off_lines} of ${c.of} lines far from ${kr(c.median)}. These are often the mistakes.</li>`
+      : `<li><b>${esc(c.article)} is listed twice</b> with different prices (${c.prices.map(kr).join(" and ")}). The first is used.</li>`),
+    ...(r.invoice_only_articles.length ? [`<li><b>Billed but not on the price list:</b> ${more(r.invoice_only_articles, 8)}. Their prices come from past invoices.</li>`] : []),
+    ...(r.not_linked.length ? [`<li><b>No article found for ${r.not_linked.length} of the app's items.</b> <span class="muted">${more(r.not_linked.map(APPNAME), 8)}</span>. A line with one of these is flagged for you to price.</li>`] : []),
+  ];
+  $("#imp-report").innerHTML = `
+    ${saved ? `<p class="okline">${CHECK} Price list updated. New jobs are priced from it.</p>${r.warning ? `<p class="err">${esc(r.warning)}</p>` : ""}`
+            : `<h3>Check before you use it</h3><p class="muted">Nothing is saved yet.</p>`}
+    <div class="kpis"><div><b>${n0(s.articles)}</b><span>articles</span></div><div><b>${n0(s.with_list_price)}</b><span>with a list price</span></div>
+      <div><b>${n0(s.past_invoice_lines)}</b><span>past invoice lines</span></div><div><b>${n0(s.customers)}</b><span>customers</span></div></div>
+    <h4>Files</h4>
+    <ul class="flist">${r.files.map(f => `<li><div><b>${esc(f.file)}</b> <span class="muted">${esc(f.kind)}, ${n0(f.rows)} rows</span></div>
+      <div class="cols">${Object.entries(f.columns).map(([k, v]) => `<span class="col">${COL[k] || esc(k)} <i>${esc(v)}</i></span>`).join("")}${f.unused_columns.length ? `<span class="muted">Not used: ${esc(f.unused_columns.join(", "))}</span>` : ""}</div></li>`).join("")}</ul>
+    ${attention.length ? `<h4>Worth a look</h4><ul class="attn">${attention.join("")}</ul>` : ""}
+    ${linked.length ? `<details class="linked"><summary>The app's items and your articles (${linked.length})</summary><table><thead><tr><th>App item</th><th>Your article</th><th>Matched by</th></tr></thead><tbody>
+      ${linked.map(([c, a]) => `<tr><td>${esc(APPNAME(c))}</td><td>${esc(a.article_no)} ${esc(a.name)}</td><td class="muted">${esc(a.how)}</td></tr>`).join("")}</tbody></table></details>` : ""}
+    <div class="impacts">${saved ? `<button id="imp-done">Done</button>` : `<button id="imp-use">Use this price list</button><button class="ghost" id="imp-back">Choose other files</button>`}</div>`;
+  $("#imp-pick").classList.add("hide"); $("#imp-report").classList.remove("hide");
+  if (saved) { $("#imp-done").onclick = () => impOpen(false); $("#imp-done").focus(); return; }
+  $("#imp-back").onclick = () => { $("#imp-report").classList.add("hide"); $("#imp-pick").classList.remove("hide"); };
+  $("#imp-use").onclick = async () => {
+    $("#imp-use").disabled = true; $("#imp-use").textContent = "Saving…";
+    try {
+      const out = await api("/api/prices/import", { method: "POST", body: impForm(false) });
+      P_META.price_book = out.report.summary; $("#pbook").textContent = bookLine(P_META.price_book); report(out.report, true); prices();
+    } catch (e) {
+      $("#imp-use").disabled = false; $("#imp-use").textContent = "Use this price list";
+      $("#imp-report").insertAdjacentHTML("beforeend", `<p class="err">${esc(e.message)}</p>`);
+    }
+  };
+  $("#imp-use").focus();
+}
+function wireImport() {
+  $("#imp-open").onclick = () => impOpen(true);
+  $("#imp-cancel").onclick = () => impOpen(false);
+  for (const k of ["prices", "invoices"]) {
+    const inp = $("#f-" + k), d = $("#d-" + k);
+    inp.onchange = () => { P_FILES[k] = [...inp.files]; impPick(); };
+    d.ondragover = e => { e.preventDefault(); d.classList.add("over"); };
+    d.ondragleave = () => d.classList.remove("over");
+    d.ondrop = e => { e.preventDefault(); d.classList.remove("over"); P_FILES[k] = [...e.dataTransfer.files]; impPick(); };
+  }
+  $("#imp-check").onclick = async () => {
+    $("#imp-err").classList.add("hide"); $("#imp-check").disabled = true; $("#imp-check").textContent = "Checking…";
+    try { report((await api("/api/prices/import", { method: "POST", body: impForm(true) })).report, false); }
+    catch (e) { $("#imp-err").textContent = e.message; $("#imp-err").classList.remove("hide"); }
+    finally { $("#imp-check").textContent = "Check files"; impPick(); }
+  };
+  if (P_META.sample_files) {                           // the one-file demo has no server to read your own files
+    $("#imp-sample").classList.remove("hide");
+    $("#imp-sample").onclick = () => {
+      P_FILES = { prices: [new File([P_META.sample_files.prices], "prislista_exempel.csv")], invoices: [new File([P_META.sample_files.invoices], "fakturarader_exempel.csv")] };
+      impPick(); $("#imp-check").click();
+    };
+  }
 }
 // Resetting wipes every job made in the demo, so it asks first, in place.
 function wireReset() {
@@ -62,8 +193,16 @@ async function back() {
   const w = signedIn(); if (!w || w.role !== "manager") return;
   P_META = P_META || await api("/api/meta");
   $("#mode").textContent = P_META.static ? "" : P_META.mock ? "Demo" : "Live";
-  $("#pq").oninput = prices; prices();
+  $("#pbook").textContent = P_META.price_book ? bookLine(P_META.price_book) : "The prices every draft invoice uses.";
+  $("#imp-open").classList.toggle("hide", !P_META.price_book);         // a server without the price import
+  if (P_META.price_book && !$("#pc").options[1]) {
+    const cs = [...new Set(P_META.sites.map(s => s.customer))].sort((a, b) => a.localeCompare(b, "sv"));
+    $("#pc").insertAdjacentHTML("beforeend", cs.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join(""));
+  }
+  $("#pc").classList.toggle("hide", !P_META.price_book);
+  $("#pq").oninput = searchSoon; $("#pc").onchange = prices; prices(); wireImport();
   $("#people").innerHTML = P_META.technicians.map(t => `<div>${esc(t.name)}</div>`).join("");
+  $("#people-note").innerHTML = w.admin ? `Who can sign in, and their roles, is on <a href="${link("people")}">People</a>.` : "";
   wireReset();
 }
 if (!STATIC_BUILD && shell("settings")) back().catch(e => { $("#prices").innerHTML = `<p class="err">${esc(e.message)}</p>`; });

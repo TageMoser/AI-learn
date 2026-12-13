@@ -29,7 +29,7 @@ voice note ──► speech-to-text ──► transcript ──► structuring �
 |---|---|---|---|
 | Speech to text | `app/providers.py` | Yes, per audio minute | A recorded note, not a live call. Live voice was what made this too expensive for the buyer. |
 | Structuring | `app/providers.py`, fallback `app/rules.py` | Yes, a few hundred tokens | Free speech is messy, so this is the one place a language model earns its cost. |
-| Pricing | `app/pipeline.py` | No | A lookup in the price list. Never let a model invent prices. |
+| Pricing | `app/pricebook.py`, `app/pipeline.py` | No | A lookup in the company's own price list and past invoices, with each customer's agreement price. Items it can't match are flagged for the manager, never guessed. See [PRICES.md](PRICES.md). |
 | Matching and questions | `app/matching.py` | No | "What do similar jobs bill that this one lacks?" is counting. Code does it free, instantly, and every question can show its evidence. |
 | Yes/no answers | `app/pipeline.py` | Tap is free, voice is a 3 second clip | |
 
@@ -278,8 +278,9 @@ All in `app/models.py`: `PriceItem`, `Site`, `Plant`, `Technician`, `PastJob`,
 ## Not done yet
 
 - Real speech has only been wired, not tested: it needs an API key.
-- No login yet. Each company has its own key and sees only its own data
-  ([COMPANIES.md](COMPANIES.md)), but a key says which company, not which person.
+- Each company sees only its own data ([COMPANIES.md](COMPANIES.md)), and each
+  person signs in with their own email ([LOGINS.md](LOGINS.md)): sign in at
+  `/signin`, admins manage people at `/people`.
 - See `REDTEAM.md` for the review findings and `python -m scripts.eval_audit`
   for the stress tests.
 

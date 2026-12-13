@@ -10,7 +10,7 @@ import json
 import re
 from datetime import datetime
 
-from . import config, matching, photos, pipeline, providers, rules, store, tenant
+from . import config, matching, photos, pipeline, pricebook, providers, rules, store, tenant
 from .catalog import PRICE, PRICE_ITEMS
 from .matching import _group
 from .models import JOB_TYPE_LABEL, DraftWorkOrder, PlantRecordEntry
@@ -122,7 +122,10 @@ def _view(job: DraftWorkOrder) -> dict:
             "technician_name": store.TECHS[job.technician_id].name, "job_type_label": JOB_TYPE_LABEL[job.job_type],
             "mock": config.MOCK, "photos_allowed": photos.photos_allowed(job.site_id),
             "place_choices": [{"plant_id": p, "label": f"{_site_of(p).name} · {store.PLANTS[p].name}"}
-                              for p in job.place_options if p in store.PLANTS]}
+                              for p in job.place_options if p in store.PLANTS],
+            "flags": [{"line": i, "flag": l.flag, "note": l.flag_note, "blocking": l.flag in pricebook.BLOCKING}
+                      for i, l in enumerate(job.lines) if l.flag],
+            "can_approve": not any(l.flag in pricebook.BLOCKING for l in job.lines)}
 
 
 def _site_of(plant_id: str):
@@ -137,6 +140,7 @@ def meta() -> dict:
         "sites": [{**s.model_dump(), "photos_allowed": photos.photos_allowed(s.site_id)} for s in store.SITES.values()],
         "vision_model": config.VISION_MODEL, "max_photos_per_job": config.MAX_PHOTOS_PER_JOB,
         "price_list": [p.model_dump(exclude={"spoken"}) for p in PRICE_ITEMS],
+        "price_book": pricebook.book().summary(),
         "demo_notes": [{**n, "site_name": store.SITES[n["site_id"]].name, "plant_name": store.PLANTS[n["plant_id"]].name,
                         "job_type_label": JOB_TYPE_LABEL[n["job_type"]]} for n in store.DEMO_NOTES],
     }
@@ -303,7 +307,7 @@ def _read_reply(job: DraftWorkOrder, question_id: str, heard: str, via: str) -> 
         _charge(job.cost.llm_sek - before)
         ev = q.evidence
         return {**out, "understood": False, "heard": heard,
-                "note": f"I ask because {pipeline._why(q)}. Tap Yes or No."}
+                "note": f"Asked because {pipeline._why(q)}. Tap Yes or No."}
     out = _view(store.save(pipeline.answer(job, question_id, yes, via)))
     _charge(job.cost.llm_sek - before)
     return {**out, "understood": True, "heard": heard}
@@ -360,7 +364,7 @@ def chat(job_id: str, text: str = "", duration_seconds: float = 0, audio: bytes 
             raise ServiceError(502, "Couldn't hear that. Try again or type it.")
         job.cost.stt_seconds += seconds
     if not text:
-        raise ServiceError(400, "I didn't catch anything. Try again or type it.")
+        raise ServiceError(400, "Nothing heard. Try again or type it.")
     before = job.cost.llm_sek
     r = pipeline.chat(job, text, _ai_ok(), "voice" if audio is not None else "text", question_id)
     _charge(job.cost.llm_sek - before)
@@ -421,26 +425,54 @@ def export_invoices(job_ids: list[str]) -> dict:
 
 
 def edit_lines(job_id: str, lines: list[dict]) -> dict:
-    """The manager's edit. Unchanged lines keep their origin; changed or new ones become 'manager'."""
+    """The manager's edit. Unchanged lines keep their origin; changed or new ones become 'manager'.
+    A line can be any article in the price book. A line with no code yet (an
+    item that did not match) can be kept as it is, by sending it back with code
+    "" and its description, until the manager picks the article."""
     job = _job(job_id)
     if job.status == "approved":
         raise ServiceError(400, "Already approved")
-    old = {l.code: l for l in job.lines}
+    customer = pipeline.customer_of(job.site_id)
+    refrigerant = pipeline.refrigerant_of(job.plant_id)
+    book = pricebook.book()
+    old = {l.code: l for l in job.lines if l.code}
+    unmatched = {l.description: l for l in job.lines if not l.code}
     new = []
     for l in lines:
-        code, qty = str(l.get("code", "")), float(l.get("qty") or 0)
-        if code not in PRICE or qty <= 0 or qty > 1000:
+        code, qty = str(l.get("code", "")).strip(), float(l.get("qty") or 0)
+        price = l.get("unit_price_sek")
+        if not code and str(l.get("description", "")) in unmatched:
+            new.append(unmatched[str(l.get("description", ""))])
+            continue
+        a = book.get(code)
+        if a is not None:
+            code = a.code
+        if (a is None and code not in PRICE) or qty <= 0 or qty > 1000:
             raise ServiceError(400, f"Invalid line: {code}")
-        if code in old and abs(old[code].qty - qty) < 1e-9:
+        if price is not None and (float(price) < 0 or float(price) > 1_000_000):
+            raise ServiceError(400, f"Invalid price: {code}")
+        same_price = price is None or (code in old and abs(old[code].unit_price_sek - float(price)) < 0.005)
+        if code in old and abs(old[code].qty - qty) < 1e-9 and same_price:
             new.append(old[code])
-        else:
-            new.append(pipeline.mk_line(code, qty, "manager"))
+            continue
+        line = pipeline.mk_line(code, qty, "manager", customer=customer, refrigerant=refrigerant)
+        if price is not None:
+            line.unit_price_sek, line.price_source = round(float(price), 2), "manager"
+            line.amount_sek = round(line.unit_price_sek * qty, 2)
+            if line.flag == pricebook.NO_PRICE and line.unit_price_sek > 0:
+                line.flag, line.flag_note = "", ""
+            pipeline.check_price(line, customer)
+        new.append(line)
     job.lines = new
     return _view(store.save(pipeline.recalc(job)))
 
 
 def approve(job_id: str) -> dict:
     job = _job(job_id)
+    blocking = [l for l in job.lines if l.flag in pricebook.BLOCKING]
+    if job.status != "approved" and blocking:
+        names = ", ".join(l.said_as or l.description for l in blocking)
+        raise ServiceError(400, f"Fix the lines with no known article or price first: {names}")
     if job.status != "approved":
         # Learn from what was finally billed, not from the tap alone: if the
         # engineer said "no" and the manager added the item anyway, that is a
@@ -589,3 +621,56 @@ def startup() -> None:
     with tenant.use(tenant.DEMO):                # other companies load on their first request
         store.load_jobs()
         seed_demo_jobs()
+
+
+MAX_IMPORT_BYTES = 30 * 1024 * 1024
+
+
+def prices(q: str = "", customer: str = "", limit: int = 20) -> dict:
+    book = pricebook.book()
+    out = {"summary": book.summary()}
+    if q:
+        best, score, others = book.match(q)
+        hits = ([best] if best and score >= 0.5 else []) + others
+        out["matches"] = [{"code": a.code, "article_no": a.article_no, "name": a.name, "unit": a.unit,
+                           "category": a.category, "score": score if i == 0 else None,
+                           **dict(zip(("unit_price_sek", "price_source", "price_note"), book.usual_price(a.code, customer)))}
+                          for i, a in enumerate(hits[:max(1, min(limit, 50))])]
+    return out
+
+
+def import_prices(files: dict[str, list[tuple[str, bytes]]], dry_run: bool = False) -> dict:
+    """Build the price book from uploaded files, report what was found, and
+    (unless dry_run) start using it straight away."""
+    import tempfile
+    from pathlib import Path
+    from . import price_import
+    if not files["prices"] and not files["invoices"]:
+        raise ServiceError(400, "Choose a price list or invoice file")
+    with tempfile.TemporaryDirectory() as d:
+        paths: dict[str, list[Path]] = {"prices": [], "invoices": []}
+        for kind, items in files.items():
+            for i, (name, data) in enumerate(items):
+                if len(data) > MAX_IMPORT_BYTES:
+                    raise ServiceError(413, f"{name} is too large (max 30 MB)")
+                suffix = Path(name).suffix.lower()
+                if suffix not in (".csv", ".txt", ".xlsx", ".xlsm"):
+                    raise ServiceError(400, f"{name}: use Excel (.xlsx) or CSV")
+                p = Path(d) / f"{kind}{i}{suffix}"
+                p.write_bytes(data)
+                paths[kind].append(p)
+        try:
+            book, report = price_import.build(paths["prices"], paths["invoices"])
+        except Exception as e:                              # a broken file must give a message, not a 500
+            raise ServiceError(400, f"Could not read the file: {e}")
+    names = [n for kind in ("prices", "invoices") for n, _ in files[kind]]
+    for f, n in zip(report["files"], names):
+        f["file"] = n
+    if not book.articles:
+        raise ServiceError(400, "No articles found. Check that the file has an article or description column and a price.")
+    if not dry_run:
+        try:
+            pricebook.save(book)                            # this company's, in the database when there is one
+        except Exception as e:
+            raise ServiceError(500, f"Could not save the price list: {e}")
+    return {"saved": not dry_run, "report": report}

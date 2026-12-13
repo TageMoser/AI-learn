@@ -1,0 +1,107 @@
+{
+ "source": "PR #4 (app/price_import.py) on data/samples, dry run",
+ "prices_csv": "Prislista 2026;;;;\nArtikelnr;Benämning;Enhet;À-pris;Varugrupp\n10021;Termostatisk expansionsventil TE2;st;2 450,00;Reservdel\n10022;Torkfilter DML 083;st;640,00;Reservdel\n20001;Läcksökningsspray 400 ml;st;189,00;Förbrukning\n30449;Köldmedium R449A;kg;1 450,00;Köldmedium\n40001;Arbete kyltekniker;tim;895,00;Arbete\n40002;Utryckning servicebil;st;495,00;Resa\n50077;Kondensatpump Aspen Mini;st;1 890,00;Reservdel\n",
+ "invoices_csv": "Fakturanr,Fakturadatum,Kund,Artikelnr,Beskrivning,Antal,Belopp\nF1001,2026-03-02,Matbutiken Sverige AB,10021,TX-ventil,1,\"2200,00\"\nF1040,2026-05-11,Matbutiken Sverige AB,10021,TX-ventil,1,\"2200,00\"\nF1102,2026-08-20,Matbutiken Sverige AB,10021,TX-ventil,1,\"2200,00\"\nF1110,2026-08-22,Annan Kund AB,10021,TX-ventil,1,\"2450,00\"\nF1111,2026-08-22,Annan Kund AB,60001,Rörisolering Armaflex 22 mm,4,\"356,00\"\nF1112,2026-08-23,Annan Kund AB,10022,Torkfilter,1,\"0,00\"\n",
+ "report": {
+  "files": [
+   {
+    "file": "prislista_exempel.csv",
+    "kind": "price list",
+    "rows": 7,
+    "columns": {
+     "article_no": "Artikelnr",
+     "name": "Benämning",
+     "unit": "Enhet",
+     "price": "À-pris",
+     "category": "Varugrupp"
+    },
+    "unused_columns": []
+   },
+   {
+    "file": "fakturarader_exempel.csv",
+    "kind": "invoice lines",
+    "rows": 6,
+    "columns": {
+     "invoice": "Fakturanr",
+     "date": "Fakturadatum",
+     "customer": "Kund",
+     "article_no": "Artikelnr",
+     "name": "Beskrivning",
+     "qty": "Antal",
+     "amount": "Belopp"
+    },
+    "unused_columns": []
+   }
+  ],
+  "skipped": [],
+  "price_conflicts": [],
+  "linked": {
+   "ARB": {
+    "article_no": "40001",
+    "name": "Arbete kyltekniker",
+    "how": "name, 100%"
+   },
+   "TXV": {
+    "article_no": "10021",
+    "name": "Termostatisk expansionsventil TE2",
+    "how": "name, 95%"
+   },
+   "FILT": {
+    "article_no": "10022",
+    "name": "Torkfilter DML 083",
+    "how": "name, 95%"
+   },
+   "LSPR": {
+    "article_no": "20001",
+    "name": "Läcksökningsspray 400 ml",
+    "how": "name, 95%"
+   },
+   "R449A": {
+    "article_no": "30449",
+    "name": "Köldmedium R449A",
+    "how": "name, 95%"
+   },
+   "RESA": {
+    "article_no": "40002",
+    "name": "Utryckning servicebil",
+    "how": "name, 95%"
+   }
+  },
+  "not_linked": [
+   "DEPA",
+   "MILJ",
+   "JOUR",
+   "KVAV",
+   "LOD",
+   "RENG",
+   "POE",
+   "R404A",
+   "R744",
+   "R290",
+   "R410A",
+   "R717",
+   "EXV",
+   "FMOT",
+   "GIV",
+   "KOMP",
+   "KONT",
+   "PRESS",
+   "MAGV",
+   "HPV",
+   "TRG",
+   "VXV",
+   "CIRK"
+  ],
+  "invoice_only_articles": [
+   "60001"
+  ],
+  "summary": {
+   "source": "imported",
+   "imported_at": "2026-12-13T04:14:35",
+   "articles": 8,
+   "with_list_price": 7,
+   "past_invoice_lines": 5,
+   "customers": 2
+  }
+ }
+}

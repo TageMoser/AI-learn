@@ -16,24 +16,107 @@
 <body>
 <header class="top"><h1>Work orders</h1><span class="badge" id="mode"></span><nav></nav><div class="me"></div></header>
 <main class="signin">
-  <h2 class="h1">Sign in</h2>
-  <p class="muted">Choose who you are. You stay signed in on this device.</p>
-  <div class="who-g">
-    <h3>Office</h3>
-    <div class="who-l" id="office"></div>
-    <h3>Engineers</h3>
-    <div class="who-l" id="engineers"></div>
+  <div id="pickbox" class="hide">
+    <h2 class="h1">Sign in</h2>
+    <p class="muted">Choose who you are. You stay signed in on this device.</p>
+    <div class="who-g">
+      <h3>Office</h3>
+      <div class="who-l" id="office"></div>
+      <h3>Engineers</h3>
+      <div class="who-l" id="engineers"></div>
+    </div>
+  </div>
+  <div class="auth hide" id="authbox">
+    <form id="login" class="hide" novalidate>
+      <h2 class="h1">Sign in</h2>
+      <p class="muted">Use the email your company added you with.</p>
+      <label for="em">Email</label>
+      <input id="em" type="email" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <p class="err hide" id="lerr" role="alert"></p>
+      <button type="submit" id="go">Sign in</button>
+      <p class="muted fine">Forgot your password? Ask your admin for a new one-time password.</p>
+    </form>
+    <form id="choose" class="hide" novalidate>
+      <h2 class="h1">Choose your password</h2>
+      <p class="muted">You signed in with a one-time password. Choose one only you know.</p>
+      <input type="email" id="em2" autocomplete="username" class="hide" tabindex="-1" aria-hidden="true">
+      <label for="pw2">New password</label>
+      <input id="pw2" type="password" autocomplete="new-password" minlength="10" required aria-describedby="pwn">
+      <p class="fine muted" id="pwn">At least 10 characters.</p>
+      <p class="err hide" id="cerr" role="alert"></p>
+      <button type="submit" id="save">Save and continue</button>
+    </form>
+    <div id="whichtech" class="hide">
+      <h2 class="h1">Which engineer are you?</h2>
+      <p class="muted">Choose your name on the job sheets. Asked once on this device.</p>
+      <div class="who-l" id="techs"></div>
+    </div>
+    <div id="demoacc" class="hide">
+      <h3>Demo accounts</h3>
+      <div class="who-l" id="accounts"></div>
+      <p class="muted fine">Demo only: one click signs in. A real company gets an email and password per person.</p>
+    </div>
+  </div>
+  <div class="keybox hide" id="keybox">
+    <p class="ok hide" id="key-ok" role="status"></p>
+    <details id="key-d"><summary id="key-s">Have an access key?</summary>
+      <p class="muted fine" id="key-why">The key from your invite link lets this device save jobs.</p>
+      <form id="key-f" class="keyrow" novalidate><label for="key-in" class="vh">Access key</label>
+        <input id="key-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the key">
+        <button type="submit" class="ghost">Use key</button></form>
+      <p class="err hide" id="key-err" role="alert"></p>
+    </details>
   </div>
 </main>
 <script src="/static/common.js"></script>
 <script>
-// Who uses this device. Signing in here signs out whoever was signed in before.
+// Who uses this device. With personal logins: email and password, then the
+// person's own password on first sign-in. Without: a choice of name.
 let SI_META;
+const initials = n => n.split(/[\s.@]+/).filter(Boolean).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+const person = (role, id, name, sub) => `<button type="button" class="who-b" data-role="${role}" data-id="${esc(id)}" data-name="${esc(name)}"><i class="av${role !== "engineer" ? " o" : ""}" aria-hidden="true">${esc(initials(name))}</i><span class="nm"><b>${esc(name)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</span></button>`;
+function step(id) { ["login", "choose", "whichtech"].forEach(s => $("#" + s).classList.toggle("hide", s !== id)); }
+function fail(el, e) { el.textContent = e.message; el.classList.remove("hide"); }
+// Signed in: which engineer this login is on the job sheets, then home.
+async function enter(m) {
+  if (m.must_change_password) { step("choose"); $("#em2").value = m.email; $("#pw2").value = ""; $("#pw2").focus(); return; }
+  if (m.role !== "technician") { setWho(fromLogin(m)); return go(HOME.manager); }
+  const techs = SI_META.technicians, prev = who() || {};
+  const same = n => String(n || "").trim().toLowerCase();
+  let t = techs.find(t => same(t.name) === same(m.name));
+  if (!t) { try { t = techs.find(t => t.technician_id === localStorage.getItem("wo-tech:" + m.email)); } catch (e) { } }
+  if (!t && prev.email === m.email) t = techs.find(t => t.technician_id === prev.id);
+  if (t) { setWho(fromLogin(m, t.technician_id)); return go(HOME.engineer); }
+  step("whichtech"); $("#demoacc").classList.add("hide");
+  $("#techs").innerHTML = techs.map(t => person("engineer", t.technician_id, t.name, "")).join("");
+  $("#techs").querySelectorAll(".who-b").forEach(b => b.onclick = () => {
+    try { localStorage.setItem("wo-tech:" + m.email, b.dataset.id); } catch (e) { }
+    setWho(fromLogin(m, b.dataset.id)); go(HOME.engineer);
+  });
+}
+async function signIn(email, password) {
+  await api("/api/auth/login", { method: "POST", json: { email, password } });
+  return enter(await account(true));
+}
 async function back() {
   setWho(null); shell("signin");
   SI_META = SI_META || await api("/api/meta");
-  const initials = n => n.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
-  const person = (role, id, name, sub) => `<button class="who-b" data-role="${role}" data-id="${esc(id)}" data-name="${esc(name)}"><i class="av${role === "manager" ? " o" : ""}" aria-hidden="true">${esc(initials(name))}</i><span class="nm"><b>${esc(name)}</b>${sub ? `<span>${sub}</span>` : ""}</span></button>`;
+  const m = await account(true);
+  keyBox(m);
+  $("#pickbox").classList.toggle("hide", !!m.logins); $("#authbox").classList.toggle("hide", !m.logins);
+  if (m.logins) {
+    if (m.signed_in) return enter(m);
+    step("login"); $("#lerr").classList.add("hide"); $("#pw").value = "";
+    if (m.demo_accounts) {                         // the one-file demo: everyone, one click away
+      $("#demoacc").classList.remove("hide");
+      $("#accounts").innerHTML = m.demo_accounts.map(a => person(a.role === "technician" ? "engineer" : "manager", a.email, a.name, ROLE_NAME[a.role])).join("");
+      $("#accounts").querySelectorAll(".who-b").forEach(b => b.onclick = () => signIn(b.dataset.id, "demo").catch(e => fail($("#lerr"), e)));
+    }
+    if (matchMedia("(hover:hover)").matches) $("#em").focus();
+    return;
+  }
   $("#office").innerHTML = person("manager", "office", "Service manager", "Review and approve invoices");
   $("#engineers").innerHTML = SI_META.technicians.map(t => person("engineer", t.technician_id, t.name, "")).join("");
   $(".who-g").querySelectorAll(".who-b").forEach(b => b.onclick = () => {
@@ -41,7 +124,41 @@ async function back() {
     go(HOME[b.dataset.role]);
   });
 }
-if (!STATIC_BUILD) back().catch(e => { $("#engineers").innerHTML = `<p class="err">${esc(e.message)}</p>`; });
+// A device opened without the link's key can look but not save. The key can be
+// pasted here instead of needing the exact link (the server keeps it in a cookie).
+function keyBox(m) {
+  if (STATIC_BUILD || m.can_write === undefined) return;
+  const tried = new URLSearchParams(location.search).has("key");
+  if (tried) history.replaceState(null, "", location.pathname);
+  $("#keybox").classList.toggle("hide", m.signed_in || (m.can_write && !tried));
+  $("#key-ok").classList.toggle("hide", !(tried && m.can_write));
+  $("#key-ok").innerHTML = `${CHECK} Key accepted. This device can now save jobs.`;
+  $("#key-err").classList.toggle("hide", !(tried && !m.can_write));
+  $("#key-err").textContent = "That key wasn't recognised. Check it and try again.";
+  if (!m.can_write) { $("#key-d").open = true; $("#key-s").textContent = "This device can look around but not save. Add the access key:"; }
+}
+$("#key-f").onsubmit = e => {
+  e.preventDefault(); const k = $("#key-in").value.trim();
+  if (!k) return $("#key-in").focus();
+  location.href = location.pathname + "?key=" + encodeURIComponent(k);
+};
+$("#login").onsubmit = async e => {
+  e.preventDefault(); $("#lerr").classList.add("hide");
+  const email = $("#em").value.trim(), password = $("#pw").value;
+  if (!email || !password) return fail($("#lerr"), new Error(email ? "Enter your password." : "Enter your email."));
+  $("#go").disabled = true;
+  try { await signIn(email, password); } catch (x) { fail($("#lerr"), x); $("#pw").select(); } finally { $("#go").disabled = false; }
+};
+$("#choose").onsubmit = async e => {
+  e.preventDefault(); $("#cerr").classList.add("hide");
+  const pw = $("#pw2").value;
+  if (pw.length < 10) return fail($("#cerr"), new Error(`Use at least 10 characters (${pw.length} so far).`));
+  $("#save").disabled = true;
+  try { await api("/api/auth/password", { method: "POST", json: { password: pw } }); await enter(await account(true)); }
+  catch (x) { fail($("#cerr"), x); } finally { $("#save").disabled = false; }
+};
+$("#pw2").oninput = () => { const n = $("#pw2").value.length; $("#pwn").textContent = n >= 10 ? "Long enough." : `At least 10 characters${n ? ` (${n} so far)` : ""}.`; };
+if (!STATIC_BUILD) back().catch(e => { $("#pickbox").classList.remove("hide"); $("#engineers").innerHTML = `<p class="err">${esc(e.message)}</p>`; });
 </script>
 </body>
 </html>

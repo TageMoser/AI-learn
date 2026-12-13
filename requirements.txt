@@ -4,3 +4,5 @@ python-multipart>=0.0.9
 openai>=1.50
 pydantic>=2.7
 psycopg[binary]>=3.2      # Postgres (Supabase) for the pilot; unused without DATABASE_URL
+PyJWT[crypto]>=2.8        # checks Supabase Auth sign-in tokens (app/auth.py)
+openpyxl>=3.1               # reads Excel price lists and invoice lines (app/price_import.py)
